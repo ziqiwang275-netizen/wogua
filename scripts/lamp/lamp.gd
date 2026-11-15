@@ -1,0 +1,85 @@
+extends Node2D
+class_name Lamp
+## 灯（D02 M2 / M5）：灯油 → 灯焰四档 → 照明半径。
+##
+## 只回答"看得见什么"，不参与掉队判定——掉队只看 Soul 与灯的距离。
+## 灰盒阶段用两件内建节点表现：PointLight2D（实际照亮范围）+ Polygon2D（前向光锥）。
+
+signal oil_changed(oil: float, step: int)
+signal oil_depleted
+
+const CONE_HALF_DEG := 32.0  ## 光锥半角，仅表现层，不影响判定
+
+var oil := 0.0
+
+@onready var _light: PointLight2D = $Light
+@onready var _cone: Polygon2D = $Cone
+
+
+func _ready() -> void:
+	oil = GameConfig.OIL_INIT
+	_light.texture = _make_radial_texture()
+	_refresh()
+	oil_changed.emit(oil, GameConfig.flame_step(oil))
+
+
+func _process(delta: float) -> void:
+	if oil <= 0.0:
+		return
+	_set_oil(oil - GameConfig.OIL_RATE * delta)
+
+
+## 扣油；油不足返回 false 且不改变任何状态（FR-06 的"不可触发"）
+func consume(amount: float) -> bool:
+	if oil < amount:
+		return false
+	_set_oil(oil - amount)
+	return true
+
+
+## 光锥朝向（1 = 右，-1 = 左）；只翻转锥体，不移动灯位
+func set_facing(dir: float) -> void:
+	_cone.scale.x = -1.0 if dir < 0.0 else 1.0
+
+
+func _set_oil(value: float) -> void:
+	var prev := oil
+	oil = clampf(value, 0.0, GameConfig.OIL_INIT)
+	_refresh()
+	oil_changed.emit(oil, GameConfig.flame_step(oil))
+	if prev > 0.0 and oil <= 0.0:
+		oil_depleted.emit()
+
+
+func _refresh() -> void:
+	var r := GameConfig.light_radius(oil)
+	var step := GameConfig.flame_step(oil)
+	_light.texture_scale = r / 128.0
+	_light.energy = 0.5 + 0.18 * float(step)
+	var half := deg_to_rad(CONE_HALF_DEG)
+	_cone.polygon = PackedVector2Array([
+		Vector2.ZERO,
+		Vector2(r * cos(-half), r * sin(-half)),
+		Vector2(r * cos(half), r * sin(half)),
+	])
+	_light.visible = oil > 0.0
+	_cone.visible = oil > 0.0
+
+
+## 用内建 GradientTexture2D 生成径向光斑，不依赖任何外部贴图
+func _make_radial_texture() -> GradientTexture2D:
+	var gradient := Gradient.new()
+	gradient.offsets = PackedFloat32Array([0.0, 0.6, 1.0])
+	gradient.colors = PackedColorArray([
+		Color(1, 1, 1, 1.0),
+		Color(1, 1, 1, 0.45),
+		Color(1, 1, 1, 0.0),
+	])
+	var tex := GradientTexture2D.new()
+	tex.gradient = gradient
+	tex.width = 256
+	tex.height = 256
+	tex.fill = GradientTexture2D.FILL_RADIAL
+	tex.fill_from = Vector2(0.5, 0.5)
+	tex.fill_to = Vector2(1.0, 0.5)
+	return tex

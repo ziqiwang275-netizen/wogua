@@ -1,0 +1,40 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Script" path="res://scripts/level/level.gd" id="1_level"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
+[ext_resource type="PackedScene" path="res://scenes/soul/soul.tscn" id="3_soul"]
+[ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
+[ext_resource type="PackedScene" path="res://scenes/ui/result_panel.tscn" id="5_result"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
+size = Vector2(9000, 60)
+
+[node name="Level" type="Node2D"]
+script = ExtResource("1_level")
+
+[node name="Night" type="CanvasModulate" parent="."]
+color = Color(0.17, 0.18, 0.24, 1)
+
+[node name="Landmarks" type="Node2D" parent="."]
+
+[node name="Ground" type="StaticBody2D" parent="."]
+
+[node name="Shape" type="CollisionShape2D" parent="Ground"]
+position = Vector2(4500, 970)
+shape = SubResource("RectangleShape2D_ground")
+
+[node name="DarkShade" type="Polygon2D" parent="."]
+z_index = 5
+color = Color(0, 0, 0, 0.88)
+position = Vector2(3400, 200)
+polygon = PackedVector2Array(0, 0, 600, 0, 600, 760, 0, 760)
+
+[node name="Player" parent="." instance=ExtResource("2_player")]
+position = Vector2(300, 940)
+
+[node name="Soul" parent="." instance=ExtResource("3_soul")]
+position = Vector2(220, 940)
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
+
+[node name="ResultPanel" parent="." instance=ExtResource("5_result")]

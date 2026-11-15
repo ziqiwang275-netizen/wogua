@@ -1,0 +1,47 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/result_panel.gd" id="1_result"]
+
+[node name="ResultPanel" type="CanvasLayer"]
+layer = 2
+script = ExtResource("1_result")
+
+[node name="Root" type="Control" parent="."]
+visible = false
+offset_right = 1920.0
+offset_bottom = 1080.0
+
+[node name="Dim" type="ColorRect" parent="Root"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+color = Color(0.03, 0.03, 0.05, 0.74)
+
+[node name="Title" type="Label" parent="Root"]
+offset_top = 400.0
+offset_right = 1920.0
+offset_bottom = 520.0
+theme_override_colors/font_color = Color(0.92, 0.44, 0.4, 1)
+theme_override_font_sizes/font_size = 78
+text = "魂 魄 离 散"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Reason" type="Label" parent="Root"]
+offset_top = 530.0
+offset_right = 1920.0
+offset_bottom = 590.0
+theme_override_colors/font_color = Color(0.86, 0.84, 0.78, 1)
+theme_override_font_sizes/font_size = 32
+text = "灯油耗尽"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Hint" type="Label" parent="Root"]
+offset_top = 650.0
+offset_right = 1920.0
+offset_bottom = 700.0
+theme_override_colors/font_color = Color(0.62, 0.62, 0.66, 1)
+theme_override_font_sizes/font_size = 28
+text = "按 R 重开"
+horizontal_alignment = 1
+vertical_alignment = 1

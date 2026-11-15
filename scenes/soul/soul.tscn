@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/soul/soul.gd" id="1_soul"]
+
+[node name="Soul" type="Node2D"]
+z_index = 3
+script = ExtResource("1_soul")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.62, 0.95, 1, 0.9)
+polygon = PackedVector2Array(0, -168, 26, -124, 30, -64, 18, -12, 0, 0, -18, -12, -30, -64, -26, -124)
+
+[node name="Core" type="Polygon2D" parent="."]
+color = Color(0.9, 1, 1, 0.85)
+polygon = PackedVector2Array(0, -132, 12, -96, 12, -56, 0, -40, -12, -56, -12, -96)

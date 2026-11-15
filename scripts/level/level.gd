@@ -1,0 +1,205 @@
+extends Node2D
+## 关卡装载层（D02 §2.1）：按概念图摆放地标，串联 Player / Soul / Lamp / HUD，
+## 并做三件事——暗区判定、摇铃协调、结算归因。地标只做参照，不含交互。
+
+signal run_finished(result: String)
+
+const GROUND_Y := 940.0
+const LEVEL_LENGTH := 9000.0
+const GOAL_X := 8300.0
+## 暗区：概念图上的槐树区域。视觉遮蔽 + 牵引压缩，不触发任何禁忌（C07 裁决）
+const DARK_ZONE := Rect2(3400.0, 200.0, 600.0, 760.0)
+
+@onready var player: Player = $Player
+@onready var soul: Soul = $Soul
+@onready var hud: HUD = $HUD
+@onready var result_panel: ResultPanel = $ResultPanel
+@onready var _landmarks: Node2D = $Landmarks
+
+var _finished := false
+var _sample_accum := 0.0
+var _log: PackedStringArray = PackedStringArray()
+
+
+func _ready() -> void:
+	_build_landmarks()
+
+	soul.setup(player.lamp)
+	player.bell_used.connect(_on_bell_used)
+	soul.dispersed.connect(_on_dispersed)
+	soul.state_changed.connect(_on_soul_state_changed)
+	player.lamp.oil_changed.connect(hud.set_oil)
+	player.lamp.oil_depleted.connect(_on_oil_depleted)
+	GameClock.time_changed.connect(hud.set_time)
+	GameClock.time_up.connect(_on_time_up)
+
+	GameClock.start(GameConfig.T_LIMIT)
+	_log_event("start", "oil=%.1f lead=%.1f" % [player.lamp.oil, soul.current_lead()])
+
+
+func _process(delta: float) -> void:
+	if _finished:
+		return
+
+	# 暗区：只压牵引半径，不改判定量（C07）
+	soul.lead_scale = GameConfig.DARK_LEAD_SCALE if DARK_ZONE.has_point(player.global_position) else 1.0
+
+	# 掉队警告：进入 STRAGGLE 即提示，t_lost 过 T_WARN 升级为紧急
+	var straggling := soul.state == Soul.State.STRAGGLE
+	hud.set_warning(straggling, straggling and soul.t_lost >= GameConfig.T_WARN)
+
+	if player.global_position.x >= GOAL_X:
+		_finish("WIN")
+		return
+
+	_sample_accum += delta
+	if _sample_accum >= 0.5:
+		_sample_accum = 0.0
+		_sample()
+
+
+# --- 摇铃：扣油与归位由这里协调，Player 只负责发信号 ---
+
+func _on_bell_used() -> void:
+	if _finished:
+		return
+	var d_before := soul.distance_to_lamp()
+	if not player.lamp.consume(GameConfig.OIL_BELL):
+		hud.flash_bell_empty()  # 只表达"不可用"，不解释用途（C12）
+		return
+	soul.recall(player.facing_dir)
+	_log_event("bell", "d_before=%.1f oil_after=%.1f" % [d_before, player.lamp.oil])
+
+
+func _on_soul_state_changed(from_state: int, to_state: int) -> void:
+	_log_event("state", "%d->%d d=%.1f t=%.2f" % [from_state, to_state, soul.distance_to_lamp(), soul.t_lost])
+
+
+func _on_dispersed() -> void:
+	_finish("DISPERSED")
+
+
+func _on_oil_depleted() -> void:
+	_log_event("oil_depleted", "d=%.1f" % soul.distance_to_lamp())
+
+
+func _on_time_up() -> void:
+	_finish("TIMEOUT")
+
+
+# --- 结算：判定只有三种，文案保留副归因（C04） ---
+
+func _finish(result: String) -> void:
+	if _finished:
+		return
+	_finished = true
+	GameClock.stop()
+	player.set_physics_process(false)
+	soul.set_physics_process(false)
+
+	var reason := "离灯太久，魂散于夜路"
+	if result == "DISPERSED" and player.lamp.oil <= 0.0:
+		reason = "灯油耗尽"
+	elif result == "TIMEOUT":
+		reason = "未在鸡鸣前抵达土地庙"
+
+	result_panel.show_result(result, reason)
+	_log_event("result", result)
+	_flush_log()
+	run_finished.emit(result)
+
+
+# --- 地标：按概念图从左到右排布，纯参照物，无任何交互 ---
+
+func _build_landmarks() -> void:
+	var sky := Polygon2D.new()
+	sky.color = Color(0.07, 0.08, 0.11)
+	sky.z_index = -10
+	sky.polygon = PackedVector2Array([
+		Vector2(0, 0), Vector2(LEVEL_LENGTH, 0),
+		Vector2(LEVEL_LENGTH, 1080), Vector2(0, 1080),
+	])
+	_landmarks.add_child(sky)
+
+	var ground := Polygon2D.new()
+	ground.color = Color(0.13, 0.13, 0.15)
+	ground.polygon = PackedVector2Array([
+		Vector2(0, 0), Vector2(LEVEL_LENGTH, 0),
+		Vector2(LEVEL_LENGTH, 140), Vector2(0, 140),
+	])
+	ground.position = Vector2(0, GROUND_Y)
+	_landmarks.add_child(ground)
+
+	# [名称, 中心 x, 宽, 高, 颜色]
+	var items := [
+		["起点", 260.0, 120.0, 90.0, Color(0.30, 0.29, 0.28)],
+		["供桌", 1100.0, 220.0, 90.0, Color(0.28, 0.24, 0.22)],
+		["槐树", 3700.0, 120.0, 420.0, Color(0.19, 0.21, 0.19)],
+		["纸人", 4700.0, 70.0, 170.0, Color(0.42, 0.40, 0.37)],
+		["神像", 5300.0, 120.0, 210.0, Color(0.34, 0.30, 0.26)],
+		["石敢当", 6000.0, 80.0, 130.0, Color(0.38, 0.36, 0.34)],
+		["祠堂", 6500.0, 340.0, 300.0, Color(0.26, 0.23, 0.22)],
+		["亮灯的屋子", 7300.0, 280.0, 270.0, Color(0.30, 0.27, 0.24)],
+		["土地庙（终点）", 8400.0, 460.0, 360.0, Color(0.32, 0.26, 0.24)],
+	]
+	for item in items:
+		_landmarks.add_child(_make_block(item[1], item[2], item[3], item[4]))
+		_add_label(item[0], item[1], GROUND_Y - item[3] - 36.0)
+
+	# 终点门：全场景唯一暖色光源，替代文字提示（C13）
+	_landmarks.add_child(_make_block(8300.0, 130.0, 210.0, Color(0.98, 0.78, 0.46)))
+	_add_label("门", 8300.0, GROUND_Y - 260.0)
+
+
+func _make_block(center_x: float, w: float, h: float, color: Color) -> Polygon2D:
+	var poly := Polygon2D.new()
+	poly.color = color
+	poly.position = Vector2(center_x, GROUND_Y)
+	poly.polygon = PackedVector2Array([
+		Vector2(-w * 0.5, -h), Vector2(w * 0.5, -h),
+		Vector2(w * 0.5, 0.0), Vector2(-w * 0.5, 0.0),
+	])
+	return poly
+
+
+func _add_label(text: String, center_x: float, y: float) -> void:
+	var label := Label.new()
+	label.text = text
+	label.size = Vector2(200, 32)
+	label.position = Vector2(center_x - 100.0, y)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 22)
+	label.add_theme_color_override("font_color", Color(0.52, 0.53, 0.58))
+	_landmarks.add_child(label)
+
+
+# --- 埋点（FR-10）：0.5s 采样 + 事件行，结算时落盘 ---
+
+func _sample() -> void:
+	_log.append('{"t":%.2f,"oil":%.1f,"d":%.1f,"lead":%.1f,"state":%d}' % [
+		GameConfig.T_LIMIT - GameClock.time_left,
+		player.lamp.oil,
+		soul.distance_to_lamp(),
+		soul.current_lead(),
+		int(soul.state),
+	])
+
+
+func _log_event(kind: String, detail: String) -> void:
+	_log.append('{"t":%.2f,"event":"%s","detail":"%s"}' % [
+		GameConfig.T_LIMIT - GameClock.time_left, kind, detail,
+	])
+
+
+func _flush_log() -> void:
+	if _log.is_empty():
+		return
+	DirAccess.make_dir_recursive_absolute("user://logs")
+	var stamp := Time.get_datetime_string_from_system().replace(":", "-").replace("T", "_")
+	var path := "user://logs/run_%s.jsonl" % stamp
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		return
+	for line in _log:
+		file.store_line(line)
+	file.close()
