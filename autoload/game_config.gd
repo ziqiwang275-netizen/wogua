@@ -12,7 +12,8 @@ var R_LEAD_MAX := 220.0        # P01 牵引范围上限（px）
 var DARK_LEAD_SCALE := 0.6     # P14 暗区内牵引压缩比例（C07）
 
 # --- 照明（只决定可见范围，不参与判定，M2） ---
-var R_LIGHT_STEPS := PackedFloat32Array([260.0, 220.0, 180.0, 140.0])  # P13 四档半径
+# 索引 = flame_step(oil)：0 最暗 → 3 最亮。数组必须升序，否则油量下降时光圈反而变大。
+var R_LIGHT_STEPS := PackedFloat32Array([140.0, 180.0, 220.0, 260.0])  # P13 四档半径（暗 → 亮）
 var FLAME_STEPS := PackedFloat32Array([0.75, 0.5, 0.25])               # P10 四档阈值（油量比例）
 
 # --- 魂魄与玩家速度 ---
