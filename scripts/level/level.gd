@@ -8,7 +8,7 @@ const GROUND_Y := 940.0
 const LEVEL_LENGTH := 9000.0
 const GOAL_X := 8300.0
 ## 暗区：概念图上的槐树区域。视觉遮蔽 + 牵引压缩，不触发任何禁忌（C07 裁决）
-const DARK_ZONE := Rect2(3400.0, 200.0, 600.0, 760.0)
+var DARK_ZONE := Rect2(3400.0, 200.0, 600.0, 760.0)
 
 @onready var player: Player = $Player
 @onready var soul: Soul = $Soul
