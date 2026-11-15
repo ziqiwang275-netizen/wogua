@@ -10,3 +10,6 @@
 
 # 本地工具与助手缓存（非工程内容）
 .workbuddy/
+
+# Obsidian 本地库配置（纯本地，不入库）
+docs/.obsidian/
