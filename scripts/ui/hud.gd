@@ -9,6 +9,7 @@ var _pulse := 0.0
 
 @onready var _oil_bar: ProgressBar = $OilBar
 @onready var _oil_text: Label = $OilText
+@onready var _offering_text: Label = $OfferingText
 @onready var _timer: Label = $Timer
 @onready var _warn: Label = $Warn
 @onready var _bell_hint: Label = $BellHint
@@ -18,6 +19,7 @@ var _pulse := 0.0
 func _ready() -> void:
 	set_oil(GameConfig.OIL_INIT, GameConfig.flame_step(GameConfig.OIL_INIT))
 	set_time(GameConfig.T_LIMIT)
+	set_offering(0)
 	set_warning(false, false)
 	_bell_hint.visible = false
 
@@ -33,6 +35,10 @@ func set_oil(oil: float, step: int) -> void:
 func set_time(left: float) -> void:
 	var total := int(ceilf(maxf(left, 0.0)))
 	_timer.text = "%02d:%02d" % [total / 60, total % 60]
+
+
+func set_offering(count: int) -> void:
+	_offering_text.text = "素供 × %d" % count
 
 
 func set_warning(active: bool, urgent: bool) -> void:

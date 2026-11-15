@@ -4,6 +4,8 @@ extends Node2D
 
 signal run_finished(result: String)
 
+const OFFERING_SCENE := preload("res://scenes/props/offering.tscn")
+
 const GROUND_Y := 940.0
 const LEVEL_LENGTH := 9000.0
 const GOAL_X := 8300.0
@@ -18,11 +20,13 @@ var DARK_ZONE := Rect2(3400.0, 200.0, 600.0, 760.0)
 
 var _finished := false
 var _sample_accum := 0.0
+var _offerings := 0
 var _log: PackedStringArray = PackedStringArray()
 
 
 func _ready() -> void:
 	_build_landmarks()
+	_spawn_offerings()
 
 	soul.setup(player.lamp)
 	player.bell_used.connect(_on_bell_used)
@@ -171,6 +175,23 @@ func _add_label(text: String, center_x: float, y: float) -> void:
 	label.add_theme_font_size_override("font_size", 22)
 	label.add_theme_color_override("font_color", Color(0.74, 0.75, 0.80))
 	_landmarks.add_child(label)
+
+
+# --- 素供：供桌上的可拾取物，路过自动拾取，只计数不给数值 ---
+
+func _spawn_offerings() -> void:
+	var table_top := GROUND_Y - 90.0  # 供桌高 90，物品摆在桌面
+	for offset in [-60.0, 0.0, 60.0]:
+		var offering: Offering = OFFERING_SCENE.instantiate()
+		offering.position = Vector2(1100.0 + offset, table_top)
+		offering.picked_up.connect(_on_offering_picked)
+		add_child(offering)
+
+
+func _on_offering_picked(offering: Offering) -> void:
+	_offerings += 1
+	hud.set_offering(_offerings)
+	_log_event("offering", "count=%d x=%.0f" % [_offerings, offering.position.x])
 
 
 # --- 埋点（FR-10）：0.5s 采样 + 事件行，结算时落盘 ---

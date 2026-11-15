@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/offering.gd" id="1_offering"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_pick"]
+radius = 42.0
+
+[node name="Offering" type="Area2D"]
+z_index = 1
+script = ExtResource("1_offering")
+
+[node name="Shape" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_pick")
+
+[node name="Plate" type="Polygon2D" parent="."]
+color = Color(0.82, 0.79, 0.7, 1)
+polygon = PackedVector2Array(-28, 0, 28, 0, 24, -8, -24, -8)
+
+[node name="Food" type="Polygon2D" parent="."]
+color = Color(0.96, 0.88, 0.66, 1)
+polygon = PackedVector2Array(-16, -8, 0, -30, 16, -8)
