@@ -11,4 +11,4 @@ energy = 1.0
 texture_scale = 1.5
 
 [node name="Cone" type="Polygon2D" parent="."]
-color = Color(1, 0.85, 0.42, 0.16)
+color = Color(1, 0.85, 0.42, 0.2)

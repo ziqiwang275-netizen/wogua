@@ -113,7 +113,7 @@ func _finish(result: String) -> void:
 
 func _build_landmarks() -> void:
 	var sky := Polygon2D.new()
-	sky.color = Color(0.07, 0.08, 0.11)
+	sky.color = Color(0.15, 0.18, 0.27)
 	sky.z_index = -10
 	sky.polygon = PackedVector2Array([
 		Vector2(0, 0), Vector2(LEVEL_LENGTH, 0),
@@ -122,7 +122,7 @@ func _build_landmarks() -> void:
 	_landmarks.add_child(sky)
 
 	var ground := Polygon2D.new()
-	ground.color = Color(0.13, 0.13, 0.15)
+	ground.color = Color(0.22, 0.21, 0.23)
 	ground.polygon = PackedVector2Array([
 		Vector2(0, 0), Vector2(LEVEL_LENGTH, 0),
 		Vector2(LEVEL_LENGTH, 140), Vector2(0, 140),
@@ -132,15 +132,15 @@ func _build_landmarks() -> void:
 
 	# [名称, 中心 x, 宽, 高, 颜色]
 	var items := [
-		["起点", 260.0, 120.0, 90.0, Color(0.30, 0.29, 0.28)],
-		["供桌", 1100.0, 220.0, 90.0, Color(0.28, 0.24, 0.22)],
-		["槐树", 3700.0, 120.0, 420.0, Color(0.19, 0.21, 0.19)],
-		["纸人", 4700.0, 70.0, 170.0, Color(0.42, 0.40, 0.37)],
-		["神像", 5300.0, 120.0, 210.0, Color(0.34, 0.30, 0.26)],
-		["石敢当", 6000.0, 80.0, 130.0, Color(0.38, 0.36, 0.34)],
-		["祠堂", 6500.0, 340.0, 300.0, Color(0.26, 0.23, 0.22)],
-		["亮灯的屋子", 7300.0, 280.0, 270.0, Color(0.30, 0.27, 0.24)],
-		["土地庙（终点）", 8400.0, 460.0, 360.0, Color(0.32, 0.26, 0.24)],
+		["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42)],
+		["供桌", 1100.0, 220.0, 90.0, Color(0.44, 0.38, 0.33)],
+		["槐树", 3700.0, 120.0, 420.0, Color(0.28, 0.32, 0.27)],
+		["纸人", 4700.0, 70.0, 170.0, Color(0.62, 0.58, 0.52)],
+		["神像", 5300.0, 120.0, 210.0, Color(0.52, 0.46, 0.40)],
+		["石敢当", 6000.0, 80.0, 130.0, Color(0.56, 0.53, 0.50)],
+		["祠堂", 6500.0, 340.0, 300.0, Color(0.40, 0.35, 0.33)],
+		["亮灯的屋子", 7300.0, 280.0, 270.0, Color(0.44, 0.39, 0.34)],
+		["土地庙（终点）", 8400.0, 460.0, 360.0, Color(0.48, 0.39, 0.35)],
 	]
 	for item in items:
 		_landmarks.add_child(_make_block(item[1], item[2], item[3], item[4]))
@@ -169,7 +169,7 @@ func _add_label(text: String, center_x: float, y: float) -> void:
 	label.position = Vector2(center_x - 100.0, y)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", 22)
-	label.add_theme_color_override("font_color", Color(0.52, 0.53, 0.58))
+	label.add_theme_color_override("font_color", Color(0.74, 0.75, 0.80))
 	_landmarks.add_child(label)
 
 

@@ -55,7 +55,7 @@ func _refresh() -> void:
 	var r := GameConfig.light_radius(oil)
 	var step := GameConfig.flame_step(oil)
 	_light.texture_scale = r / 128.0
-	_light.energy = 0.5 + 0.18 * float(step)
+	_light.energy = 0.85 + 0.22 * float(step)
 	var half := deg_to_rad(CONE_HALF_DEG)
 	_cone.polygon = PackedVector2Array([
 		Vector2.ZERO,
