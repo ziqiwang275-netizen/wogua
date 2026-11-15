@@ -13,6 +13,7 @@ enum State { FOLLOW, STRAGGLE, DISPERSE, RECALL }
 var state: State = State.FOLLOW
 var t_lost := 0.0
 var lead_scale := 1.0  ## 暗区压缩系数，由 Level 每帧写入（C07）
+var force_straggle := false  ## 暗区内强制掉队：距离再近也计时，摇铃/退出暗区才解除
 
 var _lamp: Lamp = null
 
@@ -40,7 +41,8 @@ func _physics_process(delta: float) -> void:
 	var lead := current_lead()
 	var d := distance_to_lamp()
 
-	if d > lead:
+	# 暗区内强制掉队：不看距离，一律进入 STRAGGLE 并开始计时
+	if force_straggle or d > lead:
 		t_lost += delta
 		if state != State.STRAGGLE:
 			_set_state(State.STRAGGLE)

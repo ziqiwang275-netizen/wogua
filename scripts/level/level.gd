@@ -45,8 +45,10 @@ func _process(delta: float) -> void:
 	if _finished:
 		return
 
-	# 暗区：只压牵引半径，不改判定量（C07）
-	soul.lead_scale = GameConfig.DARK_LEAD_SCALE if DARK_ZONE.has_point(player.global_position) else 1.0
+	# 暗区：光锥被遮挡（视觉）+ 进入即强制掉队（判定）
+	var in_dark := DARK_ZONE.has_point(player.global_position)
+	soul.lead_scale = GameConfig.DARK_LEAD_SCALE if in_dark else 1.0
+	soul.force_straggle = in_dark
 
 	# 掉队警告：进入 STRAGGLE 即提示，t_lost 过 T_WARN 升级为紧急
 	var straggling := soul.state == Soul.State.STRAGGLE
