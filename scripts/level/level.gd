@@ -140,7 +140,6 @@ func _build_landmarks() -> void:
 	var items := [
 		["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42)],
 		["供桌", 1100.0, 220.0, 90.0, Color(0.44, 0.38, 0.33)],
-		["槐树", 3700.0, 120.0, 420.0, Color(0.28, 0.32, 0.27)],
 		["纸人", 4700.0, 70.0, 170.0, Color(0.62, 0.58, 0.52)],
 		["神像", 5300.0, 120.0, 210.0, Color(0.52, 0.46, 0.40)],
 		["石敢当", 6000.0, 80.0, 130.0, Color(0.56, 0.53, 0.50)],
@@ -151,6 +150,8 @@ func _build_landmarks() -> void:
 	for item in items:
 		_landmarks.add_child(_make_block(item[1], item[2], item[3], item[4]))
 		_add_label(item[0], item[1], GROUND_Y - item[3] - 36.0)
+
+	_add_huai_tree()
 
 	# 终点门：全场景唯一暖色光源，替代文字提示（C13）
 	_landmarks.add_child(_make_block(8300.0, 130.0, 210.0, Color(0.98, 0.78, 0.46)))
@@ -168,7 +169,31 @@ func _make_block(center_x: float, w: float, h: float, color: Color) -> Polygon2D
 	return poly
 
 
-func _add_label(text: String, center_x: float, y: float) -> void:
+## 槐树：单独画树干 + 树冠，并越过暗区遮罩取值（剪影可见，但本身不被照亮）
+func _add_huai_tree() -> void:
+	const TRUNK_X := 3700.0
+	const TRUNK_H := 300.0
+
+	var trunk := _make_block(TRUNK_X, 64.0, TRUNK_H, Color(0.40, 0.32, 0.26))
+	trunk.z_index = 6
+	_landmarks.add_child(trunk)
+
+	var canopy := Polygon2D.new()
+	canopy.color = Color(0.34, 0.46, 0.34)
+	canopy.z_index = 6
+	canopy.position = Vector2(TRUNK_X, GROUND_Y - TRUNK_H)
+	canopy.polygon = PackedVector2Array([
+		Vector2(-165, -30), Vector2(-118, -122), Vector2(-46, -172),
+		Vector2(0, -200), Vector2(46, -172), Vector2(118, -122),
+		Vector2(165, -30), Vector2(72, 12), Vector2(-72, 12),
+	])
+	_landmarks.add_child(canopy)
+
+	var label := _add_label("槐树", TRUNK_X, GROUND_Y - TRUNK_H - 236.0)
+	label.z_index = 6
+
+
+func _add_label(text: String, center_x: float, y: float) -> Label:
 	var label := Label.new()
 	label.text = text
 	label.size = Vector2(200, 32)
@@ -177,6 +202,7 @@ func _add_label(text: String, center_x: float, y: float) -> void:
 	label.add_theme_font_size_override("font_size", 22)
 	label.add_theme_color_override("font_color", Color(0.74, 0.75, 0.80))
 	_landmarks.add_child(label)
+	return label
 
 
 # --- 素供：供桌上的可拾取物，路过自动拾取，只计数不给数值 ---

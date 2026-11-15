@@ -25,7 +25,7 @@ shape = SubResource("RectangleShape2D_ground")
 
 [node name="DarkShade" type="Polygon2D" parent="."]
 z_index = 5
-color = Color(0, 0, 0, 0.82)
+color = Color(0, 0, 0, 0.6)
 position = Vector2(3400, 200)
 polygon = PackedVector2Array(0, 0, 600, 0, 600, 760, 0, 760)
 
