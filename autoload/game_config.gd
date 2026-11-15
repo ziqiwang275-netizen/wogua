@@ -1,39 +1,41 @@
 extends Node
-## 《窝瓜》阶段 1 · 参数唯一来源（规格 §6，P01–P10）
+## 《窝瓜》MVP v0.0.1 · 参数唯一来源
 ##
+## 依据：docs/design/MVP-v0.0.1-设定基线.md §2.5（P01–P14）
 ## 约定：
 ##   1. 逻辑层禁止出现魔数，一律读取本单例（`GameConfig.R_LEAD_MAX`）。
-##   2. 全部为占位值，仅用于跑通 L1–L5 闭环；平衡取值待试玩迭代后回填。
-##   3. 本文件是"给参数留位置，不是配数值"——改值只改这里，不动逻辑。
+##   2. 占位值仅用于跑通 L1–L5；平衡取值待试玩后回填，改值只改这里。
+##   3. 参数之间的硬约束见文件末尾"自检"，改动后必须重算。
 
-# --- 牵引与照明（M2 / M3 拆分：照明只管看不见，牵引只管掉队） ---
-var R_LEAD_MAX := 220.0   # P01 牵引范围上限（px）
-var R_LIGHT_MAX := 260.0  # P02 照明范围上限（px），不参与生死判定
+# --- 牵引（唯一存活判定量，M3） ---
+var R_LEAD_MAX := 220.0        # P01 牵引范围上限（px）
+var DARK_LEAD_SCALE := 0.6     # P14 暗区内牵引压缩比例（C07）
 
-# --- 魂魄 ---
-var V_SOUL := 90.0        # P03 魂魄移动速度（px/s；原案"85%"缺基准，待定）
-var T_LOST := 1.2         # P04 掉队容忍时长（s），计满即离散
-var D_RECALL := 48.0      # P05 摇铃落点距离（px，落在灯身后）
+# --- 照明（只决定可见范围，不参与判定，M2） ---
+var R_LIGHT_STEPS := PackedFloat32Array([260.0, 220.0, 180.0, 140.0])  # P13 四档半径
+var FLAME_STEPS := PackedFloat32Array([0.75, 0.5, 0.25])               # P10 四档阈值（油量比例）
+
+# --- 魂魄与玩家速度 ---
+var V_FAST := 200.0            # P12 玩家冲刺速度（px/s）
+var V_WALK := 110.0            # P11 玩家常速（px/s）
+var V_SOUL := 0.85 * V_FAST    # P03 魂魄速度 = 冲刺速 85% = 170（C03）
+var T_WARN := 1.5              # P04a 掉队警告起点（s），仅为表现，不参与判定
+var T_LOST := 3.0              # P04b 掉队容忍时长（s），计满即离散
+var D_RECALL := 48.0           # P05 摇铃落点（灯身后 px）
 
 # --- 灯油与时间 ---
-var OIL_INIT := 100.0     # P06 初始灯油
-var OIL_BELL := 8.0       # P07 每次摇铃扣油（原案唯一确定值：8）
-var T_LIMIT := 90.0       # P08 单局时间上限（s），全篇唯一时间口径
-var OIL_RATE := 1.0       # P09 每秒灯油消耗（占位：与 T_LIMIT 同步归零）
-var FLAME_STEPS := PackedFloat32Array([0.75, 0.5, 0.25])  # P10 灯焰四档阈值（油量比例）
-
-# --- 规格 §6 未覆盖，暂用临时命名，编号待回填 ---
-var V_WALK := 110.0       ## 玩家正常步速（px/s）
-var V_FAST := 200.0       ## 玩家快走（需 > V_SOUL 才能触发掉队）
-var RESTART_DELAY := 1.5  ## 结算后可重开的延迟（s）
+var OIL_INIT := 120.0          # P06 初始灯油
+var OIL_BELL := 8.0            # P07 每次摇铃扣油（固定值）
+var T_LIMIT := 90.0            # P08 单局时间上限（s），唯一时间口径
+var OIL_RATE := 1.0            # P09 每秒灯油消耗
 
 
-## 当前灯油对应的牵引半径——M5：R_lead = R_LEAD_MAX × (oil / OIL_INIT)
+## 当前灯油对应的牵引半径：R_lead = R_LEAD_MAX × (oil / OIL_INIT)（M5）
 func lead_radius(oil: float) -> float:
 	return R_LEAD_MAX * clampf(oil / OIL_INIT, 0.0, 1.0)
 
 
-## 当前灯油对应的灯焰档位（0 最暗，3 最亮），供 HUD 与灯光半径使用
+## 当前灯油对应的灯焰档位：0 最暗，3 最亮（P10）
 func flame_step(oil: float) -> int:
 	var ratio := clampf(oil / OIL_INIT, 0.0, 1.0)
 	var step := 3
@@ -41,3 +43,19 @@ func flame_step(oil: float) -> int:
 		if ratio < threshold:
 			step -= 1
 	return step
+
+
+## 当前灯油对应的照明半径（px），只喂给灯光遮罩，不参与判定（M2）
+func light_radius(oil: float) -> float:
+	return R_LIGHT_STEPS[flame_step(oil)]
+
+
+## 一局可安全摇铃的次数（向下取整）；再多一次即灯油归零 → 离散
+func bell_budget() -> int:
+	return int(floor((OIL_INIT - T_LIMIT * OIL_RATE) / OIL_BELL))
+
+
+# --- 自检（改值后三条必须同时成立） ---
+# 1. V_SOUL > V_WALK → 正常走不掉队        170 > 110  ✓
+# 2. V_SOUL < V_FAST → 冲刺必然拉开距离    170 < 200  ✓
+# 3. bell_budget() > 0 → 存在「再撑一段」空间  (120-90)/8 = 3  ✓
