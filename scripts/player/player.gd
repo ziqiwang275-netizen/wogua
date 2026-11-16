@@ -4,6 +4,7 @@ class_name Player
 ## 摇铃只发信号，扣油与归位由 Level 协调——避免 Player 同时持有魂魄与灯的引用。
 
 signal bell_used
+signal interact_pressed  ## 交互键（E）：目前只用于「同意提交供品」
 
 const BELL_REST := Vector2(-16, -80)  ## 腰间铃铛静止位置
 
@@ -44,6 +45,8 @@ func _physics_process(delta: float) -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("bell"):
 		bell_used.emit()
+	elif event.is_action_pressed("interact"):
+		interact_pressed.emit()
 
 
 ## 腰间铃铛抖动：平时随步伐轻微晃动，进入暗区转为剧烈抖动

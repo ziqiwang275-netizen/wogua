@@ -13,6 +13,7 @@ var _pulse := 0.0
 @onready var _timer: Label = $Timer
 @onready var _warn: Label = $Warn
 @onready var _bell_hint: Label = $BellHint
+@onready var _interact_hint: Label = $InteractHint
 @onready var _edges: Array = [$EdgeTop, $EdgeBottom, $EdgeLeft, $EdgeRight]
 
 
@@ -39,6 +40,13 @@ func set_time(left: float) -> void:
 
 func set_offering(count: int) -> void:
 	_offering_text.text = "素供 × %d" % count
+
+
+## 交互提示（同意提交供品）：只表达「能按什么」，不解释后果
+func set_interact_hint(show_hint: bool, text: String = "") -> void:
+	if not text.is_empty():
+		_interact_hint.text = text
+	_interact_hint.visible = show_hint
 
 
 func set_warning(active: bool, urgent: bool) -> void:

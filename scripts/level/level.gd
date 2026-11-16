@@ -33,6 +33,7 @@ var _sample_accum := 0.0
 var _offerings := 0
 var _candles := 0
 var _stone_gate_open := false
+var _hint_shown := false
 var _wall: StaticBody2D = null
 var _log: PackedStringArray = PackedStringArray()
 
@@ -44,6 +45,7 @@ func _ready() -> void:
 
 	soul.setup(player.lamp)
 	player.bell_used.connect(_on_bell_used)
+	player.interact_pressed.connect(_on_player_interact)
 	soul.dispersed.connect(_on_dispersed)
 	soul.state_changed.connect(_on_soul_state_changed)
 	player.lamp.oil_changed.connect(hud.set_oil)
@@ -69,8 +71,8 @@ func _process(delta: float) -> void:
 	var straggling := soul.state == Soul.State.STRAGGLE
 	hud.set_warning(straggling, straggling and soul.t_lost >= GameConfig.T_WARN)
 
-	# 供品门禁与上供：都按玩家位置自动结算，不新增按键
-	_try_stone_gate()
+	# 石敢当：只显示「按 E 上供」，等玩家同意才提交；祠堂上供仍按位置自动结算
+	_update_stone_gate_hint()
 	_try_offer_candles()
 
 	if player.global_position.x >= GOAL_X:
@@ -121,6 +123,8 @@ func _finish(result: String) -> void:
 	GameClock.stop()
 	player.set_physics_process(false)
 	soul.set_physics_process(false)
+	hud.set_interact_hint(false)
+	_hint_shown = false
 
 	var reason := "离灯太久，魂散于夜路"
 	if result == "DISPERSED" and player.lamp.oil <= 0.0:
@@ -274,8 +278,20 @@ func _add_air_wall() -> void:
 	_wall = body
 
 
-## 走到石敢当前（触发线以左不影响）且持有足量素供 → 扣除并拆墙
-func _try_stone_gate() -> void:
+## 走到石敢当前且持有足量素供 → 只显示「按 E 上供」，不自动提交（需玩家同意）
+func _update_stone_gate_hint() -> void:
+	var can_offer := false
+	if not _stone_gate_open and not _finished:
+		can_offer = (player.global_position.x >= STONE_GATE_TRIGGER_X
+			and _offerings >= GameConfig.OFFERING_GATE)
+	if can_offer == _hint_shown:
+		return
+	_hint_shown = can_offer
+	hud.set_interact_hint(can_offer, "按 E 上供")
+
+
+## 玩家按 E 同意 → 扣 1 份素供、拆墙，只结算一次
+func _on_player_interact() -> void:
 	if _stone_gate_open or _finished:
 		return
 	if player.global_position.x < STONE_GATE_TRIGGER_X:
@@ -285,6 +301,8 @@ func _try_stone_gate() -> void:
 	_offerings -= GameConfig.OFFERING_GATE
 	hud.set_offering(_offerings)
 	_stone_gate_open = true
+	_hint_shown = false
+	hud.set_interact_hint(false)
 	if _wall != null:
 		_wall.queue_free()
 		_wall = null
