@@ -6,6 +6,7 @@ signal run_finished(result: String)
 
 const OFFERING_SCENE := preload("res://scenes/props/offering.tscn")
 const PAPER_MAN_SCENE := preload("res://scenes/props/paper_man.tscn")
+const RED_CANDLE_SCENE := preload("res://scenes/props/red_candle.tscn")
 
 const GROUND_Y := 940.0
 const LEVEL_LENGTH := 9000.0
@@ -142,7 +143,6 @@ func _build_landmarks() -> void:
 	var items := [
 		["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42)],
 		["供桌", 1100.0, 220.0, 90.0, Color(0.44, 0.38, 0.33)],
-		["神像", 5300.0, 120.0, 210.0, Color(0.52, 0.46, 0.40)],
 		["石敢当", 6000.0, 80.0, 130.0, Color(0.56, 0.53, 0.50)],
 		["祠堂", 6500.0, 340.0, 300.0, Color(0.40, 0.35, 0.33)],
 		["亮灯的屋子", 7300.0, 280.0, 270.0, Color(0.44, 0.39, 0.34)],
@@ -154,6 +154,7 @@ func _build_landmarks() -> void:
 
 	_add_huai_tree()
 	_add_paper_man()
+	_add_shrine()
 
 	# 终点门：全场景唯一暖色光源，替代文字提示（C13）
 	_landmarks.add_child(_make_block(8300.0, 130.0, 210.0, Color(0.98, 0.78, 0.46)))
@@ -183,6 +184,61 @@ func _make_block(center_x: float, w: float, h: float, color: Color) -> Polygon2D
 		Vector2(w * 0.5, 0.0), Vector2(-w * 0.5, 0.0),
 	])
 	return poly
+
+
+## 以中心点定位的矩形块，用于悬空部件（龛檐、案面、案腿）
+func _make_bar(center_x: float, center_y: float, w: float, h: float, color: Color) -> Polygon2D:
+	var poly := Polygon2D.new()
+	poly.color = color
+	poly.position = Vector2(center_x, center_y)
+	poly.polygon = PackedVector2Array([
+		Vector2(-w * 0.5, -h * 0.5), Vector2(w * 0.5, -h * 0.5),
+		Vector2(w * 0.5, h * 0.5), Vector2(-w * 0.5, h * 0.5),
+	])
+	return poly
+
+
+## 神龛（x = 5300）：龛体 + 龛内暗腔 + 香案 + 案上红烛（可拾取）。
+## 除红烛外均为静态景物，不触发任何规则（C14）。
+func _add_shrine() -> void:
+	const X := 5300.0
+	const W := 200.0
+	const H := 256.0
+	var wood := Color(0.42, 0.30, 0.24)
+	var wood_dark := Color(0.40, 0.29, 0.21)
+
+	# 龛室背板：让龛内形成暗腔，香案与红烛才读得出来
+	_landmarks.add_child(_make_bar(X, GROUND_Y - 135.0, 140.0, 190.0, Color(0.24, 0.20, 0.18)))
+	# 左右立柱
+	_landmarks.add_child(_make_bar(X - 75.0, GROUND_Y - 135.0, 20.0, 190.0, wood))
+	_landmarks.add_child(_make_bar(X + 75.0, GROUND_Y - 135.0, 20.0, 190.0, wood))
+	# 顶檐（出檐，比龛体宽）
+	_landmarks.add_child(_make_bar(X, GROUND_Y - 243.0, W, 26.0, wood))
+	# 底座
+	_landmarks.add_child(_make_bar(X, GROUND_Y - 20.0, W, 40.0, wood))
+
+	# 龛内香案：案面 + 两条案腿
+	var altar_top := GROUND_Y - 92.0
+	_landmarks.add_child(_make_bar(X, altar_top + 5.0, 116.0, 10.0, Color(0.50, 0.36, 0.26)))
+	_landmarks.add_child(_make_bar(X - 52.0, altar_top + 31.0, 12.0, 42.0, wood_dark))
+	_landmarks.add_child(_make_bar(X + 52.0, altar_top + 31.0, 12.0, 42.0, wood_dark))
+
+	_add_label("神龛", X, GROUND_Y - H - 36.0)
+	_spawn_red_candles(X, altar_top)
+
+
+# --- 红烛：神龛香案上的可拾取物，拾取即消失 ---
+
+func _spawn_red_candles(center_x: float, top_y: float) -> void:
+	for offset in [-34.0, 34.0]:
+		var candle: RedCandle = RED_CANDLE_SCENE.instantiate()
+		candle.position = Vector2(center_x + offset, top_y)
+		candle.picked_up.connect(_on_red_candle_picked)
+		add_child(candle)
+
+
+func _on_red_candle_picked(candle: RedCandle) -> void:
+	_log_event("red_candle", "x=%.0f" % candle.position.x)
 
 
 ## 槐树：单独画树干 + 树冠，并越过暗区遮罩取值（剪影可见，但本身不被照亮）
