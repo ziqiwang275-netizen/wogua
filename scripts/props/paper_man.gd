@@ -10,6 +10,7 @@ signal awakened
 const AWAKEN_TIME := 2.0   ## 连续被照时长上限（s）
 const CHASE_SPEED := 130.0 ## 追赶速度（px/s），快于走速、慢于冲刺
 const STOP_DIST := 48.0    ## 追到跟前即停，不与玩家重叠
+const GIVE_UP_DIST := 600.0 ## 玩家拉开到此距离外即停止追赶；回到范围内会重新追
 
 var _lamp: Lamp = null
 var _player: Player = null
@@ -41,7 +42,9 @@ func _physics_process(delta: float) -> void:
 			awakened.emit()
 		return
 
-	# 已活化：朝玩家移动，到跟前停住
+	# 已活化：朝玩家移动；拉开够远就停下，追到跟前也停下
+	if d > GIVE_UP_DIST:
+		return
 	if d > STOP_DIST:
 		var dir := signf(_lamp.global_position.x - global_position.x)
 		global_position.x += dir * CHASE_SPEED * delta
