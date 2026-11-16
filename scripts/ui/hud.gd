@@ -38,8 +38,9 @@ func set_time(left: float) -> void:
 	_timer.text = "%02d:%02d" % [total / 60, total % 60]
 
 
-func set_offering(count: int) -> void:
-	_offering_text.text = "素供 × %d" % count
+## 供品计数：红烛隶属供品（用户指令），两类分开显示，便于判断门禁够不够与祠堂能补多少
+func set_offering(offerings: int, candles: int = 0) -> void:
+	_offering_text.text = "素供 × %d　红烛 × %d" % [offerings, candles]
 
 
 ## 交互提示（同意提交供品）：只表达「能按什么」，不解释后果

@@ -261,10 +261,11 @@ func _spawn_red_candles(center_x: float, top_y: float) -> void:
 
 func _on_red_candle_picked(candle: Node2D) -> void:
 	_candles += 1
+	hud.set_offering(_offerings, _candles)
 	_log_event("red_candle", "count=%d x=%.0f" % [_candles, candle.position.x])
 
 
-# --- 石敢当门禁：身后一道不可见静态墙，提交素供后移除 ---
+# --- 石敢当门禁：身后一道不可见静态墙，提交供品后移除 ---
 
 func _add_air_wall() -> void:
 	var body := StaticBody2D.new()
@@ -278,12 +279,12 @@ func _add_air_wall() -> void:
 	_wall = body
 
 
-## 走到石敢当前且持有足量素供 → 只显示「按 E 上供」，不自动提交（需玩家同意）
+## 走到石敢当前且持有足量供品（素供 + 红烛）→ 只显示「按 E 上供」，不自动提交
 func _update_stone_gate_hint() -> void:
 	var can_offer := false
 	if not _stone_gate_open and not _finished:
 		can_offer = (player.global_position.x >= STONE_GATE_TRIGGER_X
-			and _offerings >= GameConfig.OFFERING_GATE)
+			and _total_offerings() >= GameConfig.OFFERING_GATE)
 	if can_offer == _hint_shown:
 		return
 	_hint_shown = can_offer
@@ -296,17 +297,29 @@ func _on_player_interact() -> void:
 		return
 	if player.global_position.x < STONE_GATE_TRIGGER_X:
 		return
-	if _offerings < GameConfig.OFFERING_GATE:
+	if _total_offerings() < GameConfig.OFFERING_GATE:
 		return
-	_offerings -= GameConfig.OFFERING_GATE
-	hud.set_offering(_offerings)
+	# 供品 = 素供 + 红烛（红烛隶属供品）；先扣素供，不足再扣红烛
+	var need := GameConfig.OFFERING_GATE
+	var from_offerings := mini(_offerings, need)
+	_offerings -= from_offerings
+	var from_candles := need - from_offerings
+	_candles -= from_candles
+	hud.set_offering(_offerings, _candles)
 	_stone_gate_open = true
 	_hint_shown = false
 	hud.set_interact_hint(false)
 	if _wall != null:
 		_wall.queue_free()
 		_wall = null
-	_log_event("stone_gate", "offered=%d left=%d" % [GameConfig.OFFERING_GATE, _offerings])
+	_log_event("stone_gate", "from_offering=%d from_candle=%d left_offering=%d left_candle=%d" % [
+		from_offerings, from_candles, _offerings, _candles,
+	])
+
+
+## 身上供品总数：素供 + 红烛（石敢当门禁按总数判定）
+func _total_offerings() -> int:
+	return _offerings + _candles
 
 
 # --- 祠堂上供：进入祠堂范围，把身上红烛全部上供，按支补灯油 ---
@@ -318,6 +331,7 @@ func _try_offer_candles() -> void:
 		return
 	var count := _candles
 	_candles = 0
+	hud.set_offering(_offerings, _candles)
 	var gain := GameConfig.CANDLE_OIL * float(count)
 	player.lamp.add_oil(gain)
 	_log_event("offered_candles", "n=%d oil_gain=%.1f oil=%.1f" % [count, gain, player.lamp.oil])
@@ -372,7 +386,7 @@ func _spawn_offerings() -> void:
 
 func _on_offering_picked(offering: Offering) -> void:
 	_offerings += 1
-	hud.set_offering(_offerings)
+	hud.set_offering(_offerings, _candles)
 	_log_event("offering", "count=%d x=%.0f" % [_offerings, offering.position.x])
 
 
