@@ -10,8 +10,15 @@ signal oil_depleted
 
 const CONE_HALF_DEG := 32.0  ## 光锥半角，仅表现层，不影响判定
 
+## 灯焰两套配色：暖黄（常态）/ 青（槐下摇铃后的禁忌表现）
+const FLAME_WARM_LIGHT := Color(1, 0.88, 0.62, 1)
+const FLAME_WARM_CONE := Color(1, 0.85, 0.42, 0.2)
+const FLAME_BLUE_LIGHT := Color(0.45, 0.92, 0.86, 1)
+const FLAME_BLUE_CONE := Color(0.36, 0.86, 0.80, 0.2)
+
 var oil := 0.0
 var in_dark := false  ## 暗区内灯油流逝加快，由 Level 每帧写入（P17）
+var flame_blue := false  ## 灯焰是否转青
 
 @onready var _light: PointLight2D = $Light
 @onready var _cone: Polygon2D = $Cone
@@ -56,6 +63,15 @@ func drain(amount: float) -> void:
 ## 光锥朝向（1 = 右，-1 = 左）；只翻转锥体，不移动灯位
 func set_facing(dir: float) -> void:
 	_cone.scale.x = -1.0 if dir < 0.0 else 1.0
+
+
+## 灯焰转青（槐下摇铃的禁忌表现）：只换光色，不改半径、不影响任何判定
+func set_flame_blue(blue: bool) -> void:
+	if blue == flame_blue:
+		return
+	flame_blue = blue
+	_light.color = FLAME_BLUE_LIGHT if blue else FLAME_WARM_LIGHT
+	_cone.color = FLAME_BLUE_CONE if blue else FLAME_WARM_CONE
 
 
 func _set_oil(value: float) -> void:

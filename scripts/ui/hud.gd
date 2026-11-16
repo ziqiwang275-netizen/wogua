@@ -59,14 +59,25 @@ func set_warning(active: bool, urgent: bool) -> void:
 		_set_edge_alpha(0.0)
 
 
-## 灯油不足时摇铃：只表达"不可用"，不解释用途（C12 裁决）
-func flash_bell_empty() -> void:
-	_bell_hint.text = "铃已哑"
+## 灯焰文字随灯焰转青（槐下摇铃后），暗区里光本身看不见，文字是唯一提示
+func set_flame_blue(blue: bool) -> void:
+	_oil_text.add_theme_color_override("font_color",
+		Color(0.55, 0.92, 0.88, 1) if blue else Color(0.93, 0.88, 0.76, 1))
+
+
+## 铃的短提示（已哑 / 闷响）复用同一处文字位：只表达状态，不解释原因
+func flash_bell_notice(text: String) -> void:
+	_bell_hint.text = text
 	_bell_hint.visible = true
 	_bell_hint.modulate.a = 1.0
 	var tween := create_tween()
-	tween.tween_property(_bell_hint, "modulate:a", 0.0, 0.9).set_delay(0.5)
+	tween.tween_property(_bell_hint, "modulate:a", 0.0, 0.9).set_delay(0.9)
 	tween.tween_callback(_hide_bell_hint)
+
+
+## 灯油不足时摇铃：只表达"不可用"，不解释用途（C12 裁决）
+func flash_bell_empty() -> void:
+	flash_bell_notice("铃已哑")
 
 
 func _hide_bell_hint() -> void:

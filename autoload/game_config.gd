@@ -46,6 +46,10 @@ var CANDLE_OIL := 20.0         # 每支红烛在祠堂上供补的灯油（补�
 # --- 亮灯的屋子（按用户指令追加） ---
 var HOUSE_CAPTURE_OIL := 30.0  # 魂魄从屋内出来时强制扣除的灯油（不足则扣到 0）
 
+# --- 槐树禁忌（按用户指令追加）：槐下摇铃 → 铃声闷响、灯焰转青、怨念增加、魂幡显现 ---
+var RESENTMENT_BELL := 15.0    # 每次槐下摇铃增加的怨念
+var BLUE_FLAME_TIME := 12.0    # 灯焰转青的持续时长（s）
+
 
 ## 当前灯油对应的牵引半径：R_lead = R_LEAD_MAX × (oil / OIL_INIT)（M5）
 func lead_radius(oil: float) -> float:

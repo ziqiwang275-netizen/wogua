@@ -22,6 +22,9 @@ const STONE_GATE_WALL_X := 6060.0      ## 空气墙位置（石敢当右侧，�
 const ANCESTRAL_X := 6500.0
 const ANCESTRAL_HALF := 150.0
 
+# --- 槐树禁忌（用户指令追加）：槐下摇铃 → 闷响 / 转青 / 怨念 / 魂幡 ---
+const BANNER_X := 3760.0           ## 魂幡位置（槐树 3700 右侧）
+
 # --- 亮灯的屋子（用户指令追加）：门缝透光吸魂，敲门后魂穿门消失 ---
 const LIT_HOUSE_DOOR_X := 7160.0   ## 门缝位置（屋子左沿），也是魂被吸住的目标点
 const LURE_RADIUS := 180.0         ## 魂被光吸住的半径
@@ -41,6 +44,9 @@ var _stone_gate_open := false
 var _hint_key := ""  ## 当前交互提示的种类："gate" / "candle" / "house" / ""（空 = 不显示）
 var _door_knocked := false
 var _wall: StaticBody2D = null
+var _resentment := 0.0     ## 怨念：槐下摇铃累加，目前只计数与埋点
+var _blue_timer := 0.0     ## 灯焰转青剩余时间
+var _banner: Node2D = null
 var _log: PackedStringArray = PackedStringArray()
 
 
@@ -80,6 +86,12 @@ func _process(delta: float) -> void:
 	var straggling := soul.state == Soul.State.STRAGGLE
 	hud.set_warning(straggling, straggling and soul.t_lost >= GameConfig.T_WARN)
 
+	# 灯焰转青：计时结束自动恢复暖黄（只影响表现，不影响判定）
+	if _blue_timer > 0.0:
+		_blue_timer -= delta
+		if _blue_timer <= 0.0:
+			_close_blue_flame()
+
 	# 交互提示：石敢当交供品、祠堂上供红烛，都只提示，等玩家按 E 同意
 	_update_interact_hint()
 
@@ -112,6 +124,11 @@ func _on_bell_used() -> void:
 		])
 	else:
 		soul.recall(player.facing_dir)
+
+	# 槐下摇铃：禁忌（闷响 + 转青 + 怨念 + 魂幡）
+	if DARK_ZONE.has_point(player.global_position):
+		_trigger_huai_taboo()
+
 	_log_event("bell", "d_before=%.1f oil_after=%.1f" % [d_before, player.lamp.oil])
 
 
@@ -193,6 +210,7 @@ func _build_landmarks() -> void:
 	_add_paper_man()
 	_add_shrine()
 	_add_lit_house_door()
+	_add_soul_banner()
 
 	# 终点门：全场景唯一暖色光源，替代文字提示（C13）
 	_landmarks.add_child(_make_block(8300.0, 130.0, 210.0, Color(0.98, 0.78, 0.46)))
@@ -305,6 +323,57 @@ func _add_lit_house_door() -> void:
 		Vector2(-3, -180), Vector2(-3, 0), Vector2(-190, 0),
 	])
 	_landmarks.add_child(spill)
+
+
+# --- 槐树禁忌：槐下摇铃 → 铃声闷响、灯焰转青、怨念增加、魂幡显现 ---
+
+## 魂幡：竖在槐树右侧，初始隐藏，首次槐下摇铃才显现
+func _add_soul_banner() -> void:
+	var root := Node2D.new()
+	root.z_index = 6
+	root.visible = false
+	_landmarks.add_child(root)
+	_banner = root
+
+	# 幡杆
+	root.add_child(_make_block(BANNER_X, 10.0, 272.0, Color(0.34, 0.30, 0.26)))
+
+	# 幡布（挂在杆右侧）
+	var cloth := Polygon2D.new()
+	cloth.color = Color(0.88, 0.86, 0.76, 0.95)
+	cloth.position = Vector2(BANNER_X + 5.0, GROUND_Y - 262.0)
+	cloth.polygon = PackedVector2Array([
+		Vector2(0, 0), Vector2(90, 0), Vector2(84, 168), Vector2(6, 168),
+	])
+	root.add_child(cloth)
+
+	# 幡上标注
+	var label := Label.new()
+	label.text = "槐下\n莫摇铃"
+	label.size = Vector2(90, 90)
+	label.position = Vector2(BANNER_X + 5.0, GROUND_Y - 236.0)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 22)
+	label.add_theme_color_override("font_color", Color(0.34, 0.10, 0.09))
+	root.add_child(label)
+
+
+## 槐下摇铃的四项表现：闷响提示、灯焰转青、怨念累加、魂幡显现
+func _trigger_huai_taboo() -> void:
+	_resentment += GameConfig.RESENTMENT_BELL
+	player.lamp.set_flame_blue(true)
+	hud.set_flame_blue(true)
+	_blue_timer = GameConfig.BLUE_FLAME_TIME
+	if _banner != null:
+		_banner.visible = true
+	hud.flash_bell_notice("铃声闷响")
+	_log_event("huai_taboo", "resentment=%.1f x=%.0f" % [_resentment, player.global_position.x])
+
+
+func _close_blue_flame() -> void:
+	_blue_timer = 0.0
+	player.lamp.set_flame_blue(false)
+	hud.set_flame_blue(false)
 
 
 # --- 石敢当门禁：身后一道不可见静态墙，提交供品后移除 ---
