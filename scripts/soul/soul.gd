@@ -15,6 +15,13 @@ var t_lost := 0.0
 var lead_scale := 1.0  ## 暗区压缩系数，由 Level 每帧写入（C07）
 var in_dark := false   ## 暗区内基础速度降到 DARK_SOUL_SPEED，由 Level 每帧写入
 
+## 亮灯的屋子（用户指令）：门缝的光会把魂吸住。
+## lure_x < 0 表示无吸引点；摇铃召回后自动清空，一间屋子只吸一次。
+var lure_x := -1.0
+var lure_radius := 0.0
+## 被屋子收走：离场（不可见）、原地不动，摇铃才回来；掉队计时照走
+var captured := false
+
 var _lamp: Lamp = null
 
 
@@ -56,6 +63,18 @@ func _physics_process(delta: float) -> void:
 	if state == State.STRAGGLE or state == State.RECALL:
 		_set_state(State.FOLLOW)
 
+	# 被收进屋子：原地不动，等摇铃（位置留在门内，距离判定照走）
+	if captured:
+		return
+
+	# 门缝的光：魂朝门移动并停在门口，不肯跟灯
+	if lure_x >= 0.0 and absf(global_position.x - lure_x) <= lure_radius:
+		var to_lure := lure_x - global_position.x
+		if absf(to_lure) > 6.0:
+			var lure_speed := GameConfig.DARK_SOUL_SPEED if in_dark else GameConfig.V_SOUL
+			global_position.x += signf(to_lure) * lure_speed * delta
+		return
+
 	if d > GameConfig.FOLLOW_STOP:
 		var speed := GameConfig.DARK_SOUL_SPEED if in_dark else GameConfig.V_SOUL
 		var dir := signf(_lamp.global_position.x - global_position.x)
@@ -63,12 +82,29 @@ func _physics_process(delta: float) -> void:
 
 
 ## 摇铃归位：落到灯身后 D_RECALL 处，清零计时，进入一帧过渡态
+## 铃响同时驱散门缝的光，避免归位后又被吸住
 func recall(facing: float) -> void:
 	if _lamp == null:
 		return
 	global_position.x = _lamp.global_position.x - facing * GameConfig.D_RECALL
 	t_lost = 0.0
+	lure_x = -1.0
 	_set_state(State.RECALL)
+
+
+## 敲门：魂穿门消失（离场、不可见），位置落在门内，等待摇铃
+func capture_into_house(house_x: float) -> void:
+	captured = true
+	visible = false
+	global_position.x = house_x
+	t_lost = 0.0
+	lure_x = -1.0
+
+
+## 摇铃召回：从屋里出来（重新可见），由 Level 随即调 recall() 归位并扣油
+func release_from_house() -> void:
+	captured = false
+	visible = true
 
 
 func _set_state(next: State) -> void:

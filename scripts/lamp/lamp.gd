@@ -44,6 +44,13 @@ func add_oil(amount: float) -> void:
 	_set_oil(oil + amount)
 
 
+## 强制扣油（魂魄从屋里出来的代价）：油不足也照扣，扣到 0 为止
+func drain(amount: float) -> void:
+	if amount <= 0.0:
+		return
+	_set_oil(oil - amount)
+
+
 ## 光锥朝向（1 = 右，-1 = 左）；只翻转锥体，不移动灯位
 func set_facing(dir: float) -> void:
 	_cone.scale.x = -1.0 if dir < 0.0 else 1.0

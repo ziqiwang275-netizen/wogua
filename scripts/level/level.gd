@@ -22,6 +22,11 @@ const STONE_GATE_WALL_X := 6060.0      ## 空气墙位置（石敢当右侧，�
 const ANCESTRAL_X := 6500.0
 const ANCESTRAL_HALF := 150.0
 
+# --- 亮灯的屋子（用户指令追加）：门缝透光吸魂，敲门后魂穿门消失 ---
+const LIT_HOUSE_DOOR_X := 7160.0   ## 门缝位置（屋子左沿），也是魂被吸住的目标点
+const LURE_RADIUS := 180.0         ## 魂被光吸住的半径
+const DOOR_INTERACT_RANGE := 90.0  ## 玩家距离门缝多远内出现「按 E 敲门」
+
 @onready var player: Player = $Player
 @onready var soul: Soul = $Soul
 @onready var hud: HUD = $HUD
@@ -33,7 +38,8 @@ var _sample_accum := 0.0
 var _offerings := 0
 var _candles := 0
 var _stone_gate_open := false
-var _hint_key := ""  ## 当前交互提示的种类："gate" / "candle" / ""（空 = 不显示）
+var _hint_key := ""  ## 当前交互提示的种类："gate" / "candle" / "house" / ""（空 = 不显示）
+var _door_knocked := false
 var _wall: StaticBody2D = null
 var _log: PackedStringArray = PackedStringArray()
 
@@ -44,6 +50,8 @@ func _ready() -> void:
 	_add_air_wall()
 
 	soul.setup(player.lamp)
+	soul.lure_x = LIT_HOUSE_DOOR_X
+	soul.lure_radius = LURE_RADIUS
 	player.bell_used.connect(_on_bell_used)
 	player.interact_pressed.connect(_on_player_interact)
 	soul.dispersed.connect(_on_dispersed)
@@ -93,7 +101,16 @@ func _on_bell_used() -> void:
 	if not player.lamp.consume(GameConfig.OIL_BELL):
 		hud.flash_bell_empty()  # 只表达"不可用"，不解释用途（C12）
 		return
-	soul.recall(player.facing_dir)
+	if soul.captured:
+		# 魂在屋里：先让它出来、归位，再强制扣一笔灯油
+		soul.release_from_house()
+		soul.recall(player.facing_dir)
+		player.lamp.drain(GameConfig.HOUSE_CAPTURE_OIL)
+		_log_event("soul_released", "oil_penalty=%.1f oil_after=%.1f" % [
+			GameConfig.HOUSE_CAPTURE_OIL, player.lamp.oil,
+		])
+	else:
+		soul.recall(player.facing_dir)
 	_log_event("bell", "d_before=%.1f oil_after=%.1f" % [d_before, player.lamp.oil])
 
 
@@ -174,6 +191,7 @@ func _build_landmarks() -> void:
 	_add_huai_tree()
 	_add_paper_man()
 	_add_shrine()
+	_add_lit_house_door()
 
 	# 终点门：全场景唯一暖色光源，替代文字提示（C13）
 	_landmarks.add_child(_make_block(8300.0, 130.0, 210.0, Color(0.98, 0.78, 0.46)))
@@ -264,6 +282,30 @@ func _on_red_candle_picked(candle: Node2D) -> void:
 	_log_event("red_candle", "count=%d x=%.0f" % [_candles, candle.position.x])
 
 
+# --- 亮灯的屋子：门缝透光（视觉诱因；判定在 Soul 与下面的敲门交互） ---
+
+func _add_lit_house_door() -> void:
+	# 门缝：一条竖向暖光，是魂被吸住的目标点
+	var slit := Polygon2D.new()
+	slit.color = Color(0.98, 0.82, 0.52, 0.85)
+	slit.z_index = 1
+	slit.position = Vector2(LIT_HOUSE_DOOR_X, GROUND_Y)
+	slit.polygon = PackedVector2Array([
+		Vector2(-3, -210), Vector2(3, -210), Vector2(3, 0), Vector2(-3, 0),
+	])
+	_landmarks.add_child(slit)
+
+	# 洒到地上的光斑：朝玩家来向（左）铺开
+	var spill := Polygon2D.new()
+	spill.color = Color(0.98, 0.82, 0.52, 0.12)
+	spill.z_index = 1
+	spill.position = Vector2(LIT_HOUSE_DOOR_X, GROUND_Y)
+	spill.polygon = PackedVector2Array([
+		Vector2(-3, -180), Vector2(-3, 0), Vector2(-190, 0),
+	])
+	_landmarks.add_child(spill)
+
+
 # --- 石敢当门禁：身后一道不可见静态墙，提交供品后移除 ---
 
 func _add_air_wall() -> void:
@@ -280,12 +322,14 @@ func _add_air_wall() -> void:
 
 # --- 交互提示与「同意」结算：石敢当交供品、祠堂上供红烛，都必须按 E ---
 
-## 只做提示：两处共用同一个 interact 键，按优先级取文案（祠堂在门禁之后，不会同时成立）
+## 只做提示：三处共用同一个 interact 键，按优先级取文案（位置互不重叠，不会同时成立）
 func _update_interact_hint() -> void:
 	var key := ""
 	if not _finished:
 		if _can_offer_candles():
 			key = "candle"
+		elif _can_knock_door():
+			key = "house"
 		elif _can_pass_gate():
 			key = "gate"
 	if key == _hint_key:
@@ -294,6 +338,8 @@ func _update_interact_hint() -> void:
 	match key:
 		"candle":
 			hud.set_interact_hint(true, "按 E 上供香烛")
+		"house":
+			hud.set_interact_hint(true, "按 E 敲门")
 		"gate":
 			hud.set_interact_hint(true, "按 E 上供")
 		_:
@@ -315,12 +361,22 @@ func _can_offer_candles() -> bool:
 	return absf(player.global_position.x - ANCESTRAL_X) <= ANCESTRAL_HALF
 
 
-## 玩家按 E：先看眼前是不是祠堂香案，再看是不是石敢当门禁
+## 亮灯的屋子：还没敲过，且站在门前可交互范围内
+func _can_knock_door() -> bool:
+	if _door_knocked:
+		return false
+	return absf(player.global_position.x - LIT_HOUSE_DOOR_X) <= DOOR_INTERACT_RANGE
+
+
+## 玩家按 E：祠堂香案 → 亮灯屋子 → 石敢当门禁（位置互不重叠）
 func _on_player_interact() -> void:
 	if _finished:
 		return
 	if _can_offer_candles():
 		_offer_candles()
+		return
+	if _can_knock_door():
+		_knock_door()
 		return
 	if _can_pass_gate():
 		_offer_at_gate()
@@ -365,6 +421,15 @@ func _offer_candles() -> void:
 func _clear_interact_hint() -> void:
 	_hint_key = ""
 	hud.set_interact_hint(false)
+
+
+# --- 亮灯的屋子：敲门 → 魂穿门消失，必须摇铃才回来 ---
+
+func _knock_door() -> void:
+	_door_knocked = true
+	soul.capture_into_house(LIT_HOUSE_DOOR_X)
+	_clear_interact_hint()
+	_log_event("door_knock", "x=%.0f" % player.global_position.x)
 
 
 ## 槐树：单独画树干 + 树冠，并越过暗区遮罩取值（剪影可见，但本身不被照亮）
