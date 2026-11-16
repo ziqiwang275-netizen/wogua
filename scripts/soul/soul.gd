@@ -82,13 +82,14 @@ func _physics_process(delta: float) -> void:
 
 
 ## 摇铃归位：落到灯身后 D_RECALL 处，清零计时，进入一帧过渡态
-## 铃响同时驱散门缝的光，避免归位后又被吸住
+## 只有「魂正被这束光吸住」时，铃响才驱散它——暗区等别处的摇铃不该关掉屋子的光
 func recall(facing: float) -> void:
 	if _lamp == null:
 		return
+	if lure_x >= 0.0 and absf(global_position.x - lure_x) <= lure_radius:
+		lure_x = -1.0
 	global_position.x = _lamp.global_position.x - facing * GameConfig.D_RECALL
 	t_lost = 0.0
-	lure_x = -1.0
 	_set_state(State.RECALL)
 
 
