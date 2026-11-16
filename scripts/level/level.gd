@@ -229,15 +229,17 @@ func _add_shrine() -> void:
 
 # --- 红烛：神龛香案上的可拾取物，拾取即消失 ---
 
+## 用内建类型 + 字符串信号连接：不依赖 RedCandle 的 class_name 注册时机
+## （class_name 依赖编辑器扫描结果，新脚本首次运行前可能尚未进入全局类缓存）
 func _spawn_red_candles(center_x: float, top_y: float) -> void:
 	for offset in [-34.0, 34.0]:
-		var candle: RedCandle = RED_CANDLE_SCENE.instantiate()
+		var candle: Node2D = RED_CANDLE_SCENE.instantiate()
 		candle.position = Vector2(center_x + offset, top_y)
-		candle.picked_up.connect(_on_red_candle_picked)
+		candle.connect("picked_up", _on_red_candle_picked)
 		add_child(candle)
 
 
-func _on_red_candle_picked(candle: RedCandle) -> void:
+func _on_red_candle_picked(candle: Node2D) -> void:
 	_log_event("red_candle", "x=%.0f" % candle.position.x)
 
 
