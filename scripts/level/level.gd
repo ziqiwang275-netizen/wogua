@@ -5,6 +5,7 @@ extends Node2D
 signal run_finished(result: String)
 
 const OFFERING_SCENE := preload("res://scenes/props/offering.tscn")
+const PAPER_MAN_SCENE := preload("res://scenes/props/paper_man.tscn")
 
 const GROUND_Y := 940.0
 const LEVEL_LENGTH := 9000.0
@@ -140,7 +141,6 @@ func _build_landmarks() -> void:
 	var items := [
 		["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42)],
 		["供桌", 1100.0, 220.0, 90.0, Color(0.44, 0.38, 0.33)],
-		["纸人", 4700.0, 70.0, 170.0, Color(0.62, 0.58, 0.52)],
 		["神像", 5300.0, 120.0, 210.0, Color(0.52, 0.46, 0.40)],
 		["石敢当", 6000.0, 80.0, 130.0, Color(0.56, 0.53, 0.50)],
 		["祠堂", 6500.0, 340.0, 300.0, Color(0.40, 0.35, 0.33)],
@@ -152,10 +152,25 @@ func _build_landmarks() -> void:
 		_add_label(item[0], item[1], GROUND_Y - item[3] - 36.0)
 
 	_add_huai_tree()
+	_add_paper_man()
 
 	# 终点门：全场景唯一暖色光源，替代文字提示（C13）
 	_landmarks.add_child(_make_block(8300.0, 130.0, 210.0, Color(0.98, 0.78, 0.46)))
 	_add_label("门", 8300.0, GROUND_Y - 260.0)
+
+
+## 纸人：被灯光连续照到 2 秒即活化追赶（判定在 PaperMan 内部，这里只负责装配与埋点）
+func _add_paper_man() -> void:
+	var paper: PaperMan = PAPER_MAN_SCENE.instantiate()
+	paper.position = Vector2(4700.0, GROUND_Y)
+	paper.awakened.connect(_on_paper_awakened)
+	add_child(paper)
+	paper.setup(player.lamp, player)
+	_add_label("纸人", 4700.0, GROUND_Y - 232.0)
+
+
+func _on_paper_awakened() -> void:
+	_log_event("paper_awake", "t=%.1f" % (GameConfig.T_LIMIT - GameClock.time_left))
 
 
 func _make_block(center_x: float, w: float, h: float, color: Color) -> Polygon2D:

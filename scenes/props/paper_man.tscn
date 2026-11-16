@@ -1,0 +1,23 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/paper_man.gd" id="1_paper"]
+
+[node name="PaperMan" type="Node2D"]
+z_index = 2
+script = ExtResource("1_paper")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.72, 0.70, 0.66, 1)
+polygon = PackedVector2Array(-22, -150, 22, -150, 26, -60, 18, 0, -18, 0, -26, -60)
+
+[node name="Head" type="Polygon2D" parent="."]
+color = Color(0.66, 0.64, 0.6, 1)
+polygon = PackedVector2Array(-18, -150, 18, -150, 18, -196, -18, -196)
+
+[node name="EyeLeft" type="Polygon2D" parent="."]
+color = Color(0.3, 0.24, 0.22, 1)
+polygon = PackedVector2Array(-12, -186, -5, -186, -5, -180, -12, -180)
+
+[node name="EyeRight" type="Polygon2D" parent="."]
+color = Color(0.3, 0.24, 0.22, 1)
+polygon = PackedVector2Array(5, -186, 12, -186, 12, -180, 5, -180)
