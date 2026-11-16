@@ -33,7 +33,7 @@ var _sample_accum := 0.0
 var _offerings := 0
 var _candles := 0
 var _stone_gate_open := false
-var _hint_shown := false
+var _hint_key := ""  ## 当前交互提示的种类："gate" / "candle" / ""（空 = 不显示）
 var _wall: StaticBody2D = null
 var _log: PackedStringArray = PackedStringArray()
 
@@ -71,9 +71,8 @@ func _process(delta: float) -> void:
 	var straggling := soul.state == Soul.State.STRAGGLE
 	hud.set_warning(straggling, straggling and soul.t_lost >= GameConfig.T_WARN)
 
-	# 石敢当：只显示「按 E 上供」，等玩家同意才提交；祠堂上供仍按位置自动结算
-	_update_stone_gate_hint()
-	_try_offer_candles()
+	# 交互提示：石敢当交供品、祠堂上供红烛，都只提示，等玩家按 E 同意
+	_update_interact_hint()
 
 	if player.global_position.x >= GOAL_X:
 		_finish("WIN")
@@ -124,7 +123,7 @@ func _finish(result: String) -> void:
 	player.set_physics_process(false)
 	soul.set_physics_process(false)
 	hud.set_interact_hint(false)
-	_hint_shown = false
+	_hint_key = ""
 
 	var reason := "离灯太久，魂散于夜路"
 	if result == "DISPERSED" and player.lamp.oil <= 0.0:
@@ -279,26 +278,56 @@ func _add_air_wall() -> void:
 	_wall = body
 
 
-## 走到石敢当前且持有足量供品（素供 + 红烛）→ 只显示「按 E 上供」，不自动提交
-func _update_stone_gate_hint() -> void:
-	var can_offer := false
-	if not _stone_gate_open and not _finished:
-		can_offer = (player.global_position.x >= STONE_GATE_TRIGGER_X
-			and _total_offerings() >= GameConfig.OFFERING_GATE)
-	if can_offer == _hint_shown:
+# --- 交互提示与「同意」结算：石敢当交供品、祠堂上供红烛，都必须按 E ---
+
+## 只做提示：两处共用同一个 interact 键，按优先级取文案（祠堂在门禁之后，不会同时成立）
+func _update_interact_hint() -> void:
+	var key := ""
+	if not _finished:
+		if _can_offer_candles():
+			key = "candle"
+		elif _can_pass_gate():
+			key = "gate"
+	if key == _hint_key:
 		return
-	_hint_shown = can_offer
-	hud.set_interact_hint(can_offer, "按 E 上供")
+	_hint_key = key
+	match key:
+		"candle":
+			hud.set_interact_hint(true, "按 E 上供香烛")
+		"gate":
+			hud.set_interact_hint(true, "按 E 上供")
+		_:
+			hud.set_interact_hint(false)
 
 
-## 玩家按 E 同意 → 扣 1 份素供、拆墙，只结算一次
+## 石敢当：已过、未到触发线、或供品不足时都不提示、不结算
+func _can_pass_gate() -> bool:
+	if _stone_gate_open:
+		return false
+	return (player.global_position.x >= STONE_GATE_TRIGGER_X
+		and _total_offerings() >= GameConfig.OFFERING_GATE)
+
+
+## 祠堂：在范围内且身上有红烛
+func _can_offer_candles() -> bool:
+	if _candles <= 0:
+		return false
+	return absf(player.global_position.x - ANCESTRAL_X) <= ANCESTRAL_HALF
+
+
+## 玩家按 E：先看眼前是不是祠堂香案，再看是不是石敢当门禁
 func _on_player_interact() -> void:
-	if _stone_gate_open or _finished:
+	if _finished:
 		return
-	if player.global_position.x < STONE_GATE_TRIGGER_X:
+	if _can_offer_candles():
+		_offer_candles()
 		return
-	if _total_offerings() < GameConfig.OFFERING_GATE:
-		return
+	if _can_pass_gate():
+		_offer_at_gate()
+
+
+## 石敢当：扣 1 份供品、拆墙，只结算一次
+func _offer_at_gate() -> void:
 	# 供品 = 素供 + 红烛（红烛隶属供品）；先扣素供，不足再扣红烛
 	var need := GameConfig.OFFERING_GATE
 	var from_offerings := mini(_offerings, need)
@@ -307,8 +336,7 @@ func _on_player_interact() -> void:
 	_candles -= from_candles
 	hud.set_offering(_offerings, _candles)
 	_stone_gate_open = true
-	_hint_shown = false
-	hud.set_interact_hint(false)
+	_clear_interact_hint()
 	if _wall != null:
 		_wall.queue_free()
 		_wall = null
@@ -322,19 +350,21 @@ func _total_offerings() -> int:
 	return _offerings + _candles
 
 
-# --- 祠堂上供：进入祠堂范围，把身上红烛全部上供，按支补灯油 ---
+# --- 祠堂上供：按 E 同意后，把身上红烛全部上供，按支补灯油 ---
 
-func _try_offer_candles() -> void:
-	if _candles <= 0 or _finished:
-		return
-	if absf(player.global_position.x - ANCESTRAL_X) > ANCESTRAL_HALF:
-		return
+func _offer_candles() -> void:
 	var count := _candles
 	_candles = 0
 	hud.set_offering(_offerings, _candles)
 	var gain := GameConfig.CANDLE_OIL * float(count)
 	player.lamp.add_oil(gain)
+	_clear_interact_hint()
 	_log_event("offered_candles", "n=%d oil_gain=%.1f oil=%.1f" % [count, gain, player.lamp.oil])
+
+
+func _clear_interact_hint() -> void:
+	_hint_key = ""
+	hud.set_interact_hint(false)
 
 
 ## 槐树：单独画树干 + 树冠，并越过暗区遮罩取值（剪影可见，但本身不被照亮）
