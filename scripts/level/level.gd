@@ -471,13 +471,14 @@ func _add_label(text: String, center_x: float, y: float) -> Label:
 
 # --- 素供：供桌上的可拾取物，路过自动拾取，只计数不给数值 ---
 
-## 供桌上只放一份（用户指令：供品数量减到各一份）
+## 供桌上放两份（用户指令：素供两份、红烛一支）
 func _spawn_offerings() -> void:
 	var table_top := GROUND_Y - 90.0  # 供桌高 90，物品摆在桌面
-	var offering: Offering = OFFERING_SCENE.instantiate()
-	offering.position = Vector2(1100.0, table_top)
-	offering.picked_up.connect(_on_offering_picked)
-	add_child(offering)
+	for offset in [-40.0, 40.0]:
+		var offering: Offering = OFFERING_SCENE.instantiate()
+		offering.position = Vector2(1100.0 + offset, table_top)
+		offering.picked_up.connect(_on_offering_picked)
+		add_child(offering)
 
 
 func _on_offering_picked(offering: Offering) -> void:
