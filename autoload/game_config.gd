@@ -32,6 +32,10 @@ var OIL_BELL := 8.0            # P07 每次摇铃扣油（固定值）
 var T_LIMIT := 90.0            # P08 单局时间上限（s），唯一时间口径
 var OIL_RATE := 1.0            # P09 每秒灯油消耗
 
+# --- 供品经济（按用户指令追加，D01 O3 范围外） ---
+var OFFERING_GATE := 1         # 石敢当放行所需素供份数（A01：点心 1 份可过所有上供处）
+var CANDLE_OIL := 20.0         # 每支红烛在祠堂上供补的灯油（补油上限仍为 OIL_INIT）
+
 
 ## 当前灯油对应的牵引半径：R_lead = R_LEAD_MAX × (oil / OIL_INIT)（M5）
 func lead_radius(oil: float) -> float:

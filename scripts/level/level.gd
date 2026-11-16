@@ -14,6 +14,14 @@ const GOAL_X := 8300.0
 ## 暗区：概念图上的槐树区域。视觉遮蔽 + 牵引压缩，不触发任何禁忌（C07 裁决）
 var DARK_ZONE := Rect2(3400.0, 200.0, 600.0, 760.0)
 
+# --- 石敢当门禁（用户指令追加）：走到门前提交素供才放行，墙在其身后 ---
+const STONE_GATE_TRIGGER_X := 6010.0   ## 提交供品的触发线，在墙前约 38 px（撞墙停位约 6026）
+const STONE_GATE_WALL_X := 6060.0      ## 空气墙位置（石敢当右侧，宽 80 → 右沿 6040）
+
+# --- 祠堂上供（用户指令追加）：进入祠堂范围即把身上红烛全部上供，按支补油 ---
+const ANCESTRAL_X := 6500.0
+const ANCESTRAL_HALF := 150.0
+
 @onready var player: Player = $Player
 @onready var soul: Soul = $Soul
 @onready var hud: HUD = $HUD
@@ -23,12 +31,16 @@ var DARK_ZONE := Rect2(3400.0, 200.0, 600.0, 760.0)
 var _finished := false
 var _sample_accum := 0.0
 var _offerings := 0
+var _candles := 0
+var _stone_gate_open := false
+var _wall: StaticBody2D = null
 var _log: PackedStringArray = PackedStringArray()
 
 
 func _ready() -> void:
 	_build_landmarks()
 	_spawn_offerings()
+	_add_air_wall()
 
 	soul.setup(player.lamp)
 	player.bell_used.connect(_on_bell_used)
@@ -56,6 +68,10 @@ func _process(delta: float) -> void:
 	# 掉队警告：进入 STRAGGLE 即提示，t_lost 过 T_WARN 升级为紧急
 	var straggling := soul.state == Soul.State.STRAGGLE
 	hud.set_warning(straggling, straggling and soul.t_lost >= GameConfig.T_WARN)
+
+	# 供品门禁与上供：都按玩家位置自动结算，不新增按键
+	_try_stone_gate()
+	_try_offer_candles()
 
 	if player.global_position.x >= GOAL_X:
 		_finish("WIN")
@@ -240,7 +256,53 @@ func _spawn_red_candles(center_x: float, top_y: float) -> void:
 
 
 func _on_red_candle_picked(candle: Node2D) -> void:
-	_log_event("red_candle", "x=%.0f" % candle.position.x)
+	_candles += 1
+	_log_event("red_candle", "count=%d x=%.0f" % [_candles, candle.position.x])
+
+
+# --- 石敢当门禁：身后一道不可见静态墙，提交素供后移除 ---
+
+func _add_air_wall() -> void:
+	var body := StaticBody2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(24.0, 640.0)
+	var shape := CollisionShape2D.new()
+	shape.shape = rect
+	body.add_child(shape)
+	body.position = Vector2(STONE_GATE_WALL_X, GROUND_Y - 320.0)
+	add_child(body)
+	_wall = body
+
+
+## 走到石敢当前（触发线以左不影响）且持有足量素供 → 扣除并拆墙
+func _try_stone_gate() -> void:
+	if _stone_gate_open or _finished:
+		return
+	if player.global_position.x < STONE_GATE_TRIGGER_X:
+		return
+	if _offerings < GameConfig.OFFERING_GATE:
+		return
+	_offerings -= GameConfig.OFFERING_GATE
+	hud.set_offering(_offerings)
+	_stone_gate_open = true
+	if _wall != null:
+		_wall.queue_free()
+		_wall = null
+	_log_event("stone_gate", "offered=%d left=%d" % [GameConfig.OFFERING_GATE, _offerings])
+
+
+# --- 祠堂上供：进入祠堂范围，把身上红烛全部上供，按支补灯油 ---
+
+func _try_offer_candles() -> void:
+	if _candles <= 0 or _finished:
+		return
+	if absf(player.global_position.x - ANCESTRAL_X) > ANCESTRAL_HALF:
+		return
+	var count := _candles
+	_candles = 0
+	var gain := GameConfig.CANDLE_OIL * float(count)
+	player.lamp.add_oil(gain)
+	_log_event("offered_candles", "n=%d oil_gain=%.1f oil=%.1f" % [count, gain, player.lamp.oil])
 
 
 ## 槐树：单独画树干 + 树冠，并越过暗区遮罩取值（剪影可见，但本身不被照亮）

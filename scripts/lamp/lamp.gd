@@ -37,6 +37,13 @@ func consume(amount: float) -> bool:
 	return true
 
 
+## 补油（祠堂上供红烛）：由 _set_oil 统一 clamp 到 OIL_INIT，不会溢出
+func add_oil(amount: float) -> void:
+	if amount <= 0.0:
+		return
+	_set_oil(oil + amount)
+
+
 ## 光锥朝向（1 = 右，-1 = 左）；只翻转锥体，不移动灯位
 func set_facing(dir: float) -> void:
 	_cone.scale.x = -1.0 if dir < 0.0 else 1.0
