@@ -269,12 +269,12 @@ func _add_shrine() -> void:
 
 ## 用内建类型 + 字符串信号连接：不依赖 RedCandle 的 class_name 注册时机
 ## （class_name 依赖编辑器扫描结果，新脚本首次运行前可能尚未进入全局类缓存）
+## 香案上只放一支红烛（用户指令：供品数量减到各一份）
 func _spawn_red_candles(center_x: float, top_y: float) -> void:
-	for offset in [-34.0, 34.0]:
-		var candle: Node2D = RED_CANDLE_SCENE.instantiate()
-		candle.position = Vector2(center_x + offset, top_y)
-		candle.connect("picked_up", _on_red_candle_picked)
-		add_child(candle)
+	var candle: Node2D = RED_CANDLE_SCENE.instantiate()
+	candle.position = Vector2(center_x, top_y)
+	candle.connect("picked_up", _on_red_candle_picked)
+	add_child(candle)
 
 
 func _on_red_candle_picked(candle: Node2D) -> void:
@@ -471,13 +471,13 @@ func _add_label(text: String, center_x: float, y: float) -> Label:
 
 # --- 素供：供桌上的可拾取物，路过自动拾取，只计数不给数值 ---
 
+## 供桌上只放一份（用户指令：供品数量减到各一份）
 func _spawn_offerings() -> void:
 	var table_top := GROUND_Y - 90.0  # 供桌高 90，物品摆在桌面
-	for offset in [-60.0, 0.0, 60.0]:
-		var offering: Offering = OFFERING_SCENE.instantiate()
-		offering.position = Vector2(1100.0 + offset, table_top)
-		offering.picked_up.connect(_on_offering_picked)
-		add_child(offering)
+	var offering: Offering = OFFERING_SCENE.instantiate()
+	offering.position = Vector2(1100.0, table_top)
+	offering.picked_up.connect(_on_offering_picked)
+	add_child(offering)
 
 
 func _on_offering_picked(offering: Offering) -> void:
