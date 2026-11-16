@@ -11,6 +11,7 @@ signal oil_depleted
 const CONE_HALF_DEG := 32.0  ## 光锥半角，仅表现层，不影响判定
 
 var oil := 0.0
+var in_dark := false  ## 暗区内灯油流逝加快，由 Level 每帧写入（P17）
 
 @onready var _light: PointLight2D = $Light
 @onready var _cone: Polygon2D = $Cone
@@ -26,7 +27,8 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	if oil <= 0.0:
 		return
-	_set_oil(oil - GameConfig.OIL_RATE * delta)
+	var rate := GameConfig.DARK_OIL_RATE if in_dark else GameConfig.OIL_RATE
+	_set_oil(oil - rate * delta)
 
 
 ## 扣油；油不足返回 false 且不改变任何状态（FR-06 的"不可触发"）

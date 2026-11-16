@@ -74,6 +74,7 @@ func _process(delta: float) -> void:
 	soul.lead_scale = GameConfig.DARK_LEAD_SCALE if in_dark else 1.0
 	soul.in_dark = in_dark
 	player.in_dark = in_dark
+	player.lamp.in_dark = in_dark
 
 	# 掉队警告：进入 STRAGGLE 即提示，t_lost 过 T_WARN 升级为紧急
 	var straggling := soul.state == Soul.State.STRAGGLE
