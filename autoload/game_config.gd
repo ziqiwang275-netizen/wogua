@@ -10,6 +10,7 @@ extends Node
 # --- 牵引（唯一存活判定量，M3） ---
 var R_LEAD_MAX := 220.0        # P01 牵引范围上限（px）
 var DARK_LEAD_SCALE := 0.6     # P14 暗区内牵引压缩比例（C07）
+var DARK_SOUL_SPEED := 80.0    # P16 暗区内魂魄基础速度（< V_WALK 110，正常行走即拉开距离）
 
 # --- 照明（只决定可见范围，不参与判定，M2） ---
 # 索引 = flame_step(oil)：0 最暗 → 3 最亮。数组必须升序，否则油量下降时光圈反而变大。

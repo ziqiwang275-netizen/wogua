@@ -13,7 +13,7 @@ enum State { FOLLOW, STRAGGLE, DISPERSE, RECALL }
 var state: State = State.FOLLOW
 var t_lost := 0.0
 var lead_scale := 1.0  ## 暗区压缩系数，由 Level 每帧写入（C07）
-var force_straggle := false  ## 暗区内强制掉队：距离再近也计时，摇铃/退出暗区才解除
+var in_dark := false   ## 暗区内基础速度降到 DARK_SOUL_SPEED，由 Level 每帧写入
 
 var _lamp: Lamp = null
 
@@ -41,8 +41,8 @@ func _physics_process(delta: float) -> void:
 	var lead := current_lead()
 	var d := distance_to_lamp()
 
-	# 暗区内强制掉队：不看距离，一律进入 STRAGGLE 并开始计时
-	if force_straggle or d > lead:
+	# 距离超过牵引半径即掉队；暗区不改判定量，只让魂走得更慢（见下方速度选择）
+	if d > lead:
 		t_lost += delta
 		if state != State.STRAGGLE:
 			_set_state(State.STRAGGLE)
@@ -57,8 +57,9 @@ func _physics_process(delta: float) -> void:
 		_set_state(State.FOLLOW)
 
 	if d > GameConfig.FOLLOW_STOP:
+		var speed := GameConfig.DARK_SOUL_SPEED if in_dark else GameConfig.V_SOUL
 		var dir := signf(_lamp.global_position.x - global_position.x)
-		global_position.x += dir * GameConfig.V_SOUL * delta
+		global_position.x += dir * speed * delta
 
 
 ## 摇铃归位：落到灯身后 D_RECALL 处，清零计时，进入一帧过渡态
