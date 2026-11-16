@@ -6,9 +6,19 @@ class_name Player
 signal bell_used
 
 const BELL_REST := Vector2(-16, -80)  ## 腰间铃铛静止位置
-const BELL_SHAKE := 3.0               ## 抖动幅度（px）
+
+## 平时：随步伐的轻微晃动。幅度小、频率低，只传达「铃在随人动」，不抢注意力
+const BELL_SHAKE_IDLE := 1.0
+const BELL_HZ_IDLE_WALK := 5.0
+const BELL_HZ_IDLE_SPRINT := 8.0
+
+## 暗区：剧烈抖动。幅度大、频率高、双频叠加，作为「此处不祥」的视觉警报
+const BELL_SHAKE_DARK := 5.0
+const BELL_HZ_DARK := 28.0
 
 var facing_dir := 1.0
+## 是否处于暗区。由 Level 每帧写入（与 Soul.in_dark 同源，避免重复判定）
+var in_dark := false
 
 @onready var lamp: Lamp = $Lamp
 @onready var _bell: Polygon2D = $Bell
@@ -36,19 +46,38 @@ func _unhandled_input(event: InputEvent) -> void:
 		bell_used.emit()
 
 
-## 腰间铃铛随步伐抖动（设定：铃随步伐轻响）；停下即静止，冲刺抖得更快
+## 腰间铃铛抖动：平时随步伐轻微晃动，进入暗区转为剧烈抖动
 func _shake_bell(dir: float, sprinting: bool, delta: float) -> void:
-	if is_zero_approx(dir):
-		_bell_phase = 0.0
-		_bell.position = BELL_REST
-		_bell.rotation = 0.0
-		_clapper.position = BELL_REST + Vector2(0, 4)
-		_clapper.rotation = 0.0
+	if in_dark:
+		_shake_bell_dark(delta)
 		return
 
-	_bell_phase += delta * (26.0 if sprinting else 16.0)
+	if is_zero_approx(dir):
+		_bell_phase = 0.0
+		_reset_bell()
+		return
+
+	_bell_phase += delta * (BELL_HZ_IDLE_SPRINT if sprinting else BELL_HZ_IDLE_WALK)
 	var sway := sin(_bell_phase)
-	_bell.position = BELL_REST + Vector2(sway * BELL_SHAKE, absf(sway) * BELL_SHAKE * 0.6)
-	_bell.rotation = sway * 0.3
-	_clapper.position = _bell.position + Vector2(sway * 1.5, 4)
-	_clapper.rotation = sway * 0.6
+	_bell.position = BELL_REST + Vector2(sway * BELL_SHAKE_IDLE, absf(sway) * BELL_SHAKE_IDLE * 0.6)
+	_bell.rotation = sway * 0.10
+	_clapper.position = _bell.position + Vector2(sway * 0.5, 4)
+	_clapper.rotation = sway * 0.25
+
+
+## 暗区剧烈抖动：双频叠加制造不规则颤动，铃舌与铃身反相甩动。
+## 与移动状态无关——站着不动也抖，表示威胁来自环境而非步伐。
+func _shake_bell_dark(delta: float) -> void:
+	_bell_phase += delta * BELL_HZ_DARK
+	var swing := sin(_bell_phase) * 0.72 + sin(_bell_phase * 1.9) * 0.28
+	_bell.position = BELL_REST + Vector2(swing * BELL_SHAKE_DARK, absf(swing) * BELL_SHAKE_DARK * 0.9)
+	_bell.rotation = swing * 0.9
+	_clapper.position = _bell.position + Vector2(-swing * BELL_SHAKE_DARK * 0.9, 5)
+	_clapper.rotation = -swing * 1.5
+
+
+func _reset_bell() -> void:
+	_bell.position = BELL_REST
+	_bell.rotation = 0.0
+	_clapper.position = BELL_REST + Vector2(0, 4)
+	_clapper.rotation = 0.0
