@@ -130,7 +130,7 @@ func _process(delta: float) -> void:
 			_hold_taboo_cd = GameConfig.RESENTMENT_HOLD_COOLDOWN
 			_trigger_huai_taboo("huai_hold")
 
-	# 碎瓦：暗处的一段瓦片。慢走（80）与站定不响，走（110）与冲刺（200）都会踩碎
+	# 碎瓦：暗处的一段瓦片。只有冲刺（200）会踩碎，走（110）/慢走（80）/站定都不响
 	_check_shards()
 
 	# 掉队警告：进入 STRAGGLE 即提示，t_lost 过 T_WARN 升级为紧急
@@ -531,7 +531,7 @@ func _build_shards() -> void:
 		i += 1
 
 
-## 每趟最多响一次：进入时若速度 ≥ 走速就踩碎，离开带子后才重新武装
+## 每趟最多响一次：只有冲刺会踩碎，走/慢走/站定都不响；离开带子后重新武装
 func _check_shards() -> void:
 	var px := player.global_position.x
 	var inside := px >= SHARD_FROM and px <= SHARD_TO
@@ -540,8 +540,8 @@ func _check_shards() -> void:
 		return
 	if not _shard_armed:
 		return
-	if absf(player.velocity.x) < GameConfig.V_WALK - 1.0:
-		return  # 慢走或站定：轻步，不碎
+	if absf(player.velocity.x) < GameConfig.V_FAST - 1.0:
+		return  # 只有冲刺（200）才踩得碎：走 110 与慢走 80 都不碎
 	_shard_armed = false
 	_trigger_shard()
 
