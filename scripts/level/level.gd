@@ -37,6 +37,10 @@ const LIT_HOUSE_DOOR_X := 5560.0   ## 门缝位置（屋子左沿），也是魂
 const LURE_RADIUS := 180.0         ## 魂被光吸住的半径
 const DOOR_INTERACT_RANGE := 90.0  ## 玩家距离门缝多远内出现「按 E 敲门」
 
+# --- 暗区碎瓦（2026-11-17 按用户指令）：暗处的一段碎瓦，重步踩响即出声 ---
+const SHARD_FROM := 1750.0   ## 碎瓦带起止（暗区中段，长 150 px）
+const SHARD_TO := 1900.0
+
 # --- 民俗规则提示（2026-11-17 按用户指令）：三条禁忌收敛成两句可推断的口径 ---
 ## 规则句：「暗处忌出声」「神位宜献供」。每个地标前约 300 px 起提示，离开即收起。
 ## 新增地标时先归到这两句里；归不进去，说明规则还没收敛。
@@ -73,6 +77,8 @@ var _illusion_timer := 0.0
 var _illusion_root: Node2D = null
 var _blue_timer := 0.0     ## 灯焰转青剩余时间
 var _hold_taboo_cd := 0.0  ## 收铃犯忌的冷却（按「8 点油 = 一次声」换算）
+var _shard_armed := true   ## 碎瓦是否还没被这一趟踩响（离开带子后重新武装）
+var _shard_polys: Array = []
 var _banner: Node2D = null
 var _log: PackedStringArray = PackedStringArray()
 
@@ -123,6 +129,9 @@ func _process(delta: float) -> void:
 		if in_dark and _hold_taboo_cd <= 0.0:
 			_hold_taboo_cd = GameConfig.RESENTMENT_HOLD_COOLDOWN
 			_trigger_huai_taboo("huai_hold")
+
+	# 碎瓦：暗处的一段瓦片。慢走（80）与站定不响，走（110）与冲刺（200）都会踩碎
+	_check_shards()
 
 	# 掉队警告：进入 STRAGGLE 即提示，t_lost 过 T_WARN 升级为紧急
 	var straggling := soul.state == Soul.State.STRAGGLE
@@ -289,6 +298,7 @@ func _build_landmarks() -> void:
 	_add_shrine()
 	_add_lit_house_door()
 	_add_soul_banner()
+	_build_shards()
 
 	# 终点门：全场景唯一暖色光源，替代文字提示（C13）
 	_landmarks.add_child(_make_block(6800.0, 130.0, 210.0, Color(0.98, 0.78, 0.46)))
@@ -490,7 +500,64 @@ func _trigger_huai_taboo(source: String = "huai_bell") -> void:
 	_add_resentment(GameConfig.RESENTMENT_BELL, source)
 
 
-# --- 怨念与幻境：三条来源都是「做错事」，满阈值把来时路显出来 ---
+# --- 暗区碎瓦：重步即出声，与「暗处忌出声」同源 ---
+
+## 碎瓦带：暗区里唯一需要「轻步」通过的一段。
+## 先铺一条比地面亮的瓦砾底衬（读作「这段地面不一样」），再撒碎片——只靠碎片在暗处读不出来
+func _build_shards() -> void:
+	var root := Node2D.new()
+	root.z_index = 4  # 遮罩（5）之下：会被压暗，保留「暗处只在反光里看见」的读法
+	_landmarks.add_child(root)
+
+	var bed := Polygon2D.new()
+	bed.color = Color(0.58, 0.60, 0.66, 0.55)
+	bed.polygon = PackedVector2Array([
+		Vector2(SHARD_FROM, GROUND_Y - 14.0), Vector2(SHARD_TO, GROUND_Y - 14.0),
+		Vector2(SHARD_TO, GROUND_Y), Vector2(SHARD_FROM, GROUND_Y),
+	])
+	root.add_child(bed)
+
+	var i := 0
+	while i < 9:
+		var x := SHARD_FROM + 14.0 + float(i) * 15.0
+		var shard := Polygon2D.new()
+		shard.color = Color(0.88, 0.90, 0.94, 0.95)
+		shard.polygon = PackedVector2Array([
+			Vector2(-10, 0), Vector2(-2, -9), Vector2(7, -6), Vector2(11, 0),
+		])
+		shard.position = Vector2(x, GROUND_Y)
+		root.add_child(shard)
+		_shard_polys.append(shard)
+		i += 1
+
+
+## 每趟最多响一次：进入时若速度 ≥ 走速就踩碎，离开带子后才重新武装
+func _check_shards() -> void:
+	var px := player.global_position.x
+	var inside := px >= SHARD_FROM and px <= SHARD_TO
+	if not inside:
+		_shard_armed = true
+		return
+	if not _shard_armed:
+		return
+	if absf(player.velocity.x) < GameConfig.V_WALK - 1.0:
+		return  # 慢走或站定：轻步，不碎
+	_shard_armed = false
+	_trigger_shard()
+
+
+func _trigger_shard() -> void:
+	hud.flash_bell_notice("脚下瓦片响了")
+	_add_resentment(GameConfig.RESENTMENT_SHARD, "shard")
+	_log_event("shard", "x=%.0f" % player.global_position.x)
+	for shard in _shard_polys:
+		var poly := shard as Polygon2D
+		var tw := create_tween()
+		tw.tween_property(poly, "color", Color(1.0, 0.96, 0.80, 1.0), 0.06)
+		tw.tween_property(poly, "color", Color(0.80, 0.82, 0.86, 0.75), 0.35)
+
+
+# --- 怨念与幻境：四条来源都是「做错事」，满阈值把来时路显出来 ---
 
 ## 累加怨念并刷新 HUD；满阈值即显现幻境（每局一次）
 func _add_resentment(amount: float, source: String) -> void:

@@ -72,6 +72,9 @@ var RESENTMENT_PAPER := 10.0      # 被纸人抱住魂一次
 var ILLUSION_TIME := 12.0         # 幻境持续（s），期间魂被来时路引走
 var ILLUSION_REACH := 420.0       # 幻境把魂往身后引的距离（px），到点即停
 
+# --- 暗区碎瓦（2026-11-17 按用户指令新增）：重步踩响 → 出声 → 怨念 ---
+var RESENTMENT_SHARD := 20.0      # 踩响一次碎瓦的怨念（与一次槐下摇铃同价）
+
 
 ## 当前灯油对应的牵引半径：R_lead = R_LEAD_MAX × (oil / OIL_INIT)（M5）
 func lead_radius(oil: float) -> float:
