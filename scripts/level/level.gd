@@ -99,6 +99,12 @@ func _process(delta: float) -> void:
 	player.in_dark = in_dark
 	player.lamp.in_dark = in_dark
 
+	# 收铃：按住铃把魂硬拽向灯，代价是持续耗油；油见底时铃哑，收铃立即失效
+	var pulling: bool = player.holding_bell and player.lamp.oil > 0.0
+	soul.pulling = pulling
+	if pulling:
+		player.lamp.drain(GameConfig.BELL_HOLD_OIL * delta)
+
 	# 掉队警告：进入 STRAGGLE 即提示，t_lost 过 T_WARN 升级为紧急
 	var straggling := soul.state == Soul.State.STRAGGLE
 	hud.set_warning(straggling, straggling and soul.t_lost >= GameConfig.T_WARN)

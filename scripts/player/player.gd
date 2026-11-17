@@ -4,7 +4,8 @@ class_name Player
 ## 慢走（P18）是为了让暗区里存在「与魂同速」的一档——只有走与冲时，玩家做不出「陪魂走」。
 ## 摇铃只发信号，扣油与归位由 Level 协调——避免 Player 同时持有魂魄与灯的引用。
 
-signal bell_used
+signal bell_used        ## 短按铃：瞬移召魂（Level 扣 OIL_BELL）
+signal bell_hold_started ## 按住铃转为「收铃」：魂被拽向灯，持续耗油
 signal interact_pressed  ## 交互键（E）：目前只用于「同意提交供品」
 
 const BELL_REST := Vector2(-16, -80)  ## 腰间铃铛静止位置
@@ -38,6 +39,9 @@ var _breath := 0.0
 @onready var _clapper: Polygon2D = $BellClapper
 
 var _bell_phase := 0.0
+var holding_bell := false   ## 是否正在「收铃」（按住铃超过 BELL_HOLD_TIME）
+var _bell_down := false
+var _bell_held_time := 0.0
 
 
 func _physics_process(delta: float) -> void:
@@ -62,9 +66,26 @@ func _physics_process(delta: float) -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("bell"):
-		bell_used.emit()
+		_bell_down = true
+		_bell_held_time = 0.0
+	elif event.is_action_released("bell"):
+		# 短按才是摇铃；长按已转成「收铃」，松手不再补一次急召
+		if _bell_down and not holding_bell:
+			bell_used.emit()
+		_bell_down = false
+		holding_bell = false
 	elif event.is_action_pressed("interact"):
 		interact_pressed.emit()
+
+
+## 按住判定：超过 BELL_HOLD_TIME 由「准备摇铃」转为「收铃」
+func _process(delta: float) -> void:
+	if not _bell_down or holding_bell:
+		return
+	_bell_held_time += delta
+	if _bell_held_time >= GameConfig.BELL_HOLD_TIME:
+		holding_bell = true
+		bell_hold_started.emit()
 
 
 ## 身体表现（2026-11-17）：停步时呼吸下沉，被鬼逼近时前倾

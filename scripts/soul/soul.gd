@@ -25,6 +25,8 @@ var captured := false
 var held := false
 ## 幻境（怨念满时显现的「来时路」）：魂被往身后引，走到该点即停，摇铃才唤得回
 var illusion_x := -1.0
+## 收铃：玩家按住铃时由 Level 每帧写入。真时魂以 BELL_PULL_SPEED 被拽向灯
+var pulling := false
 
 var _lamp: Lamp = null
 
@@ -70,12 +72,15 @@ func _physics_process(delta: float) -> void:
 		if t_lost >= GameConfig.T_LOST:
 			_set_state(State.DISPERSE)
 			dispersed.emit()
-		return
-
-	# 回到牵引范围内：清零计时，并向灯靠拢
-	t_lost = 0.0
-	if state == State.STRAGGLE or state == State.RECALL:
-		_set_state(State.FOLLOW)
+			return
+		# 掉队后原地不动（C01）；唯一例外是玩家「收铃」时被硬拽回来，且计时照走
+		if not pulling:
+			return
+	else:
+		# 回到牵引范围内：清零计时，并向灯靠拢
+		t_lost = 0.0
+		if state == State.STRAGGLE or state == State.RECALL:
+			_set_state(State.FOLLOW)
 
 	# 被收进屋子：原地不动，等摇铃（位置留在门内，距离判定照走）
 	if captured:
@@ -83,6 +88,13 @@ func _physics_process(delta: float) -> void:
 
 	# 被纸人抱住：不跟灯，摇铃才能挣脱（距离判定照走，2 秒内不解开就开始掉队）
 	if held:
+		return
+
+	# 收铃（按住铃）：绳子收紧，把魂硬拽向灯。压过光吸与幻境，但压不过被抱住/被收进屋
+	if pulling:
+		var to_lamp := _lamp.global_position.x - global_position.x
+		if absf(to_lamp) > GameConfig.FOLLOW_STOP:
+			global_position.x += signf(to_lamp) * GameConfig.BELL_PULL_SPEED * delta
 		return
 
 	# 门缝的光：魂朝门移动并停在门口，不肯跟灯
