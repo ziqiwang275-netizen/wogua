@@ -12,6 +12,8 @@ const ROAD_GHOST_SCENE := preload("res://scenes/props/road_ghost.tscn")
 const GROUND_Y := 940.0
 const LEVEL_LENGTH := 9000.0
 const GOAL_X := 8300.0
+## 魂的抵达线：魂跟随时会停在玩家身后 FOLLOW_STOP(24) px，留 6 px 余量
+const GOAL_SOUL_X := GOAL_X - 30.0
 ## 暗区：概念图上的槐树区域。视觉遮蔽 + 牵引压缩，不触发任何禁忌（C07 裁决）
 var DARK_ZONE := Rect2(3400.0, 200.0, 600.0, 760.0)
 
@@ -107,7 +109,11 @@ func _process(delta: float) -> void:
 	# 交互提示：石敢当交供品、祠堂上供红烛，都只提示，等玩家按 E 同意
 	_update_interact_hint()
 
-	if player.global_position.x >= GOAL_X:
+	# 胜利条件：魂抵达才算（人先到不算）。玩家到门口自动停住等魂，
+	# 否则玩家跑过 8300 会把魂甩出牵引半径，反而掉队。
+	if player.global_position.x > GOAL_X:
+		player.global_position.x = GOAL_X
+	if soul.global_position.x >= GOAL_SOUL_X:
 		_finish("WIN")
 		return
 
