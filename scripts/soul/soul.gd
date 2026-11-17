@@ -28,7 +28,25 @@ var illusion_x := -1.0
 ## 收铃：玩家按住铃时由 Level 每帧写入。真时魂以 BELL_PULL_SPEED 被拽向灯
 var pulling := false
 
+const FLOAT_BASE_Y := -72.0  ## 悬浮基准高度（相对魂的落点，即地面）
+const FLOAT_BOB := 4.0       ## 上下浮动幅度（px）
+const FLOAT_HZ := 1.1        ## 浮动频率（Hz）
+const FLOAT_SWAY := 1.8      ## 左右摆幅（px）
+const LEAN_MAX := 0.20       ## 被拖行时魂火后倾的最大角（rad）
+const FLOAT_BACK := 40.0     ## 往「远离灯的一侧」再推开的距离（px）：避免被玩家本体挡住
+
 var _lamp: Lamp = null
+var _phase := 0.0
+var _rise := 0.0      ## 离散时上飘的累计位移
+var _last_x := 0.0
+
+@onready var _visual: Node2D = $Visual
+@onready var _halo: Polygon2D = $Visual/Halo
+@onready var _core: Polygon2D = $Visual/Core
+
+
+func _ready() -> void:
+	_last_x = global_position.x
 
 
 func setup(lamp: Lamp) -> void:
@@ -119,12 +137,47 @@ func _physics_process(delta: float) -> void:
 		global_position.x += dir * speed * delta
 
 
-## 离散后的观察窗口：魂淡出并上飘，让玩家看见「它是怎么没的」
+## 漂浮表现 + 离散后的观察窗口。
+## 所有形变只写在 Visual 子节点上，判定用的 global_position 一律不动。
 func _process(delta: float) -> void:
-	if state != State.DISPERSE:
-		return
-	modulate.a = maxf(0.0, modulate.a - delta * 0.9)
-	position.y -= 26.0 * delta
+	_animate(delta)
+	if state == State.DISPERSE:
+		modulate.a = maxf(0.0, modulate.a - delta * 0.9)
+		_rise += 26.0 * delta
+
+
+## 上下浮动 + 轻微左右摆 + 拖行时魂火后倾 + 光晕呼吸；掉队时加速、转暖、微涨
+func _animate(delta: float) -> void:
+	var straggling := state == State.STRAGGLE
+	var rate := 1.7 if straggling else 1.0
+	_phase += delta * TAU * FLOAT_HZ * rate
+	var bob := sin(_phase) * FLOAT_BOB
+	var sway := sin(_phase * 0.62 + 0.7) * FLOAT_SWAY
+	# 始终往「离灯更远的一侧」让开，否则贴身跟随时会被玩家本体完全遮住
+	var side := 0.0
+	if _lamp != null:
+		side = signf(global_position.x - _lamp.global_position.x)
+	if is_zero_approx(side):
+		side = -1.0
+	_visual.position = Vector2(side * FLOAT_BACK + sway, FLOAT_BASE_Y + bob - _rise)
+
+	# 拖行后倾：向右移动时火焰尖向后倒，停下自然回正
+	var dx := global_position.x - _last_x
+	_last_x = global_position.x
+	var vx := dx / maxf(delta, 0.0001)
+	var lean := clampf(-vx * 0.0009, -LEAN_MAX, LEAN_MAX)
+	_visual.rotation = lerpf(_visual.rotation, lean, 0.12)
+
+	# 光晕呼吸：外扩光比本体慢半拍，读起来像有余温
+	_halo.modulate.a = 0.72 + 0.28 * sin(_phase * 0.8 + 1.1)
+
+	# 掉队：芯子转暖并轻微起伏（亮度是本作唯一的非文字掉队线索，D02 §4 M06）
+	if straggling:
+		_core.modulate = Color(1.0, 0.84, 0.76, 1.0)
+		_visual.scale = Vector2.ONE * (1.0 + 0.06 * sin(_phase * 2.0))
+	else:
+		_core.modulate = Color.WHITE
+		_visual.scale = Vector2.ONE
 
 
 ## 摇铃归位：落到灯身后 D_RECALL 处，清零计时，进入一帧过渡态

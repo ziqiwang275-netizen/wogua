@@ -3,13 +3,24 @@
 [ext_resource type="Script" path="res://scripts/soul/soul.gd" id="1_soul"]
 
 [node name="Soul" type="Node2D"]
-z_index = 3
+z_index = 6
 script = ExtResource("1_soul")
 
-[node name="Body" type="Polygon2D" parent="."]
-color = Color(0.62, 0.95, 1, 0.9)
-polygon = PackedVector2Array(0, -168, 26, -124, 30, -64, 18, -12, 0, 0, -18, -12, -30, -64, -26, -124)
+[node name="Visual" type="Node2D" parent="."]
+position = Vector2(-40, -72)
 
-[node name="Core" type="Polygon2D" parent="."]
-color = Color(0.9, 1, 1, 0.85)
-polygon = PackedVector2Array(0, -132, 12, -96, 12, -56, 0, -40, -12, -56, -12, -96)
+[node name="Halo" type="Polygon2D" parent="Visual"]
+color = Color(0.42, 0.92, 1, 0.14)
+polygon = PackedVector2Array(0, -66, 7, -56, 12, -44, 14, -30, 14, -16, 11, -4, 6, 4, 0, 7, -6, 4, -11, -4, -14, -16, -14, -30, -12, -44, -7, -56)
+
+[node name="Trail" type="Polygon2D" parent="Visual"]
+color = Color(0.55, 0.9, 1, 0.28)
+polygon = PackedVector2Array(0, 2, 4, 9, 2, 15, 0, 17, -2, 15, -4, 9)
+
+[node name="Body" type="Polygon2D" parent="Visual"]
+color = Color(0.78, 1, 1, 0.9)
+polygon = PackedVector2Array(0, -46, 5, -37, 9, -28, 11, -18, 10, -9, 7, -3, 3, 1, 0, 2, -3, 1, -7, -3, -10, -9, -11, -18, -9, -28, -5, -37)
+
+[node name="Core" type="Polygon2D" parent="Visual"]
+color = Color(1, 1, 1, 1)
+polygon = PackedVector2Array(0, -25, 4, -21, 6, -16, 4, -11, 0, -7, -4, -11, -6, -16, -4, -21)
