@@ -15,6 +15,7 @@ var _pulse := 0.0
 @onready var _bell_hint: Label = $BellHint
 @onready var _resentment_text: Label = $ResentmentText
 @onready var _interact_hint: Label = $InteractHint
+@onready var _rule_hint: Label = $RuleHint
 @onready var _edges: Array = [$EdgeTop, $EdgeBottom, $EdgeLeft, $EdgeRight]
 
 
@@ -56,6 +57,13 @@ func set_interact_hint(show_hint: bool, text: String = "") -> void:
 func set_resentment(value: float, threshold: float) -> void:
 	_resentment_text.text = "怨念 %d / %d" % [int(round(value)), int(threshold)]
 	_resentment_text.visible = value > 0.0
+
+
+## 民俗规则提示位：地标前给「忌/宜」，是规则不是按键，所以不含操作动词
+func set_rule_hint(show_hint: bool, text: String = "") -> void:
+	if not text.is_empty():
+		_rule_hint.text = text
+	_rule_hint.visible = show_hint
 
 
 func set_warning(active: bool, urgent: bool) -> void:

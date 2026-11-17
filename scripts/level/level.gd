@@ -37,6 +37,16 @@ const LIT_HOUSE_DOOR_X := 5560.0   ## 门缝位置（屋子左沿），也是魂
 const LURE_RADIUS := 180.0         ## 魂被光吸住的半径
 const DOOR_INTERACT_RANGE := 90.0  ## 玩家距离门缝多远内出现「按 E 敲门」
 
+# --- 民俗规则提示（2026-11-17 按用户指令）：三条禁忌收敛成两句可推断的口径 ---
+## 规则句：「暗处忌出声」「神位宜献供」。每个地标前约 300 px 起提示，离开即收起。
+## 新增地标时先归到这两句里；归不进去，说明规则还没收敛。
+var _rule_zones := [
+	{"from": 1200.0, "to": 2150.0, "key": "dark", "text": "暗处　忌出声"},
+	{"from": 4020.0, "to": 4430.0, "key": "stone", "text": "神位　宜献供"},
+	{"from": 4450.0, "to": 5060.0, "key": "ancestral", "text": "香火　宜献供"},
+	{"from": 5250.0, "to": 5760.0, "key": "house", "text": "他人灯下　忌叩门"},
+]
+
 @onready var player: Player = $Player
 @onready var soul: Soul = $Soul
 @onready var hud: HUD = $HUD
@@ -50,6 +60,8 @@ var _offerings := 0
 var _candles := 0
 var _stone_gate_open := false
 var _hint_key := ""  ## 当前交互提示的种类："gate" / "candle" / "house" / ""（空 = 不显示）
+var _rule_key := ""  ## 当前民俗规则提示的种类："dark" / "stone" / "ancestral" / "house" / ""
+var _rule_done := {}  ## 已在该地标做过动作的 key：规则提示用一次就够，不再闪回
 var _door_knocked := false
 var _lure_noticed := false  ## 「魂被光吸住」只提示一次
 var _wall: StaticBody2D = null
@@ -134,6 +146,8 @@ func _process(delta: float) -> void:
 
 	# 交互提示：石敢当交供品、祠堂上供红烛，都只提示，等玩家按 E 同意
 	_update_interact_hint()
+	# 民俗规则提示：地标前先给「忌/宜」，让玩家能用常识推断，而不是靠试错
+	_update_rule_hint()
 
 	# 胜利条件：魂抵达才算（人先到不算）。玩家到门口自动停住等魂，
 	# 否则玩家跑过 6800 会把魂甩出牵引半径，反而掉队。
@@ -207,7 +221,9 @@ func _finish(result: String) -> void:
 	soul.set_physics_process(false)
 	get_tree().call_group("hazards", "set_physics_process", false)
 	hud.set_interact_hint(false)
+	hud.set_rule_hint(false)
 	_hint_key = ""
+	_rule_key = ""
 
 	var reason := "离灯太久，魂散于夜路"
 	if result == "DISPERSED" and player.lamp.oil <= 0.0:
@@ -648,6 +664,7 @@ func _offer_at_gate() -> void:
 	_candles -= from_candles
 	hud.set_offering(_offerings, _candles)
 	_stone_gate_open = true
+	_rule_done["stone"] = true
 	_clear_interact_hint()
 	if _wall != null:
 		_wall.queue_free()
@@ -670,8 +687,31 @@ func _offer_candles() -> void:
 	hud.set_offering(_offerings, _candles)
 	var gain := GameConfig.CANDLE_OIL * float(count)
 	player.lamp.add_oil(gain)
+	_rule_done["ancestral"] = true
 	_clear_interact_hint()
 	_log_event("offered_candles", "n=%d oil_gain=%.1f oil=%.1f" % [count, gain, player.lamp.oil])
+
+
+## 规则句提示位：一个地标前只显示一句。与按键提示分占屏幕上下两处（规则在上、按键在下），
+## 互不遮挡，因此不需要互相让位——让位反而会在按键提示出现/消失时造成规则提示闪回。
+func _update_rule_hint() -> void:
+	var key := ""
+	var text := ""
+	if not _finished:
+		for zone in _rule_zones:
+			if _rule_done.has(String(zone["key"])):
+				continue
+			if (player.global_position.x >= float(zone["from"])
+					and player.global_position.x <= float(zone["to"])):
+				key = String(zone["key"])
+				text = String(zone["text"])
+				break
+	if key == _rule_key:
+		return
+	_rule_key = key
+	hud.set_rule_hint(key != "", text)
+	if key != "":
+		_log_event("rule_hint", key)
 
 
 func _clear_interact_hint() -> void:
@@ -683,6 +723,7 @@ func _clear_interact_hint() -> void:
 
 func _knock_door() -> void:
 	_door_knocked = true
+	_rule_done["house"] = true
 	soul.capture_into_house(LIT_HOUSE_DOOR_X)
 	_clear_interact_hint()
 	_log_event("door_knock", "x=%.0f" % player.global_position.x)

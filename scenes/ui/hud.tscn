@@ -73,6 +73,17 @@ theme_override_colors/font_color = Color(0.86, 0.62, 0.88, 1)
 theme_override_font_sizes/font_size = 24
 text = "怨念 0 / 60"
 
+[node name="RuleHint" type="Label" parent="."]
+visible = false
+offset_left = 460.0
+offset_top = 228.0
+offset_right = 1460.0
+offset_bottom = 274.0
+theme_override_colors/font_color = Color(0.74, 0.83, 0.9, 1)
+theme_override_font_sizes/font_size = 32
+text = "暗处　忌出声"
+horizontal_alignment = 1
+
 [node name="InteractHint" type="Label" parent="."]
 visible = false
 offset_left = 560.0
