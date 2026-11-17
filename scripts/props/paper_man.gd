@@ -1,33 +1,56 @@
 extends Node2D
 class_name PaperMan
-## 纸人：被灯光连续照到 2 秒以上就会「活过来」并追赶玩家。
+## 纸人：被灯光连续照到 2 秒以上就会「活过来」并追赶魂。
 ##
 ## 「照到」按 FR-04 判定：距离在照明半径内 **且** 在灯的朝向一侧（灯只照前路）。
-## 因此走速通过会被照 2.3 s（触发），冲刺通过只被照 1.3 s（躲过）——这是可学习的规则。
+## 因此走速通过会被照 2 s（触发），冲刺通过只被照 1.1 s（躲过）——这是可学习的规则。
+##
+## 追上魂后「抱住」2 秒：魂停止跟随，摇铃才能立刻挣脱（2026-11-17 按用户指令新增）。
 
 signal awakened
+signal soul_grabbed
 
-const AWAKEN_TIME := 2.0   ## 连续被照时长上限（s）
-const CHASE_SPEED := 130.0 ## 追赶速度（px/s），快于走速、慢于冲刺
-const STOP_DIST := 48.0    ## 追到跟前即停，不与玩家重叠
-const GIVE_UP_DIST := 600.0 ## 玩家拉开到此距离外即停止追赶；回到范围内会重新追
+const AWAKEN_TIME := 2.0      ## 连续被照时长上限（s）
+const CHASE_SPEED := 130.0    ## 追赶速度（px/s），快于走速、慢于冲刺
+const HOLD_DIST := 52.0       ## 追到与魂相距此值即抱住
+const HOLD_TIME := 2.0        ## 抱住时长（s），到点自动松手
+const HOLD_BREAK_DIST := 300.0## 魂被拉开到此距离外自动松手（摇铃即触发）
+const REST_TIME := 2.0        ## 松手后的停顿（s），给玩家喘口气
+const GIVE_UP_DIST := 600.0   ## 与灯拉开到此距离外即停止追赶
+const WAKE_DELAY := 1.0       ## 活化后起身的停顿（s），否则玩家就在跟前会被立刻抱住
 
 var _lamp: Lamp = null
 var _player: Player = null
+var _soul: Soul = null
 var _lit_time := 0.0
 var _awake := false
+var _holding := false
+var _hold_timer := 0.0
+var _rest_timer := 0.0
 
 @onready var _body: Polygon2D = $Body
 @onready var _head: Polygon2D = $Head
 
 
-func setup(lamp: Lamp, player: Player) -> void:
+func setup(lamp: Lamp, player: Player, soul: Soul) -> void:
 	_lamp = lamp
 	_player = player
+	_soul = soul
 
 
 func _physics_process(delta: float) -> void:
 	if _lamp == null or _player == null:
+		return
+
+	# 抱住中：双方都不动，魂的距离判定照走
+	if _holding:
+		_hold_timer -= delta
+		if _hold_timer <= 0.0 or _soul == null or _soul.captured or _soul_distance() > HOLD_BREAK_DIST:
+			_release()
+		return
+
+	if _rest_timer > 0.0:
+		_rest_timer -= delta
 		return
 
 	var d := absf(global_position.x - _lamp.global_position.x)
@@ -38,16 +61,46 @@ func _physics_process(delta: float) -> void:
 		_lit_time = _lit_time + delta if lit else 0.0
 		if _lit_time >= AWAKEN_TIME:
 			_awake = true
+			_rest_timer = WAKE_DELAY  # 起身顿一下，给玩家 1 秒逃跑窗口
 			_set_awake_visual()
 			awakened.emit()
 		return
 
-	# 已活化：朝玩家移动；拉开够远就停下，追到跟前也停下
 	if d > GIVE_UP_DIST:
 		return
-	if d > STOP_DIST:
-		var dir := signf(_lamp.global_position.x - global_position.x)
-		global_position.x += dir * CHASE_SPEED * delta
+
+	# 追玩家（魂始终在玩家身后 24 px，追上玩家就等于摸到魂）；
+	# 不能追魂——魂速 170 高于纸人 130，会变成永远追不上
+	var d_target := absf(global_position.x - _player.global_position.x)
+	if d_target > HOLD_DIST:
+		global_position.x += signf(_player.global_position.x - global_position.x) * CHASE_SPEED * delta
+	elif _soul != null and not _soul.captured:
+		_grab()
+
+
+func _soul_distance() -> float:
+	if _soul == null:
+		return 99999.0
+	return absf(global_position.x - _soul.global_position.x)
+
+
+func _grab() -> void:
+	_holding = true
+	_hold_timer = HOLD_TIME
+	_body.color = Color(0.88, 0.28, 0.24)
+	_head.color = Color(0.80, 0.22, 0.20)
+	if _soul != null:
+		_soul.set_held(true)
+	soul_grabbed.emit()
+
+
+func _release() -> void:
+	_holding = false
+	_hold_timer = 0.0
+	_rest_timer = REST_TIME
+	_set_awake_visual()
+	if _soul != null:
+		_soul.set_held(false)
 
 
 func _set_awake_visual() -> void:

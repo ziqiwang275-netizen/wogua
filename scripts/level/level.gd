@@ -7,6 +7,7 @@ signal run_finished(result: String)
 const OFFERING_SCENE := preload("res://scenes/props/offering.tscn")
 const PAPER_MAN_SCENE := preload("res://scenes/props/paper_man.tscn")
 const RED_CANDLE_SCENE := preload("res://scenes/props/red_candle.tscn")
+const ROAD_GHOST_SCENE := preload("res://scenes/props/road_ghost.tscn")
 
 const GROUND_Y := 940.0
 const LEVEL_LENGTH := 9000.0
@@ -21,6 +22,10 @@ const STONE_GATE_WALL_X := 6060.0      ## 空气墙位置（石敢当右侧，�
 # --- 祠堂上供（用户指令追加）：进入祠堂范围即把身上红烛全部上供，按支补油 ---
 const ANCESTRAL_X := 6500.0
 const ANCESTRAL_HALF := 150.0
+
+# --- 拦路鬼（用户指令追加）：玩家经过触发点后，鬼从身后 380 px 出现并尾随 ---
+const GHOST_TRIGGER_XS := [4900.0, 5700.0]  ## 两个触发点：纸人之后、石敢当之前
+const GHOST_SPAWN_BACK := 240.0             ## 生成在玩家身后的距离
 
 # --- 槐树禁忌（用户指令追加）：槐下摇铃 → 闷响 / 转青 / 怨念 / 魂幡 ---
 const BANNER_X := 3760.0           ## 魂幡位置（槐树 3700 右侧）
@@ -44,6 +49,7 @@ var _stone_gate_open := false
 var _hint_key := ""  ## 当前交互提示的种类："gate" / "candle" / "house" / ""（空 = 不显示）
 var _door_knocked := false
 var _wall: StaticBody2D = null
+var _ghost_triggers: Array = []
 var _resentment := 0.0     ## 怨念：槐下摇铃累加，目前只计数与埋点
 var _blue_timer := 0.0     ## 灯焰转青剩余时间
 var _banner: Node2D = null
@@ -54,6 +60,7 @@ func _ready() -> void:
 	_build_landmarks()
 	_spawn_offerings()
 	_add_air_wall()
+	_ghost_triggers = GHOST_TRIGGER_XS.duplicate()
 
 	soul.setup(player.lamp)
 	soul.lure_x = LIT_HOUSE_DOOR_X
@@ -91,6 +98,9 @@ func _process(delta: float) -> void:
 		_blue_timer -= delta
 		if _blue_timer <= 0.0:
 			_close_blue_flame()
+
+	# 拦路鬼：越过触发点后从身后放出
+	_check_ghost_spawn()
 
 	# 交互提示：石敢当交供品、祠堂上供红烛，都只提示，等玩家按 E 同意
 	_update_interact_hint()
@@ -223,12 +233,39 @@ func _add_paper_man() -> void:
 	paper.position = Vector2(4700.0, GROUND_Y)
 	paper.awakened.connect(_on_paper_awakened)
 	add_child(paper)
-	paper.setup(player.lamp, player)
+	# 用字符串形式调 setup / connect：PaperMan 的签名与信号刚改过，
+	# 不依赖编辑器脚本缓存是否已刷新
+	paper.call("setup", player.lamp, player, soul)
+	paper.connect("soul_grabbed", _on_soul_grabbed)
 	_add_label("纸人", 4700.0, GROUND_Y - 232.0)
 
 
 func _on_paper_awakened() -> void:
 	_log_event("paper_awake", "t=%.1f" % (GameConfig.T_LIMIT - GameClock.time_left))
+
+
+func _on_soul_grabbed() -> void:
+	_log_event("paper_grab", "d=%.0f" % soul.distance_to_lamp())
+
+
+# --- 拦路鬼：越过触发点后从玩家身后放出，尾随并拖拽魂 ---
+
+func _check_ghost_spawn() -> void:
+	if _ghost_triggers.is_empty():
+		return
+	if player.global_position.x < float(_ghost_triggers[0]):
+		return
+	var trigger_x := float(_ghost_triggers.pop_front())
+	var ghost: Node2D = ROAD_GHOST_SCENE.instantiate()
+	ghost.position = Vector2(trigger_x - GHOST_SPAWN_BACK, GROUND_Y)
+	add_child(ghost)
+	ghost.call("setup", player.lamp, player, soul)
+	ghost.connect("caught", _on_ghost_caught)
+	_log_event("ghost_spawn", "x=%.0f" % trigger_x)
+
+
+func _on_ghost_caught() -> void:
+	_log_event("ghost_catch", "d=%.0f" % soul.distance_to_lamp())
 
 
 func _make_block(center_x: float, w: float, h: float, color: Color) -> Polygon2D:

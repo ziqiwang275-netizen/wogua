@@ -21,12 +21,19 @@ var lure_x := -1.0
 var lure_radius := 0.0
 ## 被屋子收走：离场（不可见）、原地不动，摇铃才回来；掉队计时照走
 var captured := false
+## 被纸人抱住：不移动，但距离判定照走（2 秒内不解开就危险）
+var held := false
 
 var _lamp: Lamp = null
 
 
 func setup(lamp: Lamp) -> void:
 	_lamp = lamp
+
+
+## 被纸人抱住 / 松手，由 PaperMan 写入
+func set_held(value: bool) -> void:
+	held = value
 
 
 func distance_to_lamp() -> float:
@@ -67,6 +74,10 @@ func _physics_process(delta: float) -> void:
 	if captured:
 		return
 
+	# 被纸人抱住：不跟灯，摇铃才能挣脱（距离判定照走，2 秒内不解开就开始掉队）
+	if held:
+		return
+
 	# 门缝的光：魂朝门移动并停在门口，不肯跟灯
 	if lure_x >= 0.0 and absf(global_position.x - lure_x) <= lure_radius:
 		var to_lure := lure_x - global_position.x
@@ -90,6 +101,7 @@ func recall(facing: float) -> void:
 		lure_x = -1.0
 	global_position.x = _lamp.global_position.x - facing * GameConfig.D_RECALL
 	t_lost = 0.0
+	held = false
 	_set_state(State.RECALL)
 
 

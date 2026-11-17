@@ -1,0 +1,15 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/props/road_ghost.gd" id="1_ghost"]
+
+[node name="RoadGhost" type="Node2D"]
+z_index = 6
+script = ExtResource("1_ghost")
+
+[node name="Body" type="Polygon2D" parent="."]
+color = Color(0.1, 0.11, 0.16, 0.9)
+polygon = PackedVector2Array(0, -168, 34, -124, 40, -62, 22, -8, 0, 0, -22, -8, -40, -62, -34, -124)
+
+[node name="Eye" type="Polygon2D" parent="."]
+color = Color(0.78, 0.16, 0.12, 1)
+polygon = PackedVector2Array(6, -134, 20, -129, 6, -124)
