@@ -20,6 +20,8 @@ var FLAME_STEPS := PackedFloat32Array([0.75, 0.5, 0.25])               # P10 四
 # --- 魂魄与玩家速度 ---
 var V_FAST := 200.0            # P12 玩家冲刺速度（px/s）
 var V_WALK := 110.0            # P11 玩家常速（px/s）
+var V_SLOW := 80.0             # P18 玩家慢走（按住 slow_walk），= DARK_SOUL_SPEED
+                               #     目的：暗区里存在一条「与魂同速」的路，P17 的等价推导才有可执行的载体
 var V_SOUL := 0.85 * V_FAST    # P03 魂魄速度 = 冲刺速 85% = 170（C03）
 var T_WARN := 1.5              # P04a 掉队警告起点（s），仅为表现，不参与判定
 var T_LOST := 3.0              # P04b 掉队容忍时长（s），计满即离散
@@ -80,4 +82,6 @@ func bell_budget() -> int:
 # --- 自检（改值后三条必须同时成立） ---
 # 1. V_SOUL > V_WALK → 正常走不掉队        170 > 110  ✓
 # 2. V_SOUL < V_FAST → 冲刺必然拉开距离    170 < 200  ✓
-# 3. bell_budget() > 0 → 存在「再撑一段」空间  (120-90)/8 = 3  ✓
+# 3. bell_budget() > 0 → 存在「再撑一段」空间  (120-74)/8 = 5  ✓
+# 4. V_SLOW == DARK_SOUL_SPEED → 暗区内可「慢走陪魂」，距离不增不减  80 == 80  ✓
+# 5. V_SLOW < V_WALK → 慢走是降速档，不是第四种加速  80 < 110  ✓

@@ -1,6 +1,7 @@
 extends CharacterBody2D
 class_name Player
-## 玩家（FR-01）：走 / 停 / 冲刺三档，速度全部来自 GameConfig，无体力（决策 C）。
+## 玩家（FR-01）：慢走 / 走 / 停 / 冲刺四档，速度全部来自 GameConfig，无体力（决策 C）。
+## 慢走（P18）是为了让暗区里存在「与魂同速」的一档——只有走与冲时，玩家做不出「陪魂走」。
 ## 摇铃只发信号，扣油与归位由 Level 协调——避免 Player 同时持有魂魄与灯的引用。
 
 signal bell_used
@@ -41,8 +42,13 @@ var _bell_phase := 0.0
 
 func _physics_process(delta: float) -> void:
 	var dir := Input.get_axis("move_left", "move_right")
-	var sprinting := Input.is_action_pressed("sprint")
-	var speed := GameConfig.V_FAST if sprinting else GameConfig.V_WALK
+	var slow := Input.is_action_pressed("slow_walk")
+	var sprinting := Input.is_action_pressed("sprint") and not slow  ## 同时按住时慢走优先
+	var speed := GameConfig.V_WALK
+	if slow:
+		speed = GameConfig.V_SLOW
+	elif sprinting:
+		speed = GameConfig.V_FAST
 	velocity.x = dir * speed
 	move_and_slide()
 

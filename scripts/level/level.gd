@@ -51,6 +51,7 @@ var _candles := 0
 var _stone_gate_open := false
 var _hint_key := ""  ## 当前交互提示的种类："gate" / "candle" / "house" / ""（空 = 不显示）
 var _door_knocked := false
+var _lure_noticed := false  ## 「魂被光吸住」只提示一次
 var _wall: StaticBody2D = null
 var _ghost_triggers: Array = []
 var _ghosts: Array = []
@@ -98,6 +99,13 @@ func _process(delta: float) -> void:
 	# 掉队警告：进入 STRAGGLE 即提示，t_lost 过 T_WARN 升级为紧急
 	var straggling := soul.state == Soul.State.STRAGGLE
 	hud.set_warning(straggling, straggling and soul.t_lost >= GameConfig.T_WARN)
+
+	# 魂被门缝的光吸住：它停在门口不再跟随，HUD 不掉队、铃不抖，没有任何其它线索。
+	# 实测（2026-11-17）停走型玩法会在门前静止 17.6 s 等一个不会回来的魂，故补一条文字。
+	if not _lure_noticed and soul.lure_x >= 0.0 \
+			and absf(soul.global_position.x - soul.lure_x) <= 6.0:
+		_lure_noticed = true
+		hud.flash_bell_notice("魂被光吸住")
 
 	# 灯焰转青：计时结束自动恢复暖黄（只影响表现，不影响判定）
 	if _blue_timer > 0.0:
@@ -481,7 +489,7 @@ func _update_interact_hint() -> void:
 		"candle":
 			hud.set_interact_hint(true, "按 E 上供香烛")
 		"house":
-			hud.set_interact_hint(true, "按 E 敲门")
+			hud.set_interact_hint(true, "莫敲门")
 		"gate":
 			hud.set_interact_hint(true, "按 E 上供")
 		_:

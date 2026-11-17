@@ -10,7 +10,7 @@ class_name PaperMan
 signal awakened
 signal soul_grabbed
 
-const AWAKEN_TIME := 2.0      ## 连续被照时长上限（s）
+const AWAKEN_TIME := 1.5      ## 连续被照时长上限（s）。2026-11-17 实测：2.0 时走速通过只有 1.93 s，永不活化
 const CHASE_SPEED := 130.0    ## 追赶速度（px/s），快于走速、慢于冲刺
 const HOLD_DIST := 52.0       ## 追到与魂相距此值即抱住
 const HOLD_TIME := 2.0        ## 抱住时长（s），到点自动松手
