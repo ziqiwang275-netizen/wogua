@@ -10,30 +10,30 @@ const RED_CANDLE_SCENE := preload("res://scenes/props/red_candle.tscn")
 const ROAD_GHOST_SCENE := preload("res://scenes/props/road_ghost.tscn")
 
 const GROUND_Y := 940.0
-const LEVEL_LENGTH := 9000.0
-const GOAL_X := 8300.0
+const LEVEL_LENGTH := 7200.0
+const GOAL_X := 6800.0
 ## 魂的抵达线：魂跟随时会停在玩家身后 FOLLOW_STOP(24) px，留 6 px 余量
 const GOAL_SOUL_X := GOAL_X - 30.0
 ## 暗区：概念图上的槐树区域。视觉遮蔽 + 牵引压缩，不触发任何禁忌（C07 裁决）
-var DARK_ZONE := Rect2(3400.0, 200.0, 600.0, 760.0)
+var DARK_ZONE := Rect2(1500.0, 200.0, 600.0, 760.0)
 
 # --- 石敢当门禁（用户指令追加）：走到门前提交素供才放行，墙在其身后 ---
-const STONE_GATE_TRIGGER_X := 6010.0   ## 提交供品的触发线，在墙前约 38 px（撞墙停位约 6026）
-const STONE_GATE_WALL_X := 6060.0      ## 空气墙位置（石敢当右侧，宽 80 → 右沿 6040）
+const STONE_GATE_TRIGGER_X := 4310.0   ## 提交供品的触发线，在墙前约 38 px（撞墙停位约 4326）
+const STONE_GATE_WALL_X := 4360.0      ## 空气墙位置（石敢当右侧，宽 80 → 右沿 4340）
 
 # --- 祠堂上供（用户指令追加）：进入祠堂范围即把身上红烛全部上供，按支补油 ---
-const ANCESTRAL_X := 6500.0
+const ANCESTRAL_X := 4900.0
 const ANCESTRAL_HALF := 150.0
 
 # --- 拦路鬼（用户指令追加）：玩家经过触发点后，鬼从身后 380 px 出现并尾随 ---
-const GHOST_TRIGGER_XS := [4900.0, 5700.0]  ## 两个触发点：纸人之后、石敢当之前
+const GHOST_TRIGGER_XS := [3200.0, 6000.0]  ## 纸人之后 / 屋子之后，避开祠堂与门禁
 const GHOST_SPAWN_BACK := 240.0             ## 生成在玩家身后的距离
 
 # --- 槐树禁忌（用户指令追加）：槐下摇铃 → 闷响 / 转青 / 怨念 / 魂幡 ---
-const BANNER_X := 3760.0           ## 魂幡位置（槐树 3700 右侧）
+const BANNER_X := 1860.0           ## 魂幡位置（槐树 1800 右侧）
 
 # --- 亮灯的屋子（用户指令追加）：门缝透光吸魂，敲门后魂穿门消失 ---
-const LIT_HOUSE_DOOR_X := 7160.0   ## 门缝位置（屋子左沿），也是魂被吸住的目标点
+const LIT_HOUSE_DOOR_X := 5560.0   ## 门缝位置（屋子左沿），也是魂被吸住的目标点
 const LURE_RADIUS := 180.0         ## 魂被光吸住的半径
 const DOOR_INTERACT_RANGE := 90.0  ## 玩家距离门缝多远内出现「按 E 敲门」
 
@@ -110,7 +110,7 @@ func _process(delta: float) -> void:
 	_update_interact_hint()
 
 	# 胜利条件：魂抵达才算（人先到不算）。玩家到门口自动停住等魂，
-	# 否则玩家跑过 8300 会把魂甩出牵引半径，反而掉队。
+	# 否则玩家跑过 6800 会把魂甩出牵引半径，反而掉队。
 	if player.global_position.x > GOAL_X:
 		player.global_position.x = GOAL_X
 	if soul.global_position.x >= GOAL_SOUL_X:
@@ -225,11 +225,11 @@ func _build_landmarks() -> void:
 	# [名称, 中心 x, 宽, 高, 颜色]
 	var items := [
 		["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42)],
-		["供桌", 1100.0, 220.0, 90.0, Color(0.44, 0.38, 0.33)],
-		["石敢当", 6000.0, 80.0, 130.0, Color(0.56, 0.53, 0.50)],
-		["祠堂", 6500.0, 340.0, 300.0, Color(0.40, 0.35, 0.33)],
-		["亮灯的屋子", 7300.0, 280.0, 270.0, Color(0.44, 0.39, 0.34)],
-		["土地庙（终点）", 8400.0, 460.0, 360.0, Color(0.48, 0.39, 0.35)],
+		["供桌", 900.0, 220.0, 90.0, Color(0.44, 0.38, 0.33)],
+		["石敢当", 4300.0, 80.0, 130.0, Color(0.56, 0.53, 0.50)],
+		["祠堂", 4900.0, 340.0, 300.0, Color(0.40, 0.35, 0.33)],
+		["亮灯的屋子", 5700.0, 280.0, 270.0, Color(0.44, 0.39, 0.34)],
+		["土地庙（终点）", 6900.0, 460.0, 360.0, Color(0.48, 0.39, 0.35)],
 	]
 	for item in items:
 		_landmarks.add_child(_make_block(item[1], item[2], item[3], item[4]))
@@ -242,21 +242,21 @@ func _build_landmarks() -> void:
 	_add_soul_banner()
 
 	# 终点门：全场景唯一暖色光源，替代文字提示（C13）
-	_landmarks.add_child(_make_block(8300.0, 130.0, 210.0, Color(0.98, 0.78, 0.46)))
-	_add_label("门", 8300.0, GROUND_Y - 260.0)
+	_landmarks.add_child(_make_block(6800.0, 130.0, 210.0, Color(0.98, 0.78, 0.46)))
+	_add_label("门", 6800.0, GROUND_Y - 260.0)
 
 
 ## 纸人：被灯光连续照到 2 秒即活化追赶（判定在 PaperMan 内部，这里只负责装配与埋点）
 func _add_paper_man() -> void:
 	var paper: PaperMan = PAPER_MAN_SCENE.instantiate()
-	paper.position = Vector2(4700.0, GROUND_Y)
+	paper.position = Vector2(2800.0, GROUND_Y)
 	paper.awakened.connect(_on_paper_awakened)
 	add_child(paper)
 	# 用字符串形式调 setup / connect：PaperMan 的签名与信号刚改过，
 	# 不依赖编辑器脚本缓存是否已刷新
 	paper.call("setup", player.lamp, player, soul)
 	paper.connect("soul_grabbed", _on_soul_grabbed)
-	_add_label("纸人", 4700.0, GROUND_Y - 232.0)
+	_add_label("纸人", 2800.0, GROUND_Y - 232.0)
 
 
 func _on_paper_awakened() -> void:
@@ -322,10 +322,10 @@ func _make_bar(center_x: float, center_y: float, w: float, h: float, color: Colo
 	return poly
 
 
-## 神龛（x = 5300）：龛体 + 龛内暗腔 + 香案 + 案上红烛（可拾取）。
+## 神龛（x = 3500）：龛体 + 龛内暗腔 + 香案 + 案上红烛（可拾取）。
 ## 除红烛外均为静态景物，不触发任何规则（C14）。
 func _add_shrine() -> void:
-	const X := 5300.0
+	const X := 3500.0
 	const W := 200.0
 	const H := 256.0
 	var wood := Color(0.42, 0.30, 0.24)
@@ -373,7 +373,7 @@ func _on_red_candle_picked(candle: Node2D) -> void:
 
 func _add_lit_house_door() -> void:
 	# 门缝：一条竖向暖光，是魂被吸住的目标点
-	# 与终点门（8300）同一暖色：让「暖光＝安全」的读法自己成立
+	# 与终点门（6800）同一暖色：让「暖光＝安全」的读法自己成立
 	var slit := Polygon2D.new()
 	slit.color = Color(0.98, 0.78, 0.46, 0.85)
 	slit.z_index = 1
@@ -573,7 +573,7 @@ func _knock_door() -> void:
 
 ## 槐树：单独画树干 + 树冠，并越过暗区遮罩取值（剪影可见，但本身不被照亮）
 func _add_huai_tree() -> void:
-	const TRUNK_X := 3700.0
+	const TRUNK_X := 1800.0
 	const TRUNK_H := 300.0
 
 	var trunk := _make_block(TRUNK_X, 64.0, TRUNK_H, Color(0.40, 0.32, 0.26))
@@ -614,7 +614,7 @@ func _spawn_offerings() -> void:
 	var table_top := GROUND_Y - 90.0  # 供桌高 90，物品摆在桌面
 	for offset in [-40.0, 40.0]:
 		var offering: Offering = OFFERING_SCENE.instantiate()
-		offering.position = Vector2(1100.0 + offset, table_top)
+		offering.position = Vector2(900.0 + offset, table_top)
 		offering.picked_up.connect(_on_offering_picked)
 		add_child(offering)
 

@@ -29,7 +29,7 @@ var FOLLOW_STOP := 24.0        # P15 魂魄跟随的停靠距离（px）：贴�
 # --- 灯油与时间 ---
 var OIL_INIT := 120.0          # P06 初始灯油
 var OIL_BELL := 8.0            # P07 每次摇铃扣油（固定值）
-var T_LIMIT := 90.0            # P08 单局时间上限（s），唯一时间口径
+var T_LIMIT := 74.0            # P08 单局时间上限（s），唯一时间口径（关卡重排后由 90 下调）
 var OIL_RATE := 1.0            # P09 每秒灯油消耗（暗区外）
 var DARK_OIL_RATE := 3.9       # P17 暗区内每秒灯油消耗（"磨蹭"的代价）
 var FINISH_DELAY := 0.6        # 失败后停画面观察的时长（s），再弹结算面板
