@@ -72,6 +72,7 @@ var _illusion_seen := false ## 幻境每局只显现一次
 var _illusion_timer := 0.0
 var _illusion_root: Node2D = null
 var _blue_timer := 0.0     ## 灯焰转青剩余时间
+var _hold_taboo_cd := 0.0  ## 收铃犯忌的冷却（按「8 点油 = 一次声」换算）
 var _banner: Node2D = null
 var _log: PackedStringArray = PackedStringArray()
 
@@ -114,8 +115,14 @@ func _process(delta: float) -> void:
 	# 收铃：按住铃把魂硬拽向灯，代价是持续耗油；油见底时铃哑，收铃立即失效
 	var pulling: bool = player.holding_bell and player.lamp.oil > 0.0
 	soul.pulling = pulling
+	if _hold_taboo_cd > 0.0:
+		_hold_taboo_cd -= delta
 	if pulling:
 		player.lamp.drain(GameConfig.BELL_HOLD_OIL * delta)
+		# 收铃也是出声：暗处按住铃同样犯忌，但按油耗节流（8 油 = 一次声 = +20 怨念）
+		if in_dark and _hold_taboo_cd <= 0.0:
+			_hold_taboo_cd = GameConfig.RESENTMENT_HOLD_COOLDOWN
+			_trigger_huai_taboo("huai_hold")
 
 	# 掉队警告：进入 STRAGGLE 即提示，t_lost 过 T_WARN 升级为紧急
 	var straggling := soul.state == Soul.State.STRAGGLE
@@ -472,7 +479,7 @@ func _add_soul_banner() -> void:
 
 
 ## 槐下摇铃的四项表现：闷响提示、灯焰转青、怨念累加、魂幡显现
-func _trigger_huai_taboo() -> void:
+func _trigger_huai_taboo(source: String = "huai_bell") -> void:
 	player.lamp.set_flame_blue(true)
 	hud.set_flame_blue(true)
 	_blue_timer = GameConfig.BLUE_FLAME_TIME
@@ -480,7 +487,7 @@ func _trigger_huai_taboo() -> void:
 		_banner.visible = true
 	hud.flash_bell_notice("铃声闷响")
 	_log_event("huai_taboo", "x=%.0f" % player.global_position.x)
-	_add_resentment(GameConfig.RESENTMENT_BELL, "huai_bell")
+	_add_resentment(GameConfig.RESENTMENT_BELL, source)
 
 
 # --- 怨念与幻境：三条来源都是「做错事」，满阈值把来时路显出来 ---
