@@ -42,6 +42,7 @@ const DOOR_INTERACT_RANGE := 90.0  ## 玩家距离门缝多远内出现「按 E 
 @onready var hud: HUD = $HUD
 @onready var result_panel: ResultPanel = $ResultPanel
 @onready var _landmarks: Node2D = $Landmarks
+@onready var _dark_shade: Polygon2D = $DarkShade
 
 var _finished := false
 var _sample_accum := 0.0
@@ -60,6 +61,8 @@ var _log: PackedStringArray = PackedStringArray()
 
 
 func _ready() -> void:
+	# 视觉遮罩跟随判定区，避免两处坐标各自维护而错位
+	_dark_shade.position = DARK_ZONE.position
 	_build_landmarks()
 	_spawn_offerings()
 	_add_air_wall()
