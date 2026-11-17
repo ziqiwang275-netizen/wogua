@@ -55,7 +55,10 @@ var _lure_noticed := false  ## 「魂被光吸住」只提示一次
 var _wall: StaticBody2D = null
 var _ghost_triggers: Array = []
 var _ghosts: Array = []
-var _resentment := 0.0     ## 怨念：槐下摇铃累加，目前只计数与埋点
+var _resentment := 0.0     ## 怨念：触犯禁忌 / 被鬼抓 / 被纸人抱住累加，满阈值显现幻境
+var _illusion_seen := false ## 幻境每局只显现一次
+var _illusion_timer := 0.0
+var _illusion_root: Node2D = null
 var _blue_timer := 0.0     ## 灯焰转青剩余时间
 var _banner: Node2D = null
 var _log: PackedStringArray = PackedStringArray()
@@ -112,6 +115,12 @@ func _process(delta: float) -> void:
 		_blue_timer -= delta
 		if _blue_timer <= 0.0:
 			_close_blue_flame()
+
+	# 幻境：到时或已被摇铃唤回（魂被拉回灯边）即散
+	if _illusion_timer > 0.0:
+		_illusion_timer -= delta
+		if _illusion_timer <= 0.0 or soul.illusion_x < 0.0:
+			_close_illusion()
 
 	# 拦路鬼：越过触发点后从身后放出；逼近时玩家身体前倾
 	_check_ghost_spawn()
@@ -276,6 +285,7 @@ func _on_paper_awakened() -> void:
 
 func _on_soul_grabbed() -> void:
 	_log_event("paper_grab", "d=%.0f" % soul.distance_to_lamp())
+	_add_resentment(GameConfig.RESENTMENT_PAPER, "paper_grab")
 
 
 # --- 拦路鬼：越过触发点后从玩家身后放出，尾随并拖拽魂 ---
@@ -308,6 +318,7 @@ func _update_threat() -> void:
 
 func _on_ghost_caught() -> void:
 	_log_event("ghost_catch", "d=%.0f" % soul.distance_to_lamp())
+	_add_resentment(GameConfig.RESENTMENT_GHOST, "ghost_catch")
 
 
 func _make_block(center_x: float, w: float, h: float, color: Color) -> Polygon2D:
@@ -440,14 +451,103 @@ func _add_soul_banner() -> void:
 
 ## 槐下摇铃的四项表现：闷响提示、灯焰转青、怨念累加、魂幡显现
 func _trigger_huai_taboo() -> void:
-	_resentment += GameConfig.RESENTMENT_BELL
 	player.lamp.set_flame_blue(true)
 	hud.set_flame_blue(true)
 	_blue_timer = GameConfig.BLUE_FLAME_TIME
 	if _banner != null:
 		_banner.visible = true
 	hud.flash_bell_notice("铃声闷响")
-	_log_event("huai_taboo", "resentment=%.1f x=%.0f" % [_resentment, player.global_position.x])
+	_log_event("huai_taboo", "x=%.0f" % player.global_position.x)
+	_add_resentment(GameConfig.RESENTMENT_BELL, "huai_bell")
+
+
+# --- 怨念与幻境：三条来源都是「做错事」，满阈值把来时路显出来 ---
+
+## 累加怨念并刷新 HUD；满阈值即显现幻境（每局一次）
+func _add_resentment(amount: float, source: String) -> void:
+	if _illusion_seen or amount <= 0.0:
+		return
+	_resentment = minf(_resentment + amount, GameConfig.RESENTMENT_THRESHOLD)
+	hud.set_resentment(_resentment, GameConfig.RESENTMENT_THRESHOLD)
+	_log_event("resentment", "%s +%.0f total=%.0f" % [source, amount, _resentment])
+	if _resentment >= GameConfig.RESENTMENT_THRESHOLD:
+		_open_illusion()
+
+
+## 幻境：显现来时路（视觉），并把魂引向身后的路——摇铃才唤得回
+func _open_illusion() -> void:
+	_illusion_seen = true
+	_illusion_timer = GameConfig.ILLUSION_TIME
+	soul.set_illusion(player.global_position.x - GameConfig.ILLUSION_REACH)
+	_build_illusion_road()
+	hud.flash_bell_notice("怨念满了")
+	_log_event("illusion", "x=%.0f reach=%.0f" % [
+		player.global_position.x, GameConfig.ILLUSION_REACH,
+	])
+
+
+## 来时路：一条虚化的路面 + 三个「刚才的你」残影，只画身后，不挡判定
+## 层级取 7：幻境要压在暗区遮罩（5）与槐树（6）之上，否则暗区里完全看不见
+func _build_illusion_road() -> void:
+	var px := player.global_position.x
+	var left := px - GameConfig.ILLUSION_REACH - 120.0
+	var root := Node2D.new()
+	root.z_index = 7
+	_landmarks.add_child(root)
+	_illusion_root = root
+
+	# 路面：冷色半透明，上沿一条亮线把它读成「路」而不是一块地
+	var band := Polygon2D.new()
+	band.color = Color(0.52, 0.66, 0.92, 0.30)
+	band.polygon = PackedVector2Array([
+		Vector2(left, GROUND_Y - 140.0), Vector2(px, GROUND_Y - 140.0),
+		Vector2(px, GROUND_Y), Vector2(left, GROUND_Y),
+	])
+	root.add_child(band)
+
+	var edge := Polygon2D.new()
+	edge.color = Color(0.78, 0.88, 1.0, 0.55)
+	edge.polygon = PackedVector2Array([
+		Vector2(left, GROUND_Y - 143.0), Vector2(px, GROUND_Y - 143.0),
+		Vector2(px, GROUND_Y - 140.0), Vector2(left, GROUND_Y - 140.0),
+	])
+	root.add_child(edge)
+
+	# 残影：越远越淡。身 + 头两段，才读得出是「人」不是方块
+	for i in [1, 2, 3]:
+		var alpha := 0.42 - 0.10 * float(i)
+		var body := Polygon2D.new()
+		body.color = Color(0.86, 0.90, 1.0, alpha)
+		body.polygon = PackedVector2Array([
+			Vector2(-22, -120), Vector2(22, -120), Vector2(22, 0), Vector2(-22, 0),
+		])
+		body.position = Vector2(px - 110.0 * float(i), GROUND_Y)
+		root.add_child(body)
+
+		var head := Polygon2D.new()
+		head.color = Color(0.94, 0.96, 1.0, alpha)
+		head.polygon = PackedVector2Array([
+			Vector2(-16, -160), Vector2(16, -160), Vector2(16, -124), Vector2(-16, -124),
+		])
+		head.position = Vector2(px - 110.0 * float(i), GROUND_Y)
+		root.add_child(head)
+
+	var label := Label.new()
+	label.text = "来时路"
+	label.size = Vector2(200, 40)
+	label.position = Vector2(left, GROUND_Y - 196.0)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 30)
+	label.add_theme_color_override("font_color", Color(0.80, 0.88, 1.0))
+	root.add_child(label)
+
+
+func _close_illusion() -> void:
+	_illusion_timer = 0.0
+	soul.set_illusion(-1.0)
+	if is_instance_valid(_illusion_root):
+		_illusion_root.queue_free()
+	_illusion_root = null
 
 
 func _close_blue_flame() -> void:

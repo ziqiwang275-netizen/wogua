@@ -13,6 +13,7 @@ var _pulse := 0.0
 @onready var _timer: Label = $Timer
 @onready var _warn: Label = $Warn
 @onready var _bell_hint: Label = $BellHint
+@onready var _resentment_text: Label = $ResentmentText
 @onready var _interact_hint: Label = $InteractHint
 @onready var _edges: Array = [$EdgeTop, $EdgeBottom, $EdgeLeft, $EdgeRight]
 
@@ -21,6 +22,7 @@ func _ready() -> void:
 	set_oil(GameConfig.OIL_INIT, GameConfig.flame_step(GameConfig.OIL_INIT))
 	set_time(GameConfig.T_LIMIT)
 	set_offering(0)
+	set_resentment(0.0, GameConfig.RESENTMENT_THRESHOLD)
 	set_warning(false, false)
 	_bell_hint.visible = false
 
@@ -48,6 +50,12 @@ func set_interact_hint(show_hint: bool, text: String = "") -> void:
 	if not text.is_empty():
 		_interact_hint.text = text
 	_interact_hint.visible = show_hint
+
+
+## 怨念：风险值不是资源，平时不显示，第一次累加后才出现
+func set_resentment(value: float, threshold: float) -> void:
+	_resentment_text.text = "怨念 %d / %d" % [int(round(value)), int(threshold)]
+	_resentment_text.visible = value > 0.0
 
 
 func set_warning(active: bool, urgent: bool) -> void:

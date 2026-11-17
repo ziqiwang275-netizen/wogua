@@ -23,6 +23,8 @@ var lure_radius := 0.0
 var captured := false
 ## 被纸人抱住：不移动，但距离判定照走（2 秒内不解开就危险）
 var held := false
+## 幻境（怨念满时显现的「来时路」）：魂被往身后引，走到该点即停，摇铃才唤得回
+var illusion_x := -1.0
 
 var _lamp: Lamp = null
 
@@ -34,6 +36,11 @@ func setup(lamp: Lamp) -> void:
 ## 被纸人抱住 / 松手，由 PaperMan 写入
 func set_held(value: bool) -> void:
 	held = value
+
+
+## 幻境：把魂引向 target_x；传 < 0 表示幻境散去
+func set_illusion(target_x: float) -> void:
+	illusion_x = target_x
 
 
 func distance_to_lamp() -> float:
@@ -86,6 +93,14 @@ func _physics_process(delta: float) -> void:
 			global_position.x += signf(to_lure) * lure_speed * delta
 		return
 
+	# 幻境·来时路：魂被已走过的路引向身后，走到该点即停（不是无限回溯）
+	if illusion_x >= 0.0:
+		var to_illusion := illusion_x - global_position.x
+		if absf(to_illusion) > 6.0:
+			var pull_speed := GameConfig.DARK_SOUL_SPEED if in_dark else GameConfig.V_SOUL
+			global_position.x += signf(to_illusion) * pull_speed * delta
+		return
+
 	if d > GameConfig.FOLLOW_STOP:
 		var speed := GameConfig.DARK_SOUL_SPEED if in_dark else GameConfig.V_SOUL
 		var dir := signf(_lamp.global_position.x - global_position.x)
@@ -102,11 +117,13 @@ func _process(delta: float) -> void:
 
 ## 摇铃归位：落到灯身后 D_RECALL 处，清零计时，进入一帧过渡态
 ## 只有「魂正被这束光吸住」时，铃响才驱散它——暗区等别处的摇铃不该关掉屋子的光
+## 幻境不同：铃就是「唤回」本身，魂一旦被叫回，来时路对它的牵引即断（无需判位置）
 func recall(facing: float) -> void:
 	if _lamp == null:
 		return
 	if lure_x >= 0.0 and absf(global_position.x - lure_x) <= lure_radius:
 		lure_x = -1.0
+	illusion_x = -1.0
 	global_position.x = _lamp.global_position.x - facing * GameConfig.D_RECALL
 	t_lost = 0.0
 	held = false

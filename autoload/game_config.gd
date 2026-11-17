@@ -53,6 +53,14 @@ var HOUSE_CAPTURE_OIL := 30.0  # 魂魄从屋内出来时强制扣除的灯油�
 var RESENTMENT_BELL := 15.0    # 每次槐下摇铃增加的怨念
 var BLUE_FLAME_TIME := 12.0    # 灯焰转青的持续时长（s）
 
+# --- 怨念与幻境（2026-11-17 按用户指令纳入本版，原为范围外） ---
+# 怨念是风险值不是资源：三条来源都在"做错事"，满了就显现幻境（来时路）。
+var RESENTMENT_THRESHOLD := 60.0  # 怨念满此值 → 显现幻境（与原案「怨念 > 60」一致）
+var RESENTMENT_GHOST := 10.0      # 被拦路鬼抓住魂一次
+var RESENTMENT_PAPER := 10.0      # 被纸人抱住魂一次
+var ILLUSION_TIME := 12.0         # 幻境持续（s），期间魂被来时路引走
+var ILLUSION_REACH := 420.0       # 幻境把魂往身后引的距离（px），到点即停
+
 
 ## 当前灯油对应的牵引半径：R_lead = R_LEAD_MAX × (oil / OIL_INIT)（M5）
 func lead_radius(oil: float) -> float:
