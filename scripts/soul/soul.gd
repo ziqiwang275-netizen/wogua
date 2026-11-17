@@ -92,6 +92,14 @@ func _physics_process(delta: float) -> void:
 		global_position.x += dir * speed * delta
 
 
+## 离散后的观察窗口：魂淡出并上飘，让玩家看见「它是怎么没的」
+func _process(delta: float) -> void:
+	if state != State.DISPERSE:
+		return
+	modulate.a = maxf(0.0, modulate.a - delta * 0.9)
+	position.y -= 26.0 * delta
+
+
 ## 摇铃归位：落到灯身后 D_RECALL 处，清零计时，进入一帧过渡态
 ## 只有「魂正被这束光吸住」时，铃响才驱散它——暗区等别处的摇铃不该关掉屋子的光
 func recall(facing: float) -> void:

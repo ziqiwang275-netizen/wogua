@@ -20,6 +20,17 @@ const BELL_HZ_DARK := 28.0
 var facing_dir := 1.0
 ## 是否处于暗区。由 Level 每帧写入（与 Soul.in_dark 同源，避免重复判定）
 var in_dark := false
+## 是否被拦路鬼逼近（由 Level 每帧写入）：真时身体前倾，表现"被追"
+var threat := false
+
+const BREATH_BOB := 2.0   ## 停步呼吸的上下幅度（px）
+const BREATH_HZ := 1.4    ## 呼吸频率（Hz）
+const LEAN_RAD := 0.10    ## 被追时的前倾角度（rad）
+
+var _breath := 0.0
+
+@onready var _body: Polygon2D = $Body
+@onready var _head: Polygon2D = $Head
 
 @onready var lamp: Lamp = $Lamp
 @onready var _bell: Polygon2D = $Bell
@@ -40,6 +51,7 @@ func _physics_process(delta: float) -> void:
 		lamp.set_facing(facing_dir)
 
 	_shake_bell(dir, sprinting, delta)
+	_animate_body(dir, delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
@@ -47,6 +59,21 @@ func _unhandled_input(event: InputEvent) -> void:
 		bell_used.emit()
 	elif event.is_action_pressed("interact"):
 		interact_pressed.emit()
+
+
+## 身体表现（2026-11-17）：停步时呼吸下沉，被鬼逼近时前倾
+func _animate_body(dir: float, delta: float) -> void:
+	var idle := is_zero_approx(dir)
+	if idle:
+		_breath += delta * TAU * BREATH_HZ
+	else:
+		_breath = 0.0
+	var bob := sin(_breath) * BREATH_BOB if idle else 0.0
+	_body.position.y = bob
+	_head.position.y = bob
+	var tilt := facing_dir * LEAN_RAD if threat else 0.0
+	_body.rotation = tilt
+	_head.rotation = tilt
 
 
 ## 腰间铃铛抖动：平时随步伐轻微晃动，进入暗区转为剧烈抖动

@@ -32,6 +32,10 @@ var _rest_timer := 0.0
 @onready var _head: Polygon2D = $Head
 
 
+func _ready() -> void:
+	add_to_group("hazards")  # 结算时统一定格，配合失败观察窗口
+
+
 func setup(lamp: Lamp, player: Player, soul: Soul) -> void:
 	_lamp = lamp
 	_player = player

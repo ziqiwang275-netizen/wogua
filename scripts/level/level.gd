@@ -50,6 +50,7 @@ var _hint_key := ""  ## 当前交互提示的种类："gate" / "candle" / "house
 var _door_knocked := false
 var _wall: StaticBody2D = null
 var _ghost_triggers: Array = []
+var _ghosts: Array = []
 var _resentment := 0.0     ## 怨念：槐下摇铃累加，目前只计数与埋点
 var _blue_timer := 0.0     ## 灯焰转青剩余时间
 var _banner: Node2D = null
@@ -99,8 +100,9 @@ func _process(delta: float) -> void:
 		if _blue_timer <= 0.0:
 			_close_blue_flame()
 
-	# 拦路鬼：越过触发点后从身后放出
+	# 拦路鬼：越过触发点后从身后放出；逼近时玩家身体前倾
 	_check_ghost_spawn()
+	_update_threat()
 
 	# 交互提示：石敢当交供品、祠堂上供红烛，都只提示，等玩家按 E 同意
 	_update_interact_hint()
@@ -121,9 +123,13 @@ func _on_bell_used() -> void:
 	if _finished:
 		return
 	var d_before := soul.distance_to_lamp()
-	if not player.lamp.consume(GameConfig.OIL_BELL):
-		hud.flash_bell_empty()  # 只表达"不可用"，不解释用途（C12）
+	if player.lamp.oil <= 0.0:
+		hud.flash_bell_empty()  # 油已见底：铃彻底哑了（C12）
 		return
+	if not player.lamp.consume(GameConfig.OIL_BELL):
+		# 油 >0 但不足 8：允许透支一次，代价是把油扣到 0
+		player.lamp.drain(player.lamp.oil)
+		hud.flash_bell_notice("铃 已 透 支")
 	if soul.captured:
 		# 魂在屋里：先让它出来、归位，再强制扣一笔灯油
 		soul.release_from_house()
@@ -167,6 +173,7 @@ func _finish(result: String) -> void:
 	GameClock.stop()
 	player.set_physics_process(false)
 	soul.set_physics_process(false)
+	get_tree().call_group("hazards", "set_physics_process", false)
 	hud.set_interact_hint(false)
 	_hint_key = ""
 
@@ -176,10 +183,16 @@ func _finish(result: String) -> void:
 	elif result == "TIMEOUT":
 		reason = "未在鸡鸣前抵达土地庙"
 
-	result_panel.show_result(result, reason)
 	_log_event("result", result)
 	_flush_log()
 	run_finished.emit(result)
+
+	# 观察窗口：先让画面停住（魂淡出上飘、鬼与纸人定格），再弹结算
+	if result != "WIN":
+		await get_tree().create_timer(GameConfig.FINISH_DELAY).timeout
+		if not is_instance_valid(result_panel):
+			return  # 窗口期内玩家按 R 重开，面板已随场景释放
+	result_panel.show_result(result, reason)
 
 
 # --- 地标：按概念图从左到右排布，纯参照物，无任何交互 ---
@@ -261,7 +274,19 @@ func _check_ghost_spawn() -> void:
 	add_child(ghost)
 	ghost.call("setup", player.lamp, player, soul)
 	ghost.connect("caught", _on_ghost_caught)
+	_ghosts.append(ghost)
 	_log_event("ghost_spawn", "x=%.0f" % trigger_x)
+
+
+## 鬼逼近到 260 px 内就算"被追"，玩家身体前倾（纯表现，不影响判定）
+func _update_threat() -> void:
+	var near := false
+	for ghost in _ghosts:
+		if is_instance_valid(ghost):
+			if absf(ghost.global_position.x - player.global_position.x) < 260.0:
+				near = true
+				break
+	player.threat = near
 
 
 func _on_ghost_caught() -> void:
@@ -342,8 +367,9 @@ func _on_red_candle_picked(candle: Node2D) -> void:
 
 func _add_lit_house_door() -> void:
 	# 门缝：一条竖向暖光，是魂被吸住的目标点
+	# 与终点门（8300）同一暖色：让「暖光＝安全」的读法自己成立
 	var slit := Polygon2D.new()
-	slit.color = Color(0.98, 0.82, 0.52, 0.85)
+	slit.color = Color(0.98, 0.78, 0.46, 0.85)
 	slit.z_index = 1
 	slit.position = Vector2(LIT_HOUSE_DOOR_X, GROUND_Y)
 	slit.polygon = PackedVector2Array([
@@ -353,7 +379,7 @@ func _add_lit_house_door() -> void:
 
 	# 洒到地上的光斑：朝玩家来向（左）铺开
 	var spill := Polygon2D.new()
-	spill.color = Color(0.98, 0.82, 0.52, 0.12)
+	spill.color = Color(0.98, 0.78, 0.46, 0.12)
 	spill.z_index = 1
 	spill.position = Vector2(LIT_HOUSE_DOOR_X, GROUND_Y)
 	spill.polygon = PackedVector2Array([
