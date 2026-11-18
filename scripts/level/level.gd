@@ -10,71 +10,94 @@ const RED_CANDLE_SCENE := preload("res://scenes/props/red_candle.tscn")
 const ROAD_GHOST_SCENE := preload("res://scenes/props/road_ghost.tscn")
 
 const GROUND_Y := 940.0
-const LEVEL_LENGTH := 5400.0
-const GOAL_X := 5200.0
-## 魂的抵达线：魂跟随时会停在玩家身后 FOLLOW_STOP(24) px，留 6 px 余量
-const GOAL_SOUL_X := GOAL_X - 30.0
-
-## 暗区：三处（2026-11-18 重排：A1 教学 / A2 变奏 / C2 门前）。判定区是唯一真源，遮罩由它派生
-## y/高度取整屏：判定只关心 x（地面单位 y 固定），视觉上「这片天是黑的」才读得对
-var _dark_zones := [
-	Rect2(1400.0, 0.0, 500.0, 1080.0),
-	Rect2(2950.0, 0.0, 300.0, 1080.0),
-	Rect2(4400.0, 0.0, 220.0, 1080.0),
+## === 两张地图的坐标表（2026-11-18 用户指令：同局两段）===
+## 图一「村落」走到 cut_x 过门切场景；图二「墓地」走到 goal_soul_x 判胜。
+## 两章共用同一个 Level 实例：Player / Soul / Lamp / HUD 不重建，
+## 灯油、怨念、素供、红烛、已做规则跨章继承（见 _switch_chapter）。
+## 每张表是本章坐标的唯一真源：把机制挪图只改这里，构建函数不写死坐标。
+var _chapters: Array = [
+	{
+		"name": "村落",
+		"length": 3600.0,
+		"cut_x": 3560.0,          ## 越过此线切场景；0 = 本章无切点
+		"goal_x": 0.0,            ## 0 = 本章不判胜，交给切场景
+		"goal_soul_x": 0.0,
+		"dark": [[1400.0, 1900.0], [2950.0, 3250.0]],
+		"altar_zone": -1,         ## 插烛生效的暗区索引；-1 = 本章无烛台
+		"gates": [{"x": 2100.0, "need": 1, "name": "石敢当"}],
+		"ghost_triggers": [3300.0],
+		"banner_x": 1700.0,
+		"huai_x": 1650.0,
+		"paper_x": 2600.0,
+		"offerings": [840.0, 900.0, 960.0],
+		"shrine_x": 0.0,          ## 0 = 本章无此机制
+		"ancestral_x": 0.0,
+		"altar_x": 0.0,
+		"bridge": null,
+		"shards": [3000.0, 3140.0],
+		"landmarks": [
+			["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42)],
+			["供桌", 900.0, 220.0, 90.0, Color(0.44, 0.38, 0.33)],
+			["石敢当", 2100.0, 80.0, 130.0, Color(0.56, 0.53, 0.50)],
+		],
+		"rules": [
+			{"from": 1100.0, "to": 1900.0, "key": "dark", "text": "暗处　忌出声"},
+			{"from": 1900.0, "to": 2230.0, "key": "stone", "text": "神位　宜献供"},
+			{"from": 2650.0, "to": 3250.0, "key": "dark2", "text": "暗处　忌出声"},
+		],
+	},
+	{
+		"name": "墓地",
+		"length": 3400.0,
+		"cut_x": 0.0,
+		"goal_x": 3200.0,
+		"goal_soul_x": 3170.0,
+		"dark": [[2150.0, 2370.0]],
+		"altar_zone": 0,
+		"gates": [{"x": 2250.0, "need": 2, "name": "牌坊"}],
+		"ghost_triggers": [],
+		"banner_x": 0.0,
+		"huai_x": 0.0,
+		"paper_x": 0.0,
+		"offerings": [],          ## 素供在图一已捡完，图二不再补
+		"shrine_x": 700.0,
+		"ancestral_x": 1200.0,
+		"altar_x": 1800.0,
+		"bridge": {"gap_from": 2650.0, "gap_to": 2770.0, "wall": 2650.0, "switch": 2785.0},
+		"shards": null,
+		"landmarks": [
+			["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42)],
+			["神龛", 700.0, 200.0, 256.0, Color(0.42, 0.30, 0.24)],
+			["祠堂", 1200.0, 340.0, 300.0, Color(0.40, 0.35, 0.33)],
+			["牌坊", 2250.0, 200.0, 320.0, Color(0.40, 0.36, 0.34)],
+			["土地庙（终点）", 3300.0, 460.0, 360.0, Color(0.48, 0.39, 0.35)],
+		],
+		"rules": [
+			{"from": 500.0, "to": 1550.0, "key": "ancestral", "text": "香火　宜献供"},
+			{"from": 2050.0, "to": 2410.0, "key": "dark3", "text": "暗处　忌出声"},
+			{"from": 2470.0, "to": 2650.0, "key": "bridge", "text": "断路　宜遣魂"},
+		],
+	},
 ]
 
-# --- 门禁（2026-11-18 重排为两处）：石敢当要 1 份、牌坊要 2 份 ---
-## 触发线 = x + 10（撞墙停位约 x + 26），墙 = x + 60
-const GATE_DEFS := [
-	{"x": 2100.0, "need": 1, "name": "石敢当"},
-	{"x": 4500.0, "need": 2, "name": "牌坊"},
-]
-
-# --- 祠堂上供：把身上红烛全部上供，按支补灯油 ---
-const ANCESTRAL_X := 4000.0
+## 跨章不变的手调参数
 const ANCESTRAL_HALF := 150.0
-
-# --- 拦路鬼：越过触发点后从身后 240 px 出现（重排后只剩一只，第二次「被追」由暗区出口承担）---
-const GHOST_TRIGGER_XS := [3300.0]
 const GHOST_SPAWN_BACK := 240.0
+const ALTAR_RANGE := 70.0
+const BRIDGE_HINT_RANGE := 70.0
 
-# --- 槐树禁忌：槐下摇铃 → 闷响 / 转青 / 怨念 / 魂幡 ---
-const BANNER_X := 1700.0           ## 魂幡位置（槐树 1650 右侧）
-
-# --- 亮灯的屋子：2026-11-18 停用（与幻境重复）。代码保留，开关在 LIT_HOUSE_ENABLED ---
+## 亮灯的屋子：2026-11-18 停用（与幻境重复）。代码保留，开关在 LIT_HOUSE_ENABLED
 const LIT_HOUSE_ENABLED := false
 const LIT_HOUSE_DOOR_X := 5560.0
 const LURE_RADIUS := 180.0
 const DOOR_INTERACT_RANGE := 90.0
 
-# --- 牌坊烛台（2026-11-18）：红烛的第二个用途——插烛让这一处暗区不压牵引 ---
-const ALTAR_X := 4350.0        ## 烛台位置（入暗之前：点烛再进暗，不嵌进牌坊体内）
-const ALTAR_RANGE := 70.0      ## 可插烛的范围
-
-# --- 断桥与机括（2026-11-18 按用户指令）：对岸的门环只有魂够得着 ---
-## 玩家被断口挡住，只能「按 E 遣魂」；魂飘过去停留够 SOUL_SEND_DWELL 才认下门环。
-## 代价不是油、不是供品，是**魂离灯的那两秒**——掉队计时照走（T_LOST = 3.0）。
-const BRIDGE_GAP_FROM := 4720.0     ## 断口左沿（空气墙也在这里）
-const BRIDGE_GAP_TO := 4840.0       ## 断口右沿
-const BRIDGE_WALL_X := 4720.0       ## 空气墙中心：墙宽 24，玩家半宽 22 → 停在 4686 附近
-const BRIDGE_SWITCH_X := 4855.0     ## 对岸门环（魂的目标点），落在右岸桥头上
-const BRIDGE_HINT_RANGE := 70.0     ## 站在断口前多远内出「按 E 遣魂」
-
-# --- 暗区碎瓦：挪进 A2，做第二次变奏的调料 ---
-const SHARD_FROM := 3000.0
-const SHARD_TO := 3140.0
-
-# --- 民俗规则提示：两句口径，每个地标前约 300 px 起提示，离开即收起 ---
-## 新增地标时先归到这两句里；归不进去，说明规则还没收敛。
-var _rule_zones := [
-	{"from": 1100.0, "to": 1900.0, "key": "dark", "text": "暗处　忌出声"},
-	{"from": 1900.0, "to": 2230.0, "key": "stone", "text": "神位　宜献供"},
-	{"from": 2650.0, "to": 3250.0, "key": "dark2", "text": "暗处　忌出声"},
-	{"from": 3700.0, "to": 4320.0, "key": "ancestral", "text": "香火　宜献供"},
-	{"from": 4380.0, "to": 4640.0, "key": "dark3", "text": "暗处　忌出声"},
-	# 第三句：遣魂是全新的动词类（魂能替你在它够得着的地方办事），不是为了给某个地标开例外
-	{"from": 4645.0, "to": 4770.0, "key": "bridge", "text": "断路　宜遣魂"},
-]
+## 当前章索引与派生坐标（_ready 里由 _load_chapter 填充）
+var _chapter := 0
+var _data: Dictionary = {}
+var _dark_zones: Array = []
+var _gates: Array = []   ## 每个门禁：{"def": 定义, "wall": 墙节点, "opened": 是否已开}
+var _rule_zones: Array = []
 
 @onready var player: Player = $Player
 @onready var soul: Soul = $Soul
@@ -93,7 +116,6 @@ var _rule_from := 0.0 ## 当前规则提示带（迟滞用）
 var _rule_to := 0.0
 var _door_knocked := false
 var _lure_noticed := false  ## 「魂被光吸住」只提示一次
-var _gates: Array = []   ## 每个门禁：{"def": 定义, "wall": 墙节点, "opened": 是否已开}
 var _ghost_triggers: Array = []
 var _ghosts: Array = []
 var _resentment := 0.0     ## 怨念：触犯禁忌 / 被鬼抓 / 被纸人抱住累加，满阈值显现幻境
@@ -114,13 +136,138 @@ var _banner: Node2D = null
 var _log: PackedStringArray = PackedStringArray()
 
 
-func _ready() -> void:
+var _switching := false  ## 切场景过场中：暂停一切判定，避免过渡帧误判掉队
+var _fade: ColorRect = null  ## 切场景的黑幕（纯表现）
+
+
+# ============================================================
+# 章节装载与切换（2026-11-18：两张地图，同局过门切换）
+# 跨章保留：灯油、怨念、素供、红烛、已做规则、幻境是否已现、埋点。
+# 跨章重建：地标、暗区、门禁、鬼/纸人、供品、红烛、碎瓦、桥——全部挂在 _landmarks 下，
+# 一次清空即可；Player / Soul / Lamp / HUD / ResultPanel 不重建，状态天然继承。
+# ============================================================
+
+func _load_chapter(idx: int) -> void:
+	_chapter = idx
+	_data = _chapters[idx]
+	_clear_chapter()
+
+	# 章内引用先归零（必须在 build 之前，否则会把刚建的墙/桥板引用抹掉）
+	_banner = null
+	_altar_lit = false
+	_altar_flame = null
+	_bridge_wall = null
+	_bridge_planks = []
+	_ghosts = []
+	_send_state = 0
+	_send_dwell = 0.0
+	_shard_polys = []
+	_shard_armed = true
+	_hold_taboo_cd = 0.0
+	_lure_noticed = false
+	_illusion_root = null
+	_illusion_timer = 0.0
+
 	_build_dark_shades()
 	_build_landmarks()
 	_spawn_offerings()
 	_build_gates()
 	_build_bridge()
-	_ghost_triggers = GHOST_TRIGGER_XS.duplicate()
+	_ghost_triggers = (_data.get("ghost_triggers", []) as Array).duplicate()
+
+	# 规则提示带：按本章地标位置取，离开的章不带过来
+	_rule_zones = _data.get("rules", [])
+	_rule_key = ""
+	_hint_key = ""
+
+	# 玩家与魂回到本章起点：魂置于身后 FOLLOW_STOP 处，不触发掉队
+	var spawn_x := 300.0
+	player.global_position = Vector2(spawn_x, GROUND_Y)
+	soul.global_position = Vector2(spawn_x - GameConfig.FOLLOW_STOP, GROUND_Y)
+	soul.t_lost = 0.0
+	soul.in_dark = false
+	soul.lead_scale = 1.0
+	soul.set_held(false)
+	soul.send_to(-1.0)
+	soul.set_illusion(-1.0)
+	# captured 只在停用的亮灯屋子里出现；为真也一并释放，避免带着旧图的状态进新图
+	if soul.captured:
+		soul.release_from_house()
+
+	# 地面与摄像机边界随本章长度走（.tscn 里的 5400 只是初值）。
+	# Ground 留在原点，由 Shape 的局部 position 居中——否则两者偏移会叠加。
+	var length := float(_data["length"])
+	var ground_col := $Ground/Shape
+	var shape := ground_col.shape as RectangleShape2D
+	shape.size = Vector2(length, 60.0)
+	$Ground.position.x = 0.0
+	ground_col.position.x = length * 0.5
+	var cam := player.get_node("Camera") as Camera2D
+	cam.limit_right = int(length)
+	cam.reset_smoothing()
+
+	# 跨章状态（油/怨念/供品/红烛/rule_done/log）不动，只清界面残留
+	hud.set_warning(false, false)
+	hud.set_interact_hint(false)
+	hud.set_rule_hint(false)
+
+
+## 只清空章内节点与引用，不动 Player / Soul / HUD / Ground。
+## 立即 free（不是 queue_free）：切场景后马上重建，不能让旧节点活到帧末与新节点重名并存。
+func _clear_chapter() -> void:
+	for child in _landmarks.get_children():
+		_landmarks.remove_child(child)
+		child.free()
+	_dark_zones = []
+	_gates = []
+	_ghost_triggers = []
+	_ghosts = []
+	_shard_polys = []
+	_bridge_planks = []
+
+
+## 图一过门：黑幕淡入 → 暂停计时 → 装载图二 → 淡出 → 恢复计时
+func _switch_chapter() -> void:
+	if _switching or _chapter + 1 >= _chapters.size():
+		return
+	_switching = true
+	GameClock.stop()  # 过场不计时：暂停的是时钟，灯油在 Lamp 里也随时钟停（见下）
+	player.lamp.set_process(false)  # 过场不耗油、不烧灯
+	_log_event("chapter_end", "name=%s t=%.2f oil=%.1f" % [
+		_data["name"], GameConfig.T_LIMIT - GameClock.time_left, player.lamp.oil,
+	])
+
+	_fade = ColorRect.new()
+	_fade.color = Color(0, 0, 0, 1)
+	_fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	_fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	layer.add_child(_fade)
+	add_child(layer)
+	_fade.modulate.a = 0.0
+	var tween := create_tween()
+	tween.tween_property(_fade, "modulate:a", 1.0, 0.35)
+	await tween.finished
+
+	_load_chapter(_chapter + 1)
+	_log_event("chapter_start", "name=%s oil=%.1f resentment=%.0f offering=%d candle=%d" % [
+		_data["name"], player.lamp.oil, _resentment, _offerings, _candles,
+	])
+
+	var tween2 := create_tween()
+	tween2.tween_property(_fade, "modulate:a", 0.0, 0.35)
+	await tween2.finished
+	layer.queue_free()
+	_fade = null
+
+	player.lamp.set_process(true)
+	GameClock.running = true  # 恢复而非 restart：剩余时间、累计耗油都保留
+	_switching = false
+
+
+func _ready() -> void:
+	_load_chapter(0)
 
 	soul.setup(player.lamp)
 	if LIT_HOUSE_ENABLED:
@@ -140,14 +287,14 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	if _finished:
+	if _finished or _switching:
 		return
 
 	# 暗区：光锥被遮挡（视觉）+ 魂魄基础速度降低（判定）+ 腰间铃铛剧烈抖动（表现）
 	var in_dark := _in_dark(player.global_position)
 	if not in_dark:
 		soul.lead_scale = 1.0
-	elif _altar_lit and _in_zone(2):
+	elif _altar_lit and _in_zone(int(_data.get("altar_zone", -1))):
 		soul.lead_scale = 1.0   # 牌坊前已插烛：这一处暗区不压光
 	else:
 		soul.lead_scale = GameConfig.dark_lead_scale(player.lamp.oil)
@@ -205,12 +352,20 @@ func _process(delta: float) -> void:
 	# 民俗规则提示：地标前先给「忌/宜」，让玩家能用常识推断，而不是靠试错
 	_update_rule_hint()
 
-	# 胜利条件：魂抵达才算（人先到不算）。玩家到门口自动停住等魂，
-	# 否则玩家跑过 5200 会把魂甩出牵引半径，反而掉队。
-	if player.global_position.x > GOAL_X:
-		player.global_position.x = GOAL_X
-	if soul.global_position.x >= GOAL_SOUL_X:
-		_finish("WIN")
+	# 图一：走到过门线切场景（玩家先到、魂跟上才切，避免把魂甩在旧图）。
+	# 图二：魂抵达才算（人先到不算）。玩家到门口自动停住等魂，
+	# 否则玩家跑过终点会把魂甩出牵引半径，反而掉队。
+	var goal_x := float(_data.get("goal_x", 0.0))
+	var cut_x := float(_data.get("cut_x", 0.0))
+	if goal_x > 0.0:
+		if player.global_position.x > goal_x:
+			player.global_position.x = goal_x
+		if soul.global_position.x >= float(_data["goal_soul_x"]):
+			_finish("WIN")
+			return
+	elif cut_x > 0.0 and player.global_position.x >= cut_x \
+			and soul.global_position.x >= cut_x - GameConfig.FOLLOW_STOP - 24.0:
+		_switch_chapter()
 		return
 
 	_sample_accum += delta
@@ -302,6 +457,11 @@ func _finish(result: String) -> void:
 # --- 暗区：遮罩由判定区派生，几个判定区就画几块（单一真源） ---
 
 func _build_dark_shades() -> void:
+	_dark_zones = []
+	for pair in _data.get("dark", []):
+		var x0: float = pair[0]
+		var x1: float = pair[1]
+		_dark_zones.append(Rect2(x0, 0.0, x1 - x0, 1080.0))
 	for zone in _dark_zones:
 		var z: Rect2 = zone
 		var shade := Polygon2D.new()
@@ -313,7 +473,7 @@ func _build_dark_shades() -> void:
 		shade.polygon = PackedVector2Array([
 			Vector2(0, 0), Vector2(w, 0), Vector2(w, h), Vector2(0, h),
 		])
-		add_child(shade)
+		_landmarks.add_child(shade)
 
 
 func _in_dark(pos: Vector2) -> bool:
@@ -339,62 +499,64 @@ func _make_deck(x0: float, x1: float, color: Color) -> Polygon2D:
 # --- 地标：按概念图从左到右排布，纯参照物，无任何交互 ---
 
 func _build_landmarks() -> void:
+	var length := float(_data["length"])
 	var sky := Polygon2D.new()
 	sky.color = Color(0.15, 0.18, 0.27)
 	sky.z_index = -10
 	sky.polygon = PackedVector2Array([
-		Vector2(0, 0), Vector2(LEVEL_LENGTH, 0),
-		Vector2(LEVEL_LENGTH, 1080), Vector2(0, 1080),
+		Vector2(0, 0), Vector2(length, 0),
+		Vector2(length, 1080), Vector2(0, 1080),
 	])
 	_landmarks.add_child(sky)
 
 	var ground := Polygon2D.new()
 	ground.color = Color(0.22, 0.21, 0.23)
 	ground.polygon = PackedVector2Array([
-		Vector2(0, 0), Vector2(LEVEL_LENGTH, 0),
-		Vector2(LEVEL_LENGTH, 140), Vector2(0, 140),
+		Vector2(0, 0), Vector2(length, 0),
+		Vector2(length, 140), Vector2(0, 140),
 	])
 	ground.position = Vector2(0, GROUND_Y)
 	_landmarks.add_child(ground)
 
-	# [名称, 中心 x, 宽, 高, 颜色]
-	var items := [
-		["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42)],
-		["供桌", 900.0, 220.0, 90.0, Color(0.44, 0.38, 0.33)],
-		["石敢当", 2100.0, 80.0, 130.0, Color(0.56, 0.53, 0.50)],
-		["祠堂", 4000.0, 340.0, 300.0, Color(0.40, 0.35, 0.33)],
-		["牌坊", 4500.0, 200.0, 320.0, Color(0.40, 0.36, 0.34)],
-		["土地庙（终点）", 5300.0, 460.0, 360.0, Color(0.48, 0.39, 0.35)],
-	]
-	for item in items:
+	for item in _data.get("landmarks", []):
 		_landmarks.add_child(_make_block(item[1], item[2], item[3], item[4]))
 		_add_label(item[0], item[1], GROUND_Y - item[3] - 36.0)
 
-	_add_huai_tree()
-	_add_paper_man()
-	_add_shrine()
+	if float(_data.get("huai_x", 0.0)) > 0.0:
+		_add_huai_tree()
+	if float(_data.get("paper_x", 0.0)) > 0.0:
+		_add_paper_man()
+	if float(_data.get("shrine_x", 0.0)) > 0.0:
+		_add_shrine()
 	if LIT_HOUSE_ENABLED:
 		_add_lit_house_door()
-	_add_soul_banner()
-	_add_altar()
-	_build_shards()
+	if float(_data.get("banner_x", 0.0)) > 0.0:
+		_add_soul_banner()
+	if float(_data.get("altar_x", 0.0)) > 0.0:
+		_add_altar()
+	if _data.get("shards") != null:
+		_build_shards()
 
-	# 终点门：全场景唯一暖色光源，替代文字提示（C13）
-	_landmarks.add_child(_make_block(GOAL_X, 130.0, 210.0, Color(0.98, 0.78, 0.46)))
-	_add_label("门", GOAL_X, GROUND_Y - 260.0)
+	# 门：图一是过门切场景（中性色），图二是终点土地庙门（唯一暖色光源，C13）
+	var goal_x := float(_data.get("goal_x", 0.0))
+	var door_x := goal_x if goal_x > 0.0 else float(_data["cut_x"])
+	var door_color := Color(0.98, 0.78, 0.46) if goal_x > 0.0 else Color(0.62, 0.60, 0.56)
+	_landmarks.add_child(_make_block(door_x, 130.0, 210.0, door_color))
+	_add_label("门", door_x, GROUND_Y - 260.0)
 
 
 ## 纸人：被灯光连续照到 2 秒即活化追赶（判定在 PaperMan 内部，这里只负责装配与埋点）
 func _add_paper_man() -> void:
+	var x := float(_data["paper_x"])
 	var paper: PaperMan = PAPER_MAN_SCENE.instantiate()
-	paper.position = Vector2(2600.0, GROUND_Y)
+	paper.position = Vector2(x, GROUND_Y)
 	paper.awakened.connect(_on_paper_awakened)
-	add_child(paper)
+	_landmarks.add_child(paper)
 	# 用字符串形式调 setup / connect：PaperMan 的签名与信号刚改过，
 	# 不依赖编辑器脚本缓存是否已刷新
 	paper.call("setup", player.lamp, player, soul)
 	paper.connect("soul_grabbed", _on_soul_grabbed)
-	_add_label("纸人", 2600.0, GROUND_Y - 232.0)
+	_add_label("纸人", x, GROUND_Y - 232.0)
 
 
 func _on_paper_awakened() -> void:
@@ -416,7 +578,7 @@ func _check_ghost_spawn() -> void:
 	var trigger_x := float(_ghost_triggers.pop_front())
 	var ghost: Node2D = ROAD_GHOST_SCENE.instantiate()
 	ghost.position = Vector2(trigger_x - GHOST_SPAWN_BACK, GROUND_Y)
-	add_child(ghost)
+	_landmarks.add_child(ghost)
 	ghost.call("setup", player.lamp, player, soul)
 	ghost.connect("caught", _on_ghost_caught)
 	_ghosts.append(ghost)
@@ -467,7 +629,7 @@ func _make_bar(center_x: float, center_y: float, w: float, h: float, color: Colo
 ## 神龛（x = 3600）：龛体 + 龛内暗腔 + 香案 + 案上红烛（可拾取）。
 ## 除红烛外均为静态景物，不触发任何规则（C14）。
 func _add_shrine() -> void:
-	const X := 3600.0
+	var X := float(_data["shrine_x"])
 	const W := 200.0
 	const H := 256.0
 	var wood := Color(0.42, 0.30, 0.24)
@@ -502,7 +664,7 @@ func _spawn_red_candles(center_x: float, top_y: float) -> void:
 	var candle: Node2D = RED_CANDLE_SCENE.instantiate()
 	candle.position = Vector2(center_x, top_y)
 	candle.connect("picked_up", _on_red_candle_picked)
-	add_child(candle)
+	_landmarks.add_child(candle)
 
 
 func _on_red_candle_picked(candle: Node2D) -> void:
@@ -514,15 +676,16 @@ func _on_red_candle_picked(candle: Node2D) -> void:
 # --- 牌坊烛台：石座 + 未点亮时不可见的火苗（插烛后才亮） ---
 
 func _add_altar() -> void:
-	_landmarks.add_child(_make_block(ALTAR_X, 56.0, 88.0, Color(0.42, 0.40, 0.38)))
-	_add_label("烛台", ALTAR_X, GROUND_Y - 190.0)  # 抬高：否则玩家站在烛台前会把标签挡住
+	var x := float(_data["altar_x"])
+	_landmarks.add_child(_make_block(x, 56.0, 88.0, Color(0.42, 0.40, 0.38)))
+	_add_label("烛台", x, GROUND_Y - 190.0)  # 抬高：否则玩家站在烛台前会把标签挡住
 	_altar_flame = Polygon2D.new()
 	_altar_flame.color = Color(1.0, 0.86, 0.52, 0.95)
 	_altar_flame.z_index = 6
 	_altar_flame.polygon = PackedVector2Array([
 		Vector2(0, 0), Vector2(-7, -12), Vector2(0, -30), Vector2(7, -12),
 	])
-	_altar_flame.position = Vector2(ALTAR_X, GROUND_Y - 88.0)
+	_altar_flame.position = Vector2(x, GROUND_Y - 88.0)
 	_altar_flame.visible = false
 	_landmarks.add_child(_altar_flame)
 
@@ -562,13 +725,14 @@ func _add_soul_banner() -> void:
 	_landmarks.add_child(root)
 	_banner = root
 
+	var x := float(_data["banner_x"])
 	# 幡杆
-	root.add_child(_make_block(BANNER_X, 10.0, 272.0, Color(0.34, 0.30, 0.26)))
+	root.add_child(_make_block(x, 10.0, 272.0, Color(0.34, 0.30, 0.26)))
 
 	# 幡布（挂在杆右侧）
 	var cloth := Polygon2D.new()
 	cloth.color = Color(0.88, 0.86, 0.76, 0.95)
-	cloth.position = Vector2(BANNER_X + 5.0, GROUND_Y - 262.0)
+	cloth.position = Vector2(x + 5.0, GROUND_Y - 262.0)
 	cloth.polygon = PackedVector2Array([
 		Vector2(0, 0), Vector2(90, 0), Vector2(84, 168), Vector2(6, 168),
 	])
@@ -578,7 +742,7 @@ func _add_soul_banner() -> void:
 	var label := Label.new()
 	label.text = "槐下\n莫摇铃"
 	label.size = Vector2(90, 90)
-	label.position = Vector2(BANNER_X + 5.0, GROUND_Y - 236.0)
+	label.position = Vector2(x + 5.0, GROUND_Y - 236.0)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.add_theme_font_size_override("font_size", 22)
 	label.add_theme_color_override("font_color", Color(0.34, 0.10, 0.09))
@@ -602,6 +766,8 @@ func _trigger_huai_taboo(source: String = "huai_bell") -> void:
 ## 碎瓦带：暗区里唯一需要「轻步」通过的一段。
 ## 先铺一条比地面亮的瓦砾底衬（读作「这段地面不一样」），再撒碎片——只靠碎片在暗处读不出来
 func _build_shards() -> void:
+	var from_x: float = _data["shards"][0]
+	var to_x: float = _data["shards"][1]
 	var root := Node2D.new()
 	root.z_index = 4  # 遮罩（5）之下：会被压暗，保留「暗处只在反光里看见」的读法
 	_landmarks.add_child(root)
@@ -609,14 +775,14 @@ func _build_shards() -> void:
 	var bed := Polygon2D.new()
 	bed.color = Color(0.58, 0.60, 0.66, 0.55)
 	bed.polygon = PackedVector2Array([
-		Vector2(SHARD_FROM, GROUND_Y - 14.0), Vector2(SHARD_TO, GROUND_Y - 14.0),
-		Vector2(SHARD_TO, GROUND_Y), Vector2(SHARD_FROM, GROUND_Y),
+		Vector2(from_x, GROUND_Y - 14.0), Vector2(to_x, GROUND_Y - 14.0),
+		Vector2(to_x, GROUND_Y), Vector2(from_x, GROUND_Y),
 	])
 	root.add_child(bed)
 
 	var i := 0
 	while i < 9:
-		var x := SHARD_FROM + 14.0 + float(i) * 15.0
+		var x := from_x + 14.0 + float(i) * 15.0
 		var shard := Polygon2D.new()
 		shard.color = Color(0.88, 0.90, 0.94, 0.95)
 		shard.polygon = PackedVector2Array([
@@ -630,8 +796,12 @@ func _build_shards() -> void:
 
 ## 每趟最多响一次：只有冲刺会踩碎，走/慢走/站定都不响；离开带子后重新武装
 func _check_shards() -> void:
+	if _data.get("shards") == null:
+		return
+	var from_x: float = _data["shards"][0]
+	var to_x: float = _data["shards"][1]
 	var px := player.global_position.x
-	var inside := px >= SHARD_FROM and px <= SHARD_TO
+	var inside := px >= from_x and px <= to_x
 	if not inside:
 		_shard_armed = true
 		return
@@ -752,7 +922,8 @@ func _close_blue_flame() -> void:
 # --- 门禁：身后一道不可见静态墙，提交供品后移除（两处共用一套逻辑） ---
 
 func _build_gates() -> void:
-	for def in GATE_DEFS:
+	_gates = []
+	for def in _data.get("gates", []):
 		var body := StaticBody2D.new()
 		var rect := RectangleShape2D.new()
 		rect.size = Vector2(24.0, 640.0)
@@ -760,31 +931,38 @@ func _build_gates() -> void:
 		shape.shape = rect
 		body.add_child(shape)
 		body.position = Vector2(float(def["x"]) + 60.0, GROUND_Y - 320.0)
-		add_child(body)
+		_landmarks.add_child(body)
 		_gates.append({"def": def, "wall": body, "opened": false})
 
 
 ## 断桥：断口 + 两侧断茬 + 对岸门环 + 三块待落的桥板。
 ## 本作没有跳跃与重力，所以「断」只表达为一道空气墙 + 一段没有桥面的深渊；过法只有遣魂。
 func _build_bridge() -> void:
+	if _data.get("bridge") == null:
+		return
+	var b: Dictionary = _data["bridge"]
+	var gap_from: float = b["gap_from"]
+	var gap_to: float = b["gap_to"]
+	var wall_x: float = b["wall"]
+	var switch_x: float = b["switch"]
 	# 深渊：比天空更黑，且一直黑到屏幕底——桥面缺口才读得出来
 	var void_poly := Polygon2D.new()
 	void_poly.z_index = 4   # 压在地面（0）之上、地标（6）之下
 	void_poly.color = Color(0.03, 0.035, 0.05)
 	void_poly.polygon = PackedVector2Array([
-		Vector2(BRIDGE_GAP_FROM, GROUND_Y - 2.0), Vector2(BRIDGE_GAP_TO, GROUND_Y - 2.0),
-		Vector2(BRIDGE_GAP_TO, 1080.0), Vector2(BRIDGE_GAP_FROM, 1080.0),
+		Vector2(gap_from, GROUND_Y - 2.0), Vector2(gap_to, GROUND_Y - 2.0),
+		Vector2(gap_to, 1080.0), Vector2(gap_from, 1080.0),
 	])
 	_landmarks.add_child(void_poly)
 
 	# 断茬：两侧各伸进缺口一小段，浅一档，读作「桥面在这里断了」
 	var stub_col := Color(0.40, 0.37, 0.34)
-	_landmarks.add_child(_make_deck(BRIDGE_GAP_FROM - 26.0, BRIDGE_GAP_FROM + 22.0, stub_col))
-	_landmarks.add_child(_make_deck(BRIDGE_GAP_TO - 22.0, BRIDGE_GAP_TO + 26.0, stub_col))
-	_add_label("断桥", (BRIDGE_GAP_FROM + BRIDGE_GAP_TO) * 0.5, GROUND_Y - 236.0)
+	_landmarks.add_child(_make_deck(gap_from - 26.0, gap_from + 22.0, stub_col))
+	_landmarks.add_child(_make_deck(gap_to - 22.0, gap_to + 26.0, stub_col))
+	_add_label("断桥", (gap_from + gap_to) * 0.5, GROUND_Y - 236.0)
 
 	# 对岸门环：石柱 + 中空金环，是魂要够的那个点
-	_landmarks.add_child(_make_block(BRIDGE_SWITCH_X, 30.0, 108.0, Color(0.36, 0.34, 0.33)))
+	_landmarks.add_child(_make_block(switch_x, 30.0, 108.0, Color(0.36, 0.34, 0.33)))
 	for i in [0, 1]:
 		var ring := Polygon2D.new()
 		ring.z_index = 6
@@ -794,16 +972,16 @@ func _build_bridge() -> void:
 		ring.polygon = PackedVector2Array([
 			Vector2(0, -r), Vector2(r, 0), Vector2(0, r), Vector2(-r, 0),
 		])
-		ring.position = Vector2(BRIDGE_SWITCH_X, GROUND_Y - 104.0)
+		ring.position = Vector2(switch_x, GROUND_Y - 104.0)
 		_landmarks.add_child(ring)
-	_add_label("门环", BRIDGE_SWITCH_X, GROUND_Y - 300.0)
+	_add_label("门环", switch_x, GROUND_Y - 300.0)
 
 	# 三块桥板：与地面同高（y 940–958），触发前不可见；落下时从上方掉到位
-	var span := (BRIDGE_GAP_TO - BRIDGE_GAP_FROM) / 3.0
+	var span := (gap_to - gap_from) / 3.0
 	var i := 0
 	while i < 3:
-		var x0 := BRIDGE_GAP_FROM + span * float(i) + 2.0
-		var x1 := BRIDGE_GAP_FROM + span * float(i + 1) - 2.0
+		var x0 := gap_from + span * float(i) + 2.0
+		var x1 := gap_from + span * float(i + 1) - 2.0
 		var plank := _make_deck(x0, x1, Color(0.50, 0.46, 0.41))
 		plank.visible = false
 		_landmarks.add_child(plank)
@@ -816,8 +994,8 @@ func _build_bridge() -> void:
 	var shape := CollisionShape2D.new()
 	shape.shape = rect
 	body.add_child(shape)
-	body.position = Vector2(BRIDGE_WALL_X, GROUND_Y - 320.0)
-	add_child(body)
+	body.position = Vector2(wall_x, GROUND_Y - 320.0)
+	_landmarks.add_child(body)
 	_bridge_wall = body
 
 
@@ -889,7 +1067,9 @@ func _in_zone(idx: int) -> bool:
 func _can_light_altar() -> bool:
 	if _altar_lit or _candles <= 0:
 		return false
-	return absf(player.global_position.x - ALTAR_X) <= ALTAR_RANGE
+	if float(_data.get("altar_x", 0.0)) <= 0.0:
+		return false
+	return absf(player.global_position.x - float(_data["altar_x"])) <= ALTAR_RANGE
 
 
 ## 插烛：消耗 1 支红烛（等于放弃它 +20 油的用途），换牌坊暗区不压牵引
@@ -907,7 +1087,9 @@ func _light_altar() -> void:
 func _can_offer_candles() -> bool:
 	if _candles <= 0:
 		return false
-	return absf(player.global_position.x - ANCESTRAL_X) <= ANCESTRAL_HALF
+	if float(_data.get("ancestral_x", 0.0)) <= 0.0:
+		return false
+	return absf(player.global_position.x - float(_data["ancestral_x"])) <= ANCESTRAL_HALF
 
 
 ## 亮灯的屋子：还没敲过，且站在门前可交互范围内
@@ -926,12 +1108,14 @@ func _can_knock_door() -> bool:
 func _can_send_soul() -> bool:
 	if _send_state != 0:
 		return false
-	return player.global_position.x >= BRIDGE_WALL_X - BRIDGE_HINT_RANGE
+	if _data.get("bridge") == null:
+		return false
+	return player.global_position.x >= float(_data["bridge"]["wall"]) - BRIDGE_HINT_RANGE
 
 
 ## 遣魂：把魂送往对岸门环。代价不是油，是「魂离灯的那两秒」——掉队计时照走
 func _send_soul() -> void:
-	soul.send_to(BRIDGE_SWITCH_X)
+	soul.send_to(float(_data["bridge"]["switch"]))
 	_send_state = 1
 	_send_dwell = 0.0
 	_clear_interact_hint()
@@ -948,7 +1132,7 @@ func _update_send(delta: float) -> void:
 		_send_dwell = 0.0
 		_log_event("send_cancel", "d=%.0f" % soul.distance_to_lamp())
 		return
-	if absf(soul.global_position.x - BRIDGE_SWITCH_X) > 5.0:
+	if absf(soul.global_position.x - float(_data["bridge"]["switch"])) > 5.0:
 		return
 	_send_dwell += delta
 	if _send_dwell >= GameConfig.SOUL_SEND_DWELL:
@@ -1088,7 +1272,7 @@ func _knock_door() -> void:
 
 ## 槐树：单独画树干 + 树冠，并越过暗区遮罩取值（剪影可见，但本身不被照亮）
 func _add_huai_tree() -> void:
-	const TRUNK_X := 1650.0
+	var TRUNK_X := float(_data["huai_x"])
 	const TRUNK_H := 300.0
 
 	var trunk := _make_block(TRUNK_X, 64.0, TRUNK_H, Color(0.40, 0.32, 0.26))
@@ -1129,11 +1313,14 @@ func _add_label(text: String, center_x: float, y: float) -> Label:
 func _spawn_offerings() -> void:
 	var table_top := GROUND_Y - 90.0  # 供桌高 90，物品摆在桌面
 	# 三份：刚好够两处门禁（石敢当 1 + 牌坊 2），第三次出现就没有余量
-	for offset in [-60.0, 0.0, 60.0]:
+	var xs: Array = _data.get("offerings", [])
+	var i := 0
+	while i < xs.size():
 		var offering: Offering = OFFERING_SCENE.instantiate()
-		offering.position = Vector2(900.0 + offset, table_top)
+		offering.position = Vector2(float(xs[i]), table_top)
 		offering.picked_up.connect(_on_offering_picked)
-		add_child(offering)
+		_landmarks.add_child(offering)
+		i += 1
 
 
 func _on_offering_picked(offering: Offering) -> void:
