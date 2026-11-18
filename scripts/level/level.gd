@@ -128,7 +128,10 @@ var _blue_timer := 0.0     ## 灯焰转青剩余时间
 var _hold_taboo_cd := 0.0  ## 收铃犯忌的冷却（按「8 点油 = 一次声」换算）
 var _shard_armed := true   ## 碎瓦是否还没被这一趟踩响（离开带子后重新武装）
 var _shard_polys: Array = []
-var _altar_lit := false        ## 牌坊前是否已点烛（点了就不再上供补油）
+var _altar_lit := false        ## 牌坊前是否已点灯（不耗红烛；站定 2 s 完成）
+var _altar_charging := false   ## 点灯蓄力中：站定满 ALTAR_LIGHT_TIME 才生效
+var _altar_charge_t := 0.0
+var _altar_ward := false       ## 镇魂：点灯后免疫下一次幻境（一次）
 var _altar_flame: Polygon2D = null
 var _altar_glow: Polygon2D = null       ## 点亮后烛台周围的暖光晕（纯表现，不参与判定）
 var _altar_light_t := -1.0              ## 火苗窜起动画进度；-1 = 未点亮或动画已结束
@@ -159,6 +162,9 @@ func _load_chapter(idx: int) -> void:
 	# 章内引用先归零（必须在 build 之前，否则会把刚建的墙/桥板引用抹掉）
 	_banner = null
 	_altar_lit = false
+	_altar_charging = false
+	_altar_charge_t = 0.0
+	_altar_ward = false
 	_altar_flame = null
 	_altar_glow = null
 	_altar_light_t = -1.0
@@ -326,7 +332,9 @@ func _process(delta: float) -> void:
 	# 遣魂：魂到门环后停留够时长才落桥
 	_update_send(delta)
 
-	# 点烛：火苗窜起 + 光晕淡入（纯表现；判定在按 E 当帧已生效）
+	# 点灯：站定 2 s 蓄力（蓄力期间油照常烧）；完成才给不压牵引与镇魂
+	_update_altar_charge(delta)
+	# 火苗窜起 + 光晕淡入（纯表现；判定在蓄力完成帧已生效）
 	_update_altar_light(delta)
 
 	# 掉队警告：进入 STRAGGLE 即提示，t_lost 过 T_WARN 升级为紧急
@@ -1127,7 +1135,15 @@ func _add_resentment(amount: float, source: String) -> void:
 	hud.set_resentment(_resentment, GameConfig.RESENTMENT_THRESHOLD)
 	_log_event("resentment", "%s +%.0f total=%.0f" % [source, amount, _resentment])
 	if _resentment >= GameConfig.RESENTMENT_THRESHOLD:
-		_open_illusion()
+		if _altar_ward:
+			# 烛火镇魂：挡下这一次幻境，怨念归零；不设 _illusion_seen，下次仍可触发
+			_altar_ward = false
+			_resentment = 0.0
+			hud.set_resentment(0.0, GameConfig.RESENTMENT_THRESHOLD)
+			hud.flash_bell_notice("烛火镇魂")
+			_log_event("altar_ward", "blocked_illusion source=%s" % source)
+		else:
+			_open_illusion()
 
 
 ## 幻境：显现来时路（视觉），并把魂引向身后的路——摇铃才唤得回
@@ -1320,7 +1336,7 @@ func _update_interact_hint() -> void:
 	_hint_key = key
 	match key:
 		"altar":
-			hud.set_interact_hint(true, "按 E 点烛")
+			hud.set_interact_hint(true, "按 E 点灯（站定）")
 		"slow":
 			hud.set_interact_hint(true, "Ctrl　缓行")
 		"candle":
@@ -1361,28 +1377,65 @@ func _in_zone(idx: int) -> bool:
 	return z.has_point(player.global_position)
 
 
-## 牌坊烛台：身上有红烛、站在烛台旁、还没点过
+## 牌坊烛台：站在烛台旁、还没点过。与红烛彻底解耦——红烛只在祠堂上供换油。
+const ALTAR_LIGHT_TIME := 2.0  ## 站定点灯的蓄力时长（s）；期间油照常烧，约 2 油
+
 func _can_light_altar() -> bool:
-	if _altar_lit or _candles <= 0:
+	if _altar_lit or _altar_charging:
 		return false
 	if float(_data.get("altar_x", 0.0)) <= 0.0:
 		return false
 	return absf(player.global_position.x - float(_data["altar_x"])) <= ALTAR_RANGE
 
 
-## 点烛：消耗 1 支红烛（等于放弃它 +20 油的用途），换牌坊暗区不压牵引。
-## 判定在按下 E 的这一帧立即生效；火苗窜起与光晕淡入只是后续表现。
-func _light_altar() -> void:
-	_candles -= 1
+## 按 E 起手：只启动蓄力，不立即给效果。玩家必须站定 ALTAR_LIGHT_TIME 才算点成。
+func _start_altar_charge() -> void:
+	_altar_charging = true
+	_altar_charge_t = 0.0
+	hud.set_interact_hint(true, "站定　点灯中")
+	_log_event("altar_charge", "start x=%.0f" % player.global_position.x)
+
+
+## 蓄力推进：移动（|vx| > 1）或走出范围即打断，不惩罚、可重来。
+## 灯油由 lamp 自己按 OIL_RATE 扣，蓄力不额外扣油——代价就是这 2 s 的时间与油。
+func _update_altar_charge(delta: float) -> void:
+	if not _altar_charging:
+		return
+	var x := float(_data.get("altar_x", 0.0))
+	var moved := absf(player.velocity.x) > 1.0
+	var outside := absf(player.global_position.x - x) > ALTAR_RANGE
+	if moved or outside:
+		_altar_charging = false
+		_altar_charge_t = 0.0
+		hud.set_interact_hint(true, "按 E 点灯")
+		_log_event("altar_charge", "cancel moved=%s outside=%s" % [str(moved), str(outside)])
+		return
+	_altar_charge_t += delta
+	if _altar_charge_t >= ALTAR_LIGHT_TIME:
+		_finish_altar_light()
+
+
+## 蓄力完成：不压牵引 + 镇魂（怨念清零、结束进行中幻境、免疫下一次幻境）。
+func _finish_altar_light() -> void:
+	_altar_charging = false
+	_altar_charge_t = 0.0
 	_altar_lit = true
-	hud.set_offering(_offerings, _candles)
+	_altar_ward = true
+	var cleared := _resentment
+	_resentment = 0.0
+	hud.set_resentment(_resentment, GameConfig.RESENTMENT_THRESHOLD)
+	if _illusion_timer > 0.0:
+		_close_illusion()
+	hud.flash_bell_notice("烛火镇魂")
 	if _altar_flame != null:
 		_altar_flame.visible = true
 	if _altar_glow != null:
 		_altar_glow.visible = true
 	_altar_light_t = 0.0
 	_clear_interact_hint()
-	_log_event("altar", "left_candle=%d" % _candles)
+	_log_event("altar", "resentment_cleared=%.0f ward=1 oil=%.1f" % [
+		cleared, player.lamp.oil,
+	])
 
 
 ## 点烛后的 0.35 s 点亮动画：火苗窜起并轻微过冲，光晕同步淡入。
@@ -1489,7 +1542,7 @@ func _on_player_interact() -> void:
 	if _finished:
 		return
 	if _can_light_altar():
-		_light_altar()
+		_start_altar_charge()
 		return
 	if _can_offer_candles():
 		_offer_candles()
