@@ -23,7 +23,7 @@ var _chapters: Array = [
 		"goal_x": 0.0,            ## 0 = 本章不判胜，交给切场景
 		"goal_soul_x": 0.0,
 		"dark": [[1400.0, 1900.0], [2950.0, 3250.0]],
-		"altar_zone": -1,         ## 插烛生效的暗区索引；-1 = 本章无烛台
+		"altar_zone": -1,         ## 点烛生效的暗区索引；-1 = 本章无烛台
 		"gates": [{"x": 2100.0, "need": 1, "name": "石敢当"}],
 		"ghost_triggers": [3300.0],
 		"banner_x": 1700.0,
@@ -128,8 +128,10 @@ var _blue_timer := 0.0     ## 灯焰转青剩余时间
 var _hold_taboo_cd := 0.0  ## 收铃犯忌的冷却（按「8 点油 = 一次声」换算）
 var _shard_armed := true   ## 碎瓦是否还没被这一趟踩响（离开带子后重新武装）
 var _shard_polys: Array = []
-var _altar_lit := false        ## 牌坊前是否已插烛（插了就不再上供补油）
+var _altar_lit := false        ## 牌坊前是否已点烛（点了就不再上供补油）
 var _altar_flame: Polygon2D = null
+var _altar_glow: Polygon2D = null       ## 点亮后烛台周围的暖光晕（纯表现，不参与判定）
+var _altar_light_t := -1.0              ## 火苗窜起动画进度；-1 = 未点亮或动画已结束
 var _bridge_wall: StaticBody2D = null
 var _bridge_planks: Array = []
 var _send_state := 0   ## 0 = 未遣 / 1 = 魂在途中或正在认门环 / 2 = 桥已落
@@ -158,6 +160,8 @@ func _load_chapter(idx: int) -> void:
 	_banner = null
 	_altar_lit = false
 	_altar_flame = null
+	_altar_glow = null
+	_altar_light_t = -1.0
 	_bridge_wall = null
 	_bridge_planks = []
 	_ghosts = []
@@ -297,7 +301,7 @@ func _process(delta: float) -> void:
 	if not in_dark:
 		soul.lead_scale = 1.0
 	elif _altar_lit and _in_zone(int(_data.get("altar_zone", -1))):
-		soul.lead_scale = 1.0   # 牌坊前已插烛：这一处暗区不压光
+		soul.lead_scale = 1.0   # 牌坊前已点烛：这一处暗区不压光
 	else:
 		soul.lead_scale = GameConfig.dark_lead_scale(player.lamp.oil)
 	soul.in_dark = in_dark
@@ -321,6 +325,9 @@ func _process(delta: float) -> void:
 
 	# 遣魂：魂到门环后停留够时长才落桥
 	_update_send(delta)
+
+	# 点烛：火苗窜起 + 光晕淡入（纯表现；判定在按 E 当帧已生效）
+	_update_altar_light(delta)
 
 	# 掉队警告：进入 STRAGGLE 即提示，t_lost 过 T_WARN 升级为紧急
 	var straggling := soul.state == Soul.State.STRAGGLE
@@ -919,6 +926,9 @@ func _add_shrine() -> void:
 func _spawn_red_candles(center_x: float, top_y: float) -> void:
 	var candle: Node2D = RED_CANDLE_SCENE.instantiate()
 	candle.position = Vector2(center_x, top_y)
+	# 红烛原本 z=1，会被新神龛的暗腔/香案（z=6）盖住；抬到 7 才看得见。
+	# Area2D 的拾取判定与 z 无关，所以只改视觉层级。
+	candle.z_index = 7
 	candle.connect("picked_up", _on_red_candle_picked)
 	_landmarks.add_child(candle)
 
@@ -929,11 +939,11 @@ func _on_red_candle_picked(candle: Node2D) -> void:
 	_log_event("red_candle", "count=%d x=%.0f" % [_candles, candle.position.x])
 
 
-# --- 牌坊烛台：石座 + 未点亮时不可见的火苗（插烛后才亮） ---
+# --- 牌坊烛台：石座 + 未点亮时不可见的火苗（按 E 点烛后窜起，并亮起暖光晕） ---
 
 func _add_altar() -> void:
 	var x := float(_data["altar_x"])
-	# 石础 + 刻纹柱身 + 烛盘；火苗仍落在 GROUND_Y - 88（插烛判定的视觉锚点不变）
+	# 石础 + 刻纹柱身 + 烛盘；火苗仍落在 GROUND_Y - 88（点烛判定的视觉锚点不变）
 	_rect(_landmarks, x - 34.0, GROUND_Y - 12.0, 68.0, 12.0, C_STONE_DARK)
 	_rect(_landmarks, x - 20.0, GROUND_Y - 76.0, 40.0, 64.0, C_STONE)
 	_rect(_landmarks, x - 20.0, GROUND_Y - 56.0, 40.0, 4.0, C_STONE_DARK)
@@ -941,6 +951,21 @@ func _add_altar() -> void:
 	_rect(_landmarks, x - 28.0, GROUND_Y - 88.0, 56.0, 12.0, C_STONE_DARK)
 	_rect(_landmarks, x - 22.0, GROUND_Y - 92.0, 44.0, 6.0, C_STONE)
 	_add_label("烛台", x, GROUND_Y - 190.0)  # 抬高：否则玩家站在烛台前会把标签挡住
+	# 点亮后才出现的暖光晕：先添加，让火苗盖在光晕之上
+	_altar_glow = Polygon2D.new()
+	_altar_glow.color = Color(1.0, 0.80, 0.45, 1.0)
+	_altar_glow.modulate.a = 0.0
+	_altar_glow.z_index = 6
+	_altar_glow.position = Vector2(x, GROUND_Y - 74.0)
+	_altar_glow.polygon = PackedVector2Array([
+		Vector2(0, -72), Vector2(44, -36), Vector2(88, -2),
+		Vector2(44, 12), Vector2(0, 18), Vector2(-44, 12),
+		Vector2(-88, -2), Vector2(-44, -36),
+	])
+	_altar_glow.visible = false
+	_landmarks.add_child(_altar_glow)
+
+	# 火苗初始缩在烛盘里，点烛时窜起（缩放只影响画面，不影响拾取/判定）
 	_altar_flame = Polygon2D.new()
 	_altar_flame.color = Color(1.0, 0.86, 0.52, 0.95)
 	_altar_flame.z_index = 6
@@ -948,6 +973,7 @@ func _add_altar() -> void:
 		Vector2(0, 0), Vector2(-7, -12), Vector2(0, -30), Vector2(7, -12),
 	])
 	_altar_flame.position = Vector2(x, GROUND_Y - 88.0)
+	_altar_flame.scale = Vector2(0.35, 0.10)
 	_altar_flame.visible = false
 	_landmarks.add_child(_altar_flame)
 
@@ -1294,7 +1320,7 @@ func _update_interact_hint() -> void:
 	_hint_key = key
 	match key:
 		"altar":
-			hud.set_interact_hint(true, "按 E 插烛")
+			hud.set_interact_hint(true, "按 E 点烛")
 		"slow":
 			hud.set_interact_hint(true, "Ctrl　缓行")
 		"candle":
@@ -1335,7 +1361,7 @@ func _in_zone(idx: int) -> bool:
 	return z.has_point(player.global_position)
 
 
-## 牌坊烛台：身上有红烛、站在烛台旁、还没插过
+## 牌坊烛台：身上有红烛、站在烛台旁、还没点过
 func _can_light_altar() -> bool:
 	if _altar_lit or _candles <= 0:
 		return false
@@ -1344,15 +1370,39 @@ func _can_light_altar() -> bool:
 	return absf(player.global_position.x - float(_data["altar_x"])) <= ALTAR_RANGE
 
 
-## 插烛：消耗 1 支红烛（等于放弃它 +20 油的用途），换牌坊暗区不压牵引
+## 点烛：消耗 1 支红烛（等于放弃它 +20 油的用途），换牌坊暗区不压牵引。
+## 判定在按下 E 的这一帧立即生效；火苗窜起与光晕淡入只是后续表现。
 func _light_altar() -> void:
 	_candles -= 1
 	_altar_lit = true
 	hud.set_offering(_offerings, _candles)
 	if _altar_flame != null:
 		_altar_flame.visible = true
+	if _altar_glow != null:
+		_altar_glow.visible = true
+	_altar_light_t = 0.0
 	_clear_interact_hint()
 	_log_event("altar", "left_candle=%d" % _candles)
+
+
+## 点烛后的 0.35 s 点亮动画：火苗窜起并轻微过冲，光晕同步淡入。
+## 只动缩放与透明度；判定量 _altar_lit 已在上一条里生效，动画不参与任何判定。
+func _update_altar_light(delta: float) -> void:
+	if _altar_light_t < 0.0:
+		return
+	_altar_light_t += delta
+	var p := clampf(_altar_light_t / 0.35, 0.0, 1.0)
+	var ease := 1.0 - pow(1.0 - p, 3.0)
+	var overshoot := 1.0 + 0.12 * sin(p * PI)
+	if _altar_flame != null:
+		_altar_flame.scale = Vector2(
+			0.35 + 0.65 * ease,
+			(0.10 + 0.90 * ease) * overshoot
+		)
+	if _altar_glow != null:
+		_altar_glow.modulate.a = 0.22 * ease
+	if p >= 1.0:
+		_altar_light_t = -1.0
 
 
 ## 祠堂：在范围内且身上有红烛
