@@ -9,7 +9,11 @@ extends Node
 
 # --- 牵引（唯一存活判定量，M3） ---
 var R_LEAD_MAX := 220.0        # P01 牵引范围上限（px）
-var DARK_LEAD_SCALE := 0.6     # P14 暗区内牵引压缩比例（C07）
+# P14 暗区内牵引压缩：不再是常数，改由油位插值（2026-11-18）
+# 油满 → 0.78（光压得住暗，但不至于让暗区失去意义）；油空 → 0.50（暗处容错腰斩）
+# 于是「摇铃」的隐性成本从「少 8 点油」变成「后面每个暗区都更难」
+var DARK_LEAD_MIN := 0.50
+var DARK_LEAD_MAX := 0.78
 var DARK_SOUL_SPEED := 80.0    # P16 暗区内魂魄基础速度（< V_WALK 110，正常行走即拉开距离）
 
 # --- 照明（只决定可见范围，不参与判定，M2） ---
@@ -74,6 +78,11 @@ var ILLUSION_REACH := 420.0       # 幻境把魂往身后引的距离（px），
 
 # --- 暗区碎瓦（2026-11-17 按用户指令新增）：重步踩响 → 出声 → 怨念 ---
 var RESENTMENT_SHARD := 20.0      # 踩响一次碎瓦的怨念（与一次槐下摇铃同价）
+
+
+## 暗区内的牵引压缩比例：随油位插值（P14）
+func dark_lead_scale(oil: float) -> float:
+	return lerpf(DARK_LEAD_MIN, DARK_LEAD_MAX, clampf(oil / OIL_INIT, 0.0, 1.0))
 
 
 ## 当前灯油对应的牵引半径：R_lead = R_LEAD_MAX × (oil / OIL_INIT)（M5）

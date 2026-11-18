@@ -16,10 +16,11 @@ const GOAL_X := 5200.0
 const GOAL_SOUL_X := GOAL_X - 30.0
 
 ## 暗区：三处（2026-11-18 重排：A1 教学 / A2 变奏 / C2 门前）。判定区是唯一真源，遮罩由它派生
+## y/高度取整屏：判定只关心 x（地面单位 y 固定），视觉上「这片天是黑的」才读得对
 var _dark_zones := [
-	Rect2(1400.0, 200.0, 500.0, 760.0),
-	Rect2(2950.0, 200.0, 300.0, 760.0),
-	Rect2(4400.0, 200.0, 220.0, 760.0),
+	Rect2(1400.0, 0.0, 500.0, 1080.0),
+	Rect2(2950.0, 0.0, 300.0, 1080.0),
+	Rect2(4400.0, 0.0, 220.0, 1080.0),
 ]
 
 # --- 门禁（2026-11-18 重排为两处）：石敢当要 1 份、牌坊要 2 份 ---
@@ -45,6 +46,10 @@ const LIT_HOUSE_ENABLED := false
 const LIT_HOUSE_DOOR_X := 5560.0
 const LURE_RADIUS := 180.0
 const DOOR_INTERACT_RANGE := 90.0
+
+# --- 牌坊烛台（2026-11-18）：红烛的第二个用途——插烛让这一处暗区不压牵引 ---
+const ALTAR_X := 4350.0        ## 烛台位置（入暗之前：点烛再进暗，不嵌进牌坊体内）
+const ALTAR_RANGE := 70.0      ## 可插烛的范围
 
 # --- 暗区碎瓦：挪进 A2，做第二次变奏的调料 ---
 const SHARD_FROM := 3000.0
@@ -86,6 +91,8 @@ var _blue_timer := 0.0     ## 灯焰转青剩余时间
 var _hold_taboo_cd := 0.0  ## 收铃犯忌的冷却（按「8 点油 = 一次声」换算）
 var _shard_armed := true   ## 碎瓦是否还没被这一趟踩响（离开带子后重新武装）
 var _shard_polys: Array = []
+var _altar_lit := false        ## 牌坊前是否已插烛（插了就不再上供补油）
+var _altar_flame: Polygon2D = null
 var _banner: Node2D = null
 var _log: PackedStringArray = PackedStringArray()
 
@@ -120,7 +127,12 @@ func _process(delta: float) -> void:
 
 	# 暗区：光锥被遮挡（视觉）+ 魂魄基础速度降低（判定）+ 腰间铃铛剧烈抖动（表现）
 	var in_dark := _in_dark(player.global_position)
-	soul.lead_scale = GameConfig.DARK_LEAD_SCALE if in_dark else 1.0
+	if not in_dark:
+		soul.lead_scale = 1.0
+	elif _altar_lit and _in_zone(2):
+		soul.lead_scale = 1.0   # 牌坊前已插烛：这一处暗区不压光
+	else:
+		soul.lead_scale = GameConfig.dark_lead_scale(player.lamp.oil)
 	soul.in_dark = in_dark
 	player.in_dark = in_dark
 	player.lamp.in_dark = in_dark
@@ -331,6 +343,7 @@ func _build_landmarks() -> void:
 	if LIT_HOUSE_ENABLED:
 		_add_lit_house_door()
 	_add_soul_banner()
+	_add_altar()
 	_build_shards()
 
 	# 终点门：全场景唯一暖色光源，替代文字提示（C13）
@@ -463,6 +476,22 @@ func _on_red_candle_picked(candle: Node2D) -> void:
 	_candles += 1
 	hud.set_offering(_offerings, _candles)
 	_log_event("red_candle", "count=%d x=%.0f" % [_candles, candle.position.x])
+
+
+# --- 牌坊烛台：石座 + 未点亮时不可见的火苗（插烛后才亮） ---
+
+func _add_altar() -> void:
+	_landmarks.add_child(_make_block(ALTAR_X, 56.0, 88.0, Color(0.42, 0.40, 0.38)))
+	_add_label("烛台", ALTAR_X, GROUND_Y - 190.0)  # 抬高：否则玩家站在烛台前会把标签挡住
+	_altar_flame = Polygon2D.new()
+	_altar_flame.color = Color(1.0, 0.86, 0.52, 0.95)
+	_altar_flame.z_index = 6
+	_altar_flame.polygon = PackedVector2Array([
+		Vector2(0, 0), Vector2(-7, -12), Vector2(0, -30), Vector2(7, -12),
+	])
+	_altar_flame.position = Vector2(ALTAR_X, GROUND_Y - 88.0)
+	_altar_flame.visible = false
+	_landmarks.add_child(_altar_flame)
 
 
 # --- 亮灯的屋子：门缝透光（视觉诱因；判定在 Soul 与下面的敲门交互） ---
@@ -708,16 +737,24 @@ func _build_gates() -> void:
 func _update_interact_hint() -> void:
 	var key := ""
 	if not _finished:
-		if _can_offer_candles():
+		if _can_light_altar():
+			key = "altar"
+		elif _can_offer_candles():
 			key = "candle"
 		elif _can_knock_door():
 			key = "house"
 		elif _can_pass_gate():
 			key = "gate"
+		elif _in_dark(player.global_position):
+			key = "slow"
 	if key == _hint_key:
 		return
 	_hint_key = key
 	match key:
+		"altar":
+			hud.set_interact_hint(true, "按 E 插烛")
+		"slow":
+			hud.set_interact_hint(true, "Ctrl　缓行")
 		"candle":
 			hud.set_interact_hint(true, "按 E 上供香烛")
 		"house":
@@ -747,6 +784,31 @@ func _can_pass_gate() -> bool:
 	return not _gate_ready().is_empty()
 
 
+func _in_zone(idx: int) -> bool:
+	if idx < 0 or idx >= _dark_zones.size():
+		return false
+	var z: Rect2 = _dark_zones[idx]
+	return z.has_point(player.global_position)
+
+
+## 牌坊烛台：身上有红烛、站在烛台旁、还没插过
+func _can_light_altar() -> bool:
+	if _altar_lit or _candles <= 0:
+		return false
+	return absf(player.global_position.x - ALTAR_X) <= ALTAR_RANGE
+
+
+## 插烛：消耗 1 支红烛（等于放弃它 +20 油的用途），换牌坊暗区不压牵引
+func _light_altar() -> void:
+	_candles -= 1
+	_altar_lit = true
+	hud.set_offering(_offerings, _candles)
+	if _altar_flame != null:
+		_altar_flame.visible = true
+	_clear_interact_hint()
+	_log_event("altar", "left_candle=%d" % _candles)
+
+
 ## 祠堂：在范围内且身上有红烛
 func _can_offer_candles() -> bool:
 	if _candles <= 0:
@@ -766,6 +828,9 @@ func _can_knock_door() -> bool:
 ## 玩家按 E：祠堂香案 → 亮灯屋子 → 石敢当门禁（位置互不重叠）
 func _on_player_interact() -> void:
 	if _finished:
+		return
+	if _can_light_altar():
+		_light_altar()
 		return
 	if _can_offer_candles():
 		_offer_candles()
