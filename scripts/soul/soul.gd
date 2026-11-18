@@ -27,6 +27,9 @@ var held := false
 var illusion_x := -1.0
 ## 收铃：玩家按住铃时由 Level 每帧写入。真时魂以 BELL_PULL_SPEED 被拽向灯
 var pulling := false
+## 遣魂（断桥机括）：target_x >= 0 表示魂正被遣往该点，途中不听牵引、走到即停。
+## 摇铃召回会清空它（铃＝叫它回来），因此「遣到一半摇铃」是合法的取消。
+var send_x := -1.0
 
 const FLOAT_BASE_Y := -72.0  ## 悬浮基准高度（相对魂的落点，即地面）
 const FLOAT_BOB := 4.0       ## 上下浮动幅度（px）
@@ -56,6 +59,11 @@ func setup(lamp: Lamp) -> void:
 ## 被纸人抱住 / 松手，由 PaperMan 写入
 func set_held(value: bool) -> void:
 	held = value
+
+
+## 遣魂：把魂送到 target_x 去够机括；传 < 0 表示取消（= 它回来了）
+func send_to(target_x: float) -> void:
+	send_x = target_x
 
 
 ## 幻境：把魂引向 target_x；传 < 0 表示幻境散去
@@ -91,8 +99,9 @@ func _physics_process(delta: float) -> void:
 			_set_state(State.DISPERSE)
 			dispersed.emit()
 			return
-		# 掉队后原地不动（C01）；唯一例外是玩家「收铃」时被硬拽回来，且计时照走
-		if not pulling:
+		# 掉队后原地不动（C01）。两个例外：玩家「收铃」时被硬拽回来、被「遣」去够机括；
+		# 两者都只是允许移动，掉队计时照走——3 秒到点一样会散
+		if not pulling and send_x < 0.0:
 			return
 	else:
 		# 回到牵引范围内：清零计时，并向灯靠拢
@@ -113,6 +122,13 @@ func _physics_process(delta: float) -> void:
 		var to_lamp := _lamp.global_position.x - global_position.x
 		if absf(to_lamp) > GameConfig.FOLLOW_STOP:
 			global_position.x += signf(to_lamp) * GameConfig.BELL_PULL_SPEED * delta
+		return
+
+	# 遣魂：以 SOUL_SEND_SPEED 直线飘向机括，走到即停（停下等玩家摇铃或等它自己散）
+	if send_x >= 0.0:
+		var to_send := send_x - global_position.x
+		if absf(to_send) > 4.0:
+			global_position.x += signf(to_send) * GameConfig.SOUL_SEND_SPEED * delta
 		return
 
 	# 门缝的光：魂朝门移动并停在门口，不肯跟灯
@@ -189,7 +205,11 @@ func recall(facing: float) -> void:
 	if lure_x >= 0.0 and absf(global_position.x - lure_x) <= lure_radius:
 		lure_x = -1.0
 	illusion_x = -1.0
-	global_position.x = _lamp.global_position.x - facing * GameConfig.D_RECALL
+	send_x = -1.0
+	# 落点必须在牵引半径「里面」：低油时 lead 可能小于 D_RECALL(48)，
+	# 那样摇铃反而把魂放到圈外、当场判掉队（实测油 < 26 时铃彻底失效）。留 12 px 余量。
+	var back := minf(GameConfig.D_RECALL, maxf(12.0, current_lead() - 12.0))
+	global_position.x = _lamp.global_position.x - facing * back
 	t_lost = 0.0
 	held = false
 	_set_state(State.RECALL)

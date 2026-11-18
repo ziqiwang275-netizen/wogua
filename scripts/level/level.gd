@@ -51,6 +51,15 @@ const DOOR_INTERACT_RANGE := 90.0
 const ALTAR_X := 4350.0        ## 烛台位置（入暗之前：点烛再进暗，不嵌进牌坊体内）
 const ALTAR_RANGE := 70.0      ## 可插烛的范围
 
+# --- 断桥与机括（2026-11-18 按用户指令）：对岸的门环只有魂够得着 ---
+## 玩家被断口挡住，只能「按 E 遣魂」；魂飘过去停留够 SOUL_SEND_DWELL 才认下门环。
+## 代价不是油、不是供品，是**魂离灯的那两秒**——掉队计时照走（T_LOST = 3.0）。
+const BRIDGE_GAP_FROM := 4720.0     ## 断口左沿（空气墙也在这里）
+const BRIDGE_GAP_TO := 4840.0       ## 断口右沿
+const BRIDGE_WALL_X := 4720.0       ## 空气墙中心：墙宽 24，玩家半宽 22 → 停在 4686 附近
+const BRIDGE_SWITCH_X := 4855.0     ## 对岸门环（魂的目标点），落在右岸桥头上
+const BRIDGE_HINT_RANGE := 70.0     ## 站在断口前多远内出「按 E 遣魂」
+
 # --- 暗区碎瓦：挪进 A2，做第二次变奏的调料 ---
 const SHARD_FROM := 3000.0
 const SHARD_TO := 3140.0
@@ -63,6 +72,8 @@ var _rule_zones := [
 	{"from": 2650.0, "to": 3250.0, "key": "dark2", "text": "暗处　忌出声"},
 	{"from": 3700.0, "to": 4320.0, "key": "ancestral", "text": "香火　宜献供"},
 	{"from": 4380.0, "to": 4640.0, "key": "dark3", "text": "暗处　忌出声"},
+	# 第三句：遣魂是全新的动词类（魂能替你在它够得着的地方办事），不是为了给某个地标开例外
+	{"from": 4645.0, "to": 4770.0, "key": "bridge", "text": "断路　宜遣魂"},
 ]
 
 @onready var player: Player = $Player
@@ -78,6 +89,8 @@ var _candles := 0
 var _hint_key := ""  ## 当前交互提示的种类："gate" / "candle" / "house" / ""（空 = 不显示）
 var _rule_key := ""  ## 当前民俗规则提示的种类："dark" / "stone" / "ancestral" / "house" / ""
 var _rule_done := {}  ## 已在该地标做过动作的 key：规则提示用一次就够，不再闪回
+var _rule_from := 0.0 ## 当前规则提示带（迟滞用）
+var _rule_to := 0.0
 var _door_knocked := false
 var _lure_noticed := false  ## 「魂被光吸住」只提示一次
 var _gates: Array = []   ## 每个门禁：{"def": 定义, "wall": 墙节点, "opened": 是否已开}
@@ -93,6 +106,10 @@ var _shard_armed := true   ## 碎瓦是否还没被这一趟踩响（离开带�
 var _shard_polys: Array = []
 var _altar_lit := false        ## 牌坊前是否已插烛（插了就不再上供补油）
 var _altar_flame: Polygon2D = null
+var _bridge_wall: StaticBody2D = null
+var _bridge_planks: Array = []
+var _send_state := 0   ## 0 = 未遣 / 1 = 魂在途中或正在认门环 / 2 = 桥已落
+var _send_dwell := 0.0
 var _banner: Node2D = null
 var _log: PackedStringArray = PackedStringArray()
 
@@ -102,6 +119,7 @@ func _ready() -> void:
 	_build_landmarks()
 	_spawn_offerings()
 	_build_gates()
+	_build_bridge()
 	_ghost_triggers = GHOST_TRIGGER_XS.duplicate()
 
 	soul.setup(player.lamp)
@@ -151,6 +169,9 @@ func _process(delta: float) -> void:
 
 	# 碎瓦：暗处的一段瓦片。只有冲刺（200）会踩碎，走（110）/慢走（80）/站定都不响
 	_check_shards()
+
+	# 遣魂：魂到门环后停留够时长才落桥
+	_update_send(delta)
 
 	# 掉队警告：进入 STRAGGLE 即提示，t_lost 过 T_WARN 升级为紧急
 	var straggling := soul.state == Soul.State.STRAGGLE
@@ -301,6 +322,18 @@ func _in_dark(pos: Vector2) -> bool:
 		if z.has_point(pos):
 			return true
 	return false
+
+
+## 一段与地面同高的桥面/断茬（世界坐标 y 940–958），用于断桥的板与断口
+func _make_deck(x0: float, x1: float, color: Color) -> Polygon2D:
+	var poly := Polygon2D.new()
+	poly.z_index = 6
+	poly.color = color
+	poly.polygon = PackedVector2Array([
+		Vector2(x0, GROUND_Y), Vector2(x1, GROUND_Y),
+		Vector2(x1, GROUND_Y + 18.0), Vector2(x0, GROUND_Y + 18.0),
+	])
+	return poly
 
 
 # --- 地标：按概念图从左到右排布，纯参照物，无任何交互 ---
@@ -731,6 +764,63 @@ func _build_gates() -> void:
 		_gates.append({"def": def, "wall": body, "opened": false})
 
 
+## 断桥：断口 + 两侧断茬 + 对岸门环 + 三块待落的桥板。
+## 本作没有跳跃与重力，所以「断」只表达为一道空气墙 + 一段没有桥面的深渊；过法只有遣魂。
+func _build_bridge() -> void:
+	# 深渊：比天空更黑，且一直黑到屏幕底——桥面缺口才读得出来
+	var void_poly := Polygon2D.new()
+	void_poly.z_index = 4   # 压在地面（0）之上、地标（6）之下
+	void_poly.color = Color(0.03, 0.035, 0.05)
+	void_poly.polygon = PackedVector2Array([
+		Vector2(BRIDGE_GAP_FROM, GROUND_Y - 2.0), Vector2(BRIDGE_GAP_TO, GROUND_Y - 2.0),
+		Vector2(BRIDGE_GAP_TO, 1080.0), Vector2(BRIDGE_GAP_FROM, 1080.0),
+	])
+	_landmarks.add_child(void_poly)
+
+	# 断茬：两侧各伸进缺口一小段，浅一档，读作「桥面在这里断了」
+	var stub_col := Color(0.40, 0.37, 0.34)
+	_landmarks.add_child(_make_deck(BRIDGE_GAP_FROM - 26.0, BRIDGE_GAP_FROM + 22.0, stub_col))
+	_landmarks.add_child(_make_deck(BRIDGE_GAP_TO - 22.0, BRIDGE_GAP_TO + 26.0, stub_col))
+	_add_label("断桥", (BRIDGE_GAP_FROM + BRIDGE_GAP_TO) * 0.5, GROUND_Y - 236.0)
+
+	# 对岸门环：石柱 + 中空金环，是魂要够的那个点
+	_landmarks.add_child(_make_block(BRIDGE_SWITCH_X, 30.0, 108.0, Color(0.36, 0.34, 0.33)))
+	for i in [0, 1]:
+		var ring := Polygon2D.new()
+		ring.z_index = 6
+		# 外圈金、内圈夜色 → 读作「环」而不是「一条金条」
+		ring.color = Color(0.90, 0.76, 0.46) if i == 0 else Color(0.10, 0.11, 0.15)
+		var r := 15.0 if i == 0 else 8.0
+		ring.polygon = PackedVector2Array([
+			Vector2(0, -r), Vector2(r, 0), Vector2(0, r), Vector2(-r, 0),
+		])
+		ring.position = Vector2(BRIDGE_SWITCH_X, GROUND_Y - 104.0)
+		_landmarks.add_child(ring)
+	_add_label("门环", BRIDGE_SWITCH_X, GROUND_Y - 300.0)
+
+	# 三块桥板：与地面同高（y 940–958），触发前不可见；落下时从上方掉到位
+	var span := (BRIDGE_GAP_TO - BRIDGE_GAP_FROM) / 3.0
+	var i := 0
+	while i < 3:
+		var x0 := BRIDGE_GAP_FROM + span * float(i) + 2.0
+		var x1 := BRIDGE_GAP_FROM + span * float(i + 1) - 2.0
+		var plank := _make_deck(x0, x1, Color(0.50, 0.46, 0.41))
+		plank.visible = false
+		_landmarks.add_child(plank)
+		_bridge_planks.append(plank)
+		i += 1
+
+	var body := StaticBody2D.new()
+	var rect := RectangleShape2D.new()
+	rect.size = Vector2(24.0, 640.0)
+	var shape := CollisionShape2D.new()
+	shape.shape = rect
+	body.add_child(shape)
+	body.position = Vector2(BRIDGE_WALL_X, GROUND_Y - 320.0)
+	add_child(body)
+	_bridge_wall = body
+
+
 # --- 交互提示与「同意」结算：石敢当交供品、祠堂上供红烛，都必须按 E ---
 
 ## 只做提示：三处共用同一个 interact 键，按优先级取文案（位置互不重叠，不会同时成立）
@@ -745,6 +835,8 @@ func _update_interact_hint() -> void:
 			key = "house"
 		elif _can_pass_gate():
 			key = "gate"
+		elif _can_send_soul():
+			key = "send"
 		elif _in_dark(player.global_position):
 			key = "slow"
 	if key == _hint_key:
@@ -761,6 +853,8 @@ func _update_interact_hint() -> void:
 			hud.set_interact_hint(true, "莫敲门")
 		"gate":
 			hud.set_interact_hint(true, "按 E 上供")
+		"send":
+			hud.set_interact_hint(true, "按 E 遣魂")
 		_:
 			hud.set_interact_hint(false)
 
@@ -826,6 +920,65 @@ func _can_knock_door() -> bool:
 
 
 ## 玩家按 E：祠堂香案 → 亮灯屋子 → 石敢当门禁（位置互不重叠）
+# --- 遣魂：断桥对岸的门环只有魂够得着 ---
+
+## 站在断口前、桥还没落、且这次遣魂还没出发 → 可以按 E
+func _can_send_soul() -> bool:
+	if _send_state != 0:
+		return false
+	return player.global_position.x >= BRIDGE_WALL_X - BRIDGE_HINT_RANGE
+
+
+## 遣魂：把魂送往对岸门环。代价不是油，是「魂离灯的那两秒」——掉队计时照走
+func _send_soul() -> void:
+	soul.send_to(BRIDGE_SWITCH_X)
+	_send_state = 1
+	_send_dwell = 0.0
+	_clear_interact_hint()
+	hud.flash_bell_notice("魂 已 遣 出")
+	_log_event("send", "d=%.0f lead=%.0f" % [soul.distance_to_lamp(), soul.current_lead()])
+
+
+## 遣魂状态机：① 摇铃把它叫回来 → 取消（桥不落，可重来）；② 到门环 → 停留够时长 → 落桥
+func _update_send(delta: float) -> void:
+	if _send_state != 1:
+		return
+	if soul.send_x < 0.0:
+		_send_state = 0
+		_send_dwell = 0.0
+		_log_event("send_cancel", "d=%.0f" % soul.distance_to_lamp())
+		return
+	if absf(soul.global_position.x - BRIDGE_SWITCH_X) > 5.0:
+		return
+	_send_dwell += delta
+	if _send_dwell >= GameConfig.SOUL_SEND_DWELL:
+		_trigger_bridge()
+
+
+## 门环认下：拆墙、桥板落下、魂自己回灯边
+func _trigger_bridge() -> void:
+	_send_state = 2
+	_send_dwell = 0.0
+	if _bridge_wall != null:
+		_bridge_wall.queue_free()
+		_bridge_wall = null
+	soul.recall(player.facing_dir)
+	_rule_done["bridge"] = true   # 桥已落，这条规则提示不必再出现
+	_rule_key = ""
+	hud.set_rule_hint(false)
+	hud.flash_bell_notice("桥 板 落 下")
+	for plank in _bridge_planks:
+		var p := plank as Polygon2D
+		p.visible = true
+		p.position.y = -240.0
+		p.modulate.a = 0.0
+		var tw := create_tween()
+		tw.set_parallel(true)
+		tw.tween_property(p, "position:y", 0.0, GameConfig.BRIDGE_FALL_TIME)
+		tw.tween_property(p, "modulate:a", 1.0, GameConfig.BRIDGE_FALL_TIME * 0.6)
+	_log_event("bridge", "x=%.0f" % player.global_position.x)
+
+
 func _on_player_interact() -> void:
 	if _finished:
 		return
@@ -840,6 +993,9 @@ func _on_player_interact() -> void:
 		return
 	if _can_pass_gate():
 		_offer_at_gate()
+		return
+	if _can_send_soul():
+		_send_soul()
 
 
 ## 门禁：扣足份数的供品、拆墙，只结算一次
@@ -891,6 +1047,11 @@ func _offer_candles() -> void:
 func _update_rule_hint() -> void:
 	var key := ""
 	var text := ""
+	# 迟滞：当前这条规则在自己的区间外 30 px 内仍然保持。
+	# 玩家会在两条规则的交界处来回走（例如牌坊前转身驱鬼），没有迟滞的话文字会逐帧闪。
+	var px := player.global_position.x
+	if _rule_key != "" and _rule_from - 30.0 <= px and px <= _rule_to + 30.0:
+		return
 	if not _finished:
 		for zone in _rule_zones:
 			if _rule_done.has(String(zone["key"])):
@@ -899,6 +1060,8 @@ func _update_rule_hint() -> void:
 					and player.global_position.x <= float(zone["to"])):
 				key = String(zone["key"])
 				text = String(zone["text"])
+				_rule_from = float(zone["from"])
+				_rule_to = float(zone["to"])
 				break
 	if key == _rule_key:
 		return
