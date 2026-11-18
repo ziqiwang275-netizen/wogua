@@ -36,9 +36,10 @@ var _chapters: Array = [
 		"bridge": null,
 		"shards": [3000.0, 3140.0],
 		"landmarks": [
-			["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42)],
-			["供桌", 900.0, 220.0, 90.0, Color(0.44, 0.38, 0.33)],
-			["石敢当", 2100.0, 80.0, 130.0, Color(0.56, 0.53, 0.50)],
+			# [名称, 中心 x, 宽, 高, 旧色（留档）, 建筑类型]
+			["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42), "road_sign"],
+			["供桌", 900.0, 220.0, 90.0, Color(0.44, 0.38, 0.33), "offering_table"],
+			["石敢当", 2100.0, 80.0, 130.0, Color(0.56, 0.53, 0.50), "stone_tablet"],
 		],
 		"rules": [
 			{"from": 1100.0, "to": 1900.0, "key": "dark", "text": "暗处　忌出声"},
@@ -66,11 +67,12 @@ var _chapters: Array = [
 		"bridge": {"gap_from": 2650.0, "gap_to": 2770.0, "wall": 2650.0, "switch": 2785.0},
 		"shards": null,
 		"landmarks": [
-			["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42)],
-			["神龛", 700.0, 200.0, 256.0, Color(0.42, 0.30, 0.24)],
-			["祠堂", 1200.0, 340.0, 300.0, Color(0.40, 0.35, 0.33)],
-			["牌坊", 2250.0, 200.0, 320.0, Color(0.40, 0.36, 0.34)],
-			["土地庙（终点）", 3300.0, 460.0, 360.0, Color(0.48, 0.39, 0.35)],
+			["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42), "road_sign"],
+			# 神龛由 _add_shrine() 整体绘制（含香案/红烛），这里只留名称供标签与文档对齐
+			["神龛", 700.0, 200.0, 256.0, Color(0.42, 0.30, 0.24), ""],
+			["祠堂", 1200.0, 340.0, 300.0, Color(0.40, 0.35, 0.33), "ancestral_hall"],
+			["牌坊", 2250.0, 200.0, 320.0, Color(0.40, 0.36, 0.34), "archway"],
+			["土地庙（终点）", 3300.0, 460.0, 360.0, Color(0.48, 0.39, 0.35), "temple"],
 		],
 		"rules": [
 			{"from": 500.0, "to": 1550.0, "key": "ancestral", "text": "香火　宜献供"},
@@ -519,7 +521,11 @@ func _build_landmarks() -> void:
 	_landmarks.add_child(ground)
 
 	for item in _data.get("landmarks", []):
-		_landmarks.add_child(_make_block(item[1], item[2], item[3], item[4]))
+		# 第 6 项是建筑类型；空串表示由专属函数整体绘制（目前只有神龛）
+		var kind: String = item[5] if item.size() > 5 else "generic"
+		if kind == "":
+			continue
+		_build_landmark(kind, item[1], item[2], item[3])
 		_add_label(item[0], item[1], GROUND_Y - item[3] - 36.0)
 
 	if float(_data.get("huai_x", 0.0)) > 0.0:
@@ -540,8 +546,7 @@ func _build_landmarks() -> void:
 	# 门：图一是过门切场景（中性色），图二是终点土地庙门（唯一暖色光源，C13）
 	var goal_x := float(_data.get("goal_x", 0.0))
 	var door_x := goal_x if goal_x > 0.0 else float(_data["cut_x"])
-	var door_color := Color(0.98, 0.78, 0.46) if goal_x > 0.0 else Color(0.62, 0.60, 0.56)
-	_landmarks.add_child(_make_block(door_x, 130.0, 210.0, door_color))
+	_build_gatehouse(door_x, goal_x > 0.0)
 	_add_label("门", door_x, GROUND_Y - 260.0)
 
 
@@ -601,6 +606,128 @@ func _on_ghost_caught() -> void:
 	_add_resentment(GameConfig.RESENTMENT_GHOST, "ghost_catch")
 
 
+# ============================================================
+# 中式建筑构件（2026-11-18：地标从纯色矩形升级为像素风建筑）
+# 全部 Polygon2D 硬边色块，无外部贴图；z_index 与旧 _make_block 一致（6），
+# 同层靠添加顺序叠细节。本节几何量纯视觉——判定只读 _chapters 坐标表。
+# ============================================================
+
+var C_TILE := Color(0.23, 0.26, 0.31)       ## 青灰瓦
+var C_RIDGE := Color(0.16, 0.18, 0.22)      ## 正脊 / 瓦沟 / 檐口
+var C_WOOD := Color(0.42, 0.27, 0.21)       ## 赭木
+var C_WOOD_DARK := Color(0.26, 0.17, 0.14)  ## 深木
+var C_WALL := Color(0.60, 0.52, 0.41)       ## 黄土墙
+var C_STONE := Color(0.54, 0.53, 0.49)      ## 青石
+var C_STONE_DARK := Color(0.35, 0.34, 0.33)
+var C_DOOR := Color(0.14, 0.12, 0.11)       ## 门洞
+var C_GOLD := Color(0.88, 0.72, 0.42)       ## 匾字 / 门钉
+var C_RED := Color(0.60, 0.20, 0.16)        ## 桌围 / 灯笼
+
+## 任意多边形：pts 为世界坐标点列
+func _pl(parent: Node2D, pts: Array, color: Color, z: int = 6) -> Polygon2D:
+	var p := Polygon2D.new()
+	p.color = color
+	p.z_index = z
+	var pa := PackedVector2Array()
+	for v in pts:
+		pa.append(v as Vector2)
+	p.polygon = pa
+	parent.add_child(p)
+	return p
+
+
+## 轴对齐矩形：x/y 为左上角
+func _rect(parent: Node2D, x: float, y: float, w: float, h: float, color: Color, z: int = 6) -> Polygon2D:
+	return _pl(parent, [
+		Vector2(x, y), Vector2(x + w, y),
+		Vector2(x + w, y + h), Vector2(x, y + h),
+	], color, z)
+
+
+## 中式屋顶：梯形坡面 + 五道瓦沟 + 正脊 + 檐口 + 两端翘角。eave_y 为檐口 y
+func _roof(parent: Node2D, cx: float, eave_y: float, w: float, h: float, z: int = 6) -> void:
+	var half := w * 0.5
+	var top := half * 0.40
+	_pl(parent, [
+		Vector2(cx - top, eave_y - h), Vector2(cx + top, eave_y - h),
+		Vector2(cx + half, eave_y), Vector2(cx - half, eave_y),
+	], C_TILE, z)
+	# 瓦沟：上窄下宽，跟着坡面透视走
+	var i := 1.0
+	while i < 6.0:
+		var t := i / 6.0
+		var xt := cx - top + 2.0 * top * t
+		var xe := cx - half + 2.0 * half * t
+		_pl(parent, [
+			Vector2(xt - 2.0, eave_y - h + 3.0), Vector2(xt + 2.0, eave_y - h + 3.0),
+			Vector2(xe + 3.0, eave_y - 4.0), Vector2(xe - 3.0, eave_y - 4.0),
+		], C_RIDGE, z)
+		i += 1.0
+	_rect(parent, cx - top - 8.0, eave_y - h - 5.0, 2.0 * top + 16.0, 9.0, C_RIDGE, z)
+	_rect(parent, cx - half - 5.0, eave_y - 4.0, w + 10.0, 7.0, C_RIDGE, z)
+	_pl(parent, [
+		Vector2(cx - half - 3.0, eave_y - 1.0), Vector2(cx - half - 16.0, eave_y - 16.0),
+		Vector2(cx - half + 17.0, eave_y - 2.0),
+	], C_TILE, z)
+	_pl(parent, [
+		Vector2(cx + half + 3.0, eave_y - 1.0), Vector2(cx + half + 16.0, eave_y - 16.0),
+		Vector2(cx + half - 17.0, eave_y - 2.0),
+	], C_TILE, z)
+
+
+## 窗：深木外框 + 暗窗心 + 十字窗棂
+func _window(parent: Node2D, cx: float, cy: float, w: float, h: float, z: int = 6) -> void:
+	_rect(parent, cx - w * 0.5 - 3.0, cy - h * 0.5 - 3.0, w + 6.0, h + 6.0, C_WOOD_DARK, z)
+	_rect(parent, cx - w * 0.5, cy - h * 0.5, w, h, Color(0.18, 0.19, 0.23), z)
+	_rect(parent, cx - 1.5, cy - h * 0.5, 3.0, h, C_WOOD, z)
+	_rect(parent, cx - w * 0.5, cy - 1.5, w, 3.0, C_WOOD, z)
+
+
+## 墙体：石基 + 土墙 + 木柱 + 门洞 + 门框 + 门钉 + 双窗
+func _wall(parent: Node2D, cx: float, bottom: float, w: float, h: float, z: int = 6) -> void:
+	_rect(parent, cx - w * 0.5, bottom - h, w, h, C_WALL, z)
+	_rect(parent, cx - w * 0.5 - 4.0, bottom - 16.0, w + 8.0, 16.0, C_STONE_DARK, z)
+	_rect(parent, cx - w * 0.5 + 2.0, bottom - h, 13.0, h, C_WOOD, z)
+	_rect(parent, cx + w * 0.5 - 15.0, bottom - h, 13.0, h, C_WOOD, z)
+	var dw := minf(64.0, w * 0.30)
+	var dh := h * 0.64
+	_rect(parent, cx - dw * 0.5, bottom - dh, dw, dh, C_DOOR, z)
+	_rect(parent, cx - dw * 0.5 - 5.0, bottom - dh - 5.0, 5.0, dh + 5.0, C_WOOD_DARK, z)
+	_rect(parent, cx + dw * 0.5, bottom - dh - 5.0, 5.0, dh + 5.0, C_WOOD_DARK, z)
+	_rect(parent, cx - dw * 0.5 - 5.0, bottom - dh - 5.0, dw + 10.0, 5.0, C_WOOD_DARK, z)
+	_rect(parent, cx - 12.0, bottom - dh * 0.45, 5.0, 5.0, C_GOLD, z)
+	_rect(parent, cx + 7.0, bottom - dh * 0.45, 5.0, 5.0, C_GOLD, z)
+	var wx := dw * 0.5 + 30.0
+	if wx + 24.0 < w * 0.5 - 18.0:
+		_window(parent, cx - wx, bottom - h * 0.62, 30.0, 34.0, z)
+		_window(parent, cx + wx, bottom - h * 0.62, 30.0, 34.0, z)
+
+
+## 匾额：深木框 + 木底 + 金字（Label 挂在传入容器下，切场景随容器一起清理）
+func _plaque(parent: Node2D, cx: float, cy: float, w: float, text: String, z: int = 6) -> void:
+	_rect(parent, cx - w * 0.5 - 3.0, cy - 17.0, w + 6.0, 34.0, C_WOOD_DARK, z)
+	_rect(parent, cx - w * 0.5, cy - 14.0, w, 28.0, C_WOOD, z)
+	_rect(parent, cx - w * 0.5 + 3.0, cy - 11.0, w - 6.0, 22.0, Color(0.20, 0.15, 0.12), z)
+	var label := Label.new()
+	label.text = text
+	label.size = Vector2(w, 26.0)
+	label.position = Vector2(cx - w * 0.5, cy - 13.0)
+	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	label.add_theme_font_size_override("font_size", 18)
+	label.add_theme_color_override("font_color", C_GOLD)
+	label.z_index = z
+	parent.add_child(label)
+
+
+## 灯笼：挂檐下，夜景里的暖色识别点
+func _lantern(parent: Node2D, cx: float, cy: float, z: int = 6) -> void:
+	_rect(parent, cx - 9.0, cy - 15.0, 18.0, 4.0, C_WOOD_DARK, z)
+	_rect(parent, cx - 13.0, cy - 11.0, 26.0, 23.0, Color(0.72, 0.26, 0.19), z)
+	_rect(parent, cx - 9.0, cy - 7.0, 18.0, 15.0, Color(0.96, 0.55, 0.30), z)
+	_rect(parent, cx - 9.0, cy + 12.0, 18.0, 3.0, C_WOOD_DARK, z)
+
+
 func _make_block(center_x: float, w: float, h: float, color: Color) -> Polygon2D:
 	var poly := Polygon2D.new()
 	# 地标一律画在暗区遮罩（z=5）之上：牌坊整座落在暗区里，压下去就完全读不出来
@@ -614,42 +741,171 @@ func _make_block(center_x: float, w: float, h: float, color: Color) -> Polygon2D
 	return poly
 
 
-## 以中心点定位的矩形块，用于悬空部件（龛檐、案面、案腿）
-func _make_bar(center_x: float, center_y: float, w: float, h: float, color: Color) -> Polygon2D:
-	var poly := Polygon2D.new()
-	poly.color = color
-	poly.position = Vector2(center_x, center_y)
-	poly.polygon = PackedVector2Array([
-		Vector2(-w * 0.5, -h * 0.5), Vector2(w * 0.5, -h * 0.5),
-		Vector2(w * 0.5, h * 0.5), Vector2(-w * 0.5, h * 0.5),
-	])
-	return poly
+# --- 具体地标：全部以坐标表的 (中心 x, 宽, 高) 为唯一输入，不改任何判定量 ---
+
+## 分发器：kind → 建筑绘制。未知类型退回旧色块，避免数据表加错字导致地标消失
+func _build_landmark(kind: String, cx: float, w: float, h: float) -> void:
+	match kind:
+		"road_sign":
+			_build_road_sign(cx, GROUND_Y, w, h)
+		"offering_table":
+			_build_offering_table(cx, GROUND_Y, w, h)
+		"stone_tablet":
+			_build_stone_tablet(cx, GROUND_Y, w, h)
+		"ancestral_hall":
+			_build_ancestral_hall(cx, GROUND_Y, w, h)
+		"archway":
+			_build_archway(cx, GROUND_Y, w, h)
+		"temple":
+			_build_temple(cx, GROUND_Y, w, h)
+		_:
+			_landmarks.add_child(_make_block(cx, w, h, C_WALL))
 
 
-## 神龛（x = 3600）：龛体 + 龛内暗腔 + 香案 + 案上红烛（可拾取）。
+## 村口路牌：石座 + 木柱 + 横板 + 小瓦顶
+func _build_road_sign(cx: float, bottom: float, w: float, h: float) -> void:
+	_rect(_landmarks, cx - w * 0.5, bottom - 12.0, w, 12.0, C_STONE_DARK)
+	_rect(_landmarks, cx - 5.0, bottom - h + 16.0, 10.0, h - 28.0, C_WOOD_DARK)
+	_rect(_landmarks, cx - w * 0.5, bottom - h, w, 30.0, C_WOOD)
+	_rect(_landmarks, cx - w * 0.5 + 3.0, bottom - h + 3.0, w - 6.0, 24.0, Color(0.24, 0.17, 0.13))
+	var l := Label.new()
+	l.text = "村口"
+	l.size = Vector2(w, 26.0)
+	l.position = Vector2(cx - w * 0.5, bottom - h + 2.0)
+	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	l.add_theme_font_size_override("font_size", 17)
+	l.add_theme_color_override("font_color", C_GOLD)
+	l.z_index = 6
+	_landmarks.add_child(l)
+	_roof(_landmarks, cx, bottom - h - 2.0, w + 14.0, 18.0)
+
+
+## 供桌：桌面 + 桌腿 + 红桌围与折纹。素供摆在桌面（y = GROUND_Y - 90）不变
+func _build_offering_table(cx: float, bottom: float, w: float, h: float) -> void:
+	_rect(_landmarks, cx - w * 0.5 - 8.0, bottom - h - 4.0, w + 16.0, 4.0, C_WOOD_DARK)
+	_rect(_landmarks, cx - w * 0.5 - 8.0, bottom - h, w + 16.0, 12.0, C_WOOD)
+	_rect(_landmarks, cx - w * 0.5 + 12.0, bottom - h + 12.0, 14.0, h - 12.0, C_WOOD_DARK)
+	_rect(_landmarks, cx + w * 0.5 - 26.0, bottom - h + 12.0, 14.0, h - 12.0, C_WOOD_DARK)
+	_rect(_landmarks, cx - w * 0.5 + 20.0, bottom - h + 18.0, w - 40.0, h - 28.0, C_RED)
+	_rect(_landmarks, cx - w * 0.5 + 24.0, bottom - h + 22.0, w - 48.0, 4.0, Color(0.76, 0.32, 0.24))
+	var i := 0
+	while i < 6:
+		_rect(_landmarks, cx - w * 0.5 + 28.0 + float(i) * 32.0,
+			bottom - h + 30.0, 3.0, h - 40.0, Color(0.42, 0.14, 0.12))
+		i += 1
+
+
+## 石敢当：石基 + 上窄下宽的碑身 + 兽面双角 + 竖排刻字
+func _build_stone_tablet(cx: float, bottom: float, w: float, h: float) -> void:
+	_rect(_landmarks, cx - w * 0.5 - 10.0, bottom - 14.0, w + 20.0, 14.0, C_STONE_DARK)
+	_pl(_landmarks, [
+		Vector2(cx - w * 0.5 + 4.0, bottom - h + 18.0),
+		Vector2(cx - w * 0.5 + 18.0, bottom - h),
+		Vector2(cx + w * 0.5 - 18.0, bottom - h),
+		Vector2(cx + w * 0.5 - 4.0, bottom - h + 18.0),
+		Vector2(cx + w * 0.5, bottom - 12.0),
+		Vector2(cx - w * 0.5, bottom - 12.0),
+	], C_STONE)
+	_pl(_landmarks, [
+		Vector2(cx - 20.0, bottom - h + 16.0), Vector2(cx - 12.0, bottom - h + 30.0),
+		Vector2(cx - 4.0, bottom - h + 16.0),
+	], C_STONE_DARK)
+	_pl(_landmarks, [
+		Vector2(cx + 4.0, bottom - h + 16.0), Vector2(cx + 12.0, bottom - h + 30.0),
+		Vector2(cx + 20.0, bottom - h + 16.0),
+	], C_STONE_DARK)
+	var t := Label.new()
+	t.text = "石\n敢\n当"
+	t.size = Vector2(w, h - 40.0)
+	t.position = Vector2(cx - w * 0.5, bottom - h + 30.0)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	t.add_theme_font_size_override("font_size", 19)
+	t.add_theme_color_override("font_color", Color(0.22, 0.21, 0.20))
+	t.z_index = 6
+	_landmarks.add_child(t)
+
+
+## 祠堂：台基 + 阶 + 土墙木构 + 大屋顶 + 匾额 + 两盏灯笼
+func _build_ancestral_hall(cx: float, bottom: float, w: float, h: float) -> void:
+	_rect(_landmarks, cx - w * 0.5 - 10.0, bottom - 22.0, w + 20.0, 22.0, C_STONE_DARK)
+	_rect(_landmarks, cx - 60.0, bottom - 22.0, 120.0, 22.0, C_STONE)
+	_wall(_landmarks, cx, bottom - 22.0, w - 24.0, h - 86.0)
+	_roof(_landmarks, cx, bottom - h + 66.0, w + 40.0, 78.0)
+	_plaque(_landmarks, cx, bottom - h + 84.0, 116.0, "祠堂")
+	_lantern(_landmarks, cx - w * 0.30, bottom - h * 0.52)
+	_lantern(_landmarks, cx + w * 0.30, bottom - h * 0.52)
+
+
+## 牌坊：双石柱 + 两道横梁 + 匾额 + 小瓦顶。整座落在暗区内，z 仍在遮罩之上
+func _build_archway(cx: float, bottom: float, w: float, h: float) -> void:
+	var half := w * 0.5
+	for s in [-1.0, 1.0]:
+		var px: float = cx + float(s) * (half - 16.0)
+		_rect(_landmarks, px - 16.0, bottom - 14.0, 32.0, 14.0, C_STONE_DARK)
+		_rect(_landmarks, px - 11.0, bottom - h + 48.0, 22.0, h - 62.0, C_STONE)
+		_rect(_landmarks, px - 13.0, bottom - h + 44.0, 26.0, 8.0, C_STONE_DARK)
+	_rect(_landmarks, cx - half, bottom - h * 0.54, w, 18.0, C_WOOD_DARK)
+	_rect(_landmarks, cx - half - 8.0, bottom - h + 50.0, w + 16.0, 22.0, C_WOOD)
+	_plaque(_landmarks, cx, bottom - h * 0.54 + 9.0, 96.0, "牌坊")
+	_roof(_landmarks, cx, bottom - h + 46.0, w + 34.0, 52.0)
+
+
+## 土地庙：台基 + 墙体 + 屋顶 + 匾额 + 灯笼 + 门前香炉
+func _build_temple(cx: float, bottom: float, w: float, h: float) -> void:
+	_rect(_landmarks, cx - w * 0.5 - 12.0, bottom - 20.0, w + 24.0, 20.0, C_STONE_DARK)
+	_wall(_landmarks, cx, bottom - 20.0, w - 40.0, h - 96.0)
+	_roof(_landmarks, cx, bottom - h + 72.0, w + 44.0, 88.0)
+	_plaque(_landmarks, cx, bottom - h + 88.0, 128.0, "土地庙")
+	_lantern(_landmarks, cx - w * 0.32, bottom - h * 0.50)
+	_lantern(_landmarks, cx + w * 0.32, bottom - h * 0.50)
+	_rect(_landmarks, cx - 30.0, bottom - 30.0, 60.0, 8.0, C_STONE_DARK)
+	_rect(_landmarks, cx - 24.0, bottom - 30.0, 48.0, 26.0, C_STONE)
+	_rect(_landmarks, cx - 18.0, bottom - 26.0, 36.0, 12.0, C_STONE_DARK)
+
+
+## 门楼：图一是过门切场景（青石框），图二是终点庙门（暖光，C13 唯一暖色光源）
+func _build_gatehouse(cx: float, warm: bool) -> void:
+	var frame := C_WOOD if warm else C_STONE
+	var glow := Color(0.98, 0.78, 0.46) if warm else Color(0.62, 0.60, 0.56)
+	var bottom := GROUND_Y
+	_rect(_landmarks, cx - 66.0, bottom - 210.0, 22.0, 210.0, frame)
+	_rect(_landmarks, cx + 44.0, bottom - 210.0, 22.0, 210.0, frame)
+	_rect(_landmarks, cx - 76.0, bottom - 214.0, 152.0, 22.0, C_WOOD_DARK)
+	_rect(_landmarks, cx - 42.0, bottom - 192.0, 84.0, 192.0, glow)
+	_rect(_landmarks, cx - 1.5, bottom - 192.0, 3.0, 192.0, C_WOOD_DARK)
+	var row := 0
+	while row < 3:
+		var y := bottom - 44.0 - float(row) * 42.0
+		_rect(_landmarks, cx - 28.0, y, 6.0, 6.0, C_WOOD_DARK)
+		_rect(_landmarks, cx + 22.0, y, 6.0, 6.0, C_WOOD_DARK)
+		row += 1
+	_roof(_landmarks, cx, bottom - 218.0, 168.0, 34.0)
+
+
+## 神龛：瓦顶 + 龛内暗腔 + 立柱 + 神位牌 + 香案 + 案上红烛（坐标由表驱动）。
 ## 除红烛外均为静态景物，不触发任何规则（C14）。
 func _add_shrine() -> void:
 	var X := float(_data["shrine_x"])
 	const W := 200.0
 	const H := 256.0
-	var wood := Color(0.42, 0.30, 0.24)
-	var wood_dark := Color(0.40, 0.29, 0.21)
+	var altar_top := GROUND_Y - 92.0   # 红烛落点：与旧版一致，不改拾取判定
 
-	# 龛室背板：让龛内形成暗腔，香案与红烛才读得出来
-	_landmarks.add_child(_make_bar(X, GROUND_Y - 135.0, 140.0, 190.0, Color(0.24, 0.20, 0.18)))
-	# 左右立柱
-	_landmarks.add_child(_make_bar(X - 75.0, GROUND_Y - 135.0, 20.0, 190.0, wood))
-	_landmarks.add_child(_make_bar(X + 75.0, GROUND_Y - 135.0, 20.0, 190.0, wood))
-	# 顶檐（出檐，比龛体宽）
-	_landmarks.add_child(_make_bar(X, GROUND_Y - 243.0, W, 26.0, wood))
-	# 底座
-	_landmarks.add_child(_make_bar(X, GROUND_Y - 20.0, W, 40.0, wood))
-
-	# 龛内香案：案面 + 两条案腿
-	var altar_top := GROUND_Y - 92.0
-	_landmarks.add_child(_make_bar(X, altar_top + 5.0, 116.0, 10.0, Color(0.50, 0.36, 0.26)))
-	_landmarks.add_child(_make_bar(X - 52.0, altar_top + 31.0, 12.0, 42.0, wood_dark))
-	_landmarks.add_child(_make_bar(X + 52.0, altar_top + 31.0, 12.0, 42.0, wood_dark))
+	# 石基 + 龛室暗腔
+	_rect(_landmarks, X - W * 0.5 - 6.0, GROUND_Y - 18.0, W + 12.0, 18.0, C_STONE_DARK)
+	_rect(_landmarks, X - 70.0, GROUND_Y - 232.0, 140.0, 214.0, Color(0.22, 0.18, 0.16))
+	# 左右朱漆立柱 + 柱础
+	_rect(_landmarks, X - 84.0, GROUND_Y - 232.0, 16.0, 214.0, C_WOOD)
+	_rect(_landmarks, X + 68.0, GROUND_Y - 232.0, 16.0, 214.0, C_WOOD)
+	_rect(_landmarks, X - 88.0, GROUND_Y - 18.0, 24.0, 10.0, C_STONE_DARK)
+	_rect(_landmarks, X + 64.0, GROUND_Y - 18.0, 24.0, 10.0, C_STONE_DARK)
+	# 龛内神位牌 + 出檐小瓦顶
+	_plaque(_landmarks, X, GROUND_Y - 190.0, 76.0, "神位")
+	_roof(_landmarks, X, GROUND_Y - 236.0, W + 26.0, 34.0)
+	# 龛内香案：案面 + 两条案腿（案面 y 保持旧值，红烛仍落在原位）
+	_rect(_landmarks, X - 58.0, altar_top, 116.0, 10.0, C_WOOD)
+	_rect(_landmarks, X - 52.0, altar_top + 10.0, 12.0, 42.0, C_WOOD_DARK)
+	_rect(_landmarks, X + 40.0, altar_top + 10.0, 12.0, 42.0, C_WOOD_DARK)
 
 	_add_label("神龛", X, GROUND_Y - H - 36.0)
 	_spawn_red_candles(X, altar_top)
@@ -677,7 +933,13 @@ func _on_red_candle_picked(candle: Node2D) -> void:
 
 func _add_altar() -> void:
 	var x := float(_data["altar_x"])
-	_landmarks.add_child(_make_block(x, 56.0, 88.0, Color(0.42, 0.40, 0.38)))
+	# 石础 + 刻纹柱身 + 烛盘；火苗仍落在 GROUND_Y - 88（插烛判定的视觉锚点不变）
+	_rect(_landmarks, x - 34.0, GROUND_Y - 12.0, 68.0, 12.0, C_STONE_DARK)
+	_rect(_landmarks, x - 20.0, GROUND_Y - 76.0, 40.0, 64.0, C_STONE)
+	_rect(_landmarks, x - 20.0, GROUND_Y - 56.0, 40.0, 4.0, C_STONE_DARK)
+	_rect(_landmarks, x - 20.0, GROUND_Y - 36.0, 40.0, 4.0, C_STONE_DARK)
+	_rect(_landmarks, x - 28.0, GROUND_Y - 88.0, 56.0, 12.0, C_STONE_DARK)
+	_rect(_landmarks, x - 22.0, GROUND_Y - 92.0, 44.0, 6.0, C_STONE)
 	_add_label("烛台", x, GROUND_Y - 190.0)  # 抬高：否则玩家站在烛台前会把标签挡住
 	_altar_flame = Polygon2D.new()
 	_altar_flame.color = Color(1.0, 0.86, 0.52, 0.95)
@@ -726,8 +988,13 @@ func _add_soul_banner() -> void:
 	_banner = root
 
 	var x := float(_data["banner_x"])
-	# 幡杆
-	root.add_child(_make_block(x, 10.0, 272.0, Color(0.34, 0.30, 0.26)))
+	# 幡杆：石础 + 木杆 + 杆头（槐下禁忌的视觉锚点，位置不变）
+	_rect(root, x - 11.0, GROUND_Y - 10.0, 22.0, 10.0, C_STONE_DARK)
+	_rect(root, x - 5.0, GROUND_Y - 272.0, 10.0, 262.0, C_WOOD_DARK)
+	_pl(root, [
+		Vector2(x - 11.0, GROUND_Y - 272.0), Vector2(x + 11.0, GROUND_Y - 272.0),
+		Vector2(x, GROUND_Y - 288.0),
+	], C_WOOD)
 
 	# 幡布（挂在杆右侧）
 	var cloth := Polygon2D.new()
@@ -962,7 +1229,12 @@ func _build_bridge() -> void:
 	_add_label("断桥", (gap_from + gap_to) * 0.5, GROUND_Y - 236.0)
 
 	# 对岸门环：石柱 + 中空金环，是魂要够的那个点
-	_landmarks.add_child(_make_block(switch_x, 30.0, 108.0, Color(0.36, 0.34, 0.33)))
+	# 门环石柱：柱础 + 刻纹柱身 + 柱头帽（金环落点 GROUND_Y-104 不变）
+	_rect(_landmarks, switch_x - 20.0, GROUND_Y - 12.0, 40.0, 12.0, C_STONE_DARK)
+	_rect(_landmarks, switch_x - 15.0, GROUND_Y - 108.0, 30.0, 96.0, C_STONE)
+	_rect(_landmarks, switch_x - 15.0, GROUND_Y - 80.0, 30.0, 3.0, C_STONE_DARK)
+	_rect(_landmarks, switch_x - 15.0, GROUND_Y - 52.0, 30.0, 3.0, C_STONE_DARK)
+	_rect(_landmarks, switch_x - 19.0, GROUND_Y - 112.0, 38.0, 8.0, C_STONE_DARK)
 	for i in [0, 1]:
 		var ring := Polygon2D.new()
 		ring.z_index = 6
@@ -1275,9 +1547,24 @@ func _add_huai_tree() -> void:
 	var TRUNK_X := float(_data["huai_x"])
 	const TRUNK_H := 300.0
 
+	# 树根：两条斜撑，让树「扎」在地上而不是一块矩形插着
+	_pl(_landmarks, [
+		Vector2(TRUNK_X - 28.0, GROUND_Y - 40.0), Vector2(TRUNK_X - 8.0, GROUND_Y - 96.0),
+		Vector2(TRUNK_X - 6.0, GROUND_Y),
+	], Color(0.32, 0.25, 0.20))
+	_pl(_landmarks, [
+		Vector2(TRUNK_X + 28.0, GROUND_Y - 40.0), Vector2(TRUNK_X + 8.0, GROUND_Y - 96.0),
+		Vector2(TRUNK_X + 6.0, GROUND_Y),
+	], Color(0.32, 0.25, 0.20))
+
+	# 树干：保留原宽高与颜色，加树皮竖纹
 	var trunk := _make_block(TRUNK_X, 64.0, TRUNK_H, Color(0.40, 0.32, 0.26))
 	trunk.z_index = 6
 	_landmarks.add_child(trunk)
+	_rect(_landmarks, TRUNK_X - 20.0, GROUND_Y - TRUNK_H + 20.0,
+		5.0, TRUNK_H - 40.0, Color(0.33, 0.26, 0.21))
+	_rect(_landmarks, TRUNK_X + 12.0, GROUND_Y - TRUNK_H + 36.0,
+		4.0, TRUNK_H - 70.0, Color(0.33, 0.26, 0.21))
 
 	var canopy := Polygon2D.new()
 	canopy.color = Color(0.34, 0.46, 0.34)
@@ -1289,6 +1576,15 @@ func _add_huai_tree() -> void:
 		Vector2(165, -30), Vector2(72, 12), Vector2(-72, 12),
 	])
 	_landmarks.add_child(canopy)
+	# 内层浅色树冠：不改变剪影轮廓，只增加层次
+	_pl(_landmarks, [
+		Vector2(TRUNK_X - 82.0, GROUND_Y - TRUNK_H - 30.0),
+		Vector2(TRUNK_X - 38.0, GROUND_Y - TRUNK_H - 118.0),
+		Vector2(TRUNK_X + 18.0, GROUND_Y - TRUNK_H - 136.0),
+		Vector2(TRUNK_X + 70.0, GROUND_Y - TRUNK_H - 52.0),
+		Vector2(TRUNK_X + 30.0, GROUND_Y - TRUNK_H - 10.0),
+		Vector2(TRUNK_X - 46.0, GROUND_Y - TRUNK_H - 8.0),
+	], Color(0.40, 0.52, 0.39))
 
 	var label := _add_label("槐树", TRUNK_X, GROUND_Y - TRUNK_H - 236.0)
 	label.z_index = 6
