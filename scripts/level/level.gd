@@ -142,6 +142,14 @@ var _send_dwell := 0.0
 var _banner: Node2D = null
 var _log: PackedStringArray = PackedStringArray()
 
+## 夜空与时辰（2026-11-19）：屏幕空间背景层，月亮/天色/星随倒计时变化。
+## 一局 = 一夜，t=0 深夜 → t=1 拂晓（结算「天亮鸡鸣」）。纯表现，只读 GameClock。
+var _sky_layer: CanvasLayer = null
+var _sky_base: Polygon2D = null
+var _sky_stars: Array = []
+var _moon: Node2D = null
+var _moon_disc: Polygon2D = null
+
 
 var _switching := false  ## 切场景过场中：暂停一切判定，避免过渡帧误判掉队
 var _fade: ColorRect = null  ## 切场景的黑幕（纯表现）
@@ -279,6 +287,7 @@ func _switch_chapter() -> void:
 
 
 func _ready() -> void:
+	_build_sky()          # 屏幕空间背景层：只建一次，跨章保留（同一夜的时辰连续流逝）
 	_load_chapter(0)
 
 	soul.setup(player.lamp)
@@ -299,6 +308,7 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
+	_update_sky()  # 时辰推进：月亮西沉 + 天色渐亮；只读倒计时，不参与任何判定
 	if _finished or _switching:
 		return
 
@@ -517,15 +527,7 @@ func _make_deck(x0: float, x1: float, color: Color) -> Polygon2D:
 
 func _build_landmarks() -> void:
 	var length := float(_data["length"])
-	var sky := Polygon2D.new()
-	sky.color = Color(0.15, 0.18, 0.27)
-	sky.z_index = -10
-	sky.polygon = PackedVector2Array([
-		Vector2(0, 0), Vector2(length, 0),
-		Vector2(length, 1080), Vector2(0, 1080),
-	])
-	_landmarks.add_child(sky)
-
+	# 天空已移到屏幕空间背景层（_build_sky）：摄像机跟随玩家，世界坐标天空会被甩出画面。
 	var ground := Polygon2D.new()
 	ground.color = Color(0.22, 0.21, 0.23)
 	ground.polygon = PackedVector2Array([
@@ -622,6 +624,104 @@ func _on_ghost_caught() -> void:
 
 
 # ============================================================
+# 夜空与时辰（2026-11-19：背景 + 月亮代表时辰，纯表现零判定）
+# 屏幕空间 CanvasLayer：摄像机跟随玩家，世界坐标的天空会被甩出画面。
+# 一局 = 一夜：t=0 深夜 → t=1 拂晓，呼应结算文案「天亮鸡鸣」。
+# ============================================================
+
+const SKY_NIGHT := Color(0.09, 0.12, 0.22)   ## 深夜天顶
+const SKY_DAWN := Color(0.36, 0.34, 0.40)    ## 拂晓天顶（灰青泛白）
+const MOON_START := Vector2(1580.0, 250.0)   ## 开局月亮位置（右上）
+const MOON_END := Vector2(360.0, 470.0)      ## 拂晓月亮位置（左下，西沉）
+
+
+func _build_sky() -> void:
+	_sky_layer = CanvasLayer.new()
+	_sky_layer.layer = -10  # 在世界之下、不随摄像机移动；HUD(layer 0) 仍在其上
+	add_child(_sky_layer)
+
+	# 天顶底色：整屏矩形，颜色由 _update_sky 按 t 从深夜插值到拂晓
+	_sky_base = Polygon2D.new()
+	_sky_base.color = SKY_NIGHT
+	_sky_base.polygon = PackedVector2Array([
+		Vector2(0, 0), Vector2(1920, 0), Vector2(1920, 1080), Vector2(0, 1080),
+	])
+	_sky_layer.add_child(_sky_base)
+
+	# 星点：固定伪随机分布在上半屏，拂晓前渐隐
+	var rng := RandomNumberGenerator.new()
+	rng.seed = 20261119
+	for i in range(46):
+		var s := Polygon2D.new()
+		s.color = Color(0.88, 0.90, 1.0, rng.randf_range(0.35, 0.85))
+		var p := Vector2(rng.randf_range(40.0, 1880.0), rng.randf_range(30.0, 620.0))
+		var r := rng.randf_range(1.5, 3.2)
+		s.position = p
+		s.polygon = PackedVector2Array([
+			Vector2(-r, 0), Vector2(0, -r), Vector2(r, 0), Vector2(0, r),
+		])
+		_sky_stars.append(s)
+		_sky_layer.add_child(s)
+
+	# 远山剪影：两层折线，压在月亮之下，给夜空一个地平线
+	_add_ridge(760.0, Color(0.13, 0.16, 0.23), 7, 0.0)
+	_add_ridge(830.0, Color(0.08, 0.10, 0.16), 9, 1.7)
+
+	# 月亮：外圈柔光 + 月盘 + 两块环形山暗斑；挂在 Node2D 上整体随时间移动
+	_moon = Node2D.new()
+	_sky_layer.add_child(_moon)
+	var halo := Polygon2D.new()
+	halo.color = Color(1.0, 0.95, 0.76, 0.12)
+	halo.polygon = _make_ellipse(96.0, 96.0, 20)
+	_moon.add_child(halo)
+	var ring2 := Polygon2D.new()
+	ring2.color = Color(1.0, 0.95, 0.78, 0.18)
+	ring2.polygon = _make_ellipse(68.0, 68.0, 20)
+	_moon.add_child(ring2)
+	_moon_disc = Polygon2D.new()
+	_moon_disc.color = Color(1.0, 0.97, 0.84)
+	_moon_disc.polygon = _make_ellipse(50.0, 50.0, 24)
+	_moon.add_child(_moon_disc)
+	for spot in [[-15.0, -10.0, 11.0], [14.0, 12.0, 8.0], [-6.0, 20.0, 6.0]]:
+		var crater := Polygon2D.new()
+		crater.color = Color(0.90, 0.87, 0.73, 0.55)
+		crater.position = Vector2(spot[0], spot[1])
+		crater.polygon = _make_ellipse(float(spot[2]), float(spot[2]), 12)
+		_moon.add_child(crater)
+
+
+## 远山：一条起伏折线填充到底边。phase 错开两层的峰谷
+func _add_ridge(base_y: float, color: Color, segments: int, phase: float) -> void:
+	var pts := PackedVector2Array([Vector2(0, 1080), Vector2(0, base_y)])
+	for i in range(segments + 1):
+		var x := 1920.0 * float(i) / float(segments)
+		var y := base_y - 46.0 * (0.5 + 0.5 * sin(float(i) * 1.35 + phase))
+		pts.append(Vector2(x, y))
+	pts.append(Vector2(1920, 1080))
+	var ridge := Polygon2D.new()
+	ridge.color = color
+	ridge.polygon = pts
+	_sky_layer.add_child(ridge)
+
+
+## 每帧按剩余时间推进时辰：月亮由右上向西沉到左下，天色渐亮、星渐隐、月转暖白。
+func _update_sky() -> void:
+	if _sky_layer == null or GameConfig.T_LIMIT <= 0.0:
+		return
+	var t := clampf(1.0 - GameClock.time_left / GameConfig.T_LIMIT, 0.0, 1.0)
+	if _sky_base != null:
+		_sky_base.color = SKY_NIGHT.lerp(SKY_DAWN, t)
+	if _moon != null:
+		_moon.position = MOON_START.lerp(MOON_END, t)
+		if _moon_disc != null:
+			_moon_disc.color = Color(1.0, 0.97, 0.84).lerp(Color(1.0, 0.90, 0.72), t)
+	for s in _sky_stars:
+		var star := s as Polygon2D
+		if star != null:
+			star.modulate.a = clampf(1.0 - t * 1.6, 0.0, 1.0)
+
+
+# ============================================================
 # 中式建筑构件（2026-11-18：地标从纯色矩形升级为像素风建筑）
 # 全部 Polygon2D 硬边色块，无外部贴图；z_index 与旧 _make_block 一致（6），
 # 同层靠添加顺序叠细节。本节几何量纯视觉——判定只读 _chapters 坐标表。
@@ -657,6 +757,17 @@ func _rect(parent: Node2D, x: float, y: float, w: float, h: float, color: Color,
 		Vector2(x, y), Vector2(x + w, y),
 		Vector2(x + w, y + h), Vector2(x, y + h),
 	], color, z)
+
+
+## 凸椭圆：按角度均分取点，保证 Godot 三角剖分完整（旧版手写 8 点为凹多边形，
+## 剖分后只剩一块三角亮斑）。仅表现层用，圆心为局部原点。
+func _make_ellipse(rx: float, ry: float, segments: int = 16) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	var step := TAU / float(segments)
+	for i in range(segments):
+		var a := step * float(i)
+		pts.append(Vector2(cos(a) * rx, sin(a) * ry))
+	return pts
 
 
 ## 中式屋顶：梯形坡面 + 五道瓦沟 + 正脊 + 檐口 + 两端翘角。eave_y 为檐口 y
@@ -959,17 +1070,15 @@ func _add_altar() -> void:
 	_rect(_landmarks, x - 28.0, GROUND_Y - 88.0, 56.0, 12.0, C_STONE_DARK)
 	_rect(_landmarks, x - 22.0, GROUND_Y - 92.0, 44.0, 6.0, C_STONE)
 	_add_label("烛台", x, GROUND_Y - 190.0)  # 抬高：否则玩家站在烛台前会把标签挡住
-	# 点亮后才出现的暖光晕：先添加，让火苗盖在光晕之上
+	# 点亮后才出现的暖光晕：先添加，让火苗盖在光晕之上。
+	# 旧版 8 点手绘顶点是凹多边形，Godot 剖分后只画出一块三角形亮斑（2026-11-19 实测）；
+	# 改为按角度均分的凸椭圆，圆心对齐火苗，不再偏下。
 	_altar_glow = Polygon2D.new()
 	_altar_glow.color = Color(1.0, 0.80, 0.45, 1.0)
 	_altar_glow.modulate.a = 0.0
 	_altar_glow.z_index = 6
-	_altar_glow.position = Vector2(x, GROUND_Y - 74.0)
-	_altar_glow.polygon = PackedVector2Array([
-		Vector2(0, -72), Vector2(44, -36), Vector2(88, -2),
-		Vector2(44, 12), Vector2(0, 18), Vector2(-44, 12),
-		Vector2(-88, -2), Vector2(-44, -36),
-	])
+	_altar_glow.position = Vector2(x, GROUND_Y - 88.0)
+	_altar_glow.polygon = _make_ellipse(92.0, 64.0, 16)
 	_altar_glow.visible = false
 	_landmarks.add_child(_altar_glow)
 
@@ -1649,45 +1758,84 @@ func _knock_door() -> void:
 func _add_huai_tree() -> void:
 	var TRUNK_X := float(_data["huai_x"])
 	const TRUNK_H := 300.0
+	var cy := GROUND_Y - TRUNK_H   # 树冠锚点：与原实现一致，标签位置不动
 
-	# 树根：两条斜撑，让树「扎」在地上而不是一块矩形插着
+	# --- 树根：两条斜撑扎进地面（保留原锚点） ---
 	_pl(_landmarks, [
-		Vector2(TRUNK_X - 28.0, GROUND_Y - 40.0), Vector2(TRUNK_X - 8.0, GROUND_Y - 96.0),
-		Vector2(TRUNK_X - 6.0, GROUND_Y),
+		Vector2(TRUNK_X - 34.0, GROUND_Y - 36.0), Vector2(TRUNK_X - 10.0, GROUND_Y - 104.0),
+		Vector2(TRUNK_X - 4.0, GROUND_Y), Vector2(TRUNK_X - 26.0, GROUND_Y),
+	], Color(0.30, 0.24, 0.19))
+	_pl(_landmarks, [
+		Vector2(TRUNK_X + 34.0, GROUND_Y - 36.0), Vector2(TRUNK_X + 10.0, GROUND_Y - 104.0),
+		Vector2(TRUNK_X + 4.0, GROUND_Y), Vector2(TRUNK_X + 26.0, GROUND_Y),
+	], Color(0.30, 0.24, 0.19))
+
+	# --- 树干：上窄下宽的锥形，代替原矩形 ---
+	_pl(_landmarks, [
+		Vector2(TRUNK_X - 33.0, GROUND_Y), Vector2(TRUNK_X - 21.0, cy + 6.0),
+		Vector2(TRUNK_X + 21.0, cy + 6.0), Vector2(TRUNK_X + 33.0, GROUND_Y),
+	], Color(0.40, 0.32, 0.26))
+	# 树皮竖纹：沿锥度斜排，深一档
+	_pl(_landmarks, [
+		Vector2(TRUNK_X - 19.0, GROUND_Y - 12.0), Vector2(TRUNK_X - 12.0, cy + 14.0),
+		Vector2(TRUNK_X - 8.0, cy + 14.0), Vector2(TRUNK_X - 13.0, GROUND_Y - 12.0),
 	], Color(0.32, 0.25, 0.20))
 	_pl(_landmarks, [
-		Vector2(TRUNK_X + 28.0, GROUND_Y - 40.0), Vector2(TRUNK_X + 8.0, GROUND_Y - 96.0),
-		Vector2(TRUNK_X + 6.0, GROUND_Y),
+		Vector2(TRUNK_X + 9.0, GROUND_Y - 24.0), Vector2(TRUNK_X + 5.0, cy + 30.0),
+		Vector2(TRUNK_X + 9.0, cy + 30.0), Vector2(TRUNK_X + 14.0, GROUND_Y - 24.0),
 	], Color(0.32, 0.25, 0.20))
 
-	# 树干：保留原宽高与颜色，加树皮竖纹
-	var trunk := _make_block(TRUNK_X, 64.0, TRUNK_H, Color(0.40, 0.32, 0.26))
-	trunk.z_index = 6
-	_landmarks.add_child(trunk)
-	_rect(_landmarks, TRUNK_X - 20.0, GROUND_Y - TRUNK_H + 20.0,
-		5.0, TRUNK_H - 40.0, Color(0.33, 0.26, 0.21))
-	_rect(_landmarks, TRUNK_X + 12.0, GROUND_Y - TRUNK_H + 36.0,
-		4.0, TRUNK_H - 70.0, Color(0.33, 0.26, 0.21))
-
-	var canopy := Polygon2D.new()
-	canopy.color = Color(0.34, 0.46, 0.34)
-	canopy.z_index = 6
-	canopy.position = Vector2(TRUNK_X, GROUND_Y - TRUNK_H)
-	canopy.polygon = PackedVector2Array([
-		Vector2(-165, -30), Vector2(-118, -122), Vector2(-46, -172),
-		Vector2(0, -200), Vector2(46, -172), Vector2(118, -122),
-		Vector2(165, -30), Vector2(72, 12), Vector2(-72, 12),
-	])
-	_landmarks.add_child(canopy)
-	# 内层浅色树冠：不改变剪影轮廓，只增加层次
+	# --- 枝干：从树干上端分四叉伸出，作为树冠的骨架 ---
+	# 左大枝 / 右大枝
 	_pl(_landmarks, [
-		Vector2(TRUNK_X - 82.0, GROUND_Y - TRUNK_H - 30.0),
-		Vector2(TRUNK_X - 38.0, GROUND_Y - TRUNK_H - 118.0),
-		Vector2(TRUNK_X + 18.0, GROUND_Y - TRUNK_H - 136.0),
-		Vector2(TRUNK_X + 70.0, GROUND_Y - TRUNK_H - 52.0),
-		Vector2(TRUNK_X + 30.0, GROUND_Y - TRUNK_H - 10.0),
-		Vector2(TRUNK_X - 46.0, GROUND_Y - TRUNK_H - 8.0),
-	], Color(0.40, 0.52, 0.39))
+		Vector2(TRUNK_X - 16.0, cy + 44.0), Vector2(TRUNK_X - 122.0, cy - 44.0),
+		Vector2(TRUNK_X - 116.0, cy - 56.0), Vector2(TRUNK_X - 8.0, cy + 30.0),
+	], Color(0.36, 0.28, 0.22))
+	_pl(_landmarks, [
+		Vector2(TRUNK_X + 16.0, cy + 40.0), Vector2(TRUNK_X + 128.0, cy - 52.0),
+		Vector2(TRUNK_X + 121.0, cy - 64.0), Vector2(TRUNK_X + 8.0, cy + 26.0),
+	], Color(0.36, 0.28, 0.22))
+	# 中上部两小枝
+	_pl(_landmarks, [
+		Vector2(TRUNK_X - 8.0, cy + 10.0), Vector2(TRUNK_X - 58.0, cy - 122.0),
+		Vector2(TRUNK_X - 50.0, cy - 128.0), Vector2(TRUNK_X - 2.0, cy - 6.0),
+	], Color(0.36, 0.28, 0.22))
+	_pl(_landmarks, [
+		Vector2(TRUNK_X + 8.0, cy + 8.0), Vector2(TRUNK_X + 66.0, cy - 116.0),
+		Vector2(TRUNK_X + 57.0, cy - 124.0), Vector2(TRUNK_X + 2.0, cy - 8.0),
+	], Color(0.36, 0.28, 0.22))
+
+	# --- 树冠三层：外层深、中层主色、内层浅，剪影沿用原宽度 ---
+	_pl(_landmarks, [
+		Vector2(TRUNK_X - 168.0, cy - 26.0), Vector2(TRUNK_X - 124.0, cy - 126.0),
+		Vector2(TRUNK_X - 50.0, cy - 178.0), Vector2(TRUNK_X, cy - 204.0),
+		Vector2(TRUNK_X + 50.0, cy - 178.0), Vector2(TRUNK_X + 124.0, cy - 126.0),
+		Vector2(TRUNK_X + 168.0, cy - 26.0), Vector2(TRUNK_X + 96.0, cy + 16.0),
+		Vector2(TRUNK_X - 96.0, cy + 16.0),
+	], Color(0.26, 0.36, 0.28))
+	_pl(_landmarks, [
+		Vector2(TRUNK_X - 142.0, cy - 30.0), Vector2(TRUNK_X - 104.0, cy - 116.0),
+		Vector2(TRUNK_X - 42.0, cy - 166.0), Vector2(TRUNK_X + 6.0, cy - 188.0),
+		Vector2(TRUNK_X + 62.0, cy - 160.0), Vector2(TRUNK_X + 118.0, cy - 110.0),
+		Vector2(TRUNK_X + 146.0, cy - 30.0), Vector2(TRUNK_X + 70.0, cy + 10.0),
+		Vector2(TRUNK_X - 70.0, cy + 10.0),
+	], Color(0.34, 0.46, 0.34))
+	_pl(_landmarks, [
+		Vector2(TRUNK_X - 82.0, cy - 30.0), Vector2(TRUNK_X - 38.0, cy - 118.0),
+		Vector2(TRUNK_X + 18.0, cy - 136.0), Vector2(TRUNK_X + 70.0, cy - 52.0),
+		Vector2(TRUNK_X + 30.0, cy - 10.0), Vector2(TRUNK_X - 46.0, cy - 8.0),
+	], Color(0.42, 0.54, 0.40))
+
+	# --- 垂枝：国槐的标志性下垂细枝，挂在树冠下沿 ---
+	var i := -3.0
+	while i <= 3.0:
+		var bx := TRUNK_X + i * 40.0
+		var drop := 22.0 + absf(3.0 - absf(i)) * 5.0
+		_pl(_landmarks, [
+			Vector2(bx - 2.0, cy + 4.0), Vector2(bx + 2.0, cy + 4.0),
+			Vector2(bx + 1.0, cy + drop), Vector2(bx - 1.0, cy + drop),
+		], Color(0.30, 0.42, 0.31))
+		i += 1.0
 
 	var label := _add_label("槐树", TRUNK_X, GROUND_Y - TRUNK_H - 236.0)
 	label.z_index = 6
