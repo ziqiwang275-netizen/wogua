@@ -140,6 +140,12 @@ var _bridge_planks: Array = []
 var _send_state := 0   ## 0 = 未遣 / 1 = 魂在途中或正在认门环 / 2 = 桥已落
 var _send_dwell := 0.0
 var _banner: Node2D = null
+## 魂幡飘动（2026-11-19）：幡布与飘带绕自身悬挂点轻摆，纯表现
+var _banner_cloth: Node2D = null
+var _banner_ribbon_l: Node2D = null
+var _banner_ribbon_r: Node2D = null
+var _banner_reveal := 0.0   ## 显现进度 0→1（自上方飘落淡入）
+var _banner_sway := 0.0
 var _log: PackedStringArray = PackedStringArray()
 
 ## 夜空与时辰（2026-11-19）：屏幕空间背景层，月亮/天色/星随倒计时变化。
@@ -169,6 +175,11 @@ func _load_chapter(idx: int) -> void:
 
 	# 章内引用先归零（必须在 build 之前，否则会把刚建的墙/桥板引用抹掉）
 	_banner = null
+	_banner_cloth = null
+	_banner_ribbon_l = null
+	_banner_ribbon_r = null
+	_banner_reveal = 0.0
+	_banner_sway = 0.0
 	_altar_lit = false
 	_altar_charging = false
 	_altar_charge_t = 0.0
@@ -309,6 +320,7 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_update_sky()  # 时辰推进：月亮西沉 + 天色渐亮；只读倒计时，不参与任何判定
+	_update_banner(delta)  # 魂幡显现动画与飘摆；只改自身 transform
 	if _finished or _switching:
 		return
 
@@ -1194,41 +1206,149 @@ func _add_lit_house_door() -> void:
 
 # --- 槐树禁忌：槐下摇铃 → 铃声闷响、灯焰转青、怨念增加、魂幡显现 ---
 
-## 魂幡：竖在槐树右侧，初始隐藏，首次槐下摇铃才显现
+const BANNER_REVEAL_TIME := 0.55  ## 魂幡自上方飘落的时长（纯表现）
+const BANNER_SWAY_HZ := 0.55      ## 幡布飘摆频率（纯表现）
+
+## 魂幡（2026-11-19 重做）：悬在半空的招魂幡，不落地。
+## 结构：横杆悬于 y=GROUND_Y-372，两端细索向上收拢到一点再渐隐（读作「被无形之物提着」），
+## 幡布自横杆垂下 226 px，两侧各一条细飘带。初始隐藏，首次槐下摇铃才自上方飘落淡入。
+## 全部挂在 root 下，root.z_index=6（暗区遮罩 5 之上，因此暗处也能看见）。纯表现，零判定。
 func _add_soul_banner() -> void:
+	var x := float(_data["banner_x"])
+	var y_bar := GROUND_Y - 372.0     # 横杆高度
+	var y_anchor := GROUND_Y - 496.0  # 两端细索的汇聚点：抬到树冠之上，才读作「从空中提下来」
+
 	var root := Node2D.new()
-	root.z_index = 6
+	root.z_index = 5  # 与暗区遮罩同层但后添加（因此不被压暗），低于人物 z=6（玩家可从幡前走过）
 	root.visible = false
 	_landmarks.add_child(root)
 	_banner = root
 
-	var x := float(_data["banner_x"])
-	# 幡杆：石础 + 木杆 + 杆头（槐下禁忌的视觉锚点，位置不变）
-	_rect(root, x - 11.0, GROUND_Y - 10.0, 22.0, 10.0, C_STONE_DARK)
-	_rect(root, x - 5.0, GROUND_Y - 272.0, 10.0, 262.0, C_WOOD_DARK)
+	# --- 悬索：横杆两端向上收拢到一点，越往上越淡（无形提手） ---
+	for side in [-1.0, 1.0]:
+		var dir: float = float(side)   # 必须显式转型：数组元素是 Variant
+		var ex := x + dir * 44.0
+		_pl(root, [
+			Vector2(ex, y_bar + 1.0), Vector2(x - dir * 3.0, y_anchor + 2.0),
+			Vector2(x + dir * 3.0, y_anchor - 2.0), Vector2(ex + dir * 3.0, y_bar + 1.0),
+		], Color(0.17, 0.16, 0.17, 0.72))
+	# 汇聚点以上：两段更淡的短索，渐渐化进夜色
 	_pl(root, [
-		Vector2(x - 11.0, GROUND_Y - 272.0), Vector2(x + 11.0, GROUND_Y - 272.0),
-		Vector2(x, GROUND_Y - 288.0),
-	], C_WOOD)
+		Vector2(x - 3.0, y_anchor + 2.0), Vector2(x + 3.0, y_anchor - 2.0),
+		Vector2(x + 2.0, y_anchor - 44.0), Vector2(x - 2.0, y_anchor - 40.0),
+	], Color(0.17, 0.16, 0.17, 0.34))
+	_pl(root, [
+		Vector2(x - 2.0, y_anchor - 40.0), Vector2(x + 2.0, y_anchor - 44.0),
+		Vector2(x + 1.0, y_anchor - 88.0), Vector2(x - 1.0, y_anchor - 84.0),
+	], Color(0.17, 0.16, 0.17, 0.12))
 
-	# 幡布（挂在杆右侧）
-	var cloth := Polygon2D.new()
-	cloth.color = Color(0.88, 0.86, 0.76, 0.95)
-	cloth.position = Vector2(x + 5.0, GROUND_Y - 262.0)
-	cloth.polygon = PackedVector2Array([
-		Vector2(0, 0), Vector2(90, 0), Vector2(84, 168), Vector2(6, 168),
-	])
+	# --- 横杆：深木 + 亮棱 + 两端铜箍 ---
+	_rect(root, x - 50.0, y_bar, 100.0, 7.0, C_WOOD_DARK)
+	_rect(root, x - 50.0, y_bar, 100.0, 2.4, Color(0.46, 0.36, 0.26))
+	_rect(root, x - 53.0, y_bar - 1.0, 5.0, 9.0, C_GOLD)
+	_rect(root, x + 48.0, y_bar - 1.0, 5.0, 9.0, C_GOLD)
+
+	# --- 幡布：独立节点，绕横杆中点摆动 ---
+	var cloth := Node2D.new()
+	cloth.position = Vector2(x, y_bar + 7.0)
 	root.add_child(cloth)
+	_banner_cloth = cloth
 
-	# 幡上标注
+	# 主布：略上收下放的梯形（凸），米黄纸色——不能太白，否则被灯光一照就过曝成光柱
+	_pl(cloth, [
+		Vector2(-38.0, 0.0), Vector2(38.0, 0.0),
+		Vector2(33.0, 226.0), Vector2(-33.0, 226.0),
+	], Color(0.69, 0.66, 0.57))
+	# 左右两道折痕暗面：给平面布一点体积
+	_pl(cloth, [
+		Vector2(-38.0, 0.0), Vector2(-23.0, 0.0),
+		Vector2(-20.0, 226.0), Vector2(-33.0, 226.0),
+	], Color(0.57, 0.54, 0.46))
+	_pl(cloth, [
+		Vector2(25.0, 0.0), Vector2(38.0, 0.0),
+		Vector2(33.0, 226.0), Vector2(22.0, 226.0),
+	], Color(0.62, 0.59, 0.51))
+	# 中央折线
+	_pl(cloth, [
+		Vector2(-2.0, 8.0), Vector2(2.0, 8.0),
+		Vector2(3.0, 220.0), Vector2(-1.0, 220.0),
+	], Color(0.62, 0.59, 0.51, 0.55))
+	# 横向布纹：三道淡压痕，灯光打上来时能读出「布」而不是一块光
+	var wefts := [58.0, 116.0, 174.0]
+	for wy in wefts:
+		var wyy: float = float(wy)
+		_pl(cloth, [
+			Vector2(-35.0, wyy), Vector2(35.0, wyy),
+			Vector2(35.0, wyy + 3.0), Vector2(-35.0, wyy + 3.0),
+		], Color(0.58, 0.55, 0.47, 0.20))
+	# 顶部系布：压在横杆下方的一道暗带
+	_pl(cloth, [
+		Vector2(-40.0, -4.0), Vector2(40.0, -4.0),
+		Vector2(38.0, 11.0), Vector2(-38.0, 11.0),
+	], Color(0.54, 0.49, 0.40))
+	# 撕裂下摆：四枚下垂尖齿（三角恒凸，避免凹多边形剖分出错）
+	var teeth := [
+		[-31.0, -12.0, 30.0], [-11.0, 9.0, 20.0],
+		[10.0, 30.0, 34.0], [31.0, 31.0, 16.0],
+	]
+	for t in teeth:
+		var ta: float = float(t[0])
+		var tb: float = float(t[1])
+		var tl: float = float(t[2])
+		_pl(cloth, [
+			Vector2(ta, 224.0), Vector2(tb, 224.0), Vector2((ta + tb) * 0.5, 224.0 + tl),
+		], Color(0.66, 0.63, 0.55))
+
+	# 幡上竖排字：z 用绝对值，避免被布层按相对 z 覆盖
 	var label := Label.new()
-	label.text = "槐下\n莫摇铃"
-	label.size = Vector2(90, 90)
-	label.position = Vector2(x + 5.0, GROUND_Y - 236.0)
+	label.z_as_relative = false
+	label.z_index = 20
+	label.text = "槐\n下\n莫\n摇\n铃"
+	label.size = Vector2(66.0, 200.0)
+	label.position = Vector2(-33.0, 28.0)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 22)
-	label.add_theme_color_override("font_color", Color(0.34, 0.10, 0.09))
-	root.add_child(label)
+	label.add_theme_font_size_override("font_size", 21)
+	label.add_theme_color_override("font_color", Color(0.26, 0.06, 0.05))
+	label.add_theme_color_override("font_shadow_color", Color(0.62, 0.58, 0.49, 0.7))
+	label.add_theme_constant_override("shadow_offset_x", 1)
+	label.add_theme_constant_override("shadow_offset_y", 1)
+	cloth.add_child(label)
+
+	# --- 飘带：横杆两端各一条，比幡布更轻、摆幅更大 ---
+	for side in [-1.0, 1.0]:
+		var dir: float = float(side)
+		var ribbon := Node2D.new()
+		ribbon.position = Vector2(x + dir * 47.0, y_bar + 5.0)
+		root.add_child(ribbon)
+		_pl(ribbon, [
+			Vector2(-5.0, 0.0), Vector2(5.0, 0.0),
+			Vector2(3.0, 118.0), Vector2(-3.0, 118.0),
+		], Color(0.70, 0.67, 0.59, 0.92))
+		_pl(ribbon, [
+			Vector2(-3.0, 116.0), Vector2(3.0, 116.0), Vector2(0.0, 142.0),
+		], Color(0.70, 0.67, 0.59, 0.92))
+		if dir < 0.0:
+			_banner_ribbon_l = ribbon
+		else:
+			_banner_ribbon_r = ribbon
+
+
+## 魂幡的显现与飘摆：只改自身 transform / modulate，不参与任何判定。
+func _update_banner(delta: float) -> void:
+	if _banner == null or not _banner.visible:
+		return
+	_banner_sway += delta * TAU * BANNER_SWAY_HZ
+	if _banner_reveal < 1.0:
+		_banner_reveal = minf(_banner_reveal + delta / BANNER_REVEAL_TIME, 1.0)
+		var k: float = 1.0 - pow(1.0 - _banner_reveal, 3.0)   # 缓出
+		_banner.position.y = -64.0 * (1.0 - k)
+		_banner.modulate.a = k
+	if _banner_cloth != null:
+		_banner_cloth.rotation = sin(_banner_sway) * 0.026
+	if _banner_ribbon_l != null:
+		_banner_ribbon_l.rotation = sin(_banner_sway + 0.8) * 0.070
+	if _banner_ribbon_r != null:
+		_banner_ribbon_r.rotation = sin(_banner_sway + 0.4) * 0.062
 
 
 ## 槐下摇铃的四项表现：闷响提示、灯焰转青、怨念累加、魂幡显现
@@ -1236,8 +1356,12 @@ func _trigger_huai_taboo(source: String = "huai_bell") -> void:
 	player.lamp.set_flame_blue(true)
 	hud.set_flame_blue(true)
 	_blue_timer = GameConfig.BLUE_FLAME_TIME
-	if _banner != null:
+	if _banner != null and not _banner.visible:
+		# 首次显现：自上方飘落淡入（见 _update_banner）
 		_banner.visible = true
+		_banner_reveal = 0.0
+		_banner.position.y = -64.0
+		_banner.modulate.a = 0.0
 	hud.flash_bell_notice("铃声闷响")
 	_log_event("huai_taboo", "x=%.0f" % player.global_position.x)
 	_add_resentment(GameConfig.RESENTMENT_BELL, source)
@@ -1826,6 +1950,16 @@ func _knock_door() -> void:
 	_log_event("door_knock", "x=%.0f" % player.global_position.x)
 
 
+## 树冠叶团：一颗凸椭圆的叶簇，按绝对坐标落位（纯表现，z=6）
+func _add_canopy_blob(px: float, py: float, rx: float, ry: float, color: Color) -> void:
+	var blob := Polygon2D.new()
+	blob.color = color
+	blob.z_index = 6
+	blob.position = Vector2(px, py)
+	blob.polygon = _make_ellipse(rx, ry, 14)
+	_landmarks.add_child(blob)
+
+
 ## 槐树：单独画树干 + 树冠，并越过暗区遮罩取值（剪影可见，但本身不被照亮）
 func _add_huai_tree() -> void:
 	var TRUNK_X := float(_data["huai_x"])
@@ -1877,26 +2011,39 @@ func _add_huai_tree() -> void:
 		Vector2(TRUNK_X + 57.0, cy - 124.0), Vector2(TRUNK_X + 2.0, cy - 8.0),
 	], Color(0.36, 0.28, 0.22))
 
-	# --- 树冠三层：外层深、中层主色、内层浅，剪影沿用原宽度 ---
-	_pl(_landmarks, [
-		Vector2(TRUNK_X - 168.0, cy - 26.0), Vector2(TRUNK_X - 124.0, cy - 126.0),
-		Vector2(TRUNK_X - 50.0, cy - 178.0), Vector2(TRUNK_X, cy - 204.0),
-		Vector2(TRUNK_X + 50.0, cy - 178.0), Vector2(TRUNK_X + 124.0, cy - 126.0),
-		Vector2(TRUNK_X + 168.0, cy - 26.0), Vector2(TRUNK_X + 96.0, cy + 16.0),
-		Vector2(TRUNK_X - 96.0, cy + 16.0),
-	], Color(0.26, 0.36, 0.28))
-	_pl(_landmarks, [
-		Vector2(TRUNK_X - 142.0, cy - 30.0), Vector2(TRUNK_X - 104.0, cy - 116.0),
-		Vector2(TRUNK_X - 42.0, cy - 166.0), Vector2(TRUNK_X + 6.0, cy - 188.0),
-		Vector2(TRUNK_X + 62.0, cy - 160.0), Vector2(TRUNK_X + 118.0, cy - 110.0),
-		Vector2(TRUNK_X + 146.0, cy - 30.0), Vector2(TRUNK_X + 70.0, cy + 10.0),
-		Vector2(TRUNK_X - 70.0, cy + 10.0),
-	], Color(0.34, 0.46, 0.34))
-	_pl(_landmarks, [
-		Vector2(TRUNK_X - 82.0, cy - 30.0), Vector2(TRUNK_X - 38.0, cy - 118.0),
-		Vector2(TRUNK_X + 18.0, cy - 136.0), Vector2(TRUNK_X + 70.0, cy - 52.0),
-		Vector2(TRUNK_X + 30.0, cy - 10.0), Vector2(TRUNK_X - 46.0, cy - 8.0),
-	], Color(0.42, 0.54, 0.40))
+	# --- 树冠：三叠叶团（2026-11-19 重做）---
+	# 原来是一整块九边形，边缘是平直的八角硬边，读作「伞盖」。改为三层重叠凸椭圆：
+	# 外轮廓 → 中层主色 → 顶层高光，边缘由圆团咬合而成，才有老槐蓬乱的感觉。
+	# 表项：[相对树冠锚点 x, y, 半宽, 半高]
+	var canopy_outer := [
+		[-146.0, -44.0, 48.0, 38.0], [-116.0, -98.0, 52.0, 42.0],
+		[-62.0, -152.0, 48.0, 40.0], [-2.0, -172.0, 52.0, 42.0],
+		[58.0, -150.0, 50.0, 40.0], [112.0, -98.0, 52.0, 42.0],
+		[146.0, -42.0, 46.0, 36.0], [-112.0, -12.0, 52.0, 34.0],
+		[-40.0, -34.0, 68.0, 42.0], [44.0, -30.0, 66.0, 42.0],
+		[108.0, -8.0, 48.0, 32.0], [4.0, -96.0, 62.0, 44.0],
+	]
+	for co in canopy_outer:
+		_add_canopy_blob(TRUNK_X + float(co[0]), cy + float(co[1]),
+			float(co[2]), float(co[3]), Color(0.24, 0.34, 0.26))
+	var canopy_mid := [
+		[-110.0, -88.0, 38.0, 30.0], [-64.0, -132.0, 40.0, 32.0],
+		[-6.0, -150.0, 42.0, 33.0], [52.0, -130.0, 38.0, 30.0],
+		[102.0, -80.0, 36.0, 28.0], [-58.0, -46.0, 46.0, 32.0],
+		[40.0, -44.0, 44.0, 31.0], [6.0, -84.0, 40.0, 30.0],
+	]
+	for cm in canopy_mid:
+		_add_canopy_blob(TRUNK_X + float(cm[0]), cy + float(cm[1]),
+			float(cm[2]), float(cm[3]), Color(0.33, 0.45, 0.33))
+	# 顶层高光：只压在受光的上半侧，下半侧留深色，避免整体发亮
+	var canopy_top := [
+		[-92.0, -104.0, 26.0, 20.0], [-34.0, -146.0, 24.0, 18.0],
+		[26.0, -134.0, 25.0, 19.0], [78.0, -92.0, 22.0, 17.0],
+		[-14.0, -108.0, 20.0, 15.0],
+	]
+	for ct in canopy_top:
+		_add_canopy_blob(TRUNK_X + float(ct[0]), cy + float(ct[1]),
+			float(ct[2]), float(ct[3]), Color(0.41, 0.53, 0.39))
 
 	# --- 垂枝：国槐的标志性下垂细枝，挂在树冠下沿 ---
 	var i := -3.0
@@ -1909,9 +2056,140 @@ func _add_huai_tree() -> void:
 		], Color(0.30, 0.42, 0.31))
 		i += 1.0
 
-	var label := _add_label("槐树", TRUNK_X, GROUND_Y - TRUNK_H - 236.0)
-	label.z_index = 6
+	# --- 气根垂须（2026-11-19 增）：老槐标志性长须，从各大枝垂下，末端坠一团叶 ---
+	# [相对树冠锚点的 x, y, 须长, 末端横向漂移]
+	var beards := [
+		[-118.0, -36.0, 132.0, -10.0],
+		[-64.0, -120.0, 104.0, 8.0],
+		[-20.0, -168.0, 86.0, -6.0],
+		[46.0, -152.0, 116.0, 10.0],
+		[108.0, -60.0, 140.0, -8.0],
+		[152.0, -8.0, 92.0, 6.0],
+	]
+	for bd in beards:
+		var bdx: float = float(bd[0])
+		var bdy: float = float(bd[1])
+		var bdl: float = float(bd[2])
+		var bdw: float = float(bd[3])
+		var bsx := TRUNK_X + bdx
+		var bsy := cy + bdy
+		# 两段折线：先直后飘，须身才不是一根直棍
+		var mid_y := bsy + bdl * 0.58
+		var mid_x := bsx + bdw * 0.35
+		_pl(_landmarks, [
+			Vector2(bsx - 1.5, bsy), Vector2(bsx + 1.5, bsy),
+			Vector2(mid_x + 1.1, mid_y), Vector2(mid_x - 1.1, mid_y),
+		], Color(0.29, 0.39, 0.30))
+		_pl(_landmarks, [
+			Vector2(mid_x - 1.1, mid_y), Vector2(mid_x + 1.1, mid_y),
+			Vector2(bsx + bdw + 0.9, bsy + bdl), Vector2(bsx + bdw - 0.9, bsy + bdl),
+		], Color(0.31, 0.41, 0.32))
+		# 末端：倒垂的小叶尖（三角，恒凸）
+		_pl(_landmarks, [
+			Vector2(bsx + bdw - 3.0, bsy + bdl - 2.0),
+			Vector2(bsx + bdw + 3.0, bsy + bdl - 2.0),
+			Vector2(bsx + bdw + 1.0, bsy + bdl + 9.0),
+		], Color(0.36, 0.48, 0.36))
 
+	# --- 穿出树冠的枯枝：主干两段 + 一根分叉，暗示这棵槐已枯了一半 ---
+	# [起点 x, 起点 y, 终点 x, 终点 y]（均相对树冠锚点）
+	var dead_boughs := [
+		[-150.0, -96.0, -206.0, -168.0],
+		[36.0, -196.0, 92.0, -268.0],
+		[140.0, -104.0, 214.0, -150.0],
+	]
+	for db in dead_boughs:
+		var dax: float = float(db[0])
+		var day: float = float(db[1])
+		var dbx: float = float(db[2])
+		var dby: float = float(db[3])
+		var stx := TRUNK_X + dax
+		var sty := cy + day
+		var edx := TRUNK_X + dbx
+		var edy := cy + dby
+		var mdx := (stx + edx) * 0.5 - (edy - sty) * 0.06
+		var mdy := (sty + edy) * 0.5 + (edx - stx) * 0.06
+		# 主干两段：根部粗、梢部细
+		_pl(_landmarks, [
+			Vector2(stx - 5.0, sty), Vector2(stx + 5.0, sty),
+			Vector2(mdx + 3.2, mdy), Vector2(mdx - 3.2, mdy),
+		], Color(0.22, 0.26, 0.22))
+		_pl(_landmarks, [
+			Vector2(mdx - 3.2, mdy), Vector2(mdx + 3.2, mdy), Vector2(edx, edy),
+		], Color(0.22, 0.26, 0.22))
+		# 中段分叉出一根小枯枝
+		var fkx := mdx + (edx - mdx) * 0.45
+		var fky := mdy + (edy - mdy) * 0.45
+		_pl(_landmarks, [
+			Vector2(fkx - 1.6, fky), Vector2(fkx + 1.6, fky),
+			Vector2(fkx + (edx - stx) * 0.22, fky - absf(edy - sty) * 0.30 - 18.0),
+		], Color(0.22, 0.26, 0.22))
+
+	# --- 树干：树瘤与裂口（树干本体在 GROUND_Y..cy+6 之间） ---
+	# 树瘤三处，用凸椭圆画鼓包
+	var burls := [
+		[-16.0, -168.0, 13.0, 20.0],
+		[15.0, -102.0, 10.0, 15.0],
+		[-8.0, -58.0, 8.0, 12.0],
+	]
+	for bu in burls:
+		var bux: float = float(bu[0])
+		var buy: float = float(bu[1])
+		var burx: float = float(bu[2])
+		var bury: float = float(bu[3])
+		var burl := Polygon2D.new()
+		burl.color = Color(0.35, 0.28, 0.22)
+		burl.position = Vector2(TRUNK_X + bux, GROUND_Y + buy)
+		burl.polygon = _make_ellipse(burx, bury, 12)
+		burl.z_index = 6
+		_landmarks.add_child(burl)
+	# 一道纵向裂口
+	_pl(_landmarks, [
+		Vector2(TRUNK_X + 4.0, GROUND_Y - 206.0), Vector2(TRUNK_X + 9.0, GROUND_Y - 200.0),
+		Vector2(TRUNK_X + 7.0, GROUND_Y - 98.0), Vector2(TRUNK_X + 2.0, GROUND_Y - 104.0),
+	], Color(0.21, 0.16, 0.13))
+
+	# --- 地面：外扩根系 + 落叶 + 枯草，把树扎进地里 ---
+	_pl(_landmarks, [
+		Vector2(TRUNK_X - 88.0, GROUND_Y + 6.0),
+		Vector2(TRUNK_X - 26.0, GROUND_Y - 34.0),
+		Vector2(TRUNK_X - 14.0, GROUND_Y + 4.0),
+	], Color(0.28, 0.22, 0.17))
+	_pl(_landmarks, [
+		Vector2(TRUNK_X + 88.0, GROUND_Y + 8.0),
+		Vector2(TRUNK_X + 30.0, GROUND_Y - 30.0),
+		Vector2(TRUNK_X + 16.0, GROUND_Y + 2.0),
+	], Color(0.28, 0.22, 0.17))
+	# 落叶：几片菱形（凸），散在树根周围
+	var litter := [
+		[-128.0, 6.0, 6.0], [-98.0, 16.0, 4.0], [-52.0, 9.0, 5.0],
+		[58.0, 7.0, 6.0], [98.0, 18.0, 4.0], [136.0, 4.0, 5.0],
+	]
+	for lt in litter:
+		var ltx: float = float(lt[0])
+		var lty: float = float(lt[1])
+		var lts: float = float(lt[2])
+		var leaf := Polygon2D.new()
+		leaf.color = Color(0.42, 0.38, 0.24, 0.85)
+		leaf.position = Vector2(TRUNK_X + ltx, GROUND_Y + lty)
+		leaf.polygon = PackedVector2Array([
+			Vector2(0, -lts), Vector2(lts, 0), Vector2(0, lts), Vector2(-lts, 0),
+		])
+		leaf.z_index = 6
+		_landmarks.add_child(leaf)
+	# 枯草三簇（三角形，纯剪影）
+	var tufts := [[-72.0, 14.0], [24.0, -46.0], [70.0, 12.0]]
+	for tf in tufts:
+		var tfx: float = float(tf[0])
+		var tfh: float = float(tf[1])
+		_pl(_landmarks, [
+			Vector2(TRUNK_X + tfx - 4.0, GROUND_Y + 8.0),
+			Vector2(TRUNK_X + tfx + 4.0, GROUND_Y + 8.0),
+			Vector2(TRUNK_X + tfx + 2.0, GROUND_Y + tfh - 10.0),
+		], Color(0.24, 0.26, 0.19))
+
+	var label := _add_label("槐树", TRUNK_X, GROUND_Y - TRUNK_H - 258.0)
+	label.z_index = 6
 
 func _add_label(text: String, center_x: float, y: float) -> Label:
 	var label := Label.new()
