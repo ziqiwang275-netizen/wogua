@@ -482,6 +482,28 @@ func _finish(result: String) -> void:
 
 
 # --- 暗区：遮罩由判定区派生，几个判定区就画几块（单一真源） ---
+#
+# 2026-11-19 16:10 重做（上一版四层雾影因整批过重被回退）：改动收窄到最小可验证集，
+# 判定仍读 _dark_zones 的硬矩形（y 0..1080），视觉只画三类**凸**多边形：
+#   ① 主体：左右成对取点的竖向渐变条——地平线以上 α→0（天空与远山露出来），
+#      越贴地越浓（0.0 → 0.62），消除「顶天立地黑柱」；
+#   ② ③ 左右羽化条：判定区外 46 px，外缘全透明 → 内缘与主体同浓度，硬边化开。
+# 全部由顶点色插值，矩形条带必为凸，无凹多边形三角剖分风险。
+# 层级 z=5：高于光锥（Cone z=4，暗区要压光）、低于人物与建筑（z=6）。
+
+const SHADE_COLOR := Color(0.02, 0.04, 0.10)  ## 冷夜影；纯黑在冷蓝夜空上像贴片
+## 竖向浓度曲线：[y, 不透明度]。顶部全透明，贴地最浓
+const SHADE_PROFILE := [
+	[460.0, 0.0],
+	[600.0, 0.08],
+	[700.0, 0.22],
+	[790.0, 0.40],
+	[870.0, 0.58],
+	[940.0, 0.70],
+	[1080.0, 0.78],
+]
+const SHADE_FEATHER_MAX := 150.0  ## 左右羽化上限宽度，画在判定区之外，不参与判定
+
 
 func _build_dark_shades() -> void:
 	_dark_zones = []
@@ -490,17 +512,67 @@ func _build_dark_shades() -> void:
 		var x1: float = pair[1]
 		_dark_zones.append(Rect2(x0, 0.0, x1 - x0, 1080.0))
 	for zone in _dark_zones:
-		var z: Rect2 = zone
-		var shade := Polygon2D.new()
-		shade.color = Color(0, 0, 0, 0.6)
-		shade.z_index = 5
-		shade.position = z.position
-		var w := z.size.x
-		var h := z.size.y
-		shade.polygon = PackedVector2Array([
-			Vector2(0, 0), Vector2(w, 0), Vector2(w, h), Vector2(0, h),
-		])
-		_landmarks.add_child(shade)
+		_draw_dark_zone(zone as Rect2)
+
+
+## 一块暗区的视觉：主体渐变条 + 左右双段羽化 + 贴地雾团。只读 zone，不写回任何判定量。
+func _draw_dark_zone(zone: Rect2) -> void:
+	var x0 := zone.position.x
+	var x1 := zone.position.x + zone.size.x
+	_add_shade_band(x0, x1, 1.0, 1.0)
+	# 羽化宽度按暗区自身宽度缩放：500 px 的区 150、220 px 的区 121，两章都不会显得过宽
+	var feather := clampf(zone.size.x * 0.55, 60.0, SHADE_FEATHER_MAX)
+	for side in [-1.0, 1.0]:
+		var dir: float = float(side)   # 数组元素是 Variant，必须显式转型才能参与类型推断
+		var edge: float = x0 if dir < 0.0 else x1
+		var mid: float = edge + dir * feather * 0.5
+		var far: float = edge + dir * feather
+		_add_shade_band(edge, mid, 1.0, 0.55)   # 内段：全浓度 → 半浓度
+		_add_shade_band(mid, far, 0.55, 0.0)    # 外段：半浓度 → 全透明
+	_add_dark_mist(zone)
+
+
+## 贴地雾团：低透明度冷灰椭圆，压在遮罩之上，让暗区有体积感而不是一块平涂。
+## seed 由暗区左边界派生，切章重建时形状稳定，不会每帧跳动。
+func _add_dark_mist(zone: Rect2) -> void:
+	var rng := RandomNumberGenerator.new()
+	rng.seed = int(zone.position.x) * 7 + 131
+	var count := clampi(int(zone.size.x / 70.0), 3, 6)
+	for i in range(count):
+		var mist := Polygon2D.new()
+		mist.polygon = _make_ellipse(rng.randf_range(56.0, 96.0), rng.randf_range(14.0, 26.0), 16)
+		mist.position = Vector2(
+			rng.randf_range(zone.position.x + 24.0, zone.position.x + zone.size.x - 24.0),
+			rng.randf_range(900.0, 1010.0)
+		)
+		mist.color = Color(0.60, 0.70, 0.82, rng.randf_range(0.045, 0.085))
+		mist.z_index = 5
+		_landmarks.add_child(mist)
+
+
+## 一条竖向渐变带：x_in 侧按 in_mix、x_out 侧按 out_mix 乘到 α 上（0 = 全透明）。
+## 顶点按「左侧自上而下 → 右侧自下而上」排列，构成一个凸条带。
+func _add_shade_band(x_in: float, x_out: float, in_mix: float, out_mix: float) -> void:
+	var pts := PackedVector2Array()
+	var cols := PackedColorArray()
+	var n := SHADE_PROFILE.size()
+	for i in range(n):
+		var in_row: Array = SHADE_PROFILE[i]
+		var in_y: float = in_row[0]
+		var in_a: float = in_row[1]
+		pts.append(Vector2(x_in, in_y))
+		cols.append(Color(SHADE_COLOR.r, SHADE_COLOR.g, SHADE_COLOR.b, in_a * in_mix))
+	for i in range(n - 1, -1, -1):
+		var out_row: Array = SHADE_PROFILE[i]
+		var out_y: float = out_row[0]
+		var out_a: float = out_row[1]
+		pts.append(Vector2(x_out, out_y))
+		cols.append(Color(SHADE_COLOR.r, SHADE_COLOR.g, SHADE_COLOR.b, out_a * out_mix))
+	var shade := Polygon2D.new()
+	shade.polygon = pts
+	shade.vertex_colors = cols
+	shade.z_index = 5
+	_landmarks.add_child(shade)
 
 
 func _in_dark(pos: Vector2) -> bool:
