@@ -38,7 +38,8 @@ var _chapters: Array = [
 		"shards": [3000.0, 3140.0],
 		"landmarks": [
 			# [名称, 中心 x, 宽, 高, 旧色（留档）, 建筑类型]
-			["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42), "road_sign"],
+			# 起点路牌已移除（2026-11-19）：出生点由 _load_chapter 的 spawn_x=300 决定，
+			# 不需要一块牌子宣告「这里是起点」，村落也不该立在村口牌下开场。
 			["供桌", 900.0, 220.0, 90.0, Color(0.44, 0.38, 0.33), "offering_table"],
 			["石敢当", 2100.0, 80.0, 130.0, Color(0.56, 0.53, 0.50), "stone_tablet"],
 		],
@@ -71,7 +72,7 @@ var _chapters: Array = [
 		"bridge": {"gap_from": 2650.0, "gap_to": 2770.0, "wall": 2650.0, "switch": 2785.0},
 		"shards": null,
 		"landmarks": [
-			["起点", 260.0, 120.0, 90.0, Color(0.46, 0.44, 0.42), "road_sign"],
+			# 起点路牌已移除（2026-11-19）：图二是墓地，更不该有「村口」二字。
 			# 神龛由 _add_shrine() 整体绘制（含香案/红烛），这里只留名称供标签与文档对齐
 			["神龛", 700.0, 200.0, 256.0, Color(0.42, 0.30, 0.24), ""],
 			["祠堂", 1200.0, 340.0, 300.0, Color(0.40, 0.35, 0.33), "ancestral_hall"],
@@ -1075,6 +1076,7 @@ func _build_landmark(kind: String, cx: float, w: float, h: float) -> void:
 
 
 ## 村口路牌：石座 + 木柱 + 横板 + 小瓦顶
+## 2026-11-19 停用：两章的「起点」地标已删，当前没有 kind 用到它。代码保留备用。
 func _build_road_sign(cx: float, bottom: float, w: float, h: float) -> void:
 	_rect(_landmarks, cx - w * 0.5, bottom - 12.0, w, 12.0, C_STONE_DARK)
 	_rect(_landmarks, cx - 5.0, bottom - h + 16.0, 10.0, h - 28.0, C_WOOD_DARK)
