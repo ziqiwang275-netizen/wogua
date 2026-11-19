@@ -26,6 +26,7 @@ var _chapters: Array = [
 		"altar_zone": -1,         ## 点烛生效的暗区索引；-1 = 本章无烛台
 		"gates": [{"x": 2100.0, "need": 1, "name": "石敢当"}],
 		"ghost_triggers": [3300.0],
+		"ghost_disperse_x": 0.0, ## 跨章带过来的鬼在本章 x≥此值时消散；0 = 不生效
 		"banner_x": 1700.0,
 		"huai_x": 1650.0,
 		"paper_x": 2600.0,
@@ -57,6 +58,9 @@ var _chapters: Array = [
 		"altar_zone": 0,
 		"gates": [{"x": 2250.0, "need": 2, "name": "牌坊"}],
 		"ghost_triggers": [],
+		## 图一那只拦路鬼会跟着过门（2026-11-19）：追到祠堂门口 1150 被香火挡住消散。
+		## 1150 = 祠堂 1200 的门口，玩家侧始终在鬼的左边，读作「追到祠堂之前就散了」。
+		"ghost_disperse_x": 1150.0,
 		"banner_x": 0.0,
 		"huai_x": 0.0,
 		"paper_x": 0.0,
@@ -85,6 +89,9 @@ var _chapters: Array = [
 ## 跨章不变的手调参数
 const ANCESTRAL_HALF := 150.0
 const GHOST_SPAWN_BACK := 240.0
+## 与 road_ghost.gd 的 LOSE_DIST 保持一致：超出即视为已被甩脱，不跟着过门
+const GHOST_CARRY_MAX_DIST := 800.0
+const GHOST_DISPERSE_FADE := 0.4  ## 追到祠堂前消散时的淡出时长（纯表现）
 const ALTAR_RANGE := 70.0
 const BRIDGE_HINT_RANGE := 70.0
 
@@ -106,6 +113,9 @@ var _rule_zones: Array = []
 @onready var hud: HUD = $HUD
 @onready var result_panel: ResultPanel = $ResultPanel
 @onready var _landmarks: Node2D = $Landmarks
+## 跨章持久层：_clear_chapter() 不碰它，用来挂「跟着过门」的拦路鬼
+@onready var _persistent: Node2D = $Persistent
+var _carried_ghost: Node2D = null   ## 从上一章带过来、仍在追的鬼；null = 没有
 
 var _finished := false
 var _sample_accum := 0.0
@@ -242,6 +252,9 @@ func _load_chapter(idx: int) -> void:
 	hud.set_interact_hint(false)
 	hud.set_rule_hint(false)
 
+	# 跟过门的鬼：放到玩家身后重新开始追（必须在玩家复位之后）
+	_resume_carried_ghost()
+
 
 ## 只清空章内节点与引用，不动 Player / Soul / HUD / Ground。
 ## 立即 free（不是 queue_free）：切场景后马上重建，不能让旧节点活到帧末与新节点重名并存。
@@ -280,6 +293,9 @@ func _switch_chapter() -> void:
 	var tween := create_tween()
 	tween.tween_property(_fade, "modulate:a", 1.0, 0.35)
 	await tween.finished
+
+	# 全黑后移交：把还在追的拦路鬼从 _landmarks 摘到持久层，否则 _clear_chapter() 会 free 掉它
+	_carry_ghost_to_next_chapter()
 
 	_load_chapter(_chapter + 1)
 	_log_event("chapter_start", "name=%s oil=%.1f resentment=%.0f offering=%d candle=%d" % [
@@ -385,6 +401,8 @@ func _process(delta: float) -> void:
 	# 拦路鬼：越过触发点后从身后放出；逼近时玩家身体前倾
 	_check_ghost_spawn()
 	_update_threat()
+	# 跟过门的鬼：追到祠堂门口就被香火挡住
+	_update_carried_ghost()
 
 	# 交互提示：石敢当交供品、祠堂上供红烛，都只提示，等玩家按 E 同意
 	_update_interact_hint()
@@ -705,6 +723,90 @@ func _update_threat() -> void:
 func _on_ghost_caught() -> void:
 	_log_event("ghost_catch", "d=%.0f" % soul.distance_to_lamp())
 	_add_resentment(GameConfig.RESENTMENT_GHOST, "ghost_catch")
+
+
+# --- 跨章追击：图一那只拦路鬼跟着过门，追到祠堂门口被香火挡住 ---
+# 三条约束：① 不能留在 _landmarks 下（_clear_chapter 会 free 掉）；
+# ② 过场 0.7 s 里 GameClock 停了但 _physics_process 照跑，必须冻结；
+# ③ 只带走「还在追」的，被甩到 800 px 外的视为甩脱，不带（甩掉这个玩法才有回报）。
+
+## 过门移交（切场景全黑时调用）：把还在追的鬼从章内层摘到持久层。
+func _carry_ghost_to_next_chapter() -> void:
+	_carried_ghost = null
+	var carried_d := 0.0
+	for ghost in _ghosts:
+		if not is_instance_valid(ghost):
+			continue
+		var d := absf(ghost.global_position.x - player.global_position.x)
+		if d > GHOST_CARRY_MAX_DIST:
+			continue
+		_carried_ghost = ghost
+		carried_d = d
+		break
+	if _carried_ghost == null:
+		return
+	_carried_ghost.set_physics_process(false)
+	var from_parent := _carried_ghost.get_parent()
+	if from_parent != null:
+		from_parent.remove_child(_carried_ghost)
+	_persistent.add_child(_carried_ghost)
+	_ghosts.erase(_carried_ghost)
+	_log_event("ghost_carry", "d=%.0f oil=%.1f" % [carried_d, player.lamp.oil])
+
+
+## 本章装载完成后复位：固定放到玩家身后 GHOST_SPAWN_BACK，而不是沿用上一章的相对位置
+## （图二开头玩家在 300，沿用会让鬼跑到负坐标）。
+func _resume_carried_ghost() -> void:
+	if _carried_ghost == null or not is_instance_valid(_carried_ghost):
+		_carried_ghost = null
+		return
+	_carried_ghost.global_position = Vector2(
+		player.global_position.x - GHOST_SPAWN_BACK, GROUND_Y
+	)
+	_carried_ghost.set_physics_process(true)
+	if not _ghosts.has(_carried_ghost):
+		_ghosts.append(_carried_ghost)
+	_log_event("ghost_follow", "x=%.0f chapter=%s" % [
+		_carried_ghost.global_position.x, _data["name"],
+	])
+
+
+## 追到祠堂之前就散。判定只用一个界：鬼或玩家任一越过 disperse_x。
+## 是否报幕看「鬼还在不在画面里」（距玩家 300 px 内）——
+## 贴身追到的会被玩家看见，值得报；被冲刺甩在画面外的静默移除，否则是空口报幕。
+func _update_carried_ghost() -> void:
+	if _carried_ghost == null or not is_instance_valid(_carried_ghost):
+		_carried_ghost = null
+		return
+	var disperse_x := float(_data.get("ghost_disperse_x", 0.0))
+	if disperse_x <= 0.0:
+		return
+	var ghost_x := _carried_ghost.global_position.x
+	var player_x := player.global_position.x
+	if ghost_x < disperse_x and player_x < disperse_x:
+		return
+	_disperse_carried_ghost(absf(ghost_x - player_x) <= 300.0)
+
+
+## 消散：先停判定，再淡出释放。只改视觉与节点生命周期，不碰怨念/油/时间。
+## announce = true 时才弹台词——被玩家甩在画面外的那种消散不该报幕。
+func _disperse_carried_ghost(announce: bool) -> void:
+	var ghost := _carried_ghost
+	_carried_ghost = null
+	if ghost == null or not is_instance_valid(ghost):
+		return
+	ghost.set_physics_process(false)
+	_ghosts.erase(ghost)
+	if announce:
+		hud.flash_bell_notice("香火　把它挡在门外")
+	_log_event("ghost_disperse", "x=%.0f player=%.0f announce=%s" % [
+		ghost.global_position.x, player.global_position.x, str(announce),
+	])
+	var tw := create_tween()
+	tw.tween_property(ghost, "modulate:a", 0.0, GHOST_DISPERSE_FADE)
+	await tw.finished
+	if is_instance_valid(ghost):
+		ghost.queue_free()
 
 
 # ============================================================
