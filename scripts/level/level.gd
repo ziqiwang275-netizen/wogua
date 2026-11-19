@@ -37,9 +37,11 @@ var _chapters: Array = [
 		"bridge": null,
 		"shards": [3000.0, 3140.0],
 		"landmarks": [
-			# [名称, 中心 x, 宽, 高, 旧色（留档）, 建筑类型]
-			# 起点路牌已移除（2026-11-19）：出生点由 _load_chapter 的 spawn_x=300 决定，
-			# 不需要一块牌子宣告「这里是起点」，村落也不该立在村口牌下开场。
+			# [名称, 中心 x, 宽, 高, 旧色（留档）, 建筑类型, 牌面文字（可选）]
+			# 起点路牌（2026-11-19 用户指令）：图一的起点读作「墓地」入口。
+			# 名称留空 = 不画头顶浮动标签，避免和牌面文字重复。
+			# 中心 150（原 260）：出生点 300，牌子放 260 会被主角身体与灯锥整块遮住，读不出字。
+			["", 150.0, 120.0, 90.0, Color(0.46, 0.44, 0.42), "road_sign", "墓地"],
 			["供桌", 900.0, 220.0, 90.0, Color(0.44, 0.38, 0.33), "offering_table"],
 			["石敢当", 2100.0, 80.0, 130.0, Color(0.56, 0.53, 0.50), "stone_tablet"],
 		],
@@ -72,7 +74,9 @@ var _chapters: Array = [
 		"bridge": {"gap_from": 2650.0, "gap_to": 2770.0, "wall": 2650.0, "switch": 2785.0},
 		"shards": null,
 		"landmarks": [
-			# 起点路牌已移除（2026-11-19）：图二是墓地，更不该有「村口」二字。
+			# 起点路牌（2026-11-19 用户指令）：图二的起点读作「村口」。
+			# 图二是祠堂/牌坊/土地庙一段，进村语义成立；名称留空 = 不画浮动标签。
+			["", 150.0, 120.0, 90.0, Color(0.46, 0.44, 0.42), "road_sign", "村口"],
 			# 神龛由 _add_shrine() 整体绘制（含香案/红烛），这里只留名称供标签与文档对齐
 			["神龛", 700.0, 200.0, 256.0, Color(0.42, 0.30, 0.24), ""],
 			["祠堂", 1200.0, 340.0, 300.0, Color(0.40, 0.35, 0.33), "ancestral_hall"],
@@ -645,8 +649,12 @@ func _build_landmarks() -> void:
 		var kind: String = item[5] if item.size() > 5 else "generic"
 		if kind == "":
 			continue
-		_build_landmark(kind, item[1], item[2], item[3])
-		_add_label(item[0], item[1], GROUND_Y - item[3] - 36.0)
+		# 第 7 项是牌面文字（可选），目前只有路牌用；不写则退回空串
+		var plaque_text: String = str(item[6]) if item.size() > 6 else ""
+		_build_landmark(kind, item[1], item[2], item[3], plaque_text)
+		# 名称为空 = 不画浮动标签（路牌自己的牌面上已经有字）
+		if str(item[0]) != "":
+			_add_label(item[0], item[1], GROUND_Y - item[3] - 36.0)
 
 	if float(_data.get("huai_x", 0.0)) > 0.0:
 		_add_huai_tree()
@@ -1057,10 +1065,11 @@ func _make_block(center_x: float, w: float, h: float, color: Color) -> Polygon2D
 # --- 具体地标：全部以坐标表的 (中心 x, 宽, 高) 为唯一输入，不改任何判定量 ---
 
 ## 分发器：kind → 建筑绘制。未知类型退回旧色块，避免数据表加错字导致地标消失
-func _build_landmark(kind: String, cx: float, w: float, h: float) -> void:
+## plaque_text 只在路牌上用（牌面文字由数据表给，不再写死）
+func _build_landmark(kind: String, cx: float, w: float, h: float, plaque_text: String = "") -> void:
 	match kind:
 		"road_sign":
-			_build_road_sign(cx, GROUND_Y, w, h)
+			_build_road_sign(cx, GROUND_Y, w, h, plaque_text)
 		"offering_table":
 			_build_offering_table(cx, GROUND_Y, w, h)
 		"stone_tablet":
@@ -1075,15 +1084,15 @@ func _build_landmark(kind: String, cx: float, w: float, h: float) -> void:
 			_landmarks.add_child(_make_block(cx, w, h, C_WALL))
 
 
-## 村口路牌：石座 + 木柱 + 横板 + 小瓦顶
-## 2026-11-19 停用：两章的「起点」地标已删，当前没有 kind 用到它。代码保留备用。
-func _build_road_sign(cx: float, bottom: float, w: float, h: float) -> void:
+## 起点路牌：石座 + 木柱 + 横板 + 小瓦顶。牌面文字由数据表第 7 项传入
+## （2026-11-19：图一「墓地」、图二「村口」，不再写死「村口」）
+func _build_road_sign(cx: float, bottom: float, w: float, h: float, text: String = "村口") -> void:
 	_rect(_landmarks, cx - w * 0.5, bottom - 12.0, w, 12.0, C_STONE_DARK)
 	_rect(_landmarks, cx - 5.0, bottom - h + 16.0, 10.0, h - 28.0, C_WOOD_DARK)
 	_rect(_landmarks, cx - w * 0.5, bottom - h, w, 30.0, C_WOOD)
 	_rect(_landmarks, cx - w * 0.5 + 3.0, bottom - h + 3.0, w - 6.0, 24.0, Color(0.24, 0.17, 0.13))
 	var l := Label.new()
-	l.text = "村口"
+	l.text = text
 	l.size = Vector2(w, 26.0)
 	l.position = Vector2(cx - w * 0.5, bottom - h + 2.0)
 	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
