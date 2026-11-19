@@ -63,7 +63,7 @@ var _chapters: Array = [
 		"offerings": [],          ## 素供在图一已捡完，图二不再补
 		"shrine_x": 700.0,
 		"ancestral_x": 1200.0,
-		"altar_x": 1800.0,
+		"altar_x": 1450.0,
 		"bridge": {"gap_from": 2650.0, "gap_to": 2770.0, "wall": 2650.0, "switch": 2785.0},
 		"shards": null,
 		"landmarks": [
