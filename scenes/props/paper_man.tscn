@@ -7,17 +7,77 @@ z_index = 2
 script = ExtResource("1_paper")
 
 [node name="Body" type="Polygon2D" parent="."]
-color = Color(0.72, 0.70, 0.66, 1)
-polygon = PackedVector2Array(-22, -150, 22, -150, 26, -60, 18, 0, -18, 0, -26, -60)
+color = Color(0.84, 0.81, 0.72, 1)
+polygon = PackedVector2Array(-22, -148, 22, -148, 27, -62, 19, 0, -19, 0, -27, -62)
+
+[node name="SleeveL" type="Polygon2D" parent="Body"]
+color = Color(0.78, 0.74, 0.65, 1)
+polygon = PackedVector2Array(-22, -146, -48, -140, -52, -120, -26, -126)
+
+[node name="SleeveR" type="Polygon2D" parent="Body"]
+color = Color(0.78, 0.74, 0.65, 1)
+polygon = PackedVector2Array(22, -146, 48, -140, 52, -120, 26, -126)
+
+[node name="Collar" type="Polygon2D" parent="Body"]
+color = Color(0.62, 0.22, 0.18, 1)
+polygon = PackedVector2Array(-4, -148, 4, -148, 19, -84, 11, -84)
+
+[node name="Belt" type="Polygon2D" parent="Body"]
+color = Color(0.45, 0.28, 0.22, 1)
+polygon = PackedVector2Array(-25, -80, 25, -80, 25, -70, -25, -70)
+
+[node name="ShoeL" type="Polygon2D" parent="Body"]
+color = Color(0.26, 0.17, 0.14, 1)
+polygon = PackedVector2Array(-19, -4, -7, -4, -7, 1, -21, 1)
+
+[node name="ShoeR" type="Polygon2D" parent="Body"]
+color = Color(0.26, 0.17, 0.14, 1)
+polygon = PackedVector2Array(7, -4, 19, -4, 21, 1, 7, 1)
 
 [node name="Head" type="Polygon2D" parent="."]
-color = Color(0.66, 0.64, 0.6, 1)
-polygon = PackedVector2Array(-18, -150, 18, -150, 18, -196, -18, -196)
+color = Color(0.9, 0.87, 0.79, 1)
+polygon = PackedVector2Array(-13, -196, -7, -201, 7, -201, 13, -196, 17, -187, 17, -172, 13, -156, 0, -144, -13, -156, -17, -172, -17, -187)
 
-[node name="EyeLeft" type="Polygon2D" parent="."]
-color = Color(0.3, 0.24, 0.22, 1)
-polygon = PackedVector2Array(-12, -186, -5, -186, -5, -180, -12, -180)
+[node name="BunL" type="Polygon2D" parent="Head"]
+color = Color(0.16, 0.14, 0.13, 1)
+polygon = PackedVector2Array(-15, -200, -11, -205, -6, -201, -8, -196, -13, -196)
 
-[node name="EyeRight" type="Polygon2D" parent="."]
+[node name="BunR" type="Polygon2D" parent="Head"]
+color = Color(0.16, 0.14, 0.13, 1)
+polygon = PackedVector2Array(6, -201, 11, -205, 15, -200, 13, -196, 8, -196)
+
+[node name="HairTieL" type="Polygon2D" parent="Head"]
+color = Color(0.62, 0.2, 0.16, 1)
+polygon = PackedVector2Array(-13, -198, -8, -198, -8, -195, -13, -195)
+
+[node name="HairTieR" type="Polygon2D" parent="Head"]
+color = Color(0.62, 0.2, 0.16, 1)
+polygon = PackedVector2Array(8, -198, 13, -198, 13, -195, 8, -195)
+
+[node name="BrowL" type="Polygon2D" parent="Head"]
+color = Color(0.28, 0.24, 0.22, 1)
+polygon = PackedVector2Array(-12, -185, -4, -184, -4, -182, -12, -183)
+
+[node name="BrowR" type="Polygon2D" parent="Head"]
+color = Color(0.28, 0.24, 0.22, 1)
+polygon = PackedVector2Array(4, -184, 12, -185, 12, -183, 4, -182)
+
+[node name="EyeLeft" type="Polygon2D" parent="Head"]
 color = Color(0.3, 0.24, 0.22, 1)
-polygon = PackedVector2Array(5, -186, 12, -186, 12, -180, 5, -180)
+polygon = PackedVector2Array(-11, -181, -4, -180, -4, -177, -11, -178)
+
+[node name="EyeRight" type="Polygon2D" parent="Head"]
+color = Color(0.3, 0.24, 0.22, 1)
+polygon = PackedVector2Array(4, -180, 11, -181, 11, -178, 4, -177)
+
+[node name="BlushL" type="Polygon2D" parent="Head"]
+color = Color(0.8, 0.48, 0.44, 0.75)
+polygon = PackedVector2Array(-14, -172, -9, -172, -9, -168, -14, -168)
+
+[node name="BlushR" type="Polygon2D" parent="Head"]
+color = Color(0.8, 0.48, 0.44, 0.75)
+polygon = PackedVector2Array(9, -172, 14, -172, 14, -168, 9, -168)
+
+[node name="Mouth" type="Polygon2D" parent="Head"]
+color = Color(0.58, 0.2, 0.18, 1)
+polygon = PackedVector2Array(-3, -165, 3, -165, 2, -163, -2, -163)

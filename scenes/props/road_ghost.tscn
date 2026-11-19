@@ -8,8 +8,56 @@ script = ExtResource("1_ghost")
 
 [node name="Body" type="Polygon2D" parent="."]
 color = Color(0.1, 0.11, 0.16, 0.9)
-polygon = PackedVector2Array(0, -168, 34, -124, 40, -62, 22, -8, 0, 0, -22, -8, -40, -62, -34, -124)
+polygon = PackedVector2Array(0, -168, 30, -132, 38, -72, 33, -38, 27, -12, 14, 2, 0, -5, -14, 2, -27, -12, -33, -38, -38, -72, -30, -132)
+
+[node name="Face" type="Polygon2D" parent="Body"]
+color = Color(0.62, 0.66, 0.68, 0.95)
+polygon = PackedVector2Array(-13, -140, -7, -146, 7, -146, 13, -140, 15, -128, 11, -114, 0, -108, -11, -114, -15, -128)
+
+[node name="HairTop" type="Polygon2D" parent="Body"]
+color = Color(0.06, 0.06, 0.09, 1)
+polygon = PackedVector2Array(-15, -132, -10, -150, -3, -142, 2, -152, 9, -143, 14, -149, 16, -130, 8, -138, 0, -132, -8, -138)
+
+[node name="HairL" type="Polygon2D" parent="Body"]
+color = Color(0.06, 0.06, 0.09, 1)
+polygon = PackedVector2Array(-15, -136, -10, -132, -9, -100, -14, -96, -18, -110)
+
+[node name="HairR" type="Polygon2D" parent="Body"]
+color = Color(0.06, 0.06, 0.09, 1)
+polygon = PackedVector2Array(10, -132, 15, -136, 18, -110, 14, -96, 9, -100)
 
 [node name="Eye" type="Polygon2D" parent="."]
 color = Color(0.78, 0.16, 0.12, 1)
-polygon = PackedVector2Array(6, -134, 20, -129, 6, -124)
+polygon = PackedVector2Array(5, -132, 17, -128, 5, -123)
+
+[node name="EyeLeft" type="Polygon2D" parent="."]
+color = Color(0.78, 0.16, 0.12, 1)
+polygon = PackedVector2Array(-5, -132, -17, -128, -5, -123)
+
+[node name="TearL" type="Polygon2D" parent="Body"]
+color = Color(0.55, 0.12, 0.14, 0.85)
+polygon = PackedVector2Array(-7, -123, -5, -123, -5, -110, -7, -112)
+
+[node name="TearR" type="Polygon2D" parent="Body"]
+color = Color(0.55, 0.12, 0.14, 0.85)
+polygon = PackedVector2Array(5, -123, 7, -123, 7, -112, 5, -110)
+
+[node name="Tongue" type="Polygon2D" parent="Body"]
+color = Color(0.55, 0.12, 0.14, 1)
+polygon = PackedVector2Array(-3, -108, 3, -108, 4, -90, 0, -84, -4, -90)
+
+[node name="ClawL" type="Polygon2D" parent="Body"]
+color = Color(0.72, 0.7, 0.64, 1)
+polygon = PackedVector2Array(-35, -74, -48, -68, -52, -60, -46, -62, -44, -56, -38, -64)
+
+[node name="ClawR" type="Polygon2D" parent="Body"]
+color = Color(0.72, 0.7, 0.64, 1)
+polygon = PackedVector2Array(35, -74, 48, -68, 52, -60, 46, -62, 44, -56, 38, -64)
+
+[node name="RagL" type="Polygon2D" parent="Body"]
+color = Color(0.08, 0.09, 0.13, 0.85)
+polygon = PackedVector2Array(-26, -20, -18, -16, -22, 8, -30, 2)
+
+[node name="RagR" type="Polygon2D" parent="Body"]
+color = Color(0.08, 0.09, 0.13, 0.85)
+polygon = PackedVector2Array(18, -16, 26, -20, 30, 2, 22, 8)

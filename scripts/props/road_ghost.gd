@@ -20,6 +20,7 @@ var _retreat_timer := 0.0
 
 @onready var _body: Polygon2D = $Body
 @onready var _eye: Polygon2D = $Eye
+@onready var _eye_left: Polygon2D = $EyeLeft
 
 
 func _ready() -> void:
@@ -90,3 +91,4 @@ func _catch() -> void:
 func _set_visual(angry: bool) -> void:
 	_body.color = Color(0.20, 0.13, 0.15, 0.92) if angry else Color(0.10, 0.11, 0.16, 0.9)
 	_eye.color = Color(1.0, 0.34, 0.20, 1) if angry else Color(0.78, 0.16, 0.12, 1)
+	_eye_left.color = _eye.color  # 新左眼随右眼同步，灼退/抓魂时一起变亮
