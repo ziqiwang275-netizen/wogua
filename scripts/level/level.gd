@@ -24,7 +24,9 @@ var _chapters: Array = [
 		"goal_soul_x": 0.0,
 		"dark": [[1400.0, 1900.0], [2950.0, 3250.0]],
 		"altar_zone": -1,         ## 点烛生效的暗区索引；-1 = 本章无烛台
-		"gates": [{"x": 2100.0, "need": 1, "name": "石敢当"}],
+		## 图一是墓地：2100 的门禁是一座坟前的墓碑（原「石敢当」）。
+		## rule_key 显式声明交供后要收起哪条规则句，不再靠 name 比对（改名不会掉提示）。
+		"gates": [{"x": 2100.0, "need": 1, "name": "墓碑", "rule_key": "stone"}],
 		"ghost_triggers": [3300.0],
 		"ghost_disperse_x": 0.0, ## 跨章带过来的鬼在本章 x≥此值时消散；0 = 不生效
 		"banner_x": 1700.0,
@@ -43,7 +45,8 @@ var _chapters: Array = [
 			# 中心 150（原 260）：出生点 300，牌子放 260 会被主角身体与灯锥整块遮住，读不出字。
 			["", 150.0, 120.0, 90.0, Color(0.46, 0.44, 0.42), "road_sign", "墓地"],
 			["供桌", 900.0, 220.0, 90.0, Color(0.44, 0.38, 0.33), "offering_table"],
-			["石敢当", 2100.0, 80.0, 130.0, Color(0.56, 0.53, 0.50), "stone_tablet"],
+			## 视觉中心 2040，比门禁触发线 2100 靠左 60 px（理由见 _build_tombstone 注释）
+			["墓碑", 2040.0, 150.0, 200.0, Color(0.56, 0.53, 0.50), "tombstone"],
 		],
 		"rules": [
 			{"from": 1100.0, "to": 1900.0, "key": "dark", "text": "暗处　忌出声"},
@@ -409,7 +412,7 @@ func _process(delta: float) -> void:
 	# 跟过门的鬼：追到祠堂门口就被香火挡住
 	_update_carried_ghost()
 
-	# 交互提示：石敢当交供品、祠堂上供红烛，都只提示，等玩家按 E 同意
+	# 交互提示：墓碑交供品、祠堂上供红烛，都只提示，等玩家按 E 同意
 	_update_interact_hint()
 	# 民俗规则提示：地标前先给「忌/宜」，让玩家能用常识推断，而不是靠试错
 	_update_rule_hint()
@@ -1072,6 +1075,8 @@ func _build_landmark(kind: String, cx: float, w: float, h: float, plaque_text: S
 			_build_road_sign(cx, GROUND_Y, w, h, plaque_text)
 		"offering_table":
 			_build_offering_table(cx, GROUND_Y, w, h)
+		"tombstone":
+			_build_tombstone(cx, GROUND_Y, w, h)
 		"stone_tablet":
 			_build_stone_tablet(cx, GROUND_Y, w, h)
 		"ancestral_hall":
@@ -1118,7 +1123,88 @@ func _build_offering_table(cx: float, bottom: float, w: float, h: float) -> void
 		i += 1
 
 
+## 墓碑（图一墓地的门禁，2026-11-20 按用户指令替换「石敢当」）：
+## 坟包 + 石基 + 拱顶碑身 + 竖排碑文 + 碑前香炉。纯视觉——判定只读 _chapters.gates。
+## 数据表给的中心 2040 比门禁触发线 2100 靠左 60 px：玩家停在 2160 空气墙前
+## （身体左缘约 2134），碑身右缘 2106，留 28 px 身位，读作「站在碑前」。
+## 坟包再左移 52 px，露在碑的左侧——两者同宽时坟包会被碑整块挡住。
+func _build_tombstone(cx: float, bottom: float, w: float, h: float) -> void:
+	# 坟包：两枚凸椭圆（暗土 + 顶面受光），与树冠共用同一原语
+	var mound_cx := cx - 52.0
+	var mound_rx := w * 0.52
+	_add_canopy_blob(mound_cx, bottom + 10.0, mound_rx, 52.0, Color(0.27, 0.23, 0.19))
+	_add_canopy_blob(mound_cx - 8.0, bottom - 2.0, mound_rx * 0.66, 31.0, Color(0.33, 0.28, 0.23))
+	# 坟头枯草（高低交错，压在土丘上缘）
+	var g := 0
+	while g < 4:
+		var gx := mound_cx - mound_rx * 0.70 + float(g) * (mound_rx * 0.42)
+		var gtop := 26.0 + float(g % 2) * 6.0
+		_pl(_landmarks, [
+			Vector2(gx - 3.0, bottom - 12.0),
+			Vector2(gx, bottom - 12.0 - gtop),
+			Vector2(gx + 3.0, bottom - 12.0),
+		], Color(0.36, 0.34, 0.22))
+		g += 1
+
+	# 碑身：半椭圆碑首 + 直身（凸多边形，避免凹多边形剖分出错）
+	var cap := w * 0.44
+	var base_y := bottom - 16.0
+	var top_y := base_y - (h - 18.0)
+	var pts := []
+	var steps := 12
+	var s := 0
+	while s <= steps:
+		var a := PI - PI * float(s) / float(steps)
+		pts.append(Vector2(cx + cos(a) * cap, top_y + cap - sin(a) * cap))
+		s += 1
+	pts.append(Vector2(cx + cap, base_y))
+	pts.append(Vector2(cx - cap, base_y))
+	_pl(_landmarks, pts, C_STONE)
+
+	# 碑面：深色阴刻底 + 内嵌一层浅石
+	var face_w := cap * 2.0 - 16.0
+	var face_top := top_y + 22.0
+	var face_h := base_y - face_top - 30.0
+	_rect(_landmarks, cx - face_w * 0.5, face_top, face_w, face_h, Color(0.44, 0.43, 0.40))
+	_rect(_landmarks, cx - face_w * 0.5 + 3.0, face_top + 3.0,
+		face_w - 6.0, face_h - 6.0, Color(0.49, 0.48, 0.45))
+	# 竖排碑文：四行 × 字号 18 约 96 px，碑面留 130 px（数据表 h=200）
+	var t := Label.new()
+	t.text = "亡\n者\n之\n墓"
+	t.size = Vector2(face_w - 6.0, face_h - 6.0)
+	t.position = Vector2(cx - (face_w - 6.0) * 0.5, face_top + 3.0)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	t.add_theme_font_size_override("font_size", 18)
+	t.add_theme_color_override("font_color", Color(0.20, 0.19, 0.18))
+	t.z_index = 6
+	_landmarks.add_child(t)
+
+	# 石基：压住碑身底缝
+	_rect(_landmarks, cx - cap - 12.0, base_y, (cap + 12.0) * 2.0, 16.0, C_STONE_DARK)
+	_rect(_landmarks, cx - cap - 6.0, base_y - 4.0, (cap + 6.0) * 2.0, 6.0, C_STONE)
+
+	# 碑前香炉：深铜色，与灰石拉开明度差。整体压在碑面下缘与石基之间的空档里，
+	# 炉身不遮碑文（第一版炉口顶到碑面上，把「墓」字盖掉了）
+	_pl(_landmarks, [
+		Vector2(cx - 15.0, bottom - 34.0), Vector2(cx + 15.0, bottom - 34.0),
+		Vector2(cx + 11.0, bottom - 20.0), Vector2(cx - 11.0, bottom - 20.0),
+	], Color(0.31, 0.25, 0.19))
+	_rect(_landmarks, cx - 19.0, bottom - 38.0, 38.0, 5.0, Color(0.42, 0.34, 0.26))
+	_rect(_landmarks, cx - 14.0, bottom - 37.0, 28.0, 3.0, Color(0.15, 0.12, 0.10))
+	_rect(_landmarks, cx - 16.0, bottom - 20.0, 4.0, 5.0, Color(0.26, 0.21, 0.16))
+	_rect(_landmarks, cx + 12.0, bottom - 20.0, 4.0, 5.0, Color(0.26, 0.21, 0.16))
+	var k := 0
+	while k < 3:
+		var sx := cx - 9.0 + float(k) * 9.0
+		_rect(_landmarks, sx, bottom - 54.0, 2.0, 17.0, Color(0.72, 0.62, 0.50))
+		_rect(_landmarks, sx - 0.5, bottom - 57.0, 3.0, 3.0, Color(0.96, 0.58, 0.30))
+		k += 1
+
+
 ## 石敢当：石基 + 上窄下宽的碑身 + 兽面双角 + 竖排刻字
+## 2026-11-20 停用：图一改读墓地后，2100 的门禁换成墓碑（kind="tombstone"）。
+## 墓地里不摆镇宅石，故无任何章引用此 kind。代码保留备用。
 func _build_stone_tablet(cx: float, bottom: float, w: float, h: float) -> void:
 	_rect(_landmarks, cx - w * 0.5 - 10.0, bottom - 14.0, w + 20.0, 14.0, C_STONE_DARK)
 	_pl(_landmarks, [
@@ -1731,7 +1817,7 @@ func _build_bridge() -> void:
 	_bridge_wall = body
 
 
-# --- 交互提示与「同意」结算：石敢当交供品、祠堂上供红烛，都必须按 E ---
+# --- 交互提示与「同意」结算：墓碑交供品、祠堂上供红烛，都必须按 E ---
 
 ## 只做提示：三处共用同一个 interact 键，按优先级取文案（位置互不重叠，不会同时成立）
 func _update_interact_hint() -> void:
@@ -1894,7 +1980,7 @@ func _can_knock_door() -> bool:
 	return absf(player.global_position.x - LIT_HOUSE_DOOR_X) <= DOOR_INTERACT_RANGE
 
 
-## 玩家按 E：祠堂香案 → 亮灯屋子 → 石敢当门禁（位置互不重叠）
+## 玩家按 E：祠堂香案 → 亮灯屋子 → 墓碑门禁（位置互不重叠）
 # --- 遣魂：断桥对岸的门环只有魂够得着 ---
 
 ## 站在断口前、桥还没落、且这次遣魂还没出发 → 可以按 E
@@ -1993,15 +2079,17 @@ func _offer_at_gate() -> void:
 	if is_instance_valid(wall):
 		wall.queue_free()
 	gate["wall"] = null
-	if String(def["name"]) == "石敢当":
-		_rule_done["stone"] = true
+	# 交完这份供，收起对应的规则句（key 由门禁定义显式给出，不靠地名比对）
+	var rule_key := String(def.get("rule_key", ""))
+	if rule_key != "":
+		_rule_done[rule_key] = true
 	_clear_interact_hint()
 	_log_event("gate", "%s need=%d from_offering=%d from_candle=%d left=%d/%d" % [
 		def["name"], need, from_offerings, from_candles, _offerings, _candles,
 	])
 
 
-## 身上供品总数：素供 + 红烛（石敢当门禁按总数判定）
+## 身上供品总数：素供 + 红烛（墓碑门禁按总数判定）
 func _total_offerings() -> int:
 	return _offerings + _candles
 
@@ -2322,7 +2410,7 @@ func _add_label(text: String, center_x: float, y: float) -> Label:
 ## 供桌上放两份（用户指令：素供两份、红烛一支）
 func _spawn_offerings() -> void:
 	var table_top := GROUND_Y - 90.0  # 供桌高 90，物品摆在桌面
-	# 三份：刚好够两处门禁（石敢当 1 + 牌坊 2），第三次出现就没有余量
+	# 三份：刚好够两处门禁（墓碑 1 + 牌坊 2），第三次出现就没有余量
 	var xs: Array = _data.get("offerings", [])
 	var i := 0
 	while i < xs.size():
