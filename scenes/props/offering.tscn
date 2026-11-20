@@ -12,10 +12,134 @@ script = ExtResource("1_offering")
 [node name="Shape" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_pick")
 
-[node name="Plate" type="Polygon2D" parent="."]
-color = Color(0.82, 0.79, 0.7, 1)
-polygon = PackedVector2Array(-28, 0, 28, 0, 24, -8, -24, -8)
+[node name="PlateFoot" type="Polygon2D" parent="."]
+color = Color(0.59, 0.56, 0.5, 1)
+polygon = PackedVector2Array(-12, 0, 12, 0, 10, -5, -10, -5)
 
-[node name="Food" type="Polygon2D" parent="."]
-color = Color(0.96, 0.88, 0.66, 1)
-polygon = PackedVector2Array(-16, -8, 0, -30, 16, -8)
+[node name="PlateBase" type="Polygon2D" parent="."]
+color = Color(0.77, 0.74, 0.67, 1)
+polygon = PackedVector2Array(-20, -5, 20, -5, 18, -9, -18, -9)
+
+[node name="PlateBody" type="Polygon2D" parent="."]
+color = Color(0.71, 0.68, 0.61, 1)
+polygon = PackedVector2Array(-26, -18, 26, -18, 20, -9, -20, -9)
+
+[node name="PlateInner" type="Polygon2D" parent="."]
+color = Color(0.46, 0.44, 0.4, 1)
+polygon = PackedVector2Array(-21, -18, 21, -18, 21, -23, -21, -23)
+
+[node name="PlateRim" type="Polygon2D" parent="."]
+color = Color(0.88, 0.85, 0.78, 1)
+polygon = PackedVector2Array(-27, -23, 27, -23, 26, -18, -26, -18)
+
+[node name="PlateRimHi" type="Polygon2D" parent="."]
+color = Color(0.97, 0.95, 0.9, 1)
+polygon = PackedVector2Array(-26, -23, -4, -23, -4, -21, -26, -21)
+
+[node name="BunL" type="Polygon2D" parent="."]
+color = Color(0.94, 0.9, 0.78, 1)
+polygon = PackedVector2Array(-21, -23, -8, -23, -8, -25.7, -21, -25.7)
+
+[node name="BunLMid" type="Polygon2D" parent="."]
+color = Color(0.94, 0.9, 0.78, 1)
+polygon = PackedVector2Array(-21, -25.7, -8, -25.7, -8.5, -28.4, -20.5, -28.4)
+
+[node name="BunLTop" type="Polygon2D" parent="."]
+color = Color(0.94, 0.9, 0.78, 1)
+polygon = PackedVector2Array(-20.5, -28.4, -8.5, -28.4, -10, -31, -19, -31)
+
+[node name="BunLCap" type="Polygon2D" parent="."]
+color = Color(0.94, 0.9, 0.78, 1)
+polygon = PackedVector2Array(-19, -31, -10, -31, -11.5, -32, -17.5, -32)
+
+[node name="BunLDark" type="Polygon2D" parent="."]
+color = Color(0.75, 0.7, 0.58, 1)
+polygon = PackedVector2Array(-12.5, -23, -8, -23, -8, -25.7, -12.5, -25.7)
+
+[node name="BunLDarkMid" type="Polygon2D" parent="."]
+color = Color(0.75, 0.7, 0.58, 1)
+polygon = PackedVector2Array(-12.7, -25.7, -8, -25.7, -8.5, -28.4, -12.7, -28.4)
+
+[node name="BunLDarkTop" type="Polygon2D" parent="."]
+color = Color(0.75, 0.7, 0.58, 1)
+polygon = PackedVector2Array(-13.3, -28.4, -8.5, -28.4, -10, -31, -13.3, -31)
+
+[node name="BunLDarkCap" type="Polygon2D" parent="."]
+color = Color(0.75, 0.7, 0.58, 1)
+polygon = PackedVector2Array(-13.7, -31, -10, -31, -11.5, -32, -13.7, -32)
+
+[node name="BunLHi" type="Polygon2D" parent="."]
+color = Color(1, 0.98, 0.9, 1)
+polygon = PackedVector2Array(-19.1, -29.4, -15.3, -29.4, -15.3, -30.8, -19.1, -30.8)
+
+[node name="BunC" type="Polygon2D" parent="."]
+color = Color(0.94, 0.9, 0.78, 1)
+polygon = PackedVector2Array(-6.5, -23, 6.5, -23, 6.5, -25.7, -6.5, -25.7)
+
+[node name="BunCMid" type="Polygon2D" parent="."]
+color = Color(0.94, 0.9, 0.78, 1)
+polygon = PackedVector2Array(-6.5, -25.7, 6.5, -25.7, 6, -28.4, -6, -28.4)
+
+[node name="BunCTop" type="Polygon2D" parent="."]
+color = Color(0.94, 0.9, 0.78, 1)
+polygon = PackedVector2Array(-6, -28.4, 6, -28.4, 4.5, -31, -4.5, -31)
+
+[node name="BunCCap" type="Polygon2D" parent="."]
+color = Color(0.94, 0.9, 0.78, 1)
+polygon = PackedVector2Array(-4.5, -31, 4.5, -31, 3, -32, -3, -32)
+
+[node name="BunCDark" type="Polygon2D" parent="."]
+color = Color(0.75, 0.7, 0.58, 1)
+polygon = PackedVector2Array(2, -23, 6.5, -23, 6.5, -25.7, 2, -25.7)
+
+[node name="BunCDarkMid" type="Polygon2D" parent="."]
+color = Color(0.75, 0.7, 0.58, 1)
+polygon = PackedVector2Array(1.8, -25.7, 6.5, -25.7, 6, -28.4, 1.8, -28.4)
+
+[node name="BunCDarkTop" type="Polygon2D" parent="."]
+color = Color(0.75, 0.7, 0.58, 1)
+polygon = PackedVector2Array(1.2, -28.4, 6, -28.4, 4.5, -31, 1.2, -31)
+
+[node name="BunCDarkCap" type="Polygon2D" parent="."]
+color = Color(0.75, 0.7, 0.58, 1)
+polygon = PackedVector2Array(0.8, -31, 4.5, -31, 3, -32, 0.8, -32)
+
+[node name="BunCHi" type="Polygon2D" parent="."]
+color = Color(1, 0.98, 0.9, 1)
+polygon = PackedVector2Array(-4.6, -29.4, -0.8, -29.4, -0.8, -30.8, -4.6, -30.8)
+
+[node name="BunR" type="Polygon2D" parent="."]
+color = Color(0.94, 0.9, 0.78, 1)
+polygon = PackedVector2Array(8, -23, 21, -23, 21, -25.7, 8, -25.7)
+
+[node name="BunRMid" type="Polygon2D" parent="."]
+color = Color(0.94, 0.9, 0.78, 1)
+polygon = PackedVector2Array(8, -25.7, 21, -25.7, 20.5, -28.4, 8.5, -28.4)
+
+[node name="BunRTop" type="Polygon2D" parent="."]
+color = Color(0.94, 0.9, 0.78, 1)
+polygon = PackedVector2Array(8.5, -28.4, 20.5, -28.4, 19, -31, 10, -31)
+
+[node name="BunRCap" type="Polygon2D" parent="."]
+color = Color(0.94, 0.9, 0.78, 1)
+polygon = PackedVector2Array(10, -31, 19, -31, 17.5, -32, 11.5, -32)
+
+[node name="BunRDark" type="Polygon2D" parent="."]
+color = Color(0.75, 0.7, 0.58, 1)
+polygon = PackedVector2Array(16.5, -23, 21, -23, 21, -25.7, 16.5, -25.7)
+
+[node name="BunRDarkMid" type="Polygon2D" parent="."]
+color = Color(0.75, 0.7, 0.58, 1)
+polygon = PackedVector2Array(16.3, -25.7, 21, -25.7, 20.5, -28.4, 16.3, -28.4)
+
+[node name="BunRDarkTop" type="Polygon2D" parent="."]
+color = Color(0.75, 0.7, 0.58, 1)
+polygon = PackedVector2Array(15.7, -28.4, 20.5, -28.4, 19, -31, 15.7, -31)
+
+[node name="BunRDarkCap" type="Polygon2D" parent="."]
+color = Color(0.75, 0.7, 0.58, 1)
+polygon = PackedVector2Array(15.3, -31, 19, -31, 17.5, -32, 15.3, -32)
+
+[node name="BunRHi" type="Polygon2D" parent="."]
+color = Color(1, 0.98, 0.9, 1)
+polygon = PackedVector2Array(9.9, -29.4, 13.7, -29.4, 13.7, -30.8, 9.9, -30.8)
