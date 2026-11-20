@@ -91,8 +91,10 @@ func _soul_distance() -> float:
 func _grab() -> void:
 	_holding = true
 	_hold_timer = HOLD_TIME
-	_body.color = Color(0.88, 0.28, 0.24)
-	_head.color = Color(0.80, 0.22, 0.20)
+	# 用 modulate 整组染色：纸人已拆成 40 余块部件，逐块改 color 会让袖口、
+	# 衣襟、发髻留在原色上，看起来像「只有躯干变红」。modulate 对整棵子树相乘。
+	_body.modulate = Color(1.10, 0.26, 0.24)
+	_head.modulate = Color(1.10, 0.26, 0.24)
 	if _soul != null:
 		_soul.set_held(true)
 	soul_grabbed.emit()
@@ -108,5 +110,5 @@ func _release() -> void:
 
 
 func _set_awake_visual() -> void:
-	_body.color = Color(0.72, 0.42, 0.38)
-	_head.color = Color(0.66, 0.34, 0.32)
+	_body.modulate = Color(0.72, 0.30, 0.30)
+	_head.modulate = Color(0.72, 0.30, 0.30)
