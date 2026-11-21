@@ -9,6 +9,10 @@ signal oil_changed(oil: float, step: int)
 signal oil_depleted
 
 const CONE_HALF_DEG := 32.0  ## 光锥半角，仅表现层，不影响判定
+## 光锥层级在 lamp.tscn 里写死为 z=7：必须高于地标建筑（z=6），否则祠堂 / 牌坊 / 墓碑
+## 这些大块剪影会把光锥切掉一截——那只是图层叠压，不是真遮挡（工程里没有 LightOccluder2D）。
+## 代价是它同时高于暗区遮罩（z=5），所以「暗区里没有光」完全由 light_fade 负责，
+## 不再依赖遮罩压盖；Level 的 _dark_light_factor() 因此在暗区边界处就把 fade 收到 1。
 
 ## 灯焰两套配色：暖黄（常态）/ 青（槐下摇铃后的禁忌表现）
 const FLAME_WARM_LIGHT := Color(1, 0.88, 0.62, 1)
@@ -29,6 +33,11 @@ const FLAME_SCALES := [0.55, 0.72, 0.87, 1.0]
 var oil := 0.0
 var in_dark := false  ## 暗区内灯油流逝加快，由 Level 每帧写入（P17）
 var flame_blue := false  ## 灯焰是否转青
+## 暗区压光：0 = 全亮，1 = 完全照不进。由 Level 按「进入暗区的深度」每帧写入。
+## 光锥与点光按同一比例衰减，判定方（纸人 / 拦路鬼）读 effective_reach()。
+var light_fade := 0.0
+
+var _base_energy := 1.0  ## 油量档位决定的基准亮度，fade 在它之上做乘法
 
 @onready var _light: PointLight2D = $Light
 @onready var _cone: Polygon2D = $Cone
@@ -90,6 +99,32 @@ func set_flame_blue(blue: bool) -> void:
 	_flame_core.color = FLAME_BLUE_CORE if blue else FLAME_WARM_CORE
 
 
+## 暗区压光（2026-11-21 按用户指令）：灯光照不进暗区，光锥随进入深度逐渐熄灭。
+## 只改可见度与照亮强度，不改油量、不改 light_radius 的任何判定含义。
+func set_light_fade(value: float) -> void:
+	var v := clampf(value, 0.0, 1.0)
+	if is_equal_approx(v, light_fade):
+		return
+	light_fade = v
+	_apply_fade()
+
+
+## 当前实际照得到的距离：暗区压光按比例收窄。
+## 判定方（纸人活化、拦路鬼灼退）一律读这个，不要直接读 GameConfig.light_radius。
+func effective_reach() -> float:
+	return GameConfig.light_radius(oil) * (1.0 - light_fade)
+
+
+## 把 fade 乘到「点光强度」与「光锥透明度」上；两者用同一个 keep，避免出现「锥体没了、地面还亮」
+func _apply_fade() -> void:
+	var keep := 1.0 - light_fade
+	_cone.modulate.a = keep
+	_light.energy = _base_energy * keep
+	var on := oil > 0.0 and keep > 0.01
+	_light.visible = on
+	_cone.visible = on
+
+
 func _set_oil(value: float) -> void:
 	var prev := oil
 	oil = clampf(value, 0.0, GameConfig.OIL_INIT)
@@ -107,15 +142,15 @@ func _refresh() -> void:
 	_flame.scale = Vector2(fs, fs)
 	_flame_core.scale = Vector2(fs, fs)
 	_light.texture_scale = r / 128.0
-	_light.energy = 0.85 + 0.22 * float(step)
+	_base_energy = 0.85 + 0.22 * float(step)
 	var half := deg_to_rad(CONE_HALF_DEG)
 	_cone.polygon = PackedVector2Array([
 		Vector2.ZERO,
 		Vector2(r * cos(-half), r * sin(-half)),
 		Vector2(r * cos(half), r * sin(half)),
 	])
-	_light.visible = oil > 0.0
-	_cone.visible = oil > 0.0
+	_apply_fade()  # 亮度与可见性统一在 fade 里结算（油尽 / 暗区压光都会走到这里）
+
 
 
 ## 用内建 GradientTexture2D 生成径向光斑，不依赖任何外部贴图

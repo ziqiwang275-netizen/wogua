@@ -27,6 +27,8 @@ var _awake := false
 var _holding := false
 var _hold_timer := 0.0
 var _rest_timer := 0.0
+## 暗区内没有光（2026-11-21）：由 Level 每帧按自身位置写入，写入后灯照不活它
+var in_dark := false
 
 @onready var _body: Polygon2D = $Body
 @onready var _head: Polygon2D = $Head
@@ -61,7 +63,8 @@ func _physics_process(delta: float) -> void:
 
 	if not _awake:
 		var in_front := signf(global_position.x - _lamp.global_position.x) == signf(_player.facing_dir)
-		var lit := d <= GameConfig.light_radius(_lamp.oil) and in_front
+		# 暗区里没有光：既照不到（in_dark），实际照射距离也随压光收窄
+		var lit := not in_dark and d <= _lamp.effective_reach() and in_front
 		_lit_time = _lit_time + delta if lit else 0.0
 		if _lit_time >= AWAKEN_TIME:
 			_awake = true

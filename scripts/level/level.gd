@@ -27,7 +27,7 @@ var _chapters: Array = [
 		## 图一是墓地：2100 的门禁是一座坟前的墓碑（原「石敢当」）。
 		## rule_key 显式声明交供后要收起哪条规则句，不再靠 name 比对（改名不会掉提示）。
 		"gates": [{"x": 2100.0, "need": 1, "name": "墓碑", "rule_key": "stone"}],
-		"ghost_triggers": [3300.0],
+		"ghost_triggers": [3500.0],
 		"ghost_disperse_x": 0.0, ## 跨章带过来的鬼在本章 x≥此值时消散；0 = 不生效
 		"banner_x": 1700.0,
 		"huai_x": 1650.0,
@@ -138,6 +138,7 @@ var _door_knocked := false
 var _lure_noticed := false  ## 「魂被光吸住」只提示一次
 var _ghost_triggers: Array = []
 var _ghosts: Array = []
+var _paper: Node2D = null  ## 纸人引用：只为写 in_dark（暗区无光），不参与其它判定
 var _resentment := 0.0     ## 怨念：触犯禁忌 / 被鬼抓 / 被纸人抱住累加，满阈值显现幻境
 var _illusion_seen := false ## 幻境每局只显现一次
 var _illusion_timer := 0.0
@@ -232,6 +233,7 @@ func _load_chapter(idx: int) -> void:
 	# 玩家与魂回到本章起点：魂置于身后 FOLLOW_STOP 处，不触发掉队
 	var spawn_x := 300.0
 	player.global_position = Vector2(spawn_x, GROUND_Y)
+	player.lamp.set_light_fade(0.0)  # 出生点不在暗区：不让上一章的压光状态带进来
 	soul.global_position = Vector2(spawn_x - GameConfig.FOLLOW_STOP, GROUND_Y)
 	soul.t_lost = 0.0
 	soul.in_dark = false
@@ -274,6 +276,7 @@ func _clear_chapter() -> void:
 	_gates = []
 	_ghost_triggers = []
 	_ghosts = []
+	_paper = null
 	_shard_polys = []
 	_bridge_planks = []
 
@@ -359,6 +362,10 @@ func _process(delta: float) -> void:
 	soul.in_dark = in_dark
 	player.in_dark = in_dark
 	player.lamp.in_dark = in_dark
+
+	# 灯光照不进暗区：光锥按「接近暗区的程度」衰减，边界处归零，并把同一事实写给每只威胁
+	player.lamp.set_light_fade(_dark_light_factor(player.global_position))
+	_update_hazard_dark()
 
 	# 收铃：按住铃把魂硬拽向灯，代价是持续耗油；油见底时铃哑，收铃立即失效
 	var pulling: bool = player.holding_bell and player.lamp.oil > 0.0
@@ -541,6 +548,31 @@ const SHADE_PROFILE := [
 	[1080.0, 0.78],
 ]
 const SHADE_FEATHER_MAX := 150.0  ## 左右羽化上限宽度，画在判定区之外，不参与判定
+## 灯光照不进暗区（2026-11-21 按用户指令）：光锥从**羽化外缘**开始衰减，在**暗区边界处恰好归零**。
+## 衰减跨度直接取 _shade_feather()，与遮罩开始变浓的位置完全同步，不另设常数（单一真源）。
+## §9.46 修订：锥体层级抬到遮罩之上（z=7），不能再靠遮罩压盖，因此必须在边界处就把 α 收到 0，
+## 否则暗区内会露出一块残楔。「进区后彻底无光」由 clamp 到 1 保证。
+
+
+## 羽化宽度：由暗区自身宽度派生（500 px 的区 150、220 px 的区 121）
+func _shade_feather(width: float) -> float:
+	return clampf(width * 0.55, 60.0, SHADE_FEATHER_MAX)
+
+
+## 灯锥的暗区衰减：0 = 完全照得进，1 = 完全照不进。
+## 单向卷轴只从左侧进入，故只对左边界做渐变；走出右边界即「重见天光」，直接归零。
+func _dark_light_factor(pos: Vector2) -> float:
+	for zone in _dark_zones:
+		var z: Rect2 = zone
+		if pos.x >= z.position.x + z.size.x:
+			continue
+		var span := _shade_feather(z.size.x)  # 与遮罩羽化同宽：边界处恰好 1.0
+		var from_x := z.position.x - span
+		if pos.x <= from_x:
+			continue
+		return clampf((pos.x - from_x) / span, 0.0, 1.0)
+	return 0.0
+
 
 
 func _build_dark_shades() -> void:
@@ -559,7 +591,7 @@ func _draw_dark_zone(zone: Rect2) -> void:
 	var x1 := zone.position.x + zone.size.x
 	_add_shade_band(x0, x1, 1.0, 1.0)
 	# 羽化宽度按暗区自身宽度缩放：500 px 的区 150、220 px 的区 121，两章都不会显得过宽
-	var feather := clampf(zone.size.x * 0.55, 60.0, SHADE_FEATHER_MAX)
+	var feather := _shade_feather(zone.size.x)
 	for side in [-1.0, 1.0]:
 		var dir: float = float(side)   # 数组元素是 Variant，必须显式转型才能参与类型推断
 		var edge: float = x0 if dir < 0.0 else x1
@@ -688,6 +720,7 @@ func _add_paper_man() -> void:
 	paper.position = Vector2(x, GROUND_Y)
 	paper.awakened.connect(_on_paper_awakened)
 	_landmarks.add_child(paper)
+	_paper = paper
 	# 用字符串形式调 setup / connect：PaperMan 的签名与信号刚改过，
 	# 不依赖编辑器脚本缓存是否已刷新
 	paper.call("setup", player.lamp, player, soul)
@@ -730,6 +763,16 @@ func _update_threat() -> void:
 				near = true
 				break
 	player.threat = near
+
+
+## 暗区里没有光：把「这只看不见灯」写进每个威胁自己身上。
+## 判定放在各自脚本里（`_is_lit()` / 活化判定开头的 in_dark 短路），这里只做单一来源的写值。
+func _update_hazard_dark() -> void:
+	for ghost in _ghosts:
+		if is_instance_valid(ghost):
+			ghost.set("in_dark", _in_dark(ghost.global_position))
+	if _paper != null and is_instance_valid(_paper):
+		_paper.set("in_dark", _in_dark(_paper.global_position))
 
 
 func _on_ghost_caught() -> void:

@@ -17,6 +17,8 @@ var _lamp: Lamp = null
 var _player: Player = null
 var _soul: Soul = null
 var _retreat_timer := 0.0
+## 暗区内没有光（2026-11-21）：由 Level 每帧按自身位置写入，写入后灯照不到它
+var in_dark := false
 
 @onready var _body: Polygon2D = $Body
 @onready var _eye: Polygon2D = $Eye
@@ -72,8 +74,10 @@ func _soul_distance() -> float:
 
 
 func _is_lit() -> bool:
+	if in_dark:
+		return false  # 暗区里没有光，照不到（灯光照不进暗区）
 	var d := absf(global_position.x - _lamp.global_position.x)
-	if d > GameConfig.light_radius(_lamp.oil):
+	if d > _lamp.effective_reach():  # 暗区压光按比例收窄实际照射距离
 		return false
 	return signf(global_position.x - _lamp.global_position.x) == signf(_player.facing_dir)
 
