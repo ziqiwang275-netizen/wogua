@@ -19,6 +19,8 @@ var _soul: Soul = null
 var _retreat_timer := 0.0
 ## 暗区内没有光（2026-11-21）：由 Level 每帧按自身位置写入，写入后灯照不到它
 var in_dark := false
+## 是否涉水（2026-11-21，§9.49）：由 Level 每帧写入。水中追击打折 150 → 60
+var water := false
 
 @onready var _body: Polygon2D = $Body
 @onready var _eye: Polygon2D = $Eye
@@ -57,10 +59,12 @@ func _physics_process(delta: float) -> void:
 	if absf(global_position.x - _lamp.global_position.x) > LOSE_DIST:
 		return
 
-	# 追玩家：150 > 走速 110，正常走会被追上；冲刺 200 能甩开
+	# 追玩家：150 > 走速 110，正常走会被追上；冲刺 200 能甩开。
+	# 水里打折到 60（< 涉水 70）：过溪时距离反而拉开，这是溪流给的呼吸窗口
 	var d_player := absf(global_position.x - _player.global_position.x)
 	if d_player > 24.0:
-		global_position.x += signf(_player.global_position.x - global_position.x) * CHASE_SPEED * delta
+		var chase := CHASE_SPEED * (GameConfig.WATER_GHOST_SCALE if water else 1.0)
+		global_position.x += signf(_player.global_position.x - global_position.x) * chase * delta
 
 	# 魂就在玩家身后，鬼会先碰到它——抓的是魂，不是玩家
 	if _soul_distance() <= CATCH_DIST:

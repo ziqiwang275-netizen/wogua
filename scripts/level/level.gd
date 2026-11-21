@@ -56,40 +56,45 @@ var _chapters: Array = [
 	},
 	{
 		"name": "墓地",
-		"length": 3400.0,
+		## 2026-11-21 用户指令「场景二整体右移，在村口增加河流」：
+		## 村口牌 150 与出生 300 保持不动，溪流插在 450–630，其右侧内容整体 +200。
+		## 偏移量 RIVER_SHIFT 只在这一节算过一次，后续坐标都是新值。
+		"length": 3600.0,
 		"cut_x": 0.0,
-		"goal_x": 3200.0,
-		"goal_soul_x": 3170.0,
-		"dark": [[2150.0, 2370.0]],
+		"goal_x": 3400.0,
+		"goal_soul_x": 3370.0,
+		"dark": [[2350.0, 2570.0]],
 		"altar_zone": 0,
-		"gates": [{"x": 2250.0, "need": 2, "name": "牌坊"}],
+		"gates": [{"x": 2450.0, "need": 2, "name": "牌坊"}],
 		"ghost_triggers": [],
-		## 图一那只拦路鬼会跟着过门（2026-11-19）：追到祠堂门口 1150 被香火挡住消散。
-		## 1150 = 祠堂 1200 的门口，玩家侧始终在鬼的左边，读作「追到祠堂之前就散了」。
-		"ghost_disperse_x": 1150.0,
+		## 图一那只拦路鬼会跟着过门（2026-11-19）：追到祠堂门口被香火挡住消散。
+		## 原 1150（祠堂 1200 门口），整体右移后为 1350。
+		"ghost_disperse_x": 1350.0,
 		"banner_x": 0.0,
 		"huai_x": 0.0,
 		"paper_x": 0.0,
 		"offerings": [],          ## 素供在图一已捡完，图二不再补
-		"shrine_x": 700.0,
-		"ancestral_x": 1200.0,
-		"altar_x": 1450.0,
-		"bridge": {"gap_from": 2650.0, "gap_to": 2770.0, "wall": 2650.0, "switch": 2785.0},
+		## 村口小溪：浅水可涉，不挡路、不改碰撞。水中摇铃招河童（§9.49）
+		"river": {"from": 450.0, "to": 630.0},
+		"shrine_x": 900.0,
+		"ancestral_x": 1400.0,
+		"altar_x": 1650.0,
+		"bridge": {"gap_from": 2850.0, "gap_to": 2970.0, "wall": 2850.0, "switch": 2985.0},
 		"shards": null,
 		"landmarks": [
 			# 起点路牌（2026-11-19 用户指令）：图二的起点读作「村口」。
 			# 图二是祠堂/牌坊/土地庙一段，进村语义成立；名称留空 = 不画浮动标签。
 			["", 150.0, 120.0, 90.0, Color(0.46, 0.44, 0.42), "road_sign", "村口"],
 			# 神龛由 _add_shrine() 整体绘制（含香案/红烛），这里只留名称供标签与文档对齐
-			["神龛", 700.0, 200.0, 256.0, Color(0.42, 0.30, 0.24), ""],
-			["祠堂", 1200.0, 340.0, 300.0, Color(0.40, 0.35, 0.33), "ancestral_hall"],
-			["牌坊", 2250.0, 200.0, 320.0, Color(0.40, 0.36, 0.34), "archway"],
-			["土地庙（终点）", 3300.0, 460.0, 360.0, Color(0.48, 0.39, 0.35), "temple"],
+			["神龛", 900.0, 200.0, 256.0, Color(0.42, 0.30, 0.24), ""],
+			["祠堂", 1400.0, 340.0, 300.0, Color(0.40, 0.35, 0.33), "ancestral_hall"],
+			["牌坊", 2450.0, 200.0, 320.0, Color(0.40, 0.36, 0.34), "archway"],
+			["土地庙（终点）", 3500.0, 460.0, 360.0, Color(0.48, 0.39, 0.35), "temple"],
 		],
 		"rules": [
-			{"from": 500.0, "to": 1550.0, "key": "ancestral", "text": "香火　宜献供"},
-			{"from": 2050.0, "to": 2410.0, "key": "dark3", "text": "暗处　忌出声"},
-			{"from": 2470.0, "to": 2650.0, "key": "bridge", "text": "断路　宜遣魂"},
+			{"from": 700.0, "to": 1750.0, "key": "ancestral", "text": "香火　宜献供"},
+			{"from": 2250.0, "to": 2610.0, "key": "dark3", "text": "暗处　忌出声"},
+			{"from": 2670.0, "to": 2850.0, "key": "bridge", "text": "断路　宜遣魂"},
 		],
 	},
 ]
@@ -102,6 +107,10 @@ const GHOST_CARRY_MAX_DIST := 800.0
 const GHOST_DISPERSE_FADE := 0.4  ## 追到祠堂前消散时的淡出时长（纯表现）
 const ALTAR_RANGE := 70.0
 const BRIDGE_HINT_RANGE := 70.0
+## --- 村口小溪与河童（2026-11-21 按用户指令新增，§9.49） ---
+const KAPPA_GRAB_RANGE := 100.0  ## 河童抱魂的判定距离（px）：贴住魂才抱得到
+const KAPPA_DEPTH := 72.0        ## 冒头/沉回时身体的垂直行程（px，纯表现，不参与判定）
+const KAPPA_BASE_Y := 10.0       ## 完全冒头后身体相对地面下沉的深度：让水面没过腹部，读作「在水里」
 
 ## 亮灯的屋子：2026-11-18 停用（与魂被牵引的表现重复）。代码保留，开关在 LIT_HOUSE_ENABLED
 const LIT_HOUSE_ENABLED := false
@@ -146,6 +155,13 @@ var _blue_timer := 0.0     ## 灯焰转青剩余时间
 var _hold_taboo_cd := 0.0  ## 收铃犯忌的冷却（按「8 点油 = 一次声」换算）
 var _shard_armed := true   ## 碎瓦是否还没被这一趟踩响（离开带子后重新武装）
 var _shard_polys: Array = []
+## --- 村口小溪与河童（2026-11-21）：溪流是地形，河童是「水中摇铃」的代价 ---
+var _river_from := -1.0    ## 溪流左界；-1 = 本章无溪流
+var _river_to := -1.0
+var _kappa: Node2D = null  ## 河童节点（挂在 _landmarks 下，随章清理）
+var _kappa_state := 0      ## 0 潜伏 / 1 冒头 / 2 抱魂 / 3 沉回
+var _kappa_t := 0.0
+var _kappa_cd := 0.0       ## 两次现身之间的冷却
 var _altar_lit := false        ## 牌坊前是否已点灯（不耗红烛；站定 2 s 完成）
 var _altar_charging := false   ## 点灯蓄力中：站定满 ALTAR_LIGHT_TIME 才生效
 var _altar_charge_t := 0.0
@@ -215,6 +231,14 @@ func _load_chapter(idx: int) -> void:
 	_hold_taboo_cd = 0.0
 	_lure_noticed = false
 	_bell_mute_timer = 0.0
+	_kappa = null
+	_kappa_state = 0
+	_kappa_t = 0.0
+	_kappa_cd = 0.0
+	## 溪流边界：本章没有 river 键时置 -1，_in_river() 恒 false
+	var river: Dictionary = _data.get("river", {})
+	_river_from = float(river.get("from", -1.0))
+	_river_to = float(river.get("to", -1.0))
 
 	_build_dark_shades()
 	_build_landmarks()
@@ -231,6 +255,7 @@ func _load_chapter(idx: int) -> void:
 	# 玩家与魂回到本章起点：魂置于身后 FOLLOW_STOP 处，不触发掉队
 	var spawn_x := 300.0
 	player.global_position = Vector2(spawn_x, GROUND_Y)
+	player.in_water = false  # 出生点不在溪里：不让上一章的状态带进来
 	player.lamp.set_light_fade(0.0)  # 出生点不在暗区：不让上一章的压光状态带进来
 	soul.global_position = Vector2(spawn_x - GameConfig.FOLLOW_STOP, GROUND_Y)
 	soul.t_lost = 0.0
@@ -363,6 +388,8 @@ func _process(delta: float) -> void:
 	# 灯光照不进暗区：光锥按「接近暗区的程度」衰减，边界处归零，并把同一事实写给每只威胁
 	player.lamp.set_light_fade(_dark_light_factor(player.global_position))
 	_update_hazard_dark()
+	# 溪水：涉水降速 + 鬼在水中打折（§9.49）
+	_update_water()
 
 	# 收铃：按住铃把魂硬拽向灯，代价是持续耗油；油见底或怨念满致铃哑时，收铃立即失效
 	var pulling: bool = player.holding_bell and player.lamp.oil > 0.0 and _bell_mute_timer <= 0.0
@@ -415,6 +442,8 @@ func _process(delta: float) -> void:
 	# 拦路鬼：越过触发点后从身后放出；逼近时玩家身体前倾
 	_check_ghost_spawn()
 	_update_threat()
+	# 河童：只在「水中摇铃」时现身，抱住魂后等铃或灯来解（§9.49）
+	_update_kappa(delta)
 	# 跟过门的鬼：追到祠堂门口就被香火挡住
 	_update_carried_ghost()
 
@@ -472,6 +501,11 @@ func _on_bell_used() -> void:
 		])
 	else:
 		soul.recall(player.facing_dir)
+
+	# 溪中摇铃：铃声招河童（§9.49）。放在归位之后——同一次摇铃的 recall() 会清 held，
+	# 所以河童要延迟到 KAPPA_EMERGE_TIME 之后才抓，否则会被自己这一声当场解除
+	if _in_river(player.global_position.x):
+		_trigger_kappa()
 
 	# 槐下摇铃：禁忌（闷响 + 转青 + 怨念 + 魂幡）
 	if _in_dark(player.global_position):
@@ -682,6 +716,11 @@ func _build_landmarks() -> void:
 	ground.position = Vector2(0, GROUND_Y)
 	_landmarks.add_child(ground)
 
+	# 村口小溪：只在本章有 river 键时建（图二 450–630）
+	if _data.get("river") != null:
+		_build_river()
+		_build_kappa()
+
 	for item in _data.get("landmarks", []):
 		# 第 6 项是建筑类型；空串表示由专属函数整体绘制（目前只有神龛）
 		var kind: String = item[5] if item.size() > 5 else "generic"
@@ -776,6 +815,216 @@ func _update_hazard_dark() -> void:
 			ghost.set("in_dark", _in_dark(ghost.global_position))
 	if _paper != null and is_instance_valid(_paper):
 		_paper.set("in_dark", _in_dark(_paper.global_position))
+
+
+# ============================================================
+# 村口小溪与河童（2026-11-21 按用户指令新增，§9.49）
+# 溪流是地形：不改碰撞、不挡路，只改两件事——玩家涉水降到 V_SLOW，
+# 鬼在水中追击速度打折。代价来自河童：只有「在溪里摇铃」才会招它。
+# ============================================================
+
+func _in_river(x: float) -> bool:
+	return _river_to > _river_from and x >= _river_from and x <= _river_to
+
+
+## 溪流视觉：下切的河床 + 分层水面 + 河岸土壁 + 涟漪 + 踏石 + 芦苇。z=4，压在人物（6）之下
+## 地面在 GROUND_Y 以下还有 140 px，所以水面必须往下分层，否则会读成一块贴地的蓝垫子
+func _build_river() -> void:
+	if _river_to <= _river_from:
+		return
+	var x0 := _river_from
+	var x1 := _river_to
+	var w := x1 - x0
+	# 河床：整条下切的水道，深 48 px，比地面暗两档
+	_rect(_landmarks, x0, GROUND_Y - 2.0, w, 48.0, Color(0.07, 0.10, 0.15), 4)
+	# 水主体
+	_rect(_landmarks, x0 + 3.0, GROUND_Y + 3.0, w - 6.0, 40.0, Color(0.12, 0.26, 0.40), 4)
+	# 深水：底部再压一档，制造「有深度」的读法
+	_rect(_landmarks, x0 + 3.0, GROUND_Y + 28.0, w - 6.0, 15.0, Color(0.08, 0.18, 0.29), 4)
+	# 水面亮线：夜色里唯一能读出「这里有水」的东西
+	_rect(_landmarks, x0 + 3.0, GROUND_Y, w - 6.0, 3.0, Color(0.52, 0.70, 0.88), 4)
+	# 涟漪：三条不等宽的浅色横线，错开横向位置与高度，避免读成规则条纹
+	for r in [[0.10, 30.0, 7.0], [0.44, 46.0, 12.0], [0.72, 24.0, 19.0]]:
+		var rt: float = r[0]
+		var rw: float = r[1]
+		var ry: float = r[2]
+		_rect(_landmarks, x0 + w * rt, GROUND_Y + ry, rw, 1.5, Color(0.40, 0.60, 0.78, 0.55), 4)
+	# 踏石：三块露出水面的石头，暗示「可以踩」，但判定上并不需要踩
+	for s in [[0.30, 16.0, 5.0], [0.58, 20.0, 6.0], [0.84, 14.0, 4.0]]:
+		var st: float = s[0]
+		var srx: float = s[1]
+		var sry: float = s[2]
+		_ellipse_at(_landmarks, x0 + w * st, GROUND_Y + 1.0, srx * 0.5, sry, Color(0.30, 0.32, 0.34), 4)
+	# 两岸：土壁 + 顶沿湿土。垂直截面把「这是一条切下去的水道」画实
+	for edge in [x0, x1]:
+		var ex := float(edge)
+		_rect(_landmarks, ex - 7.0, GROUND_Y - 2.0, 7.0, 48.0, Color(0.29, 0.26, 0.22), 4)
+		_rect(_landmarks, ex - 7.0, GROUND_Y - 6.0, 7.0, 4.0, Color(0.38, 0.34, 0.28), 4)
+	# 芦苇：两岸各三丛，压深一档的橄榄绿，别让它们抢主角
+	for i in range(3):
+		var lx: float = x0 - 6.0 + 2.0 * float(i)
+		_pl(_landmarks, [
+			Vector2(lx, GROUND_Y + 2.0),
+			Vector2(lx + 2.0, GROUND_Y - 44.0 - 8.0 * float(i)),
+			Vector2(lx + 5.0, GROUND_Y + 2.0),
+		], Color(0.24, 0.28, 0.18), 4)
+		var rx2: float = x1 + 1.0 + 2.0 * float(i)
+		_pl(_landmarks, [
+			Vector2(rx2, GROUND_Y + 2.0),
+			Vector2(rx2 + 2.0, GROUND_Y - 40.0 - 8.0 * float(i)),
+			Vector2(rx2 + 5.0, GROUND_Y + 2.0),
+		], Color(0.24, 0.28, 0.18), 4)
+
+
+## 河童：纯多边形拼装，不新建场景。蹲在水下，冒头后抱住魂。
+func _build_kappa() -> void:
+	if _river_to <= _river_from:
+		return
+	var root := Node2D.new()
+	root.z_index = 6
+	root.visible = false
+	_landmarks.add_child(root)
+	_kappa = root
+
+	# 水花：把「它刚从水里出来」画出来。跟随根节点，z=-1 → 压在本体之后
+	var splash := Polygon2D.new()
+	splash.color = Color(0.45, 0.66, 0.86, 0.5)
+	splash.z_index = -1
+	splash.polygon = _make_ellipse(32.0, 5.0, 12)
+	root.add_child(splash)
+
+	# 躯干（深青，蹲姿）
+	_pl(root, [
+		Vector2(-26, -8), Vector2(-30, -36), Vector2(-18, -54),
+		Vector2(18, -54), Vector2(30, -36), Vector2(26, -8),
+	], Color(0.09, 0.30, 0.25))
+	# 背甲：亮一档的凸椭圆
+	_ellipse_at(root, -4.0, -32.0, 19.0, 13.0, Color(0.15, 0.42, 0.34))
+	# 头
+	_ellipse_at(root, 4.0, -64.0, 16.0, 14.0, Color(0.36, 0.66, 0.55))
+	# 头顶的碟：河童的标志
+	_ellipse_at(root, 4.0, -78.0, 11.0, 3.5, Color(0.76, 0.87, 0.82))
+	# 喙
+	_pl(root, [Vector2(18, -66), Vector2(31, -63), Vector2(18, -59)], Color(0.86, 0.60, 0.26))
+	# 眼
+	_ellipse_at(root, -2.0, -68.0, 2.6, 2.6, Color(0.04, 0.10, 0.09))
+	_ellipse_at(root, 11.0, -68.0, 2.6, 2.6, Color(0.04, 0.10, 0.09))
+	# 前爪：伸向魂
+	_pl(root, [
+		Vector2(22, -42), Vector2(42, -46), Vector2(43, -36), Vector2(22, -33),
+	], Color(0.28, 0.56, 0.46))
+
+
+## 凸椭圆定位版：把圆心放到父节点局部坐标 (cx, cy)。
+## 不能走 _pl()——它的参数是 Array，PackedVector2Array 不能传进去。
+func _ellipse_at(parent: Node2D, cx: float, cy: float, rx: float, ry: float, color: Color, z: int = 6) -> Polygon2D:
+	var p := Polygon2D.new()
+	p.color = color
+	p.z_index = z
+	p.polygon = _make_ellipse(rx, ry)
+	p.position = Vector2(cx, cy)
+	parent.add_child(p)
+	return p
+
+
+## 溪水：把「是否涉水」写进玩家与每只鬼。判定在各自脚本里，这里只做单一来源的写值
+func _update_water() -> void:
+	if _river_to <= _river_from:
+		return
+	var wading := _in_river(player.global_position.x)
+	if wading != player.in_water:
+		_log_event("river_enter" if wading else "river_exit", "x=%.0f" % player.global_position.x)
+	player.in_water = wading
+	for ghost in _ghosts:
+		if is_instance_valid(ghost):
+			ghost.set("water", _in_river(ghost.global_position.x))
+
+
+## 河童状态机：0 潜伏 → 1 冒头（0.45 s）→ 2 抱魂（2 s）→ 3 沉回（0.6 s）
+func _update_kappa(delta: float) -> void:
+	if _kappa == null or not is_instance_valid(_kappa):
+		return
+	if _kappa_cd > 0.0:
+		_kappa_cd -= delta
+	match _kappa_state:
+		1:
+			_kappa_t += delta
+			var rise := clampf(_kappa_t / GameConfig.KAPPA_EMERGE_TIME, 0.0, 1.0)
+			_kappa.position.y = GROUND_Y + KAPPA_BASE_Y + KAPPA_DEPTH * (1.0 - rise)
+			if _kappa_t >= GameConfig.KAPPA_EMERGE_TIME:
+				_kappa.position.y = GROUND_Y + KAPPA_BASE_Y
+				if _in_river(soul.global_position.x) \
+						and absf(soul.global_position.x - _kappa.global_position.x) <= KAPPA_GRAB_RANGE:
+					_grip_soul()
+				else:
+					_kappa_state = 3
+					_kappa_t = 0.0
+		2:
+			_kappa_t += delta
+			if not soul.held:
+				# 又被摇了一次铃（recall 清 held）或别的机制解开：直接沉回去
+				_kappa_state = 3
+				_kappa_t = 0.0
+			elif _kappa_lit():
+				soul.set_held(false)
+				hud.flash_bell_notice("火　逼退了它")
+				_log_event("kappa_retreat", "x=%.0f" % _kappa.global_position.x)
+				_kappa_state = 3
+				_kappa_t = 0.0
+			elif _kappa_t >= GameConfig.KAPPA_HOLD_TIME:
+				soul.set_held(false)
+				_log_event("kappa_release", "d=%.0f" % soul.distance_to_lamp())
+				_kappa_state = 3
+				_kappa_t = 0.0
+		3:
+			_kappa_t += delta
+			var sink := clampf(_kappa_t / GameConfig.KAPPA_SINK_TIME, 0.0, 1.0)
+			_kappa.position.y = GROUND_Y + KAPPA_BASE_Y + KAPPA_DEPTH * sink
+			_kappa.modulate.a = 1.0 - 0.9 * sink
+			if _kappa_t >= GameConfig.KAPPA_SINK_TIME:
+				_kappa_state = 0
+				_kappa_t = 0.0
+				_kappa.visible = false
+				_kappa.modulate.a = 1.0
+				_kappa_cd = GameConfig.KAPPA_COOLDOWN
+
+
+## 溪中摇铃：招河童。延迟到冒头结束才抓，避开同一次摇铃的归位（见 _update_kappa 分支 1）
+func _trigger_kappa() -> void:
+	if _kappa == null or not is_instance_valid(_kappa):
+		return
+	if _kappa_state != 0 or _kappa_cd > 0.0:
+		return
+	# 河童从魂的身后冒出来：贴得太近会和魂火叠在一起，读不出两只东西
+	var x := clampf(soul.global_position.x - 52.0, _river_from + 20.0, _river_to - 20.0)
+	_kappa.position = Vector2(x, GROUND_Y + KAPPA_BASE_Y + KAPPA_DEPTH)
+	_kappa.modulate.a = 1.0
+	_kappa.visible = true
+	_kappa_state = 1
+	_kappa_t = 0.0
+	_log_event("kappa_emerge", "x=%.0f" % x)
+
+
+## 抱住魂：2 s 内不跟灯、掉队计时照走；再摇一次铃或同向灯照都能解开
+func _grip_soul() -> void:
+	soul.set_held(true)
+	_kappa_state = 2
+	_kappa_t = 0.0
+	hud.flash_bell_notice("水　里　有　东　西")
+	_add_resentment(GameConfig.RESENTMENT_KAPPA, "kappa_grab")
+	_log_event("kappa_grab", "x=%.0f d=%.0f" % [
+		_kappa.global_position.x, soul.distance_to_lamp(),
+	])
+
+
+## 灯照同向且够近 → 逼退（与拦路鬼同一套判据：方向、照射距离、暗区无光）
+func _kappa_lit() -> bool:
+	if _kappa == null or _in_dark(_kappa.global_position):
+		return false
+	var d := absf(_kappa.global_position.x - player.lamp.global_position.x)
+	if d > player.lamp.effective_reach():
+		return false
+	return signf(_kappa.global_position.x - player.lamp.global_position.x) == signf(player.facing_dir)
 
 
 func _on_ghost_caught() -> void:

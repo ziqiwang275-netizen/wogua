@@ -22,6 +22,8 @@ const BELL_HZ_DARK := 28.0
 var facing_dir := 1.0
 ## 是否处于暗区。由 Level 每帧写入（与 Soul.in_dark 同源，避免重复判定）
 var in_dark := false
+## 是否在溪水中（由 Level 每帧写入，§9.49）：涉水强制降到 V_SLOW，冲刺失效
+var in_water := false
 ## 是否被拦路鬼逼近（由 Level 每帧写入）：真时身体前倾，表现"被追"
 var threat := false
 
@@ -75,8 +77,10 @@ func _physics_process(delta: float) -> void:
 	var dir := Input.get_axis("move_left", "move_right")
 	var slow := Input.is_action_pressed("slow_walk")
 	var sprinting := Input.is_action_pressed("sprint") and not slow  ## 同时按住时慢走优先
+	## 涉水：水没到脚踝，常速与冲刺都压到 V_SLOW（70）。这是溪流唯一的判定影响
+	var wading := in_water
 	var speed := GameConfig.V_WALK
-	if slow:
+	if slow or wading:
 		speed = GameConfig.V_SLOW
 	elif sprinting:
 		speed = GameConfig.V_FAST
@@ -89,8 +93,8 @@ func _physics_process(delta: float) -> void:
 
 	# 铃与身体都用"实际位移"判定移动：撞墙时输入仍在，但人没动，铃也不该晃
 	var moving := not is_zero_approx(velocity.x)
-	_shake_bell(sprinting, moving, delta)
-	_animate_body(slow, sprinting, moving, delta)
+	_shake_bell(sprinting and not wading, moving, delta)
+	_animate_body(slow or wading, sprinting and not wading, moving, delta)
 
 
 func _unhandled_input(event: InputEvent) -> void:
