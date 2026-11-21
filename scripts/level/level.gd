@@ -1172,20 +1172,20 @@ func _build_offering_table(cx: float, bottom: float, w: float, h: float) -> void
 ## （身体左缘约 2134），碑身右缘 2106，留 28 px 身位，读作「站在碑前」。
 ## 坟包再左移 52 px，露在碑的左侧——两者同宽时坟包会被碑整块挡住。
 func _build_tombstone(cx: float, bottom: float, w: float, h: float) -> void:
-	# 坟包：两枚凸椭圆（暗土 + 顶面受光），与树冠共用同一原语
+	# 坟包：两枚地面以上的半椭圆（暗土 + 顶面受光），落在碑的左侧
 	var mound_cx := cx - 52.0
 	var mound_rx := w * 0.52
-	_add_canopy_blob(mound_cx, bottom + 10.0, mound_rx, 52.0, Color(0.27, 0.23, 0.19))
-	_add_canopy_blob(mound_cx - 8.0, bottom - 2.0, mound_rx * 0.66, 31.0, Color(0.33, 0.28, 0.23))
+	_add_mound(mound_cx, bottom, mound_rx, 52.0, Color(0.27, 0.23, 0.19))
+	_add_mound(mound_cx - 8.0, bottom, mound_rx * 0.66, 34.0, Color(0.33, 0.28, 0.23))
 	# 坟头枯草（高低交错，压在土丘上缘）
 	var g := 0
 	while g < 4:
 		var gx := mound_cx - mound_rx * 0.70 + float(g) * (mound_rx * 0.42)
 		var gtop := 26.0 + float(g % 2) * 6.0
 		_pl(_landmarks, [
-			Vector2(gx - 3.0, bottom - 12.0),
-			Vector2(gx, bottom - 12.0 - gtop),
-			Vector2(gx + 3.0, bottom - 12.0),
+			Vector2(gx - 3.0, bottom),
+			Vector2(gx, bottom - gtop),
+			Vector2(gx + 3.0, bottom),
 		], Color(0.36, 0.34, 0.22))
 		g += 1
 
@@ -2201,6 +2201,29 @@ func _add_canopy_blob(px: float, py: float, rx: float, ry: float, color: Color) 
 	blob.z_index = 6
 	blob.position = Vector2(px, py)
 	blob.polygon = _make_ellipse(rx, ry, 14)
+	_landmarks.add_child(blob)
+
+
+## 地上的坟包：只画地面线以上的半椭圆（底边就是地面线），读作「隆起的丘」。
+## 2026-11-21 按用户反馈改：原来是整颗椭圆且中心比地面低 10 px，下半截沉进地面还
+## 盖住地面色，看起来像碑底贴着一块椭圆；同时坟包是暖褐色，被灯笼照亮后成了
+## 碑左一团暖光，被读成「香火的光跑偏了」。故不吃 2D 光照，夜里保持暗土剪影。
+func _add_mound(px: float, py: float, rx: float, ry: float, color: Color) -> void:
+	var blob := Polygon2D.new()
+	blob.color = color
+	blob.z_index = 6
+	blob.position = Vector2(px, py)
+	var mat := CanvasItemMaterial.new()
+	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
+	blob.material = mat
+	var pts := PackedVector2Array()
+	var seg := 16
+	var i := 0
+	while i <= seg:
+		var a := PI * float(i) / float(seg)
+		pts.append(Vector2(cos(a) * rx, -sin(a) * ry))
+		i += 1
+	blob.polygon = pts
 	_landmarks.add_child(blob)
 
 
