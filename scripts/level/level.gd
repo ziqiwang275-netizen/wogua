@@ -379,7 +379,7 @@ func _process(delta: float) -> void:
 			_hold_taboo_cd = GameConfig.RESENTMENT_HOLD_COOLDOWN
 			_trigger_huai_taboo("huai_hold")
 
-	# 碎瓦：暗处的一段瓦片。只有冲刺（200）会踩碎，走（110）/慢走（80）/站定都不响
+	# 碎瓦：暗处的一段瓦片。走（110）与冲刺（200）都踩碎，只有慢走（70）/站定不响
 	_check_shards()
 
 	# 遣魂：魂到门环后停留够时长才落桥
@@ -1642,7 +1642,7 @@ func _build_shards() -> void:
 		i += 1
 
 
-## 每趟最多响一次：只有冲刺会踩碎，走/慢走/站定都不响；离开带子后重新武装
+## 每趟最多响一次：走与冲刺都踩碎，只有慢走/站定不响；离开带子后重新武装
 func _check_shards() -> void:
 	if _data.get("shards") == null:
 		return
@@ -1655,8 +1655,8 @@ func _check_shards() -> void:
 		return
 	if not _shard_armed:
 		return
-	if absf(player.velocity.x) < GameConfig.V_FAST - 1.0:
-		return  # 只有冲刺（200）才踩得碎：走 110 与慢走 80 都不碎
+	if absf(player.velocity.x) < GameConfig.V_WALK - 1.0:
+		return  # 慢走 70 与站定不碎：走 110 与冲刺 200 都踩响
 	_shard_armed = false
 	_trigger_shard()
 
