@@ -103,7 +103,7 @@ const GHOST_DISPERSE_FADE := 0.4  ## 追到祠堂前消散时的淡出时长（�
 const ALTAR_RANGE := 70.0
 const BRIDGE_HINT_RANGE := 70.0
 
-## 亮灯的屋子：2026-11-18 停用（与幻境重复）。代码保留，开关在 LIT_HOUSE_ENABLED
+## 亮灯的屋子：2026-11-18 停用（与魂被牵引的表现重复）。代码保留，开关在 LIT_HOUSE_ENABLED
 const LIT_HOUSE_ENABLED := false
 const LIT_HOUSE_DOOR_X := 5560.0
 const LURE_RADIUS := 180.0
@@ -139,10 +139,9 @@ var _lure_noticed := false  ## 「魂被光吸住」只提示一次
 var _ghost_triggers: Array = []
 var _ghosts: Array = []
 var _paper: Node2D = null  ## 纸人引用：只为写 in_dark（暗区无光），不参与其它判定
-var _resentment := 0.0     ## 怨念：触犯禁忌 / 被鬼抓 / 被纸人抱住累加，满阈值显现幻境
-var _illusion_seen := false ## 幻境每局只显现一次
-var _illusion_timer := 0.0
-var _illusion_root: Node2D = null
+var _resentment := 0.0       ## 怨念：触犯禁忌 / 被鬼抓 / 被纸人抱住累加，满阈值触发铃哑
+var _bell_mute_seen := false ## 铃哑每局只触发一次
+var _bell_mute_timer := 0.0  ## 剩余铃哑时长（s）：>0 时短按与收铃都失效且不耗油
 var _blue_timer := 0.0     ## 灯焰转青剩余时间
 var _hold_taboo_cd := 0.0  ## 收铃犯忌的冷却（按「8 点油 = 一次声」换算）
 var _shard_armed := true   ## 碎瓦是否还没被这一趟踩响（离开带子后重新武装）
@@ -150,7 +149,7 @@ var _shard_polys: Array = []
 var _altar_lit := false        ## 牌坊前是否已点灯（不耗红烛；站定 2 s 完成）
 var _altar_charging := false   ## 点灯蓄力中：站定满 ALTAR_LIGHT_TIME 才生效
 var _altar_charge_t := 0.0
-var _altar_ward := false       ## 镇魂：点灯后免疫下一次幻境（一次）
+var _altar_ward := false       ## 镇魂：点灯后免疫下一次铃哑（一次）
 var _altar_flame: Polygon2D = null
 var _altar_glow: Polygon2D = null       ## 点亮后烛台周围的暖光晕（纯表现，不参与判定）
 var _altar_light_t := -1.0              ## 火苗窜起动画进度；-1 = 未点亮或动画已结束
@@ -182,7 +181,7 @@ var _fade: ColorRect = null  ## 切场景的黑幕（纯表现）
 
 # ============================================================
 # 章节装载与切换（2026-11-18：两张地图，同局过门切换）
-# 跨章保留：灯油、怨念、素供、红烛、已做规则、幻境是否已现、埋点。
+# 跨章保留：灯油、怨念、素供、红烛、已做规则、铃哑是否已触发、埋点。
 # 跨章重建：地标、暗区、门禁、鬼/纸人、供品、红烛、碎瓦、桥——全部挂在 _landmarks 下，
 # 一次清空即可；Player / Soul / Lamp / HUD / ResultPanel 不重建，状态天然继承。
 # ============================================================
@@ -215,8 +214,7 @@ func _load_chapter(idx: int) -> void:
 	_shard_armed = true
 	_hold_taboo_cd = 0.0
 	_lure_noticed = false
-	_illusion_root = null
-	_illusion_timer = 0.0
+	_bell_mute_timer = 0.0
 
 	_build_dark_shades()
 	_build_landmarks()
@@ -240,7 +238,6 @@ func _load_chapter(idx: int) -> void:
 	soul.lead_scale = 1.0
 	soul.set_held(false)
 	soul.send_to(-1.0)
-	soul.set_illusion(-1.0)
 	# captured 只在停用的亮灯屋子里出现；为真也一并释放，避免带着旧图的状态进新图
 	if soul.captured:
 		soul.release_from_house()
@@ -367,8 +364,8 @@ func _process(delta: float) -> void:
 	player.lamp.set_light_fade(_dark_light_factor(player.global_position))
 	_update_hazard_dark()
 
-	# 收铃：按住铃把魂硬拽向灯，代价是持续耗油；油见底时铃哑，收铃立即失效
-	var pulling: bool = player.holding_bell and player.lamp.oil > 0.0
+	# 收铃：按住铃把魂硬拽向灯，代价是持续耗油；油见底或怨念满致铃哑时，收铃立即失效
+	var pulling: bool = player.holding_bell and player.lamp.oil > 0.0 and _bell_mute_timer <= 0.0
 	soul.pulling = pulling
 	if _hold_taboo_cd > 0.0:
 		_hold_taboo_cd -= delta
@@ -407,11 +404,13 @@ func _process(delta: float) -> void:
 		if _blue_timer <= 0.0:
 			_close_blue_flame()
 
-	# 幻境：到时或已被摇铃唤回（魂被拉回灯边）即散
-	if _illusion_timer > 0.0:
-		_illusion_timer -= delta
-		if _illusion_timer <= 0.0 or soul.illusion_x < 0.0:
-			_close_illusion()
+	# 铃哑：到点自动恢复，补一次复响提示（不耗油、不动怨念）
+	if _bell_mute_timer > 0.0:
+		_bell_mute_timer -= delta
+		if _bell_mute_timer <= 0.0:
+			_bell_mute_timer = 0.0
+			hud.flash_bell_notice("铃 复 响")
+			_log_event("bell_mute_end", "x=%.0f" % player.global_position.x)
 
 	# 拦路鬼：越过触发点后从身后放出；逼近时玩家身体前倾
 	_check_ghost_spawn()
@@ -450,6 +449,10 @@ func _process(delta: float) -> void:
 
 func _on_bell_used() -> void:
 	if _finished:
+		return
+	if _bell_mute_timer > 0.0:
+		# 怨念满后的铃哑：不扣油、不归位，也不算「出声」犯忌
+		hud.flash_bell_notice("铃 噤 声")
 		return
 	var d_before := soul.distance_to_lamp()
 	if player.lamp.oil <= 0.0:
@@ -1672,101 +1675,35 @@ func _trigger_shard() -> void:
 		tw.tween_property(poly, "color", Color(0.80, 0.82, 0.86, 0.75), 0.35)
 
 
-# --- 怨念与幻境：四条来源都是「做错事」，满阈值把来时路显出来 ---
+# --- 怨念与铃哑：四条来源都是「做错事」，满阈值让铃暂时哑掉 ---
 
-## 累加怨念并刷新 HUD；满阈值即显现幻境（每局一次）
+## 累加怨念并刷新 HUD；满阈值触发铃哑（每局一次）
 func _add_resentment(amount: float, source: String) -> void:
-	if _illusion_seen or amount <= 0.0:
+	if _bell_mute_seen or amount <= 0.0:
 		return
 	_resentment = minf(_resentment + amount, GameConfig.RESENTMENT_THRESHOLD)
 	hud.set_resentment(_resentment, GameConfig.RESENTMENT_THRESHOLD)
 	_log_event("resentment", "%s +%.0f total=%.0f" % [source, amount, _resentment])
 	if _resentment >= GameConfig.RESENTMENT_THRESHOLD:
 		if _altar_ward:
-			# 烛火镇魂：挡下这一次幻境，怨念归零；不设 _illusion_seen，下次仍可触发
+			# 烛火镇魂：挡下这一次铃哑，怨念归零；不设 _bell_mute_seen，下次仍可触发
 			_altar_ward = false
 			_resentment = 0.0
 			hud.set_resentment(0.0, GameConfig.RESENTMENT_THRESHOLD)
 			hud.flash_bell_notice("烛火镇魂")
-			_log_event("altar_ward", "blocked_illusion source=%s" % source)
+			_log_event("altar_ward", "blocked_bell_mute source=%s" % source)
 		else:
-			_open_illusion()
+			_start_bell_mute()
 
 
-## 幻境：显现来时路（视觉），并把魂引向身后的路——摇铃才唤得回
-func _open_illusion() -> void:
-	_illusion_seen = true
-	_illusion_timer = GameConfig.ILLUSION_TIME
-	soul.set_illusion(player.global_position.x - GameConfig.ILLUSION_REACH)
-	_build_illusion_road()
-	hud.flash_bell_notice("怨念满了")
-	_log_event("illusion", "x=%.0f reach=%.0f" % [
-		player.global_position.x, GameConfig.ILLUSION_REACH,
+## 铃哑：短时间内短按与收铃都失效且不耗油；魂不再被拉走，玩家仍可停走自救
+func _start_bell_mute() -> void:
+	_bell_mute_seen = true
+	_bell_mute_timer = GameConfig.BELL_MUTE_TIME
+	hud.flash_bell_notice("铃 噤 声")
+	_log_event("bell_mute", "x=%.0f duration=%.1f" % [
+		player.global_position.x, GameConfig.BELL_MUTE_TIME,
 	])
-
-
-## 来时路：一条虚化的路面 + 三个「刚才的你」残影，只画身后，不挡判定
-## 层级取 7：幻境要压在暗区遮罩（5）与槐树（6）之上，否则暗区里完全看不见
-func _build_illusion_road() -> void:
-	var px := player.global_position.x
-	var left := px - GameConfig.ILLUSION_REACH - 120.0
-	var root := Node2D.new()
-	root.z_index = 7
-	_landmarks.add_child(root)
-	_illusion_root = root
-
-	# 路面：冷色半透明，上沿一条亮线把它读成「路」而不是一块地
-	var band := Polygon2D.new()
-	band.color = Color(0.52, 0.66, 0.92, 0.30)
-	band.polygon = PackedVector2Array([
-		Vector2(left, GROUND_Y - 140.0), Vector2(px, GROUND_Y - 140.0),
-		Vector2(px, GROUND_Y), Vector2(left, GROUND_Y),
-	])
-	root.add_child(band)
-
-	var edge := Polygon2D.new()
-	edge.color = Color(0.78, 0.88, 1.0, 0.55)
-	edge.polygon = PackedVector2Array([
-		Vector2(left, GROUND_Y - 143.0), Vector2(px, GROUND_Y - 143.0),
-		Vector2(px, GROUND_Y - 140.0), Vector2(left, GROUND_Y - 140.0),
-	])
-	root.add_child(edge)
-
-	# 残影：越远越淡。身 + 头两段，才读得出是「人」不是方块
-	for i in [1, 2, 3]:
-		var alpha := 0.42 - 0.10 * float(i)
-		var body := Polygon2D.new()
-		body.color = Color(0.86, 0.90, 1.0, alpha)
-		body.polygon = PackedVector2Array([
-			Vector2(-22, -120), Vector2(22, -120), Vector2(22, 0), Vector2(-22, 0),
-		])
-		body.position = Vector2(px - 110.0 * float(i), GROUND_Y)
-		root.add_child(body)
-
-		var head := Polygon2D.new()
-		head.color = Color(0.94, 0.96, 1.0, alpha)
-		head.polygon = PackedVector2Array([
-			Vector2(-16, -160), Vector2(16, -160), Vector2(16, -124), Vector2(-16, -124),
-		])
-		head.position = Vector2(px - 110.0 * float(i), GROUND_Y)
-		root.add_child(head)
-
-	var label := Label.new()
-	label.text = "来时路"
-	label.size = Vector2(200, 40)
-	label.position = Vector2(left, GROUND_Y - 196.0)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 30)
-	label.add_theme_color_override("font_color", Color(0.80, 0.88, 1.0))
-	root.add_child(label)
-
-
-func _close_illusion() -> void:
-	_illusion_timer = 0.0
-	soul.set_illusion(-1.0)
-	if is_instance_valid(_illusion_root):
-		_illusion_root.queue_free()
-	_illusion_root = null
 
 
 func _close_blue_flame() -> void:
@@ -1962,7 +1899,7 @@ func _update_altar_charge(delta: float) -> void:
 		_finish_altar_light()
 
 
-## 蓄力完成：不压牵引 + 镇魂（怨念清零、结束进行中幻境、免疫下一次幻境）。
+## 蓄力完成：不压牵引 + 镇魂（怨念清零、提前结束铃哑、免疫下一次铃哑）。
 func _finish_altar_light() -> void:
 	_altar_charging = false
 	_altar_charge_t = 0.0
@@ -1971,9 +1908,11 @@ func _finish_altar_light() -> void:
 	var cleared := _resentment
 	_resentment = 0.0
 	hud.set_resentment(_resentment, GameConfig.RESENTMENT_THRESHOLD)
-	if _illusion_timer > 0.0:
-		_close_illusion()
-	hud.flash_bell_notice("烛火镇魂")
+	if _bell_mute_timer > 0.0:
+		_bell_mute_timer = 0.0
+		hud.flash_bell_notice("烛火镇魂 · 铃复响")
+	else:
+		hud.flash_bell_notice("烛火镇魂")
 	if _altar_flame != null:
 		_altar_flame.visible = true
 	if _altar_glow != null:
