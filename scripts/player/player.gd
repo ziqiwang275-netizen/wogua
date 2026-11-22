@@ -71,7 +71,6 @@ var _bell_phase := 0.0
 var holding_bell := false   ## 是否正在「收铃」（按住铃超过 BELL_HOLD_TIME）
 var _bell_down := false
 var _bell_held_time := 0.0
-var _step_idx := 0          ## 已落脚的半周期序号：相位过 π 的整数倍即为一步
 
 
 func _physics_process(delta: float) -> void:
@@ -136,15 +135,6 @@ func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> v
 	if moving:
 		_gait_phase += delta * TAU * hz
 	_gait_blend = lerpf(_gait_blend, 1.0 if moving else 0.0, clampf(delta * 9.0, 0.0, 1.0))
-
-	# 脚步（2026-11-22）：每半个步态周期落一次脚。相位只在 moving 时前进，
-	# 所以停下不会有残留空步；档位靠音量与音高区分，涉水换一条更湿的素材。
-	# 落点在「跨步最大」处（相位 +π/2 后取整），与腿摆到最前的画面对齐。
-	if moving:
-		var step_idx := int((_gait_phase + PI * 0.5) / PI)
-		if step_idx != _step_idx:
-			_step_idx = step_idx
-			_play_step(slow, sprinting)
 	var gait := _gait_blend
 	var phase := _gait_phase
 	var stride := sin(phase)            ## 左腿相位
@@ -258,18 +248,3 @@ func _reset_bell() -> void:
 	_bell.rotation = 0.0
 	_clapper.position = BELL_REST + Vector2(0, 4)
 	_clapper.rotation = 0.0
-
-
-## 脚步音：慢走最轻、走居中、冲刺最重；涉水换成水花。
-## 音高做 ±5% 随机，否则同一条素材连播像打字机。
-## 声音是「重步/轻步」唯一能听出来的地方——碎瓦判定的听觉预演全在这里。
-func _play_step(slow: bool, sprinting: bool) -> void:
-	if in_water:
-		Sfx.play("step_water", -9.0, randf_range(0.92, 1.06))
-		return
-	var db := -9.0
-	if sprinting:
-		db = -4.0
-	elif slow:
-		db = -14.0
-	Sfx.play("step", db, randf_range(0.94, 1.05))
