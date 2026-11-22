@@ -32,6 +32,7 @@ var _chapters: Array = [
 		"banner_x": 1700.0,
 		"huai_x": 1650.0,
 		"paper_x": 2600.0,
+		"lit_house_x": 0.0,       ## 0 = 本章无亮灯的屋（§9.50 只放在图二空档）
 		"offerings": [840.0, 900.0, 960.0],
 		"shrine_x": 0.0,          ## 0 = 本章无此机制
 		"ancestral_x": 0.0,
@@ -73,6 +74,9 @@ var _chapters: Array = [
 		"banner_x": 0.0,
 		"huai_x": 0.0,
 		"paper_x": 0.0,
+		## 亮灯的屋子（§9.50）：放在烛台 1650 与暗区③ 2350 之间的空档，
+		## 门缝中心 1980，屋子占 1830–2130。门缝的光把魂吸住，是图二唯一「魂主动离开你」的地方。
+		"lit_house_x": 1980.0,
 		"offerings": [],          ## 素供在图一已捡完，图二不再补
 		## 村口小溪：浅水可涉，不挡路、不改碰撞。水中摇铃招河童（§9.49）
 		"river": {"from": 450.0, "to": 630.0},
@@ -112,11 +116,17 @@ const KAPPA_GRAB_RANGE := 100.0  ## 河童抱魂的判定距离（px）：贴住
 const KAPPA_DEPTH := 72.0        ## 冒头/沉回时身体的垂直行程（px，纯表现，不参与判定）
 const KAPPA_BASE_Y := 10.0       ## 完全冒头后身体相对地面下沉的深度：让水面没过腹部，读作「在水里」
 
-## 亮灯的屋子：2026-11-18 停用（与魂被牵引的表现重复）。代码保留，开关在 LIT_HOUSE_ENABLED
-const LIT_HOUSE_ENABLED := false
-const LIT_HOUSE_DOOR_X := 5560.0
-const LURE_RADIUS := 180.0
-const DOOR_INTERACT_RANGE := 90.0
+## --- 亮灯的屋子（§9.50，2026-11-22 复活）---
+## 原版 2026-11-18 因「与来时路幻境重复」停用；幻境已于 2026-11-21 按用户指令删除，
+## 冲突消失，遂挂到图二空档（烛台 1650 → 暗区③ 2350）。坐标由数据表 lit_house_x 驱动，0 = 本章无此屋。
+## 只保留「门缝光吸」；「敲门抓魂进屋」按指令砍掉（那 38 油是主动作死，没人会按）。
+const LURE_RADIUS := 120.0        ## 门缝光的吸魂半径：魂进此范围就朝门走，停在门口不肯跟灯
+const LURE_STOP_BACK := 100.0     ## 吸附点比门中心后退 100 px。
+## 为什么是 100 而不是 40：魂的 Visual 会朝「离灯更远那一侧」让位约 40 px（避免被玩家挡住），
+## 所以判定位置与画面位置差 40。留 100 才能在画面上把魂放在门槛外，而不是正好压在门缝上。
+const LURE_PATIENT_RANGE := 60.0  ## 「站定接魂」的距离：灯要停在门口这个范围内
+const LURE_PATIENT_TIME := 1.2    ## 站定多久魂才回神。免费解法存在，代价是时间而不是油
+const DOOR_INTERACT_RANGE := 90.0  ## 敲门已停用，保留给将来「递供品」一类的交互
 
 ## 当前章索引与派生坐标（_ready 里由 _load_chapter 填充）
 var _chapter := 0
@@ -145,6 +155,7 @@ var _rule_from := 0.0 ## 当前规则提示带（迟滞用）
 var _rule_to := 0.0
 var _door_knocked := false
 var _lure_noticed := false  ## 「魂被光吸住」只提示一次
+var _lure_patient := 0.0    ## 玩家在门前站定的累计时长（§9.50 的免费解法）
 var _ghost_triggers: Array = []
 var _ghosts: Array = []
 var _paper: Node2D = null  ## 纸人引用：只为写 in_dark（暗区无光），不参与其它判定
@@ -230,6 +241,7 @@ func _load_chapter(idx: int) -> void:
 	_shard_armed = true
 	_hold_taboo_cd = 0.0
 	_lure_noticed = false
+	_lure_patient = 0.0
 	_bell_mute_timer = 0.0
 	_kappa = null
 	_kappa_state = 0
@@ -242,6 +254,17 @@ func _load_chapter(idx: int) -> void:
 
 	_build_dark_shades()
 	_build_landmarks()
+
+	# 亮灯的屋子（§9.50）：每章重新武装。上一章若已被摇铃/站定解除，这里必须复位，
+	# 否则「一间屋子只吸一次」会变成「一局只吸一次」。0 = 本章无此屋。
+	var house_x := float(_data.get("lit_house_x", 0.0))
+	if house_x > 0.0:
+		# 吸附点取门前 40 px：魂停在门槛外，否则魂火正好压在门缝上，两者都读不清
+		soul.lure_x = house_x - LURE_STOP_BACK
+		soul.lure_radius = LURE_RADIUS
+	else:
+		soul.lure_x = -1.0
+
 	_spawn_offerings()
 	_build_gates()
 	_build_bridge()
@@ -351,9 +374,6 @@ func _ready() -> void:
 	_load_chapter(0)
 
 	soul.setup(player.lamp)
-	if LIT_HOUSE_ENABLED:
-		soul.lure_x = LIT_HOUSE_DOOR_X
-		soul.lure_radius = LURE_RADIUS
 	player.bell_used.connect(_on_bell_used)
 	player.interact_pressed.connect(_on_player_interact)
 	soul.dispersed.connect(_on_dispersed)
@@ -424,6 +444,19 @@ func _process(delta: float) -> void:
 			and absf(soul.global_position.x - soul.lure_x) <= 6.0:
 		_lure_noticed = true
 		hud.flash_bell_notice("魂被光吸住")
+
+	# 站定接魂（§9.50）：灯停在门前不动，魂自己会回神。这是免费解法，代价是时间不是油。
+	# 判定要求玩家真的停住（velocity≈0）——「走过去」不算，这一点决定了它是不是真取舍。
+	if soul.lure_x >= 0.0 and absf(player.velocity.x) <= 8.0 \
+			and absf(player.global_position.x - soul.lure_x) <= LURE_PATIENT_RANGE:
+		_lure_patient += delta
+		if _lure_patient >= LURE_PATIENT_TIME:
+			_lure_patient = 0.0
+			soul.lure_x = -1.0
+			hud.flash_bell_notice("魂回神了")
+			_log_event("lure_patient", "x=%.0f" % player.global_position.x)
+	else:
+		_lure_patient = 0.0
 
 	# 灯焰转青：计时结束自动恢复暖黄（只影响表现，不影响判定）
 	if _blue_timer > 0.0:
@@ -745,8 +778,8 @@ func _build_landmarks() -> void:
 		_add_paper_man()
 	if float(_data.get("shrine_x", 0.0)) > 0.0:
 		_add_shrine()
-	if LIT_HOUSE_ENABLED:
-		_add_lit_house_door()
+	if float(_data.get("lit_house_x", 0.0)) > 0.0:
+		_build_lit_house(float(_data["lit_house_x"]))
 	if float(_data.get("banner_x", 0.0)) > 0.0:
 		_add_soul_banner()
 	if float(_data.get("altar_x", 0.0)) > 0.0:
@@ -1684,29 +1717,55 @@ func _add_altar() -> void:
 	_landmarks.add_child(_altar_flame)
 
 
-# --- 亮灯的屋子：门缝透光（视觉诱因；判定在 Soul 与下面的敲门交互） ---
+# --- 亮灯的屋子（§9.50）：一间还点着灯的民居，门缝的光会把魂吸住 ---
 
-func _add_lit_house_door() -> void:
-	# 门缝：一条竖向暖光，是魂被吸住的目标点
-	# 与终点门同一暖色：让「暖光＝安全」的读法自己成立
-	var slit := Polygon2D.new()
-	slit.color = Color(0.98, 0.78, 0.46, 0.85)
-	slit.z_index = 1
-	slit.position = Vector2(LIT_HOUSE_DOOR_X, GROUND_Y)
-	slit.polygon = PackedVector2Array([
-		Vector2(-3, -210), Vector2(3, -210), Vector2(3, 0), Vector2(-3, 0),
-	])
-	_landmarks.add_child(slit)
-
-	# 洒到地上的光斑：朝玩家来向（左）铺开
-	var spill := Polygon2D.new()
-	spill.color = Color(0.98, 0.78, 0.46, 0.12)
-	spill.z_index = 1
-	spill.position = Vector2(LIT_HOUSE_DOOR_X, GROUND_Y)
-	spill.polygon = PackedVector2Array([
-		Vector2(-3, -180), Vector2(-3, 0), Vector2(-190, 0),
-	])
-	_landmarks.add_child(spill)
+## 民居：台基 + 土墙 + 瓦顶 + 两扇亮窗 + 门缝暖光 + 洒到地上的光斑。
+## 与祠堂/土地庙同一套视觉语言，但更矮更窄——民居不该比祠堂气派。
+## 窗口与门缝的暖光是本机制唯一的视觉诱因：「屋里有人」→ 魂不肯走。
+## 全部 z=6（与地标同层），门缝最后加所以压在门洞与门框之上；地面光斑 z=5，让玩家踩在光上。
+func _build_lit_house(cx: float) -> void:
+	var w := 300.0
+	var wall_h := 188.0
+	var wall_bottom := GROUND_Y - 18.0
+	var wall_top := wall_bottom - wall_h
+	# 台基 + 土墙 + 两根木柱
+	_rect(_landmarks, cx - w * 0.5 - 10.0, GROUND_Y - 18.0, w + 20.0, 18.0, C_STONE_DARK)
+	_rect(_landmarks, cx - w * 0.5, wall_top, w, wall_h, C_WALL)
+	_rect(_landmarks, cx - w * 0.5 + 2.0, wall_top, 13.0, wall_h, C_WOOD)
+	_rect(_landmarks, cx + w * 0.5 - 15.0, wall_top, 13.0, wall_h, C_WOOD)
+	# 瓦顶：檐口压在墙顶
+	_roof(_landmarks, cx, wall_top, w + 28.0, 64.0)
+	# 门洞 + 三边门框 + 门楣。`_wall()` 会顺带画暗窗与门钉，这里自己画以便把窗换成亮窗
+	var dh := wall_h * 0.56
+	var dw := 76.0
+	_rect(_landmarks, cx - dw * 0.5, wall_bottom - dh, dw, dh, C_DOOR)
+	# 两扇门板虚掩，中间留 5 px 缝——只看一条亮线会读成「门板中间的缝」，
+	# 配上门板才读得成「一扇没关严的门」
+	var leaf_w := (dw - 5.0) * 0.5
+	_rect(_landmarks, cx - dw * 0.5, wall_bottom - dh, leaf_w, dh, C_WOOD)
+	_rect(_landmarks, cx + 2.5, wall_bottom - dh, leaf_w, dh, C_WOOD)
+	_rect(_landmarks, cx - dw * 0.5 - 5.0, wall_bottom - dh - 5.0, 5.0, dh + 5.0, C_WOOD_DARK)
+	_rect(_landmarks, cx + dw * 0.5, wall_bottom - dh - 5.0, 5.0, dh + 5.0, C_WOOD_DARK)
+	_rect(_landmarks, cx - dw * 0.5 - 5.0, wall_bottom - dh - 5.0, dw + 10.0, 5.0, C_WOOD_DARK)
+	_rect(_landmarks, cx - dw * 0.5 - 14.0, wall_bottom - dh - 18.0, dw + 28.0, 9.0, C_WOOD)
+	# 两扇亮窗：暖黄窗纸 + 十字窗棂。alpha 压在 0.75——太亮会过曝成白块，读不出窗棂
+	for side in [-1.0, 1.0]:
+		var dir: float = float(side)
+		var wx: float = cx + dir * 92.0
+		var cy := wall_top + wall_h * 0.34
+		_rect(_landmarks, wx - 21.0, cy - 23.0, 42.0, 46.0, C_WOOD_DARK)
+		_rect(_landmarks, wx - 18.0, cy - 20.0, 36.0, 40.0, Color(0.96, 0.74, 0.42, 0.75))
+		_rect(_landmarks, wx - 1.5, cy - 20.0, 3.0, 40.0, C_WOOD)
+		_rect(_landmarks, wx - 18.0, cy - 1.5, 36.0, 3.0, C_WOOD)
+	# 门缝的光：从两扇门板之间漏出来
+	_rect(_landmarks, cx - 2.5, wall_bottom - dh, 5.0, dh, Color(0.98, 0.78, 0.46, 0.72))
+	# 亮芯：比整条更亮，让它在夜里读成「里面点着灯」而不是「一条黄线」
+	_rect(_landmarks, cx - 0.7, wall_bottom - dh + 6.0, 1.4, dh - 12.0, Color(1.0, 0.92, 0.70, 0.78))
+	# 洒到地上的光斑：朝玩家来向（左）铺开，是「门就在这」的第二条线索
+	_pl(_landmarks, [
+		Vector2(cx - 4.0, wall_bottom), Vector2(cx + 4.0, wall_bottom),
+		Vector2(cx + 4.0, GROUND_Y), Vector2(cx - 186.0, GROUND_Y),
+	], Color(0.98, 0.78, 0.46, 0.13), 5)
 
 
 # --- 槐树禁忌：槐下摇铃 → 铃声闷响、灯焰转青、怨念增加、魂幡显现 ---
@@ -2213,13 +2272,10 @@ func _can_offer_candles() -> bool:
 	return absf(player.global_position.x - float(_data["ancestral_x"])) <= ANCESTRAL_HALF
 
 
-## 亮灯的屋子：还没敲过，且站在门前可交互范围内
+## 敲门：§9.50 已停用。原版按 E 让魂穿门消失、代价 38 油，属于「主动作死」——没人会按，
+## 真正有压力的是被动光吸。函数与下方的 _knock_door() 保留，将来若做「递供品进屋」可在此外接。
 func _can_knock_door() -> bool:
-	if not LIT_HOUSE_ENABLED:
-		return false  # 2026-11-18 起本版停用
-	if _door_knocked:
-		return false
-	return absf(player.global_position.x - LIT_HOUSE_DOOR_X) <= DOOR_INTERACT_RANGE
+	return false
 
 
 ## 玩家按 E：祠堂香案 → 亮灯屋子 → 墓碑门禁（位置互不重叠）
@@ -2388,7 +2444,7 @@ func _clear_interact_hint() -> void:
 func _knock_door() -> void:
 	_door_knocked = true
 	_rule_done["house"] = true
-	soul.capture_into_house(LIT_HOUSE_DOOR_X)
+	soul.capture_into_house(float(_data.get("lit_house_x", 0.0)))
 	_clear_interact_hint()
 	_log_event("door_knock", "x=%.0f" % player.global_position.x)
 
