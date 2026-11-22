@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 GameConfig="*res://autoload/game_config.gd"
 GameClock="*res://autoload/game_clock.gd"
+Sfx="*res://autoload/sfx.gd"
 
 [display]
 

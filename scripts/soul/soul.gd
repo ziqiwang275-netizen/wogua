@@ -218,4 +218,11 @@ func _set_state(next: State) -> void:
 		return
 	var prev := state
 	state = next
+	# 状态音：掉队是一声低而短的双拍，归位是一记上扬的微光。
+	# 离散音不在这里——它跟结算走（Level._on_dispersed），否则会和失败音叠在一起。
+	match next:
+		State.STRAGGLE:
+			Sfx.play("warn", -6.0)
+		State.RECALL:
+			Sfx.play("recall", -8.0)
 	state_changed.emit(prev, next)

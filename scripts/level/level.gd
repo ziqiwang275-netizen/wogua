@@ -333,6 +333,7 @@ func _switch_chapter() -> void:
 	_switching = true
 	GameClock.stop()  # 过场不计时：暂停的是时钟，灯油在 Lamp 里也随时钟停（见下）
 	player.lamp.set_process(false)  # 过场不耗油、不烧灯
+	Sfx.play("chapter", -6.0)       # 一阵过路的风：盖住 0.35 s 黑幕的突兀
 	_log_event("chapter_end", "name=%s t=%.2f oil=%.1f" % [
 		_data["name"], GameConfig.T_LIMIT - GameClock.time_left, player.lamp.oil,
 	])
@@ -443,6 +444,7 @@ func _process(delta: float) -> void:
 	if not _lure_noticed and soul.lure_x >= 0.0 \
 			and absf(soul.global_position.x - soul.lure_x) <= 6.0:
 		_lure_noticed = true
+		Sfx.play("lure", -4.0)
 		hud.flash_bell_notice("魂被光吸住")
 
 	# 站定接魂（§9.50）：灯停在门前不动，魂自己会回神。这是免费解法，代价是时间不是油。
@@ -453,6 +455,7 @@ func _process(delta: float) -> void:
 		if _lure_patient >= LURE_PATIENT_TIME:
 			_lure_patient = 0.0
 			soul.lure_x = -1.0
+			Sfx.play("recall", -6.0)
 			hud.flash_bell_notice("魂回神了")
 			_log_event("lure_patient", "x=%.0f" % player.global_position.x)
 	else:
@@ -469,6 +472,7 @@ func _process(delta: float) -> void:
 		_bell_mute_timer -= delta
 		if _bell_mute_timer <= 0.0:
 			_bell_mute_timer = 0.0
+			Sfx.play("recall", -10.0)
 			hud.flash_bell_notice("铃 复 响")
 			_log_event("bell_mute_end", "x=%.0f" % player.global_position.x)
 
@@ -514,16 +518,19 @@ func _on_bell_used() -> void:
 		return
 	if _bell_mute_timer > 0.0:
 		# 怨念满后的铃哑：不扣油、不归位，也不算「出声」犯忌
+		Sfx.play("bell_mute", -4.0)
 		hud.flash_bell_notice("铃 噤 声")
 		return
 	var d_before := soul.distance_to_lamp()
 	if player.lamp.oil <= 0.0:
+		Sfx.play("bell_empty", -4.0)
 		hud.flash_bell_empty()  # 油已见底：铃彻底哑了（C12）
 		return
 	if not player.lamp.consume(GameConfig.OIL_BELL):
 		# 油 >0 但不足 8：允许透支一次，代价是把油扣到 0
 		player.lamp.drain(player.lamp.oil)
 		hud.flash_bell_notice("铃 已 透 支")
+	Sfx.play("bell", -6.0)  # 铃响本身：扣油成功或透支都算「响了」
 	if soul.captured:
 		# 魂在屋里：先让它出来、归位，再强制扣一笔灯油
 		soul.release_from_house()
@@ -541,6 +548,7 @@ func _on_bell_used() -> void:
 		# 冒头中 / 沉回中 / 冷却中，这一声招不出东西：必须给提示，
 		# 否则玩家只看到油被扣了、水面毫无反应，读起来就是「铃坏了」
 		if not _trigger_kappa():
+			Sfx.play("bell_water", -8.0)  # 水下闷响：让「这一声白摇了」听得出来
 			hud.flash_bell_notice("水　下　无　声")
 			_log_event("bell_water_quiet", "x=%.0f cd=%.2f" % [
 				player.global_position.x, _kappa_cd,
@@ -558,6 +566,7 @@ func _on_soul_state_changed(from_state: int, to_state: int) -> void:
 
 
 func _on_dispersed() -> void:
+	Sfx.play("lost", -8.0)  # 先下坠，0.6 s 观察窗后再由结算音收尾
 	_finish("DISPERSED")
 
 
@@ -599,6 +608,8 @@ func _finish(result: String) -> void:
 		await get_tree().create_timer(GameConfig.FINISH_DELAY).timeout
 		if not is_instance_valid(result_panel):
 			return  # 窗口期内玩家按 R 重开，面板已随场景释放
+	# 结算音与面板同时出现：离散时的下坠音先单独走 0.6 s，两个音不叠在一起
+	Sfx.play("win" if result == "WIN" else "lose", -4.0)
 	result_panel.show_result(result, reason)
 
 
@@ -810,10 +821,12 @@ func _add_paper_man() -> void:
 
 
 func _on_paper_awakened() -> void:
+	Sfx.play("paper", -4.0)
 	_log_event("paper_awake", "t=%.1f" % (GameConfig.T_LIMIT - GameClock.time_left))
 
 
 func _on_soul_grabbed() -> void:
+	Sfx.play("paper", -8.0, 0.86)  # 第二次摩擦，低一点：读作「它抱住了」
 	_log_event("paper_grab", "d=%.0f" % soul.distance_to_lamp())
 	_add_resentment(GameConfig.RESENTMENT_PAPER, "paper_grab")
 
@@ -832,6 +845,7 @@ func _check_ghost_spawn() -> void:
 	ghost.call("setup", player.lamp, player, soul)
 	ghost.connect("caught", _on_ghost_caught)
 	_ghosts.append(ghost)
+	Sfx.play("ghost", -5.0)
 	_log_event("ghost_spawn", "x=%.0f" % trigger_x)
 
 
@@ -972,6 +986,7 @@ func _update_water() -> void:
 		return
 	var wading := _in_river(player.global_position.x)
 	if wading != player.in_water:
+		Sfx.play("water_in" if wading else "water_out", -6.0)
 		_log_event("river_enter" if wading else "river_exit", "x=%.0f" % player.global_position.x)
 	player.in_water = wading
 	for ghost in _ghosts:
@@ -1006,6 +1021,7 @@ func _update_kappa(delta: float) -> void:
 				_kappa_t = 0.0
 			elif _kappa_lit():
 				soul.set_held(false)
+				Sfx.play("water_out", -8.0)
 				hud.flash_bell_notice("火　逼退了它")
 				_log_event("kappa_retreat", "x=%.0f" % _kappa.global_position.x)
 				_kappa_state = 3
@@ -1045,6 +1061,7 @@ func _trigger_kappa() -> bool:
 	_kappa.visible = true
 	_kappa_state = 1
 	_kappa_t = 0.0
+	Sfx.play("kappa", -5.0)
 	_log_event("kappa_emerge", "x=%.0f" % x)
 	return true
 
@@ -1054,6 +1071,7 @@ func _grip_soul() -> void:
 	soul.set_held(true)
 	_kappa_state = 2
 	_kappa_t = 0.0
+	Sfx.play("kappa_grab", -4.0)
 	hud.flash_bell_notice("水　里　有　东　西")
 	_add_resentment(GameConfig.RESENTMENT_KAPPA, "kappa_grab")
 	_log_event("kappa_grab", "x=%.0f d=%.0f" % [
@@ -1072,6 +1090,7 @@ func _kappa_lit() -> bool:
 
 
 func _on_ghost_caught() -> void:
+	Sfx.play("ghost_catch", -4.0)
 	_log_event("ghost_catch", "d=%.0f" % soul.distance_to_lamp())
 	_add_resentment(GameConfig.RESENTMENT_GHOST, "ghost_catch")
 
@@ -1676,6 +1695,7 @@ func _spawn_red_candles(center_x: float, top_y: float) -> void:
 
 func _on_red_candle_picked(candle: Node2D) -> void:
 	_candles += 1
+	Sfx.play("candle", -6.0)
 	hud.set_offering(_offerings, _candles)
 	_log_event("red_candle", "count=%d x=%.0f" % [_candles, candle.position.x])
 
@@ -1927,6 +1947,8 @@ func _trigger_huai_taboo(source: String = "huai_bell") -> void:
 		_banner.position.y = -64.0
 		_banner.modulate.a = 0.0
 	hud.flash_bell_notice("铃声闷响")
+	# 与正常铃声叠在一起：正常的铃声照常响，但被「捂住」——这就是「闷响」的听法
+	Sfx.play("bell_mute", -10.0, 0.95)
 	_log_event("huai_taboo", "x=%.0f" % player.global_position.x)
 	_add_resentment(GameConfig.RESENTMENT_BELL, source)
 
@@ -1984,6 +2006,7 @@ func _check_shards() -> void:
 
 
 func _trigger_shard() -> void:
+	Sfx.play("shard", -3.0)
 	hud.flash_bell_notice("脚下瓦片响了")
 	_add_resentment(GameConfig.RESENTMENT_SHARD, "shard")
 	_log_event("shard", "x=%.0f" % player.global_position.x)
@@ -2224,6 +2247,7 @@ func _finish_altar_light() -> void:
 	_altar_charge_t = 0.0
 	_altar_lit = true
 	_altar_ward = true
+	Sfx.play("altar", -3.0)  # 火窜起来的气声 + 三个上行音
 	var cleared := _resentment
 	_resentment = 0.0
 	hud.set_resentment(_resentment, GameConfig.RESENTMENT_THRESHOLD)
@@ -2296,6 +2320,7 @@ func _send_soul() -> void:
 	_send_state = 1
 	_send_dwell = 0.0
 	_clear_interact_hint()
+	Sfx.play("recall", -14.0, 0.72)  # 低沉的上行：魂被推出去，不是被叫回来
 	hud.flash_bell_notice("魂 已 遣 出")
 	_log_event("send", "d=%.0f lead=%.0f" % [soul.distance_to_lamp(), soul.current_lead()])
 
@@ -2327,6 +2352,7 @@ func _trigger_bridge() -> void:
 	_rule_done["bridge"] = true   # 桥已落，这条规则提示不必再出现
 	_rule_key = ""
 	hud.set_rule_hint(false)
+	Sfx.play("bridge", -3.0)  # 木头砸地
 	hud.flash_bell_notice("桥 板 落 下")
 	for plank in _bridge_planks:
 		var p := plank as Polygon2D
@@ -2377,6 +2403,7 @@ func _offer_at_gate() -> void:
 	if is_instance_valid(wall):
 		wall.queue_free()
 	gate["wall"] = null
+	Sfx.play("gate", -3.0)  # 石头挪开
 	# 交完这份供，收起对应的规则句（key 由门禁定义显式给出，不靠地名比对）
 	var rule_key := String(def.get("rule_key", ""))
 	if rule_key != "":
@@ -2400,6 +2427,7 @@ func _offer_candles() -> void:
 	hud.set_offering(_offerings, _candles)
 	var gain := GameConfig.CANDLE_OIL * float(count)
 	player.lamp.add_oil(gain)
+	Sfx.play("altar", -8.0)  # 香火接上了：与点灯同一条素材，轻一半
 	_rule_done["ancestral"] = true
 	_clear_interact_hint()
 	_log_event("offered_candles", "n=%d oil_gain=%.1f oil=%.1f" % [count, gain, player.lamp.oil])
@@ -2431,6 +2459,7 @@ func _update_rule_hint() -> void:
 	_rule_key = key
 	hud.set_rule_hint(key != "", text)
 	if key != "":
+		Sfx.play("hint", -10.0)  # 木鱼似的一记轻点：只提示「出现了一句」，不抢戏
 		_log_event("rule_hint", key)
 
 
@@ -2744,6 +2773,7 @@ func _spawn_offerings() -> void:
 
 func _on_offering_picked(offering: Offering) -> void:
 	_offerings += 1
+	Sfx.play("offering", -6.0)
 	hud.set_offering(_offerings, _candles)
 	_log_event("offering", "count=%d x=%.0f" % [_offerings, offering.position.x])
 
