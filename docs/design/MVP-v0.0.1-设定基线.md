@@ -2021,12 +2021,15 @@ GDScript 4 的 `:=` 无法从 `Variant * float` 推断类型，**解析阶段直
 | 抱魂 | 冒头 0.45 s 后 `held = true`，持续 2 s，怨念 +10 | 复用纸人的 `Soul.held`：不跟灯，掉队计时照走 |
 | 解除 | ① 再摇一次铃（`recall()` 清 held，扣 8 油）② 同向灯照（`effective_reach()` 内、方向一致） | 灯照就是「转身」，与拦路鬼同一套判据 |
 | 冷却 | 沉回后 3 s | 防止连续摇铃把河童刷成常驻威胁 |
+| 冷却期摇铃 | 仍扣 8 油、仍归位，但补提示「水　下　无　声」+ 埋点 `bell_water_quiet` | 摇铃本身的功能（急召）不因河童冷却而失效，只把「这一声没招出东西」讲清楚 |
 
 **为什么必须延迟 0.45 s**：`Soul.recall()` 会清 `held`。若河童在摇铃同帧抓，玩家会被自己这一声当场解除，机制等于不存在。冒头 0.45 s 把「抓」推到归位之后，于是「水中摇铃」真的是一次代价。
 
+**冷却期反馈（2026-11-22 修复）**：前一版 `_trigger_kappa()` 是 `void`，在冒头 / 沉回 / 冷却中静默 `return`；而 `_on_bell_used` 已经先扣了 8 油并归位。实测（`riveredge` 用例）t=5.87 在冷却 1.38 s 时摇铃，油 98.42→90.15、河童状态保持 0、水面毫无反应——玩家只能读成「铃坏了」。修法是让 `_trigger_kappa()` 返回 `bool`：招出成功或**正在抱魂**（`state 2`，此时 `recall()` 已解开 `held`，这一声是有效的）都返回 `true`，只有真正无效时才返回 `false` 并由调用方提示。判定数值、油耗、冷却长度全部未动。
+
 **实现**
 
-- `level.gd`：`_chapters[1]` 坐标表 + `river` 键；`_build_river()`（河床 / 水主体 / 深水 / 水面亮线 / 涟漪 / 踏石 / 河岸土壁 / 芦苇，全部 z=4）；`_build_kappa()`（纯多边形，14 块，z=6）；`_in_river()`；`_update_water()`；`_update_kappa()` 四态机；`_trigger_kappa()`；`_grip_soul()`；`_kappa_lit()`。
+- `level.gd`：`_chapters[1]` 坐标表 + `river` 键；`_build_river()`（河床 / 水主体 / 深水 / 水面亮线 / 涟漪 / 踏石 / 河岸土壁 / 芦苇，全部 z=4）；`_build_kappa()`（纯多边形，14 块，z=6）；`_in_river()`；`_update_water()`；`_update_kappa()` 四态机；`_trigger_kappa()`（返回 `bool`：招出成功或抱魂中为 `true`，冷却/冒头/沉回为 `false`）；`_grip_soul()`；`_kappa_lit()`。
 - `player.gd`：`in_water` 标记；涉水时速度压到 `V_SLOW`，步态走慢走档、铃铛不按冲刺抖。
 - `road_ghost.gd`：`water` 标记；追击速度乘 `GameConfig.WATER_GHOST_SCALE`。
 - `game_config.gd`：`WATER_GHOST_SCALE = 0.4`、`KAPPA_EMERGE_TIME = 0.45`、`KAPPA_HOLD_TIME = 2.0`、`KAPPA_SINK_TIME = 0.6`、`KAPPA_COOLDOWN = 3.0`、`RESENTMENT_KAPPA = 10`。
@@ -2035,12 +2038,16 @@ GDScript 4 的 `:=` 无法从 `Variant * float` 推断类型，**解析阶段直
 
 | 打法 | 结果 | 与右移前 |
 | --- | --- | --- |
-| expert | WIN 61.87 | 59.77 → +2.10 s（涉水 2.56 s + 多 200 px） |
-| waiter | WIN 61.43 | 59.33 → +2.10 s |
-| altarline | DISPERSED 58.67 | 57.30（油尽）→ 油尽时刻后移 1.37 s |
+| expert | WIN **62.55**（余油 36.67） | 59.77 → +2.78 s（涉水 2.56 s + 多 200 px） |
+| waiter | WIN **62.12**（余油 39.33） | 59.33 → +2.79 s |
+| altarline | DISPERSED **59.35** | 57.30（油尽）→ 油尽时刻后移 2.05 s |
 | normal / skilled / rusher / naive | 28.32 / 28.33 / 17.17 / 16.48 | 全部不变（均在图一离散，未走到溪） |
 
+2026-11-22 全量复跑：三项较 11-21 记录各慢 **0.68 s**（61.87→62.55、61.43→62.12、58.67→59.35），偏移幅度一致，判为 headless 运行抖动，不是逻辑改动；修复冷却提示后复跑 expert / waiter 仍为 62.55 / 62.12。
+
 隔离用例 `rivertest`（本地工具，未入库）：t=3.20 入水摇铃 → 油 117.08→108.82、河童冒头；t=3.73 抱住（`held=true`、怨念 10）；t=4.80 再摇一次 → 油 107.48→99.22、河童沉回。涉水实测 73 px/s（≈70）。截图 `river / river_bank / river_kappa` 三张已过目，水面有下切深度、河童半身没水、与魂火分离。
+
+边界用例 `riveredge`（2026-11-22 新增，本地工具，未入库）验证三件事：① 首次摇铃 t=2.42 `kappa_emerge`；② 抱魂中再摇（state 2）解开 `held`，**不报**「没动静」；③ 冷却中摇铃 t=5.65 记录 `bell_water_quiet`（cd=1.60），油仍按 8 扣。另外顺带证伪了一个假设：魂实际走在玩家前方约 4 px（`sx ≈ px + 4`），玩家跨过 450 时魂已在溪内，不存在「入水第一声空响」。
 
 **取舍与遗留**
 

@@ -505,7 +505,13 @@ func _on_bell_used() -> void:
 	# 溪中摇铃：铃声招河童（§9.49）。放在归位之后——同一次摇铃的 recall() 会清 held，
 	# 所以河童要延迟到 KAPPA_EMERGE_TIME 之后才抓，否则会被自己这一声当场解除
 	if _in_river(player.global_position.x):
-		_trigger_kappa()
+		# 冒头中 / 沉回中 / 冷却中，这一声招不出东西：必须给提示，
+		# 否则玩家只看到油被扣了、水面毫无反应，读起来就是「铃坏了」
+		if not _trigger_kappa():
+			hud.flash_bell_notice("水　下　无　声")
+			_log_event("bell_water_quiet", "x=%.0f cd=%.2f" % [
+				player.global_position.x, _kappa_cd,
+			])
 
 	# 槐下摇铃：禁忌（闷响 + 转青 + 怨念 + 魂幡）
 	if _in_dark(player.global_position):
@@ -990,11 +996,15 @@ func _update_kappa(delta: float) -> void:
 
 
 ## 溪中摇铃：招河童。延迟到冒头结束才抓，避开同一次摇铃的归位（见 _update_kappa 分支 1）
-func _trigger_kappa() -> void:
+## 返回 false = 这一声没招出任何东西（冒头中 / 沉回中 / 冷却中），由调用方给提示
+## 抱魂中（state 2）返回 true：recall() 已解开 held，这一声是有效的，不该报「没动静」
+func _trigger_kappa() -> bool:
 	if _kappa == null or not is_instance_valid(_kappa):
-		return
+		return false
+	if _kappa_state == 2:
+		return true
 	if _kappa_state != 0 or _kappa_cd > 0.0:
-		return
+		return false
 	# 河童从魂的身后冒出来：贴得太近会和魂火叠在一起，读不出两只东西
 	var x := clampf(soul.global_position.x - 52.0, _river_from + 20.0, _river_to - 20.0)
 	_kappa.position = Vector2(x, GROUND_Y + KAPPA_BASE_Y + KAPPA_DEPTH)
@@ -1003,6 +1013,7 @@ func _trigger_kappa() -> void:
 	_kappa_state = 1
 	_kappa_t = 0.0
 	_log_event("kappa_emerge", "x=%.0f" % x)
+	return true
 
 
 ## 抱住魂：2 s 内不跟灯、掉队计时照走；再摇一次铃或同向灯照都能解开
