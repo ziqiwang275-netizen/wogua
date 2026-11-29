@@ -3,12 +3,28 @@ class_name Player
 ## 玩家（FR-01）：慢走 / 走 / 停 / 冲刺四档，速度全部来自 GameConfig，无体力（决策 C）。
 ## 慢走（P18）是为了让暗区里存在「与魂同速」的一档——只有走与冲时，玩家做不出「陪魂走」。
 ## 摇铃只发信号，扣油与归位由 Level 协调——避免 Player 同时持有魂魄与灯的引用。
+##
+## 视觉（2026-11-29，D06 v0.4.1）：改用 player_walk 8 帧贴图。96×96 A px 画布、脚底锚点 (48,79)、
+## 按 1 A px = 4 W px 接入（Visual.scale = 4，可见高 61 A px → 244 W px）。
+## 肢体摆动由贴图承担，脚本只负责：步幅对齐的播放速率、躯干起伏、被追前倾、镜像与腰间铃抖。
 
-signal bell_used        ## 短按铃：瞬移召魂（Level 扣 OIL_BELL）
-signal bell_hold_started ## 按住铃转为「收铃」：魂被拽向灯，持续耗油
-signal interact_pressed  ## 交互键（E）：目前只用于「同意提交供品」
+signal bell_used          ## 短按铃：瞬移召魂（Level 扣 OIL_BELL）
+signal bell_hold_started  ## 按住铃转为「收铃」：魂被拽向灯，持续耗油
+signal interact_pressed   ## 交互键（E）：目前只用于「同意提交供品」
 
-const BELL_REST := Vector2(-16, -80)  ## 腰间铃铛静止位置
+## ---- 贴图接入参数（D06 v0.4.1 §4.2 / §11.1）----
+const STRIDE_W := 66.0          ## 一个行走循环的世界步程（W px）
+const WALK_FRAMES := 8          ## 行走循环帧数
+const ANIM_BASE_FPS := 13.3333  ## SpriteFrames 中 walk 的基准帧率（对应 110 W px/s）
+const ANIM_WALK := &"walk"
+const ANIM_IDLE := &"idle"
+
+const BELL_REST := Vector2(-30, -96)  ## 腰间铃铛静止位置（贴图接入后重新对腰）
+## 提灯相对脚底锚点的静止位置（清单 §4.1 试挂点 (55,51) → 相对 (48,79) 为 (7,28) A px）
+const LAMP_REST := Vector2(28, -86)
+## 灯体放大倍数：贴图接入后人物 61 A px（244 W px），原灯体按 165 W px 身高制作，
+## 按 244/165 补回「灯 / 人」的原有视觉比例。只放大视觉分件 Body，光照与锥体不缩放。
+const LAMP_SCALE := 1.45
 
 ## 平时：随步伐的轻微晃动。幅度小、频率低，只传达「铃在随人动」，不抢注意力
 const BELL_SHAKE_IDLE := 1.0
@@ -27,41 +43,19 @@ var in_water := false
 ## 是否被拦路鬼逼近（由 Level 每帧写入）：真时身体前倾，表现"被追"
 var threat := false
 
-const BREATH_BOB := 2.0   ## 停步呼吸的上下幅度（px）
+const BREATH_BOB := 3.0   ## 停步呼吸的上下幅度（px，随贴图放大）
 const BREATH_HZ := 1.4    ## 呼吸频率（Hz）
 const LEAN_RAD := 0.10    ## 被追时的前倾角度（rad）
 
-## 三档步态 [步态Hz, 腿摆幅rad, 袖摆幅rad, 起伏px, 前倾rad]（2026-11-19：纯表现）
-const GAIT_SLOW := [1.6, 0.20, 0.12, 1.5, 0.01]
-const GAIT_WALK := [2.4, 0.35, 0.22, 3.0, 0.03]
-const GAIT_SPRINT := [3.8, 0.55, 0.35, 5.0, 0.12]
-
-## 四肢关节在 Body 局部坐标里的位置（部件 polygon 用绝对坐标、position=0）
-const HIP_L := Vector2(-10.0, -48.0)
-const HIP_R := Vector2(10.0, -48.0)
-const SHOULDER_L := Vector2(-18.0, -112.0)
-const SHOULDER_R := Vector2(18.0, -112.0)
-const NECK := Vector2(0.0, -122.0)  ## 头部旋转枢轴，绕原点转会画出大弧
-const TOPKNOT_ROOT := Vector2(0.0, -157.0)  ## 发髻根部枢轴
-const EYE_CENTER_Y := -136.5        ## 眨眼缩放的补偿中心，避免眼睛被 scale 拉到胸口
+## 三档步态 [躯干起伏px, 前倾rad]。肢体摆动已由 8 帧贴图承担，此处只管躯干
+const GAIT_SLOW := [1.6, 0.01]
+const GAIT_WALK := [3.6, 0.03]
+const GAIT_SPRINT := [6.4, 0.12]
 
 var _breath := 0.0
-var _gait_phase := 0.0
 var _gait_blend := 0.0   ## 0=停 / 1=全速，平滑过渡避免起步跳帧
-var _blink_t := 0.0
-var _next_blink := 2.5
 
-@onready var _body: Polygon2D = $Body
-@onready var _head: Polygon2D = $Head
-@onready var _sleeve_l: Polygon2D = $Body/SleeveL
-@onready var _sleeve_r: Polygon2D = $Body/SleeveR
-@onready var _leg_l: Polygon2D = $Body/LegL
-@onready var _leg_r: Polygon2D = $Body/LegR
-@onready var _shoe_l: Polygon2D = $Body/ShoeL
-@onready var _shoe_r: Polygon2D = $Body/ShoeR
-@onready var _eye_l: Polygon2D = $Head/EyeL
-@onready var _eye_r: Polygon2D = $Head/EyeR
-@onready var _topknot: Polygon2D = $Head/Topknot
+@onready var _visual: AnimatedSprite2D = $Visual
 
 @onready var lamp: Lamp = $Lamp
 @onready var _bell: Polygon2D = $Bell
@@ -71,6 +65,28 @@ var _bell_phase := 0.0
 var holding_bell := false   ## 是否正在「收铃」（按住铃超过 BELL_HOLD_TIME）
 var _bell_down := false
 var _bell_held_time := 0.0
+
+
+func _ready() -> void:
+	# 贴图接入后人物变高：灯体按同一比例放大，保持原有「灯 / 人」的视觉比例。
+	# 只动 Body（壳、盖、流苏），Light 与 Cone 保持原尺寸——光照半径与锥体判定不受影响。
+	var lamp_body := lamp.get_node_or_null("Body")
+	if lamp_body:
+		lamp_body.scale = Vector2(LAMP_SCALE, LAMP_SCALE)
+	_apply_side(facing_dir)
+
+
+## 灯与铃整体随朝向换边：朝右时灯在右手、铃在左腰后；朝左时全部镜像。
+## 只改位置符号，不碰贴图 flip 与光锥方向（锥由 Lamp.set_facing 处理）。
+func _apply_side(dir: float) -> void:
+	var f := -1.0 if dir < 0.0 else 1.0
+	lamp.position = Vector2(LAMP_REST.x * f, LAMP_REST.y)
+
+
+## 铃的静止基准位置（按当前朝向镜像），_shake_bell 每帧从这里起算
+func _bell_rest() -> Vector2:
+	var f := -1.0 if facing_dir < 0.0 else 1.0
+	return Vector2(BELL_REST.x * f, BELL_REST.y)
 
 
 func _physics_process(delta: float) -> void:
@@ -88,8 +104,10 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 
 	if not is_zero_approx(dir):
-		facing_dir = signf(dir)
-		lamp.set_facing(facing_dir)
+		if signf(dir) != facing_dir:
+			facing_dir = signf(dir)
+			lamp.set_facing(facing_dir)
+			_apply_side(facing_dir)
 
 	# 铃与身体都用"实际位移"判定移动：撞墙时输入仍在，但人没动，铃也不该晃
 	var moving := not is_zero_approx(velocity.x)
@@ -121,24 +139,29 @@ func _process(delta: float) -> void:
 		bell_hold_started.emit()
 
 
-## 身体表现（2026-11-19 重做）：程序化步态 + 呼吸 + 眨眼 + 被追前倾，全部是 Polygon2D transform。
-## 三档步态共用一套相位，靠频率/幅度区分；以实际速度（velocity）判定移动，撞墙不会原地踏步。
+## 身体表现（2026-11-29 改为贴图驱动）：肢体在贴图里，脚本只做播放速率、躯干起伏、
+## 被追前倾与镜像。播放速率按世界步程换算，速度变化时脚不打滑：
+##   fps = 速度 ÷ 循环步程 × 循环帧数
+## 110 → 13.33 fps（基准 1.0 倍速）／70 → 8.48／200 → 24.24。
 func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> void:
 	var tier: Array = GAIT_SPRINT if sprinting else (GAIT_SLOW if slow else GAIT_WALK)
-	var hz: float = tier[0]
-	var leg_amp: float = tier[1]
-	var sleeve_amp: float = tier[2]
-	var bob_amp: float = tier[3]
-	var lean_amp: float = tier[4]
+	var bob_amp: float = tier[0]
+	var lean_amp: float = tier[1]
 
-	# 步态相位与混合：停下时相位不前进，blend 平滑涨跌避免切换档位跳帧
-	if moving:
-		_gait_phase += delta * TAU * hz
+	# 混合权重：停下时不出戏地淡回站姿
 	_gait_blend = lerpf(_gait_blend, 1.0 if moving else 0.0, clampf(delta * 9.0, 0.0, 1.0))
 	var gait := _gait_blend
-	var phase := _gait_phase
-	var stride := sin(phase)            ## 左腿相位
-	var counter_stride := -stride       ## 右腿反相
+
+	# 播放：走用 8 帧循环，静止回 idle（单帧，待机帧未交付前复用 walk_00）
+	if moving:
+		if _visual.animation != ANIM_WALK:
+			_visual.play(ANIM_WALK)
+		var fps := absf(velocity.x) / STRIDE_W * float(WALK_FRAMES)
+		_visual.speed_scale = fps / ANIM_BASE_FPS
+	else:
+		if _visual.animation != ANIM_IDLE:
+			_visual.play(ANIM_IDLE)
+		_visual.speed_scale = 1.0
 
 	# 停步呼吸（走动时淡出）：躯干上下轻微起伏
 	if not moving:
@@ -147,70 +170,29 @@ func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> v
 		_breath = 0.0
 	var breath_bob := sin(_breath) * BREATH_BOB * (1.0 - gait)
 
-	# 躯干：走动时随步频上下颠簸。相位要反着来——腿并拢（sin=0）时重心最高，
-	# 跨步最大（|sin|=1）时重心最低；原来写成正相，跨步时往上弹，像在飘。
-	var walk_bob := (1.0 - absf(sin(phase))) * bob_amp * gait
+	# 走动起伏：相位直接取当前帧，起伏与脚步天然同步。双脚并拢（帧 0 / 4）时重心最高，
+	# 跨步最大时最低——与原程序化步态的相位关系保持一致。
+	var bob_phase := TAU * float(_visual.frame) / float(WALK_FRAMES)
+	var walk_bob := (1.0 - absf(sin(bob_phase))) * bob_amp * gait
 	var body_bob := breath_bob + walk_bob
-	## 左右重心：走动随步频摆；停步时另起一条更慢的呼吸级微移，站着不会像钉在地上
-	var idle_sway := sin(_breath * 0.37) * 0.9 * (1.0 - gait)
-	var body_sway := sin(phase) * 1.2 * gait + idle_sway
+
+	## 左右重心：走动随帧摆；停步时另起一条更慢的呼吸级微移，站着不会像钉在地上
+	var idle_sway := sin(_breath * 0.37) * 1.2 * (1.0 - gait)
+	var body_sway := sin(bob_phase) * 1.8 * gait + idle_sway
+
 	var tilt := (LEAN_RAD if threat else 0.0) + lean_amp * gait
 	var body_rot := tilt * facing_dir
-	_body.position = Vector2(body_sway, body_bob)
-	_body.rotation = body_rot
 
-	# 四肢绕各自关节摆动：腿前后甩，袖子与对侧腿同相（走路时手臂与腿反向）
-	var leg_l_angle := stride * leg_amp * gait
-	var leg_r_angle := counter_stride * leg_amp * gait
-	_pivot_rotate(_leg_l, HIP_L, leg_l_angle)
-	_pivot_rotate(_leg_r, HIP_R, leg_r_angle)
-	# 鞋与对应腿共用髋关节、同角度旋转——保证脚始终贴合腿末端，像素风下不会脱节
-	_pivot_rotate(_shoe_l, HIP_L, leg_l_angle)
-	_pivot_rotate(_shoe_r, HIP_R, leg_r_angle)
-	# 袖子：与同侧腿反相（左袖配右腿），加一点点常态摆动即使停步也不是死物
-	var sleeve_l_angle := counter_stride * sleeve_amp * gait + sin(_breath) * 0.02
-	var sleeve_r_angle := stride * sleeve_amp * gait - sin(_breath) * 0.02
-	_pivot_rotate(_sleeve_l, SHOULDER_L, sleeve_l_angle)
-	_pivot_rotate(_sleeve_r, SHOULDER_R, sleeve_r_angle)
+	_visual.position = Vector2(body_sway, body_bob)
+	_visual.rotation = body_rot
+	_visual.flip_h = facing_dir < 0.0
 
-	# 头部：先完全跟随躯干的位移与倾斜（否则身体一倾，肩颈错开就是"头身分离"），
-	# 再叠加绕颈的自身微摆（反向抵消一部分前倾，视线求稳）。
-	# 变换链：p = Body.pos + R(body_rot)·(NECK + R(head_local)·(v−NECK))，展平到 Head 的 position/rotation。
-	var head_local := -tilt * 0.35 * facing_dir + sin(_breath) * 0.015
-	var head_rot := body_rot + head_local
-	_head.rotation = head_rot
-	_head.position = Vector2(body_sway, body_bob) + NECK.rotated(body_rot) - NECK.rotated(head_rot)
-
-	# 发髻随步态轻微甩动（绕发髻根部，不去绕脚底原点）
-	_pivot_rotate(_topknot, TOPKNOT_ROOT, sin(phase - 0.6) * 0.05 * gait + sin(_breath) * 0.02)
-
-	# 眨眼：随机间隔闭眼，纵向压缩并补偿中心，避免眼睛被拉到胸口
-	_blink_t += delta
-	if _blink_t >= _next_blink:
-		_blink_t = 0.0
-		_next_blink = randf_range(2.2, 5.5)
-	var blink := 0.0
-	if _blink_t < 0.13:
-		blink = 1.0 - absf((_blink_t - 0.065) / 0.065)
-	var eye_sy := 1.0 - 0.85 * blink
-	_eye_l.scale.y = eye_sy
-	_eye_r.scale.y = eye_sy
-	_eye_l.position.y = EYE_CENTER_Y * (1.0 - eye_sy)
-	_eye_r.position.y = EYE_CENTER_Y * (1.0 - eye_sy)
-
-	# 铃与铃舌也是 Player 的直接子节点，不会自动继承 Body 变换；_shake_bell 每帧从
-	# BELL_REST 重算，所以这里把它算出的"Body 局部位置"映射到 Player 坐标，腰带才不会脱开。
+	# 铃与铃舌是 Player 的直接子节点，不随 Visual 变换；这里把躯干位移与倾角映射过去，
+	# 腰带才不会脱开。_shake_bell 每帧从 BELL_REST 重算基准位置。
 	_bell.position = Vector2(body_sway, body_bob) + _bell.position.rotated(body_rot)
 	_bell.rotation += body_rot
 	_clapper.position = Vector2(body_sway, body_bob) + _clapper.position.rotated(body_rot)
 	_clapper.rotation += body_rot
-
-
-## 让部件绕自身某个关节旋转：把 polygon 顶点平移到关节在原点，再靠 position 放回关节处。
-## 因 tscn 里部件 polygon 用 Body 绝对坐标、position=0，这里用 position 补偿出枢轴效果，不改任何顶点。
-func _pivot_rotate(node: Node2D, joint: Vector2, angle: float) -> void:
-	node.rotation = angle
-	node.position = joint - joint.rotated(angle)
 
 
 ## 腰间铃铛抖动：平时随步伐轻微晃动，进入暗区转为剧烈抖动
@@ -226,7 +208,7 @@ func _shake_bell(sprinting: bool, moving: bool, delta: float) -> void:
 
 	_bell_phase += delta * (BELL_HZ_IDLE_SPRINT if sprinting else BELL_HZ_IDLE_WALK)
 	var sway := sin(_bell_phase)
-	_bell.position = BELL_REST + Vector2(sway * BELL_SHAKE_IDLE, absf(sway) * BELL_SHAKE_IDLE * 0.6)
+	_bell.position = _bell_rest() + Vector2(sway * BELL_SHAKE_IDLE, absf(sway) * BELL_SHAKE_IDLE * 0.6)
 	_bell.rotation = sway * 0.10
 	_clapper.position = _bell.position + Vector2(sway * 0.5, 4)
 	_clapper.rotation = sway * 0.25
@@ -237,14 +219,14 @@ func _shake_bell(sprinting: bool, moving: bool, delta: float) -> void:
 func _shake_bell_dark(delta: float) -> void:
 	_bell_phase += delta * BELL_HZ_DARK
 	var swing := sin(_bell_phase) * 0.72 + sin(_bell_phase * 1.9) * 0.28
-	_bell.position = BELL_REST + Vector2(swing * BELL_SHAKE_DARK, absf(swing) * BELL_SHAKE_DARK * 0.9)
+	_bell.position = _bell_rest() + Vector2(swing * BELL_SHAKE_DARK, absf(swing) * BELL_SHAKE_DARK * 0.9)
 	_bell.rotation = swing * 0.9
 	_clapper.position = _bell.position + Vector2(-swing * BELL_SHAKE_DARK * 0.9, 5)
 	_clapper.rotation = -swing * 1.5
 
 
 func _reset_bell() -> void:
-	_bell.position = BELL_REST
+	_bell.position = _bell_rest()
 	_bell.rotation = 0.0
-	_clapper.position = BELL_REST + Vector2(0, 4)
+	_clapper.position = _bell_rest() + Vector2(0, 4)
 	_clapper.rotation = 0.0
