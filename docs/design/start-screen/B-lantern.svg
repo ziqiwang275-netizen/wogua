@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<title>窝瓜 · 开始界面方案 B 一盏灯</title>
+<defs>
+<radialGradient id="haloB1" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FAC775" stop-opacity="0.13"/>
+<stop offset="1" stop-color="#FAC775" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="flameB" cx="0.5" cy="0.55" r="0.5">
+<stop offset="0" stop-color="#FFF0C4" stop-opacity="0.95"/>
+<stop offset="0.55" stop-color="#FAC775" stop-opacity="0.75"/>
+<stop offset="1" stop-color="#EF9F27" stop-opacity="0"/>
+</radialGradient>
+<clipPath id="onLight" clipPathUnits="userSpaceOnUse">
+<circle cx="640" cy="330" r="230"/>
+</clipPath>
+</defs>
+
+<rect id="bg-void" x="0" y="0" width="1280" height="720" fill="#07080A"/>
+
+<g id="light-halo">
+<circle cx="640" cy="330" r="380" fill="url(#haloB1)"/>
+<circle cx="640" cy="600" r="300" fill="url(#haloB1)"/>
+<circle cx="640" cy="330" r="240" fill="#FAC775" opacity="0.035"/>
+<circle cx="640" cy="330" r="150" fill="#FAC775" opacity="0.05"/>
+<circle cx="640" cy="330" r="78" fill="#FAC775" opacity="0.06"/>
+</g>
+
+<g id="dust" fill="#F0DFB4">
+<circle cx="520" cy="252" r="1.4" opacity="0.28"/>
+<circle cx="742" cy="300" r="1.1" opacity="0.22"/>
+<circle cx="690" cy="216" r="1" opacity="0.18"/>
+<circle cx="566" cy="392" r="1.2" opacity="0.2"/>
+<circle cx="788" cy="386" r="1.3" opacity="0.16"/>
+<circle cx="470" cy="336" r="1" opacity="0.14"/>
+</g>
+
+<g id="title-dim">
+<text x="640" y="366" text-anchor="middle" font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="92" letter-spacing="16" fill="#171513">窝瓜</text>
+</g>
+<g id="title-lit" clip-path="url(#onLight)">
+<text x="640" y="366" text-anchor="middle" font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="92" letter-spacing="16" fill="#F7EFDC">窝瓜</text>
+</g>
+
+<g id="subtitle-dim">
+<text x="640" y="252" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" letter-spacing="8" fill="#4A473F">中 式 民 俗 怪 谈</text>
+</g>
+<g id="subtitle-lit" clip-path="url(#onLight)">
+<text x="640" y="252" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="14" letter-spacing="8" fill="#B8AC90">中 式 民 俗 怪 谈</text>
+</g>
+
+<g id="menu">
+<rect x="596" y="398" width="88" height="1.5" fill="#EF9F27" opacity="0.9"/>
+<text x="640" y="440" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="22" letter-spacing="6" fill="#F0E7D2">开始游戏</text>
+<text x="640" y="482" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="19" letter-spacing="6" fill="#67625A">设置</text>
+<text x="640" y="520" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="19" letter-spacing="6" fill="#67625A">制作名单</text>
+</g>
+
+<g id="lantern">
+<path d="M640 340 L640 540" stroke="#2A241C" stroke-width="2" fill="none"/>
+<circle cx="640" cy="560" r="44" fill="url(#flameB)" opacity="0.9"/>
+<path d="M610 556 L670 556 L662 620 L618 620 Z" fill="#B87A3E" stroke="#6E4620" stroke-width="2"/>
+<rect x="604" y="548" width="72" height="9" rx="3" fill="#5E4426"/>
+<rect x="612" y="618" width="56" height="8" rx="3" fill="#5E4426"/>
+<path d="M626 556 L654 556 L650 620 L630 620 Z" fill="#FAC775" opacity="0.55"/>
+<path d="M642 624 L642 646" stroke="#8A6234" stroke-width="2.5" fill="none"/>
+<circle cx="640" cy="588" r="13" fill="#FFF0C4" opacity="0.8"/>
+</g>
+
+<g id="hint">
+<text x="640" y="692" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="13" letter-spacing="4" fill="#4E4B44">按下任意键</text>
+</g>
+</svg>

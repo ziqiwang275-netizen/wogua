@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>窝瓜 · 关卡四「崖下」布局原型 v0.1</title>
+<style>
+  :root{
+    --bg:#ECECEE;
+    --frame:#FFFFFF;
+    --line:#E4E4E7;
+    --line2:#D4D4D8;
+    --ink:#18181B;
+    --sub:#71717A;
+    --faint:#A1A1AA;
+    --blue:#0D99FF;
+    --dark:#3F3F46;
+    --watch:#B4552B;
+    --lamp:#D9A441;
+    --soul:#3E7F96;
+    --danger:#B3382C;
+    --ok:#3F7F5A;
+    --ui:12px;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;
+    background:var(--bg);color:var(--ink);font-size:var(--ui);
+    -webkit-font-smoothing:antialiased;
+  }
+  .app{display:flex;flex-direction:column;height:100%;}
+
+  /* ---------- 顶栏 ---------- */
+  .topbar{
+    height:46px;flex:0 0 46px;background:#fff;border-bottom:1px solid var(--line);
+    display:flex;align-items:center;gap:12px;padding:0 14px;
+  }
+  .logo{
+    width:22px;height:22px;border-radius:5px;background:var(--ink);color:#fff;
+    display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:0;
+  }
+  .brand{font-weight:600;letter-spacing:.02em;}
+  .brand span{color:var(--faint);font-weight:400;margin-left:6px;}
+  .divider{width:1px;height:18px;background:var(--line2);}
+  .tools{display:flex;gap:2px;}
+  .tool{
+    width:28px;height:28px;border-radius:5px;display:grid;place-items:center;
+    color:var(--sub);cursor:default;font-size:13px;
+  }
+  .tool.active{background:#E8F4FF;color:var(--blue);}
+  .spacer{flex:1;}
+  .zoom{display:flex;align-items:center;gap:0;border:1px solid var(--line2);border-radius:5px;overflow:hidden;height:26px;}
+  .zoom button{
+    width:26px;height:100%;border:0;background:#fff;color:var(--sub);font-size:14px;
+    cursor:pointer;line-height:1;
+  }
+  .zoom button:hover{background:#F4F4F5;color:var(--ink);}
+  .zoom .val{width:46px;text-align:center;font-variant-numeric:tabular-nums;color:var(--sub);font-size:11px;}
+
+  /* ---------- 主体三栏 ---------- */
+  .main{flex:1;display:flex;min-height:0;}
+
+  .panel{background:#fff;overflow:auto;}
+  .layers{flex:0 0 196px;border-right:1px solid var(--line);padding:10px 0;}
+  .inspector{flex:0 0 276px;border-left:1px solid var(--line);}
+
+  .p-head{
+    padding:8px 14px 6px;font-size:10.5px;letter-spacing:.09em;color:var(--faint);
+    text-transform:uppercase;
+  }
+  .layer-row{
+    display:flex;align-items:center;gap:7px;padding:5px 14px;cursor:pointer;
+    color:var(--sub);white-space:nowrap;
+  }
+  .layer-row:hover{background:#F7F7F8;color:var(--ink);}
+  .layer-row.on{background:#E8F4FF;color:var(--ink);}
+  .layer-row .ico{width:12px;height:12px;flex:0 0 12px;opacity:.75;}
+  .layer-row.sub{padding-left:30px;font-size:11px;}
+  .dot{width:6px;height:6px;border-radius:50%;flex:0 0 6px;}
+
+  /* ---------- 画布 ---------- */
+  .canvas{flex:1;overflow:auto;padding:34px 40px 70px;}
+  .frames{width:max-content;transform-origin:top left;}
+
+  .frame{
+    background:var(--frame);position:relative;margin-bottom:56px;
+    box-shadow:0 1px 3px rgba(0,0,0,.07),0 0 0 1px rgba(0,0,0,.05);
+    border-radius:2px;
+  }
+  #f1{width:1830px;}
+  #f2{width:1520px;}
+  #f3{width:1360px;}
+  .frame-tag{
+    position:absolute;top:-20px;left:0;font-size:11px;color:var(--blue);
+    letter-spacing:.02em;white-space:nowrap;
+  }
+  .frame-body{padding:0;}
+  .f-head{
+    display:flex;align-items:baseline;gap:10px;padding:16px 22px 2px;
+  }
+  .f-title{font-size:14px;font-weight:600;letter-spacing:.01em;}
+  .f-note{font-size:11px;color:var(--faint);}
+
+  /* 图例 */
+  .legend{
+    display:flex;flex-wrap:wrap;gap:6px 18px;padding:12px 22px 18px;
+    border-top:1px solid #F0F0F1;margin-top:6px;
+  }
+  .lg{display:flex;align-items:center;gap:6px;color:var(--sub);font-size:11px;}
+  .sw{width:16px;height:9px;border-radius:1px;border:1px solid rgba(0,0,0,.12);}
+
+  /* ---------- Inspector ---------- */
+  .ins-body{padding:0 0 24px;}
+  .ins-title{padding:14px 16px 4px;}
+  .ins-title h3{margin:0;font-size:13px;font-weight:600;}
+  .ins-title p{margin:3px 0 0;font-size:11px;color:var(--faint);}
+  .ins-sec{padding:12px 16px;border-top:1px solid #F0F0F1;}
+  .ins-sec h4{
+    margin:0 0 8px;font-size:10.5px;letter-spacing:.08em;color:var(--faint);
+    text-transform:uppercase;font-weight:600;
+  }
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:4px 0;font-size:11.5px;}
+  .kv .k{color:var(--sub);}
+  .kv .v{font-variant-numeric:tabular-nums;text-align:right;}
+  .kv .v.hl{color:var(--blue);}
+  .pill{
+    display:inline-block;padding:2px 7px;border-radius:99px;font-size:10.5px;
+    background:#F4F4F5;color:var(--sub);line-height:1.5;
+  }
+  .pill.dark{background:#EFEFF1;color:#27272A;}
+  .pill.light{background:#FCF4E2;color:#8A6420;}
+  .pill.new{background:#FDECEA;color:var(--danger);}
+  .note-box{
+    margin-top:8px;padding:9px 10px;background:#FAFAFA;border-left:2px solid var(--line2);
+    color:var(--sub);font-size:11px;line-height:1.65;border-radius:0 3px 3px 0;
+  }
+  .note-box b{color:var(--ink);font-weight:600;}
+
+  /* ---------- 表格 ---------- */
+  table.seg{width:100%;border-collapse:collapse;font-size:11.5px;}
+  table.seg th{
+    text-align:left;font-weight:600;color:var(--faint);font-size:10px;
+    letter-spacing:.06em;padding:7px 10px;border-bottom:1px solid var(--line);
+    white-space:nowrap;text-transform:uppercase;
+  }
+  table.seg td{padding:8px 12px;border-bottom:1px solid #F4F4F5;border-right:1px solid #F7F7F8;vertical-align:top;}
+  table.seg tr:hover td{background:#FAFAFB;}
+  table.seg .num{font-variant-numeric:tabular-nums;color:var(--sub);white-space:nowrap;}
+  table.seg .sid{font-weight:600;font-variant-numeric:tabular-nums;}
+
+  /* ---------- 机制卡 ---------- */
+  .cards{display:flex;gap:16px;padding:14px 22px 22px;align-items:flex-start;flex-wrap:wrap;justify-content:center;}
+  .card{
+    border:1px solid var(--line);border-radius:3px;width:470px;flex:0 0 auto;
+    overflow:hidden;background:#fff;
+  }
+  .card.wide{width:956px;}
+  .card-h{padding:10px 14px;border-bottom:1px solid #F4F4F5;display:flex;justify-content:space-between;align-items:center;}
+  .card-h b{font-size:12px;font-weight:600;}
+  .card-h em{font-style:normal;font-size:10.5px;color:var(--faint);}
+  .card-b{padding:12px 14px 14px;}
+  .chain{display:flex;align-items:center;gap:5px;margin-top:12px;flex-wrap:wrap;}
+  .step{
+    border:1px solid var(--line2);border-radius:3px;padding:4px 7px;font-size:10.5px;color:var(--sub);
+    background:#fff;white-space:nowrap;
+  }
+  .step.hot{border-color:#E9C0B9;background:#FDF4F2;color:#8E2F22;}
+  .arrow{color:var(--faint);font-size:10px;}
+
+  /* ---------- 交互 ---------- */
+  .switch{
+    display:inline-flex;align-items:center;gap:7px;cursor:pointer;user-select:none;
+    font-size:11px;color:var(--sub);
+  }
+  .switch .track{
+    width:26px;height:14px;border-radius:99px;background:#D4D4D8;position:relative;transition:.15s;
+  }
+  .switch .track::after{
+    content:"";position:absolute;top:2px;left:2px;width:10px;height:10px;border-radius:50%;
+    background:#fff;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.2);
+  }
+  .switch.on .track{background:var(--blue);}
+  .switch.on .track::after{left:14px;}
+
+  .tilt{display:flex;border:1px solid var(--line2);border-radius:5px;overflow:hidden;height:24px;}
+  .tilt button{
+    border:0;background:#fff;color:var(--sub);font-size:10.5px;padding:0 9px;
+    cursor:pointer;font-family:inherit;
+  }
+  .tilt button + button{border-left:1px solid var(--line);}
+  .tilt button:hover{background:#F4F4F5;color:var(--ink);}
+  .tilt button.on{background:#FCF4E2;color:#8A6420;font-weight:600;}
+
+  svg text{font-family:inherit;}
+  .mk{cursor:pointer;}
+  .mk:hover .body{stroke:var(--blue);stroke-width:1.6;}
+  .mk .sel{display:none;}
+  .mk.on .sel{display:block;}
+  .mk.on .body{stroke:var(--blue);stroke-width:1.6;}
+  .hit{fill:transparent;}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <div class="topbar">
+    <div class="logo">窝</div>
+    <div class="brand">窝瓜 · 关卡原型<span>关卡四 / 崖下 / v0.1</span></div>
+    <div class="divider"></div>
+    <div class="tools">
+      <div class="tool active">▣</div>
+      <div class="tool">T</div>
+      <div class="tool">✎</div>
+      <div class="tool">□</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="zoom">
+      <button id="zout">−</button>
+      <div class="val" id="zval">80%</div>
+      <button id="zin">+</button>
+    </div>
+  </div>
+
+  <div class="main">
+    <aside class="panel layers">
+      <div class="p-head">图层</div>
+      <div class="layer-row on" data-go="f1">
+        <svg class="ico" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor"/></svg>
+        全关布局
+      </div>
+      <div class="layer-row sub" data-go="f1"><span class="dot" style="background:#3F3F46"></span>暗巷</div>
+      <div class="layer-row sub" data-go="f1"><span class="dot" style="background:#B4552B"></span>打更人</div>
+      <div class="layer-row sub" data-go="f1"><span class="dot" style="background:#3E7F96"></span>地标</div>
+      <div class="layer-row sub" data-go="f1"><span class="dot" style="background:#D9A441"></span>规则句</div>
+      <div class="layer-row" data-go="f2">
+        <svg class="ico" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor"/></svg>
+        机制细节
+      </div>
+      <div class="layer-row" data-go="f3">
+        <svg class="ico" viewBox="0 0 12 12"><rect x="1" y="1" width="10" height="10" fill="none" stroke="currentColor"/></svg>
+        区段与参数
+      </div>
+    </aside>
+
+    <div class="canvas" id="canvas">
+      <div class="frames" id="frames">
+
+        <!-- ========== Frame 1 ========== -->
+        <section class="frame" id="f1">
+          <div class="frame-tag">Frame 1 · 全关布局（1 : 2 世界坐标）</div>
+          <div class="f-head">
+            <div class="f-title">崖下 · 3400 px</div>
+            <div class="f-note">八段 / 无敌人 / 摔伤 · 回声 · 涨水 / 头顶两层岩</div>
+            <div class="spacer"></div>
+            <div class="tilt" id="tiltCtrl">
+              <button data-tilt="1">抬灯</button>
+              <button data-tilt="0" class="on">平照</button>
+              <button data-tilt="-1">压灯</button>
+            </div>
+          </div>
+          <div class="frame-body"><div id="stage1"></div></div>
+          <div class="legend">
+            <div class="lg"><span class="sw" style="background:#F1F1F3;border-color:#B9B9C0"></span>暗区（河床 900–1350）</div>
+            <div class="lg"><span class="sw" style="background:#FBEBC8;border-color:#D9A441"></span>一线天光柱（两处）</div>
+            <div class="lg"><span class="sw" style="background:#B5D4F4;border-color:#378ADD"></span>水线（涨落 20 s 周期）</div>
+            <div class="lg"><span class="sw" style="background:#FFFFFF;border-color:#9A9AA2"></span>只可看不可达（崖口 / 崖葬龛）</div>
+            <div class="lg"><span class="sw" style="background:#B3382C"></span>判定点</div>
+            <div class="lg"><span class="sw" style="background:#3F7F5A"></span>终点 / 恢复点</div>
+          </div>
+        </section>
+
+        <!-- ========== Frame 2 ========== -->
+        <section class="frame" id="f2">
+          <div class="frame-tag">Frame 2 · 机制细节</div>
+          <div class="f-head">
+            <div class="f-title">三条新规则：摔伤 · 回声 · 涨水</div>
+            <div class="f-note">没有敌人；威胁全来自「走不快、看不见、过不去」</div>
+          </div>
+          <div class="cards">
+
+            <div class="card">
+              <div class="card-h"><b>A. 摔伤</b><em>崖居 2 s 接骨</em></div>
+              <div class="card-b">
+                <div id="stage2a"></div>
+                <div class="chain">
+                  <span class="step">玩家 70<br>冲刺失效</span><span class="arrow">›</span>
+                  <span class="step">魂 110<br>牵引 90</span><span class="arrow">›</span>
+                  <span class="step">崖居站定<br>2 s</span><span class="arrow">›</span>
+                  <span class="step">恢复<br>110 / 200</span>
+                </div>
+                <div class="note-box">摔伤同时压住玩家和魂：你只能走 70，魂 110、牵引只剩 90。所以前半段是<b>慢</b>，不是难。魂比玩家快 → 不会掉队，失败判据照旧。</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-h"><b>B. 回声</b><em>短按铃 · 显形 1.5 s</em></div>
+              <div class="card-b">
+                <div id="stage2b"></div>
+                <div class="note-box">崖下没有天光可看，短按铃会把前方 <b>500 px</b> 的岩壁与坑洞显形 1.5 s。代价是每响一次 <b>+5 怨念</b>——山上「暗处忌出声」，崖下<b>不出声就走不了</b>。同一套输入，相反的含义。</div>
+              </div>
+            </div>
+
+            <div class="card">
+              <div class="card-h"><b>C. 涨水</b><em>20 s 周期 · 淹 8 s</em></div>
+              <div class="card-b">
+                <div id="stage2c"></div>
+                <div class="note-box">渡口五个石墩，涨水时第 3–5 个沉到水下。退水的 <b>12 s</b> 是唯一的通过窗口，走过去 5 个墩要 8 s——掐得刚好，摔伤期走不完，必须先在崖居接骨。</div>
+              </div>
+            </div>
+
+            <div class="card wide">
+              <div class="card-h"><b>D. 八段的明暗与海拔</b><em>颜色 = 情绪，折线 = 脚下</em></div>
+              <div class="card-b">
+                <div id="stage2d"></div>
+                <div class="note-box">崖下天然是暗的，所以<b>靠颜色分段，不靠亮度</b>：灰（醒来）→ 暖（跟光）→ 暗（回声）→ 橙（歇脚）→ 红（借火）→ 冷白（义庄）→ 蓝（水）→ 蓝（静）。两次漏光（窄谷、渡口）是全关唯一不耗油的窗口。</div>
+              </div>
+            </div>
+
+          </div>
+        </section>
+        <section class="frame" id="f3">
+          <div class="frame-tag">Frame 3 · 区段与参数</div>
+          <div class="f-head">
+            <div class="f-title">八段节奏表</div>
+            <div class="f-note">点击任意地标可在右侧查看其判定与坐标</div>
+          </div>
+          <div style="padding:10px 22px 22px;">
+            <table class="seg" id="segtable">
+              <thead><tr>
+                <th>段</th><th>x 区间</th><th>长度</th><th>地面</th><th>光</th><th>交互</th><th>规则句</th><th>玩家动作</th><th>失手代价</th>
+              </tr></thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </section>
+
+      </div>
+    </div>
+
+    <aside class="panel inspector">
+      <div class="ins-body" id="inspector"></div>
+    </aside>
+  </div>
+</div>
+
+<script>
+/* ======================= 数据 ======================= */
+const W = 3400;
+const SX = x => 50 + x * 0.5;      // 世界 x → 画板 x（1:2）
+const GY = 340;                     // 基准地面线（world y = 940）
+const EAVE = 130;                   // 顶部岩层下沿
+
+/* 崖下地形：谷底四段落差，最大 40 world px（不按键，直接走或跨下） */
+function groundWorld(x){
+  if (x < 380)  return 940 - x / 380 * 40;   // 落石坡：向谷内收
+  if (x < 900)  return 900;                  // 窄谷
+  if (x < 1350) return 930;                  // 枯河床（低）
+  if (x < 1650) return 900;                  // 崖居
+  if (x < 1950) return 915;                  // 炭窑
+  if (x < 2450) return 900;                  // 义庄
+  if (x < 2950) return 940;                  // 暗河渡口（最低）
+  return 915;                                // 崖底水潭
+}
+const GYof = x => GY - (940 - groundWorld(x)) * 0.5;
+
+/* 顶部岩层开口：0 = 崖口（玩家掉下来的地方），1/2 = 一线天 */
+const GAPS = [[80,200],[520,600],[2650,2730]];
+
+const DARK = [[900,1350]];
+
+const SEGS = [
+  {id:'S1', from:0,    to:380,  ground:'900 ← 940', light:'亮', w:'—',     rule:'崖下　灯莫灭', act:'起身 · 回头',     cost:'摔伤（移速 70）'},
+  {id:'S2', from:380,  to:900,  ground:'900',       light:'亮', w:'光带',   rule:'天光　可借',   act:'跟着光带走',      cost:'—'},
+  {id:'S3', from:900,  to:1350, ground:'930',       light:'暗', w:'卵石',   rule:'暗处　忌出声', act:'慢走绕过',        cost:'怨念 +20'},
+  {id:'S4', from:1350, to:1650, ground:'900',       light:'亮', w:'接骨',   rule:'崖居　宜歇',   act:'站定 2 s 恢复',   cost:'—'},
+  {id:'S5', from:1650, to:1950, ground:'915',       light:'亮', w:'窑火',   rule:'—',            act:'借火补油',        cost:'一次性'},
+  {id:'S6', from:1950, to:2450, ground:'900',       light:'亮', w:'空棺',   rule:'—',            act:'走过 / 不敢停',   cost:'—'},
+  {id:'S7', from:2450, to:2950, ground:'940',       light:'亮', w:'石墩',   rule:'水涨　勿涉',   act:'等退水 / 抢渡',   cost:'涨水 8 s'},
+  {id:'S8', from:2950, to:3400, ground:'915',       light:'亮', w:'—',      rule:'—',            act:'抬头 · 终点',     cost:'—'},
+];
+
+/* 环境交互区间（第四关没有敌人，威胁全在环境里） */
+const ENVS = [
+  {id:'E1', from:520,  to:600,  kind:'光带', note:'站入 · 油耗 ×0.5'},
+  {id:'E2', from:900,  to:1350, kind:'卵石', note:'走 110 会响 · 慢走不碎'},
+  {id:'E3', from:2450, to:2950, kind:'涨水', note:'20 s 周期 · 淹 8 s'},
+];
+
+const MARKS = [
+  {id:'cliffmouth', x:200,  w:200, h:480, type:'cliffmouth', label:'崖口', tag:'掉下来的地方', seg:'S1',
+   note:'玩家从这里掉下来。第一次抬头会看见那道缝，缝里还在落小石子。只可看不可达——本版不做攀爬，裂缝只负责告诉你「回不去了」。'},
+  {id:'lightband',  x:640,  w:160, h:120, type:'lightband',  label:'一线天', tag:'光带 · 省油', seg:'S2',
+   note:'顶部缝隙投下的光带斜落在地面，每 8 s 移 100 px。站进光带油耗 ×0.5，是摔伤期唯一的喘气窗口。但光是外来的，不由你控制。'},
+  {id:'shard',      x:1120, w:160, h:26,  type:'shard',      label:'卵石', tag:'怨念 +20', seg:'S3',
+   note:'河床上松动的卵石。走 110 会响、慢走 70 不碎——摔伤期玩家正好只能走 70，这是设计给的补偿，不是漏洞。'},
+  {id:'dwelling',   x:1500, w:220, h:200, type:'dwelling',   label:'崖居', tag:'接骨点', seg:'S4',
+   note:'崖壁凹进去的住屋，半塌但能进。站定 2 s 接骨：玩家恢复 110/200，魂恢复 170/220 与全牵引。全关唯一的速度恢复点，也是唯一能停下来的地方。'},
+  {id:'kiln',       x:1800, w:160, h:150, type:'kiln',       label:'炭窑', tag:'借火 · 一次性', seg:'S5',
+   note:'半塌的炭窑，窑口还有余烬。灯芯伸进去可补油 40，一次性。代价是火光会亮 3 s——在崖下，亮就是被看见。'},
+  {id:'morgue',     x:2200, w:240, h:180, type:'morgue',     label:'义庄', tag:'三棺一空', seg:'S6',
+   note:'停灵棚，三副薄棺并排：两副盖白布（风一过形体会动），中间那副是空的、棺盖斜靠在墙上。全关唯一需要叙事的地方，不做交互。'},
+  {id:'stepping',   x:2700, w:200, h:90,  type:'stepping',   label:'石墩', tag:'涨水线', seg:'S7',
+   note:'五个石墩过河，涨水时第 3–5 个在水下。20 s 一个周期、淹 8 s：要么等，要么在退水的 12 s 里跑过去。没有第三条路。'},
+  {id:'pool',       x:3150, w:200, h:100, type:'pool',       label:'水潭', tag:'倒映崖口', seg:'S8',
+   note:'水静到能倒映崖口。走到潭边抬头，能看见自己刚才站着的那道缝。情绪点，也是给终点的视线引导。'},
+  {id:'crevice',    x:3320, w:160, h:260, type:'crevice',    label:'裂口', tag:'终点', seg:'S8',
+   note:'崖壁上一条能侧身挤进去的裂缝，缝里有风——说明通外面。魂进 goal_soul_x 3320 即胜。不做攀爬，只做「往里走」。'},
+];
+
+const RULES = [
+  {x:140,  t:'崖下　灯莫灭'},
+  {x:420,  t:'天光　可借'},
+  {x:960,  t:'暗处　忌出声'},
+  {x:1400, t:'崖居　宜歇'},
+  {x:2500, t:'水涨　勿涉'},
+];
+
+const PARAMS = [
+  ['FALL_SPEED','70','摔伤后玩家上限，冲刺失效'],
+  ['SOUL_HURT','110','摔伤期魂速：> 玩家 70，所以不会掉队'],
+  ['LEAD_HURT','90','摔伤期牵引半径（正常 220）'],
+  ['HEAL_TIME','2.0','崖居站定多久接上骨'],
+  ['ECHO_RANGE','500','回声显形距离'],
+  ['ECHO_TIME','1.5','显形持续（s）'],
+  ['ECHO_RESENT','5','每回声一次 +5 怨念'],
+  ['LIGHT_OIL','0.5','光带内油耗倍率'],
+  ['WATER_PERIOD','20','涨水周期（s）'],
+  ['WATER_FLOOD','8','淹没时长（s）'],
+  ['WATER_STEPS','3','5 个石墩中被淹的个数'],
+  ['LAMP_TILT','25°','W 抬 / S 压，照高处崖龛'],
+];
+
+/* ======================= SVG 小工具 ======================= */
+const NS = 'http://www.w3.org/2000/svg';
+function mk(tag, a, parent){
+  const e = document.createElementNS(NS, tag);
+  for (const k in a) e.setAttribute(k, a[k]);
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function txt(parent, x, y, s, o={}){
+  const t = mk('text', Object.assign({
+    x, y, 'font-size': o.size||10, fill: o.fill||'#52525B',
+    'text-anchor': o.anchor||'middle', 'font-weight': o.weight||400,
+    'letter-spacing': o.ls||0
+  }, o.extra||{}), parent);
+  t.textContent = s;
+  return t;
+}
+
+/* ======================= Frame 1：布局 ======================= */
+function buildStage1(){
+  const host = document.getElementById('stage1');
+  host.innerHTML = '';
+  const svg = mk('svg', {viewBox:'0 0 1830 470', width:'100%', style:'display:block'}, host);
+
+  const defs = mk('defs', {}, svg);
+  const p = mk('pattern', {id:'hatch', width:6, height:6, patternUnits:'userSpaceOnUse',
+    patternTransform:'rotate(45)'}, defs);
+  mk('rect', {width:6, height:6, fill:'#ECECF0'}, p);
+  mk('line', {x1:0, y1:0, x2:0, y2:6, stroke:'#D2D2DA', 'stroke-width':1}, p);
+
+  /* 崖下的「天」：不是天空，是一层压顶的岩 */
+  mk('rect', {x:0, y:52, width:1830, height:GY-52, fill:'#FCFCFD'}, svg);
+
+  /* 顶部岩层：按 GAPS 断开，断口就是一线天 */
+  const cuts = [[0, GAPS[0][0]], [GAPS[0][1], GAPS[1][0]], [GAPS[1][1], GAPS[2][0]], [GAPS[2][1], W]];
+  cuts.forEach(cut => {
+    const a = cut[0], b = cut[1];
+    if (b <= a) return;
+    mk('rect', {x:SX(a), y:88, width:(b-a)*0.5, height:42, fill:'#DEDEE3',
+      stroke:'#9A9AA2', 'stroke-width':1}, svg);
+    mk('rect', {x:SX(a), y:126, width:(b-a)*0.5, height:4, fill:'#3F3F46', 'fill-opacity':0.16}, svg);
+    /* 岩层分层线 */
+    mk('line', {x1:SX(a), y1:106, x2:SX(b), y2:106, stroke:'#C9C9CE', 'stroke-width':0.8}, svg);
+  });
+
+  /* 光柱：从一线天斜落到地面 */
+  [[520,600],[2650,2730]].forEach(gp => {
+    const a = gp[0], b = gp[1], gy = GYof((a+b)/2);
+    mk('path', {d:`M${SX(a)},130 L${SX(b)},130 L${SX(b)-7},${gy.toFixed(1)} L${SX(a)+9},${gy.toFixed(1)} Z`,
+      fill:'#FAC775', 'fill-opacity':0.45}, svg);
+  });
+
+  /* 谷底地形：连续折线，落差 20–40 world px */
+  let td = `M${SX(0)},${GYof(1).toFixed(1)}`;
+  for (let x=20; x<=W; x+=20) td += ` L${SX(x)},${GYof(x).toFixed(1)}`;
+  mk('path', {d:td+` L${SX(W)},470 L${SX(0)},470 Z`, fill:'#FAFAFA', stroke:'none'}, svg);
+  mk('path', {d:td, fill:'none', stroke:'#C4C4CB', 'stroke-width':1.4}, svg);
+
+  /* 落差竖线：读作台阶，不按键 */
+  SEGS.forEach(s => {
+    if (s.from === 0) return;
+    const y1 = GYof(s.from - 2), y2 = GYof(s.from + 2);
+    if (Math.abs(y1 - y2) > 1){
+      mk('line', {x1:SX(s.from), y1:Math.min(y1,y2), x2:SX(s.from), y2:Math.max(y1,y2),
+        stroke:'#A8A8B0', 'stroke-width':1.6}, svg);
+    }
+  });
+
+  /* 左右崖壁的岩纹 */
+  for (let y=142; y<330; y+=26){
+    mk('line', {x1:50, y1:y, x2:57, y2:y+8, stroke:'#EDEDF1', 'stroke-width':1}, svg);
+    mk('line', {x1:1750, y1:y, x2:1743, y2:y+8, stroke:'#EDEDF1', 'stroke-width':1}, svg);
+  }
+
+  /* 岩层小三角（纯装饰） */
+  for (let x=140; x<3340; x+=280){
+    const y = GYof(x) + 16;
+    mk('path', {d:`M${SX(x)-5},${y+7} L${SX(x)},${y} L${SX(x)+5},${y+7}`,
+      fill:'none', stroke:'#DEDEE3', 'stroke-width':1}, svg);
+  }
+
+  /* 顶部刻度 */
+  mk('line', {x1:50, y1:22, x2:1750, y2:22, stroke:'#E4E4E7'}, svg);
+  for (let x=0; x<=W; x+=200){
+    const major = x % 400 === 0;
+    mk('line', {x1:SX(x), y1:22, x2:SX(x), y2: major?34:28, stroke:'#D4D4D8'}, svg);
+    if (major) txt(svg, SX(x), 14, String(x), {size:9, fill:'#A1A1AA'});
+  }
+  txt(svg, 1755, 14, 'world px', {size:9, fill:'#C4C4C8', anchor:'end', ls:1});
+
+  /* 暗区：枯河床（谷内回声最响的一段） */
+  DARK.forEach(z => {
+    const a = z[0], b = z[1];
+    const g = mk('g', {}, svg);
+    const bottom = GYof((a+b)/2) + 2;
+    mk('rect', {x:SX(a), y:EAVE, width:(b-a)*0.5, height:bottom-EAVE,
+      fill:'#3F3F46', 'fill-opacity':0.05, stroke:'#ADADB6',
+      'stroke-width':1, 'stroke-dasharray':'4 3'}, g);
+    txt(g, SX(a)+10, EAVE+20, '枯河床 · 回声最响', {size:10, fill:'#8A8A92', ls:1, weight:600, anchor:'start'});
+  });
+
+  /* 暗河水面 + 涨水线（渡口 2450–2950） */
+  const wl = GYof(2700);
+  mk('rect', {x:SX(2450), y:wl-9, width:500*0.5, height:9, fill:'#B5D4F4', opacity:0.55}, svg);
+  mk('line', {x1:SX(2450), y1:wl-9, x2:SX(2950), y2:wl-9, stroke:'#378ADD',
+    'stroke-width':1, 'stroke-dasharray':'4 3'}, svg);
+  txt(svg, SX(2450)+6, wl-14, '涨水位', {size:8.5, fill:'#185FA5', anchor:'start'});
+
+  /* 段落分隔线：下沿跟随地形 */
+  SEGS.forEach(s => {
+    mk('line', {x1:SX(s.from), y1:40, x2:SX(s.from), y2:GYof(s.from),
+      stroke:'#E9E9ED', 'stroke-width':1}, svg);
+  });
+  mk('line', {x1:SX(W), y1:40, x2:SX(W), y2:GYof(W), stroke:'#E9E9ED', 'stroke-width':1}, svg);
+
+  /* 环境交互条（顶部细条，与规则句旗标分层） */
+  ENVS.forEach(e => {
+    const x1 = SX(e.from), x2 = SX(e.to);
+    mk('rect', {x:x1, y:100, width:x2-x1, height:5, fill:'#B3382C', opacity:0.25}, svg);
+    txt(svg, x1+5, 96, `${e.id}　${e.kind}　${e.note}`, {size:8.5, fill:'#A8481F', anchor:'start'});
+  });
+
+  /* 规则句旗标（宽度按字数算，避免文字溢出旗面） */
+  RULES.forEach(r => {
+    const x = SX(r.x);
+    const bw = r.t.length * 9 + 12;
+    mk('path', {d:`M${x},78 l0,-26 l${bw},0 l-6,6 l6,6 l${-bw},0 Z`,
+      fill:'#FCF4E2', stroke:'#D9A441', 'stroke-width':0.9}, svg);
+    txt(svg, x+6, 69, r.t, {size:9, fill:'#8A6420', anchor:'start'});
+  });
+
+  /* 地标：基线跟随地形 */
+  MARKS.forEach(m => {
+    const gy = GYof(m.x);
+    const g = mk('g', {class:'mk', 'data-id':m.id, transform:`translate(${SX(m.x)},${gy.toFixed(1)})`}, svg);
+    mk('rect', {class:'sel', x:-m.w*0.25-7, y:-m.h*0.5-18, width:m.w*0.5+14,
+      height:m.h*0.5+24, fill:'none', stroke:'#0D99FF', 'stroke-width':1,
+      'stroke-dasharray':'3 2'}, g);
+    drawMark(g, m);
+    mk('rect', {class:'hit', x:-m.w*0.25-10, y:-m.h*0.5-18, width:m.w*0.5+20, height:m.h*0.5+56}, g);
+    txt(g, 0, 30, m.label, {size:10, fill:'#27272A', weight:500});
+    txt(g, 0, 42, m.tag, {size:9, fill:'#A1A1AA'});
+    g.addEventListener('click', e => { e.stopPropagation(); selectMark(m.id); });
+  });
+
+  /* 玩家与三档光锥（W 抬 / 平照 / S 压） */
+  const pg = mk('g', {id:'pg'}, svg);
+  const pGy = GYof(300);
+  const conePath = mk('path', {id:'pcone', fill:'#E9C46A', 'fill-opacity':0.22,
+    stroke:'#D9A441', 'stroke-width':0.9}, pg);
+  const pbody = mk('g', {transform:`translate(${SX(300)},${pGy.toFixed(1)})`}, pg);
+  mk('circle', {cx:0, cy:-74, r:8, fill:'#fff', stroke:'#3E7F96', 'stroke-width':1.5}, pbody);
+  mk('path', {d:'M-8,0 L-5,-66 L5,-66 L8,0 Z', fill:'#fff', stroke:'#3E7F96', 'stroke-width':1.5}, pbody);
+  mk('circle', {id:'plamp', cx:12, cy:-48, r:4.5, fill:'#E9C46A', stroke:'#B4552B', 'stroke-width':1}, pbody);
+  const guide = mk('line', {id:'pguide', x1:SX(300)+14, y1:pGy-48, x2:SX(300)+120, y2:pGy-48,
+    stroke:'#D9A441', 'stroke-width':0.6, 'stroke-dasharray':'2 3'}, pg);
+
+  window.setCone = (tilt) => {
+    const ox = SX(300) + 14, oy = pGy - 48;
+    const r = 130;                        // 260 world px
+    const rad = tilt * 25 * Math.PI / 180;
+    const half = 15 * Math.PI / 180;      // 判定半角，对应 WILD_AIM_TOL
+    const a1 = rad - half, a2 = rad + half;
+    conePath.setAttribute('d',
+      `M${ox},${oy} L${ox + r*Math.cos(a1)},${oy + r*Math.sin(a1)} L${ox + r*Math.cos(a2)},${oy + r*Math.sin(a2)} Z`);
+    guide.setAttribute('x2', ox + r*0.86*Math.cos(rad));
+    guide.setAttribute('y2', oy + r*0.86*Math.sin(rad));
+  };
+
+  const box = document.getElementById('tiltCtrl');
+  if (box){
+    box.querySelectorAll('button').forEach(b => {
+      b.onclick = () => {
+        box.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
+        b.classList.add('on');
+        window.setCone(Number(b.dataset.tilt));
+      };
+    });
+  }
+  window.setCone(0);
+}
+
+function cone(svg, x, y, len, dir){
+  const y0 = y - 46, s = 46;
+  mk('path', {d:`M${x},${y0} L${x+dir*len},${y0-s} L${x+dir*len},${y0+s} Z`,
+    fill:'#FBEBC8', 'fill-opacity':0.45, stroke:'#D9A441','stroke-width':0.7,
+    'stroke-dasharray':'3 3'}, svg);
+}
+
+function drawMark(g, m){
+  const S = '#33333A', LW = 1.8;
+  const P = d => mk('path', {class:'body', d, fill:'#fff', stroke:S, 'stroke-width':LW,
+    'stroke-linejoin':'round'}, g);
+  switch(m.type){
+    /* ---- 第三关：山路 ---- */
+    case 'gate':
+      mk('rect', {x:-52, y:-140, width:9, height:140, fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('rect', {x:43,  y:-140, width:9, height:140, fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('rect', {class:'body', x:-66, y:-156, width:132, height:18, fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('path', {d:'M-78,-156 L0,-180 L78,-156 Z', fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('rect', {x:-26, y:-138, width:52, height:24, rx:1, fill:'#FCF4E2', stroke:S, 'stroke-width':1}, g);
+      txt(g, 0, -121, '山路', {size:11, fill:'#27272A', weight:600, ls:2});
+      break;
+    case 'cliffmouth':
+      mk('path', {class:'body', d:'M-72,-208 L-40,-208 L-28,-250 L-60,-250 Z',
+        fill:'#DEDEE3', stroke:S, 'stroke-width':1.4}, g);
+      mk('path', {class:'body', d:'M72,-208 L40,-208 L28,-250 L60,-250 Z',
+        fill:'#DEDEE3', stroke:S, 'stroke-width':1.4}, g);
+      mk('rect', {x:-28, y:-252, width:56, height:9, fill:'#FAC775', opacity:0.75}, g);
+      [[-12,-224],[10,-234]].forEach(d=>{
+        mk('circle', {cx:d[0], cy:d[1], r:3.4, fill:'#fff', stroke:'#8A8A92', 'stroke-width':1}, g);
+      });
+      break;
+    case 'lightband':
+      mk('path', {d:'M-16,-122 L16,-122 L46,-14 L-46,-14 Z', fill:'#FAC775', opacity:0.16}, g);
+      mk('ellipse', {cx:0, cy:-6, rx:52, ry:10, fill:'#FAC775', opacity:0.5}, g);
+      mk('ellipse', {cx:0, cy:-6, rx:52, ry:10, fill:'none', stroke:'#D9A441',
+        'stroke-width':1, 'stroke-dasharray':'3 3'}, g);
+      break;
+    case 'dwelling':
+      mk('path', {class:'body', d:'M-70,0 L-70,-86 L70,-86 L70,0',
+        fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('path', {d:'M-84,-86 L0,-112 L84,-86 Z', fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('rect', {x:-16, y:-58, width:32, height:44, fill:'#F4F4F6', stroke:S, 'stroke-width':1}, g);
+      mk('rect', {x:30, y:-64, width:18, height:14, fill:'#FCF4E2', stroke:S, 'stroke-width':1}, g);
+      mk('path', {d:'M52,-96 q7,-10 -2,-18 q-7,-8 2,-16', fill:'none', stroke:'#C0714C',
+        'stroke-width':1, 'stroke-dasharray':'2 3'}, g);
+      break;
+    case 'kiln':
+      mk('path', {class:'body', d:'M-58,0 Q-58,-82 0,-92 Q58,-82 58,0 Z',
+        fill:'#F1F1F3', stroke:S, 'stroke-width':LW}, g);
+      mk('path', {d:'M-18,0 L-18,-30 Q0,-44 18,-30 L18,0 Z', fill:'#3F3F46', opacity:0.35}, g);
+      mk('circle', {cx:0, cy:-12, r:6, fill:'#E9A23B', opacity:0.85}, g);
+      mk('path', {d:'M38,-72 L58,-58 L44,-48', fill:'none', stroke:S, 'stroke-width':1.2}, g);
+      break;
+    case 'morgue':
+      mk('path', {class:'body', d:'M-90,0 L-90,-70 L90,-70 L90,0',
+        fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('path', {d:'M-104,-70 L0,-96 L104,-70 Z', fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      [-52, 0, 52].forEach((x,i)=>{
+        mk('rect', {x:x-16, y:-26, width:32, height:22,
+          fill: i===1 ? '#FFFFFF' : '#F3E7E5', stroke:S, 'stroke-width':1.2}, g);
+      });
+      mk('line', {x1:14, y1:-28, x2:34, y2:-64, stroke:S, 'stroke-width':2}, g);
+      break;
+    case 'stepping':
+      [-64,-32,0,32,64].forEach((x,i)=>{
+        mk('rect', {class:'body', x:x-9, y:-26, width:18, height:26,
+          fill: i>=2 ? '#DCE9F5' : '#fff', stroke:S, 'stroke-width':1.4}, g);
+      });
+      mk('line', {x1:-80, y1:-18, x2:80, y2:-18, stroke:'#378ADD',
+        'stroke-width':1, 'stroke-dasharray':'4 3'}, g);
+      break;
+    case 'pool':
+      mk('ellipse', {cx:0, cy:-4, rx:70, ry:12, fill:'#B5D4F4', opacity:0.6}, g);
+      mk('path', {d:'M-11,-14 L11,-14 L7,-42 L-7,-42 Z', fill:'none', stroke:'#8FB8D8',
+        'stroke-width':1, 'stroke-dasharray':'2 3'}, g);
+      [-40, 22].forEach(x=>{
+        mk('circle', {cx:x, cy:-11, r:3, fill:'#E9C46A', stroke:'#B4552B', 'stroke-width':0.8}, g);
+      });
+      break;
+    case 'crevice':
+      mk('path', {class:'body', d:'M-30,0 L-22,-120 L-6,-132 L2,-90 L10,-128 L24,-118 L30,0 Z',
+        fill:'#F1F1F3', stroke:S, 'stroke-width':LW, 'stroke-linejoin':'round'}, g);
+      for (let i=0;i<3;i++){
+        mk('line', {x1:-5, y1:-44-i*22, x2:15, y2:-50-i*22, stroke:'#C9C9D4',
+          'stroke-width':1, 'stroke-dasharray':'2 3'}, g);
+      }
+      break;
+    case 'forest':
+      [[-46,0.92],[-6,1.0],[38,0.86]].forEach(d=>{
+        const x = d[0], s = d[1];
+        mk('line', {x1:x, y1:0, x2:x, y2:-118*s, stroke:S, 'stroke-width':2.2}, g);
+        mk('path', {class:'body', d:`M${x-17*s},${-100*s} L${x+17*s},${-100*s} L${x},${-158*s} Z`,
+          fill:'#F1F1F3', stroke:S, 'stroke-width':1.4, 'stroke-linejoin':'round'}, g);
+        mk('line', {x1:x, y1:-100*s, x2:x, y2:-118*s, stroke:S, 'stroke-width':1}, g);
+      });
+      break;
+    case 'rockfall':
+      mk('path', {class:'body', d:'M-70,0 L-44,-58 L0,-78 L44,-52 L70,0 Z',
+        fill:'#F1F1F3', stroke:S, 'stroke-width':1.4, 'stroke-linejoin':'round'}, g);
+      [[-22,-16],[8,-32],[34,-12]].forEach(d=>{
+        mk('circle', {cx:d[0], cy:d[1], r:8.5, fill:'#fff', stroke:S, 'stroke-width':1.4}, g);
+      });
+      mk('circle', {cx:12, cy:-108, r:7, fill:'#fff', stroke:'#B3382C', 'stroke-width':1.4, 'stroke-dasharray':'3 2'}, g);
+      mk('line', {x1:12, y1:-99, x2:8, y2:-84, stroke:'#B3382C', 'stroke-width':1, 'stroke-dasharray':'2 2'}, g);
+      break;
+    case 'loose':
+      mk('path', {d:'M-84,0 L-62,-9 L-40,0 L-18,-9 L4,0 L26,-9 L48,0 L70,-9 L84,0',
+        fill:'none', stroke:'#A8A8B0', 'stroke-width':1.6, 'stroke-dasharray':'4 3'}, g);
+      [[-46,-22],[-10,-28],[28,-22]].forEach(d=>{
+        mk('path', {d:`M${d[0]-5},${d[1]} l5,9 l5,-9 Z`, fill:'#B0B0B8'}, g);
+      });
+      break;
+    case 'fog':
+      [[-46,-46,44],[-4,-66,54],[44,-50,40]].forEach(d=>{
+        mk('circle', {cx:d[0], cy:d[1], r:d[2], fill:'#F7F7FA', stroke:'#D9D9E2', 'stroke-width':1}, g);
+      });
+      mk('circle', {cx:0, cy:-58, r:60, fill:'none', stroke:'#C9C9D4', 'stroke-width':1, 'stroke-dasharray':'3 4'}, g);
+      break;
+    case 'cliffedge':
+      [[-44,-7],[-16,-4],[18,-8],[46,-5]].forEach(d=>{
+        mk('circle', {cx:d[0], cy:d[1], r:4.5, fill:'#fff', stroke:S, 'stroke-width':1.2}, g);
+      });
+      mk('line', {x1:0, y1:0, x2:0, y2:22, stroke:'#9A9AA2', 'stroke-width':3}, g);
+      mk('path', {d:'M0,54 L0,100', stroke:'#B3382C', 'stroke-width':1.4, 'stroke-dasharray':'4 3'}, g);
+      mk('path', {d:'M-5,92 L0,104 L5,92 Z', fill:'#B3382C'}, g);
+      txt(g, 0, 120, '坠崖 2.0 s', {size:9, fill:'#B3382C'});
+      break;
+    case 'lamp':
+      mk('rect', {x:-9, y:-36, width:18, height:36, fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('rect', {x:-15, y:-58, width:30, height:22, fill:'#FCF4E2', stroke:S, 'stroke-width':LW}, g);
+      mk('path', {d:'M-23,-58 L0,-76 L23,-58 Z', fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('circle', {cx:0, cy:-47, r:3.2, fill:'#E9C46A'}, g);
+      break;
+    case 'banner':
+      mk('line', {x1:-40, y1:0, x2:-40, y2:-112, stroke:S, 'stroke-width':2}, g);
+      mk('line', {x1:40, y1:0, x2:40, y2:-112, stroke:S, 'stroke-width':2}, g);
+      mk('path', {d:'M-40,-106 Q0,-98 40,-106', fill:'none', stroke:S, 'stroke-width':1}, g);
+      [-24, 0, 24].forEach((x,i)=>{
+        mk('path', {d:`M${x-7},-104 L${x+7},-104 L${x+5},${-72+i*4} L${x-5},${-72+i*4} Z`,
+          fill:'#F3E7E5', stroke:'#B4552B', 'stroke-width':1}, g);
+      });
+      break;
+    case 'coffin':
+      mk('path', {d:'M-30,-124 L30,-124 L30,-88 L-30,-88 Z', fill:'#F1F1F3', stroke:S, 'stroke-width':1.2}, g);
+      mk('rect', {class:'body', x:-25, y:-120, width:50, height:18, fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('line', {x1:-15, y1:-102, x2:-19, y2:-80, stroke:S, 'stroke-width':1.4}, g);
+      mk('line', {x1:15, y1:-102, x2:19, y2:-80, stroke:S, 'stroke-width':1.4}, g);
+      break;
+    case 'temple':
+      mk('path', {d:'M-30,0 L30,0 L24,-12 L-24,-12 Z', fill:'#F2F2F5', stroke:S, 'stroke-width':1}, g);
+      mk('rect', {class:'body', x:-44, y:-84, width:88, height:72, fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('path', {d:'M-62,-84 L0,-126 L62,-84 Z', fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('rect', {x:-14, y:-54, width:28, height:42, fill:'#F4F4F6', stroke:S, 'stroke-width':1}, g);
+      mk('rect', {x:-26, y:-78, width:52, height:13, fill:'#FCF4E2', stroke:S, 'stroke-width':1}, g);
+      txt(g, 0, -67, '山神', {size:9, fill:'#8A6420', weight:600, ls:1});
+      break;
+    case 'pine':
+      mk('path', {class:'body', d:'M-5,0 L-1,-62 L13,-104 L8,-110 L-4,-78 L-13,-118 L-19,-116 L-12,-74 L-8,-40 L-16,0 Z',
+        fill:'#fff', stroke:S, 'stroke-width':LW, 'stroke-linejoin':'round'}, g);
+      mk('path', {d:'M10,-92 L40,-108', fill:'none', stroke:S, 'stroke-width':1.6}, g);
+      mk('path', {d:'M-11,-96 L-38,-112', fill:'none', stroke:S, 'stroke-width':1.6}, g);
+      mk('path', {d:'M8,-66 L34,-72', fill:'none', stroke:S, 'stroke-width':1.2}, g);
+      break;
+    case 'rail':
+      [-50, 0, 50].forEach(x=>{
+        mk('rect', {x:x-4, y:-54, width:8, height:54, fill:'#fff', stroke:S, 'stroke-width':1.4}, g);
+      });
+      mk('rect', {x:-54, y:-46, width:108, height:6, fill:'#fff', stroke:S, 'stroke-width':1}, g);
+      mk('rect', {x:-54, y:-24, width:108, height:6, fill:'#fff', stroke:S, 'stroke-width':1}, g);
+      break;
+    case 'stele':
+      mk('path', {class:'body', d:'M-24,0 L-24,-92 Q0,-106 24,-92 L24,0 Z', fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('line', {x1:-24, y1:-96, x2:24, y2:-96, stroke:S, 'stroke-width':1.2}, g);
+      txt(g, 0, -62, '山界', {size:11, fill:'#27272A', weight:600, ls:2});
+      break;
+    case 'censor':
+      mk('path', {class:'body', d:'M-26,-48 L26,-48 L20,-18 L-20,-18 Z', fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('line', {x1:-24, y1:-48, x2:-26, y2:-60, stroke:S, 'stroke-width':1.2}, g);
+      mk('line', {x1:24, y1:-48, x2:26, y2:-60, stroke:S, 'stroke-width':1.2}, g);
+      [[-12,-18,-14,0],[0,-18,0,0],[12,-18,14,0]].forEach(d=>{
+        mk('line', {x1:d[0], y1:d[1], x2:d[2], y2:d[3], stroke:S, 'stroke-width':1.6}, g);
+      });
+      mk('path', {d:'M0,-50 Q-6,-64 2,-76 Q8,-86 2,-98', fill:'none', stroke:'#C0714C',
+        'stroke-width':1, 'stroke-dasharray':'2 3'}, g);
+      break;
+    case 'cliff':
+      mk('path', {class:'body', d:'M-46,0 L-46,-148 L-32,-158 L-36,-118 L-22,-130 L-26,-84 L-12,-96 L-14,-38 L-4,0 Z',
+        fill:'#F1F1F3', stroke:S, 'stroke-width':LW, 'stroke-linejoin':'round'}, g);
+      mk('line', {x1:-24, y1:-134, x2:-14, y2:-118, stroke:'#D4D4D8', 'stroke-width':1}, g);
+      mk('line', {x1:-20, y1:-96, x2:-8, y2:-76, stroke:'#D4D4D8', 'stroke-width':1}, g);
+      break;
+    case 'terrace':
+      mk('line', {x1:-58, y1:-62, x2:58, y2:-62, stroke:S, 'stroke-width':1.2}, g);
+      mk('line', {x1:-58, y1:-38, x2:58, y2:-38, stroke:S, 'stroke-width':1.6}, g);
+      [-58,-29,0,29,58].forEach(x=>{
+        mk('line', {x1:x, y1:-62, x2:x, y2:0, stroke:S, 'stroke-width':1.2}, g);
+      });
+      break;
+    case 'ghost':
+      mk('path', {class:'body',
+        d:'M0,-96 C20,-96 28,-78 26,-58 C25,-44 20,-34 16,-24 L-16,-24 C-20,-34 -25,-44 -26,-58 C-28,-78 -20,-96 0,-96 Z',
+        fill:'#F3E7E5', stroke:'#B4552B', 'stroke-width':LW}, g);
+      mk('circle', {cx:-7, cy:-72, r:2.4, fill:'#B3382C'}, g);
+      mk('circle', {cx: 7, cy:-72, r:2.4, fill:'#B3382C'}, g);
+      mk('path', {d:'M-14,-24 Q-20,-8 -10,0 Q0,-12 6,-24', fill:'none', stroke:'#C0714C',
+        'stroke-width':1, 'stroke-dasharray':'2 2'}, g);
+      break;
+    case 'plank':
+      mk('rect', {class:'body', x:-60, y:-14, width:120, height:10, fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      [-42,-14,14,42].forEach(x=>{
+        mk('line', {x1:x, y1:-4, x2:x-7, y2:28, stroke:S, 'stroke-width':1.2}, g);
+      });
+      mk('line', {x1:-60, y1:-9, x2:60, y2:-9, stroke:S, 'stroke-width':0.8}, g);
+      break;
+    case 'shrine':
+      mk('path', {class:'body', d:'M-52,0 L-52,-96 L52,-96 L52,0', fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('path', {d:'M-72,-96 L0,-142 L72,-96 Z', fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('rect', {x:-18, y:-64, width:36, height:64, fill:'#F4F4F6', stroke:S, 'stroke-width':1}, g);
+      mk('rect', {x:-40, y:-92, width:52, height:14, fill:'#FCF4E2', stroke:S, 'stroke-width':1}, g);
+      txt(g, -14, -82, '土地', {size:9, fill:'#8A6420', weight:600, ls:1});
+      mk('circle', {cx:48, cy:-70, r:6, fill:'#F3D08A', stroke:'#B4552B', 'stroke-width':1}, g);
+      break;
+    case 'sign':
+      mk('line', {x1:0, y1:0, x2:0, y2:-88, stroke:S, 'stroke-width':2}, g);
+      mk('rect', {class:'body', x:-30, y:-96, width:60, height:26, rx:1.5,
+        fill:'#FFF', stroke:S, 'stroke-width':LW}, g);
+      txt(g, 0, -78, '村中', {size:11, fill:'#27272A', weight:600, ls:3});
+      break;
+    case 'door':
+      P('M-24,0 L-24,-72 Q0,-96 24,-72 L24,0');
+      mk('path', {d:'M-40,-96 L-24,-96 L-24,0 L-40,0', fill:'#F4F4F6', stroke:S, 'stroke-width':0.8}, g);
+      mk('path', {d:'M24,-96 L40,-96 L40,0 L24,0', fill:'#F4F4F6', stroke:S, 'stroke-width':0.8}, g);
+      mk('line', {x1:-40, y1:-96, x2:40, y2:-96, stroke:S, 'stroke-width':0.8}, g);
+      break;
+    case 'shard':
+      [[-40,-1],[ -18,-2],[8,-1.5],[32,-1]].forEach(([x,y],i)=>{
+        P(`M${x-9},0 L${x},${-9-((i*5)%6)} L${x+9},0 Z`);
+      });
+      break;
+    case 'watch':
+      mk('circle', {class:'body', cx:0, cy:-70, r:8, fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      P('M-9,0 L-6,-62 L6,-62 L9,0 Z');
+      mk('circle', {cx:15, cy:-44, r:5, fill:'#F3D08A', stroke:'#B4552B', 'stroke-width':1}, g);
+      mk('line', {x1:9, y1:-52, x2:14, y2:-49, stroke:'#B4552B', 'stroke-width':1}, g);
+      break;
+    case 'well':
+      P('M-34,-34 L34,-34 L30,0 L-30,0 Z');
+      mk('ellipse', {cx:0, cy:-34, rx:34, ry:7, fill:'#F1F1F3', stroke:S, 'stroke-width':LW}, g);
+      mk('line', {x1:0, y1:-41, x2:0, y2:-62, stroke:S, 'stroke-width':1}, g);
+      break;
+    case 'laundry':
+      mk('line', {x1:-62, y1:0, x2:-62, y2:-124, stroke:S, 'stroke-width':1.6}, g);
+      mk('line', {x1:62, y1:0, x2:62, y2:-124, stroke:S, 'stroke-width':1.6}, g);
+      mk('path', {d:'M-62,-120 Q0,-114 62,-120', fill:'none', stroke:S, 'stroke-width':1}, g);
+      [-34, 0, 32].forEach((x,i)=>{
+        P(`M${x-13},-118 L${x+13},-118 L${x+11},${-58+i*6} L${x-15},${-58+i*6} Z`);
+      });
+      break;
+    case 'paper':
+      mk('circle', {class:'body', cx:0, cy:-116, r:10, fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      P('M-13,0 L-10,-104 L10,-104 L13,0 Z');
+      mk('line', {x1:-16, y1:-92, x2:16, y2:-92, stroke:S, 'stroke-width':1}, g);
+      break;
+    case 'tower':
+      P('M-58,0 L-58,-176 L58,-176 L58,0');
+      mk('path', {d:'M-74,-176 L0,-214 L74,-176 Z', fill:'#fff', stroke:S, 'stroke-width':LW}, g);
+      mk('rect', {x:-16, y:-56, width:32, height:56, fill:'#F4F4F6', stroke:S, 'stroke-width':1}, g);
+      mk('rect', {x:-30, y:-140, width:26, height:20, fill:'#FCF4E2', stroke:S, 'stroke-width':1}, g);
+      mk('rect', {x:4,  y:-140, width:26, height:20, fill:'#FCF4E2', stroke:S, 'stroke-width':1}, g);
+      break;
+  }
+}
+
+/* ======================= Frame 2a：摔伤 ======================= */
+function build2a(){
+  const svg = mk('svg', {viewBox:'0 0 440 200', width:'100%', style:'display:block'},
+    document.getElementById('stage2a'));
+  const K = 0.52;
+  txt(svg, 96, 18, '浅＝正常　深＝摔伤', {size:9, fill:'#A1A1AA', anchor:'start'});
+  const rows = [
+    {y:48,  t:'玩家速度', n:110, h:70,  c:'#3E7F96'},
+    {y:96,  t:'魂的速度', n:170, h:110, c:'#7FA8B8'},
+    {y:144, t:'牵引半径', n:220, h:90,  c:'#B4552B'},
+  ];
+  rows.forEach(r=>{
+    txt(svg, 8, r.y+4, r.t, {size:9.5, fill:'#52525B', anchor:'start'});
+    mk('rect', {x:96, y:r.y-6, width:r.n*K, height:13, rx:2, fill:r.c, opacity:0.22}, svg);
+    mk('rect', {x:96, y:r.y-6, width:r.h*K, height:13, rx:2, fill:r.c, opacity:0.85}, svg);
+    txt(svg, 96 + r.n*K + 8, r.y+4, `${r.n} → ${r.h}`, {size:9, fill:'#B3382C', anchor:'start'});
+  });
+  txt(svg, 220, 178, '崖居站定 2 s 后三条全部回满', {size:9, fill:'#3F7F5A'});
+}
+
+/* ======================= Frame 2b：回声 ======================= */
+function build2b(){
+  const svg = mk('svg', {viewBox:'0 0 440 200', width:'100%', style:'display:block'},
+    document.getElementById('stage2b'));
+  mk('rect', {x:8, y:14, width:424, height:162, fill:'#FAFAFB', stroke:'#EFEFF2'}, svg);
+  const px = 78, cy = 96;
+  [26,44,62,80].forEach(r=>{
+    mk('path', {d:`M${px},${cy-r} A ${r},${r} 0 0 1 ${px},${cy+r}`, fill:'none',
+      stroke:'#D9A441', 'stroke-width':1.1, 'stroke-dasharray':'3 4', opacity:0.65}, svg);
+  });
+  mk('path', {d:'M330,166 L330,70 L344,60 L340,84 L356,74 L352,102 L368,94 L366,166',
+    fill:'#F1F1F3', stroke:'#C4C4CB', 'stroke-width':1.2}, svg);
+  mk('path', {d:'M368,166 L368,120 L392,120 L392,166', fill:'none',
+    stroke:'#D9A441', 'stroke-width':1.2, 'stroke-dasharray':'4 3'}, svg);
+  mk('circle', {cx:px, cy:cy-18, r:9, fill:'#fff', stroke:'#3E7F96','stroke-width':1.4}, svg);
+  mk('path', {d:`M${px-10},166 L${px-7},${cy-10} L${px+7},${cy-10} L${px+10},166 Z`,
+    fill:'#fff', stroke:'#3E7F96','stroke-width':1.4}, svg);
+  mk('circle', {cx:px+12, cy:cy+12, r:4.5, fill:'#E9C46A', stroke:'#B4552B','stroke-width':1}, svg);
+  txt(svg, 216, 36, '短按铃：前方 500 px 显形 1.5 s', {size:9.5, fill:'#8A6420'});
+  txt(svg, 396, 114, '坑洞', {size:9, fill:'#B4552B', anchor:'start'});
+  txt(svg, 220, 192, '每响一次 +5 怨念 —— 不出声就走不了', {size:9, fill:'#B3382C'});
+}
+
+/* ======================= Frame 2c：涨水 ======================= */
+function build2c(){
+  const svg = mk('svg', {viewBox:'0 0 440 200', width:'100%', style:'display:block'},
+    document.getElementById('stage2c'));
+  const X0 = 48, X1 = 420, T = 20;
+  const tx = t => X0 + (X1 - X0) * t / T;
+  const HI = 112, LO = 140;
+  mk('rect', {x:tx(0), y:90, width:tx(12)-tx(0), height:64, fill:'#EAF3DE', opacity:0.75}, svg);
+  txt(svg, (tx(0)+tx(12))/2, 78, '退水 12 s · 可过', {size:9.5, fill:'#3B6D11'});
+  txt(svg, (tx(12)+tx(20))/2, 78, '涨水 8 s', {size:9.5, fill:'#A32D2D'});
+  mk('path', {d:`M${tx(0)},${LO} L${tx(12)},${LO} L${tx(12)},${HI} L${tx(20)},${HI}`,
+    fill:'none', stroke:'#378ADD', 'stroke-width':2}, svg);
+  mk('line', {x1:X0, y1:156, x2:X1, y2:156, stroke:'#D4D4D8'}, svg);
+  [0,5,10,15,20].forEach(t=>{
+    mk('line', {x1:tx(t), y1:156, x2:tx(t), y2:161, stroke:'#D4D4D8'}, svg);
+    txt(svg, tx(t), 172, t+'s', {size:8.5, fill:'#A1A1AA'});
+  });
+  [0,1,2,3,4].forEach(i=>{
+    const x = tx(2 + i*1.6);
+    const tall = i < 2;
+    mk('rect', {x:x-5, y: tall ? 106 : 124, width:10, height: tall ? 34 : 16,
+      fill: tall ? '#fff' : '#DCE9F5', stroke:'#5F5E5A', 'stroke-width':1}, svg);
+  });
+  txt(svg, 220, 190, '走过去要 8 s，只剩 4 s 余量', {size:9, fill:'#185FA5'});
+}
+
+/* ======================= Frame 2d：八段剖面 ======================= */
+function build2d(){
+  const svg = mk('svg', {viewBox:'0 0 940 200', width:'100%', style:'display:block'},
+    document.getElementById('stage2d'));
+  const gx = x => 24 + x * 0.26;
+  const gy = w => 132 + (940 - w);
+  const TONES = [['#5F5E5A',0.07],['#FAC775',0.24],['#5F5E5A',0.14],['#EF9F27',0.18],
+                 ['#EF9F27',0.28],['#85B7EB',0.18],['#378ADD',0.16],['#378ADD',0.26]];
+  SEGS.forEach((s,i)=>{
+    const t = TONES[i] || TONES[0];
+    const yb = gy(groundWorld((s.from + s.to)/2));
+    mk('rect', {x:gx(s.from), y:44, width:(s.to-s.from)*0.26, height:yb-44,
+      fill:t[0], opacity:t[1]}, svg);
+    txt(svg, gx((s.from+s.to)/2), yb+16, s.id, {size:9, fill:'#71717A'});
+  });
+  let d = `M${gx(0)},${gy(groundWorld(1))}`;
+  for (let x=20; x<=W; x+=20) d += ` L${gx(x)},${gy(groundWorld(x))}`;
+  mk('path', {d:d, fill:'none', stroke:'#5F5E5A', 'stroke-width':1.6}, svg);
+  const cuts = [[0,GAPS[0][0]],[GAPS[0][1],GAPS[1][0]],[GAPS[1][1],GAPS[2][0]],[GAPS[2][1],W]];
+  cuts.forEach(c=>{
+    if (c[1] <= c[0]) return;
+    mk('rect', {x:gx(c[0]), y:16, width:(c[1]-c[0])*0.26, height:20,
+      fill:'#DEDEE3', stroke:'#9A9AA2', 'stroke-width':0.8}, svg);
+  });
+  [[520,600],[2650,2730]].forEach(gp=>{
+    const yb = gy(groundWorld((gp[0]+gp[1])/2));
+    mk('path', {d:`M${gx(gp[0])},36 L${gx(gp[1])},36 L${gx(gp[1])-4},${yb} L${gx(gp[0])+5},${yb} Z`,
+      fill:'#FAC775', opacity:0.45}, svg);
+  });
+  txt(svg, 380, 10, '顶部岩层：两个断口 = 全关唯一不耗油的窗口', {size:9, fill:'#A1A1AA'});
+}
+/* ======================= Frame 3：表格 ======================= */
+function buildTable(){
+  const tb = document.querySelector('#segtable tbody');
+  tb.innerHTML = '';
+  SEGS.forEach(s => {
+    const tr = document.createElement('tr');
+    const len = s.to - s.from;
+    tr.innerHTML = `
+      <td class="sid">${s.id}</td>
+      <td class="num">${s.from} – ${s.to}</td>
+      <td class="num">${len}</td>
+      <td class="num">${s.ground}</td>
+      <td><span class="pill ${s.light==='暗'?'dark':'light'}">${s.light}</span></td>
+      <td>${s.w}</td>
+      <td style="color:#8A6420">${s.rule}</td>
+      <td>${s.act}</td>
+      <td style="color:#8E2F22">${s.cost}</td>`;
+    tb.appendChild(tr);
+  });
+}
+
+/* ======================= Inspector ======================= */
+const ins = document.getElementById('inspector');
+let currentSel = null;
+
+function renderOverview(){
+  currentSel = null;
+  document.querySelectorAll('.mk.on').forEach(e=>e.classList.remove('on'));
+  ins.innerHTML = `
+    <div class="ins-title"><h3>关卡四 · 崖下</h3><p>承接第三关坠崖；整关没有敌人</p></div>
+    <div class="ins-sec">
+      <h4>规模</h4>
+      <div class="kv"><span class="k">总长</span><span class="v">3400 px</span></div>
+      <div class="kv"><span class="k">谷底海拔</span><span class="v">940 → 900（起伏 40）</span></div>
+      <div class="kv"><span class="k">暗区</span><span class="v">450 px（枯河床）</span></div>
+      <div class="kv"><span class="k">环境交互</span><span class="v">3 处（光带 / 卵石 / 涨水）</span></div>
+      <div class="kv"><span class="k">终点</span><span class="v hl">裂口 3320</span></div>
+      <div class="kv"><span class="k">建议 T_LIMIT</span><span class="v">75 s（待跑数）</span></div>
+      <div class="kv"><span class="k">建议 OIL_INIT</span><span class="v">110（待跑数）</span></div>
+    </div>
+    <div class="ins-sec">
+      <h4>按键变化</h4>
+      <div class="kv"><span class="k">短按铃</span><span class="v hl">回声探路</span></div>
+      <div class="kv"><span class="k">崖居站定</span><span class="v hl">2 s 接骨</span></div>
+      <div class="kv"><span class="k">其余</span><span class="v">沿用 MVP</span></div>
+    </div>
+    <div class="ins-sec">
+      <h4>参数草案</h4>
+      ${PARAMS.map(([k,v,d])=>`
+        <div class="kv"><span class="k">${k}</span><span class="v hl">${v}</span></div>
+        <div style="font-size:10.5px;color:#A1A1AA;margin:-1px 0 5px;">${d}</div>`).join('')}
+    </div>
+    <div class="ins-sec">
+      <h4>与现有硬约束的关系</h4>
+      <div class="note-box">
+        <b>这一关没有敌人。</b>威胁全部来自环境：走不快、看不见、过不去。刻意避开第三关已经用到极限的「对准」。<br><br>
+        <b>失败判据不变。</b>摔伤期魂 110 > 玩家 70，不会掉队；真正的风险是时间与油——走得慢，暗区耗油照算。<br><br>
+        <b>回声是对「暗处忌出声」的反转。</b>前四关只有这一关强制你出声探路，代价是怨念。<br><br>
+        <b>不做攀爬。</b>崖口只可看不可达，裂口只做「往里走」。
+      </div>
+    </div>`;
+}
+function selectMark(id){
+  const m = MARKS.find(x => x.id === id);
+  if (!m) return;
+  currentSel = id;
+  document.querySelectorAll('.mk').forEach(g => g.classList.toggle('on', g.dataset.id === id));
+  const seg = SEGS.find(s => s.id === m.seg);
+  ins.innerHTML = `
+    <div class="ins-title"><h3>${m.label}　<span style="font-weight:400;color:#A1A1AA">${m.tag}</span></h3>
+      <p>地标 · 段 ${m.seg}</p></div>
+    <div class="ins-sec">
+      <h4>坐标</h4>
+      <div class="kv"><span class="k">中心 x</span><span class="v hl">${m.x}</span></div>
+      <div class="kv"><span class="k">碰撞宽</span><span class="v">${m.w}</span></div>
+      <div class="kv"><span class="k">视觉高</span><span class="v">${m.h}</span></div>
+      <div class="kv"><span class="k">所在段</span><span class="v">${seg.from} – ${seg.to}</span></div>
+    </div>
+    <div class="ins-sec">
+      <h4>本段</h4>
+      <div class="kv"><span class="k">地面</span><span class="v">${seg.ground}</span></div>
+      <div class="kv"><span class="k">光照</span><span class="v"><span class="pill ${seg.light==='暗'?'dark':'light'}">${seg.light}</span></span></div>
+      <div class="kv"><span class="k">交互</span><span class="v" style="max-width:150px">${seg.w}</span></div>
+      <div class="kv"><span class="k">规则句</span><span class="v" style="color:#8A6420">${seg.rule}</span></div>
+      <div class="kv"><span class="k">动作</span><span class="v" style="max-width:150px">${seg.act}</span></div>
+    </div>
+    <div class="ins-sec">
+      <h4>说明</h4>
+      <div class="note-box">${m.note}</div>
+    </div>
+    <div class="ins-sec">
+      <button onclick="renderOverview()" style="width:100%;padding:6px;border:1px solid #E4E4E7;background:#fff;border-radius:4px;color:#71717A;cursor:pointer;font-size:11.5px;">← 回到概览</button>
+    </div>`;
+}
+
+/* ======================= 启动 ======================= */
+buildStage1();
+build2a();
+build2b();
+build2c();
+build2d();
+buildTable();
+renderOverview();
+
+document.getElementById('canvas').addEventListener('click', () => renderOverview());
+
+/* 图层跳转 */
+document.querySelectorAll('.layer-row').forEach(r => {
+  r.addEventListener('click', () => {
+    document.querySelectorAll('.layer-row').forEach(x=>x.classList.remove('on'));
+    r.classList.add('on');
+    const t = document.getElementById(r.dataset.go);
+    if (t) t.scrollIntoView({behavior:'smooth', block:'start'});
+  });
+});
+
+/* 缩放 */
+let z = 0.9;
+const frames = document.getElementById('frames');
+const zval = document.getElementById('zval');
+function applyZ(){ frames.style.zoom = z; zval.textContent = Math.round(z*100) + '%'; }
+document.getElementById('zin').onclick  = () => { z = Math.min(1.4, +(z+0.1).toFixed(2)); applyZ(); };
+document.getElementById('zout').onclick = () => { z = Math.max(0.4, +(z-0.1).toFixed(2)); applyZ(); };
+applyZ();
+window.renderOverview = renderOverview;
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<title>窝瓜 · 开始界面方案 C 供桌</title>
+<defs>
+<radialGradient id="tableLightC" cx="0.5" cy="0.45" r="0.55">
+<stop offset="0" stop-color="#FAC775" stop-opacity="0.10"/>
+<stop offset="1" stop-color="#FAC775" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="candleC" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FFE9B8" stop-opacity="0.55"/>
+<stop offset="1" stop-color="#FFE9B8" stop-opacity="0"/>
+</radialGradient>
+</defs>
+
+<rect id="bg" x="0" y="0" width="1280" height="720" fill="#08090B"/>
+
+<g id="table">
+<rect x="230" y="210" width="820" height="424" rx="3" fill="#33261C"/>
+<ellipse cx="640" cy="420" rx="420" ry="230" fill="url(#tableLightC)"/>
+<g stroke="#241A13" stroke-width="1.5" opacity="0.5">
+<path d="M230 268 L1050 268"/>
+<path d="M230 342 L1050 342"/>
+<path d="M230 430 L1050 430"/>
+<path d="M230 520 L1050 520"/>
+<path d="M230 592 L1050 592"/>
+</g>
+<rect x="230" y="210" width="820" height="424" rx="3" fill="none" stroke="#4A3626" stroke-width="2"/>
+<rect x="230" y="626" width="820" height="18" fill="#241A13"/>
+</g>
+
+<g id="dish-center">
+<ellipse cx="640" cy="318" rx="76" ry="29" fill="#CFC9BA"/>
+<ellipse cx="640" cy="314" rx="62" ry="22" fill="#E8E2D2"/>
+<ellipse cx="640" cy="309" rx="34" ry="13" fill="#D8CDB0"/>
+<g fill="#C4B995">
+<circle cx="628" cy="305" r="1.6"/>
+<circle cx="640" cy="301" r="1.6"/>
+<circle cx="652" cy="306" r="1.6"/>
+<circle cx="634" cy="312" r="1.6"/>
+<circle cx="647" cy="313" r="1.6"/>
+</g>
+</g>
+
+<g id="dish-left">
+<ellipse cx="448" cy="432" rx="68" ry="26" fill="#CFC9BA"/>
+<ellipse cx="448" cy="428" rx="55" ry="20" fill="#E8E2D2"/>
+<circle cx="430" cy="422" r="12" fill="#8A3E3A"/>
+<circle cx="462" cy="420" r="12" fill="#8A3E3A"/>
+<circle cx="446" cy="432" r="12" fill="#8A3E3A"/>
+<circle cx="426" cy="416" r="3.5" fill="#C06A5E" opacity="0.7"/>
+<circle cx="458" cy="414" r="3.5" fill="#C06A5E" opacity="0.7"/>
+</g>
+
+<g id="dish-right">
+<ellipse cx="832" cy="432" rx="68" ry="26" fill="#CFC9BA"/>
+<ellipse cx="832" cy="428" rx="55" ry="20" fill="#E8E2D2"/>
+<rect x="806" y="410" width="26" height="18" rx="2" fill="#C9B58A"/>
+<rect x="834" y="410" width="26" height="18" rx="2" fill="#C9B58A"/>
+<rect x="820" y="424" width="26" height="18" rx="2" fill="#B8A276"/>
+<rect x="806" y="410" width="26" height="4" rx="2" fill="#DCCBA4"/>
+<rect x="834" y="410" width="26" height="4" rx="2" fill="#DCCBA4"/>
+</g>
+
+<g id="incense-burner">
+<path d="M598 512 L682 512 L668 570 L612 570 Z" fill="#3A3A36" stroke="#5E5E56" stroke-width="2"/>
+<rect x="590" y="500" width="100" height="14" rx="3" fill="#4A4A44"/>
+<path d="M606 570 L602 592 L612 592 L614 570 Z" fill="#33332F"/>
+<path d="M674 570 L678 592 L668 592 L666 570 Z" fill="#33332F"/>
+<path d="M636 570 L632 592 L648 592 L644 570 Z" fill="#33332F"/>
+<path d="M588 508 C 578 508 574 518 580 524" fill="none" stroke="#5E5E56" stroke-width="3"/>
+<path d="M692 508 C 702 508 706 518 700 524" fill="none" stroke="#5E5E56" stroke-width="3"/>
+<circle cx="640" cy="540" r="9" fill="#FAC775" opacity="0.18"/>
+<g id="incense-sticks" stroke="#C9A87A" stroke-width="2.5">
+<path d="M620 502 L614 392" fill="none"/>
+<path d="M640 502 L640 378" fill="none"/>
+<path d="M660 502 L666 392" fill="none"/>
+</g>
+<g id="incense-ember">
+<circle cx="614" cy="391" r="3.2" fill="#E24B4A"/>
+<circle cx="640" cy="377" r="3.2" fill="#E24B4A"/>
+<circle cx="666" cy="391" r="3.2" fill="#E24B4A"/>
+<circle cx="614" cy="391" r="7" fill="#E24B4A" opacity="0.22"/>
+<circle cx="640" cy="377" r="7" fill="#E24B4A" opacity="0.22"/>
+<circle cx="666" cy="391" r="7" fill="#E24B4A" opacity="0.22"/>
+</g>
+<g id="smoke" fill="none" stroke="#D3D1C7" stroke-width="1.4" opacity="0.13">
+<path d="M614 386 C 604 352 626 330 616 296 C 608 268 622 250 616 228"/>
+<path d="M640 372 C 650 340 630 318 642 286 C 652 258 638 240 646 218"/>
+<path d="M666 386 C 676 354 654 332 664 300 C 672 272 660 254 666 234"/>
+</g>
+</g>
+
+<g id="red-candle">
+<circle cx="962" cy="286" r="46" fill="url(#candleC)"/>
+<rect x="956" y="248" width="12" height="62" rx="2" fill="#8A2E2A"/>
+<rect x="950" y="306" width="24" height="8" rx="2" fill="#4A3A28"/>
+<ellipse cx="962" cy="246" rx="4.5" ry="9" fill="#FFE9B8"/>
+<ellipse cx="962" cy="248" rx="2" ry="4.5" fill="#FFF6DA"/>
+</g>
+
+<g id="title">
+<text x="640" y="132" text-anchor="middle" font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="76" letter-spacing="14" fill="#E8E0CE">窝瓜</text>
+<text x="640" y="176" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="16" letter-spacing="7" fill="#9A9384">三 炷 香 · 送 到 村 口</text>
+</g>
+
+<g id="menu">
+<rect x="96" y="322" width="4" height="20" fill="#EF9F27"/>
+<text x="118" y="340" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="23" letter-spacing="5" fill="#EFE6CE">开始</text>
+<text x="118" y="392" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="21" letter-spacing="5" fill="#8A8578">设置</text>
+<text x="118" y="444" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="21" letter-spacing="5" fill="#8A8578">名单</text>
+<text x="118" y="496" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="21" letter-spacing="5" fill="#8A8578">离开</text>
+</g>
+
+<g id="footer">
+<text x="64" y="690" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" fill="#43484E">v0.0.1　阶段一原型</text>
+<text x="1216" y="690" text-anchor="end" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5C6167">↑ ↓ 选择　　Enter 确认</text>
+</g>
+</svg>

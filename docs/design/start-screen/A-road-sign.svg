@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" width="1280" height="720">
+<title>窝瓜 · 开始界面方案 A 路牌</title>
+<defs>
+<linearGradient id="skyA" x1="0" y1="0" x2="0" y2="1">
+<stop offset="0" stop-color="#0A0F15"/>
+<stop offset="0.55" stop-color="#141C26"/>
+<stop offset="1" stop-color="#232D38"/>
+</linearGradient>
+<radialGradient id="moonGlowA" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#EDE7D6" stop-opacity="0.16"/>
+<stop offset="1" stop-color="#EDE7D6" stop-opacity="0"/>
+</radialGradient>
+<radialGradient id="lanternA" cx="0.5" cy="0.5" r="0.5">
+<stop offset="0" stop-color="#FAC775" stop-opacity="0.18"/>
+<stop offset="1" stop-color="#FAC775" stop-opacity="0"/>
+</radialGradient>
+</defs>
+
+<rect id="bg-sky" x="0" y="0" width="1280" height="720" fill="url(#skyA)"/>
+
+<g id="stars" fill="#EDE7D6">
+<circle cx="120" cy="96" r="1.2" opacity="0.5"/>
+<circle cx="430" cy="62" r="1" opacity="0.35"/>
+<circle cx="690" cy="118" r="1.1" opacity="0.4"/>
+<circle cx="980" cy="76" r="1.3" opacity="0.45"/>
+<circle cx="1150" cy="160" r="1" opacity="0.3"/>
+<circle cx="820" cy="52" r="0.9" opacity="0.3"/>
+<circle cx="330" cy="150" r="0.9" opacity="0.25"/>
+</g>
+
+<g id="moon">
+<circle cx="205" cy="152" r="112" fill="url(#moonGlowA)"/>
+<circle cx="205" cy="152" r="42" fill="#EDE7D6" opacity="0.9"/>
+<circle cx="190" cy="140" r="9" fill="#DCD4C0" opacity="0.5"/>
+<circle cx="216" cy="166" r="6" fill="#DCD4C0" opacity="0.4"/>
+</g>
+
+<g id="far-hills">
+<path d="M0 520 L120 470 L250 505 L380 462 L520 500 L640 470 L790 508 L910 468 L1060 505 L1180 478 L1280 512 L1280 720 L0 720 Z" fill="#151A20"/>
+</g>
+
+<g id="graves">
+<ellipse cx="120" cy="566" rx="86" ry="34" fill="#1B2026"/>
+<ellipse cx="300" cy="580" rx="64" ry="26" fill="#191E24"/>
+<ellipse cx="1055" cy="572" rx="96" ry="38" fill="#1B2026"/>
+<ellipse cx="880" cy="584" rx="58" ry="24" fill="#181D23"/>
+<rect x="112" y="512" width="9" height="50" fill="#242A31"/>
+<rect x="1048" y="510" width="9" height="54" fill="#242A31"/>
+</g>
+
+<g id="ground">
+<path d="M0 596 L1280 588 L1280 720 L0 720 Z" fill="#10141A"/>
+<path d="M0 596 L1280 588" stroke="#232A32" stroke-width="1.5" fill="none"/>
+</g>
+
+<g id="dead-tree">
+<path d="M70 596 L74 470 L66 400 L58 340" stroke="#20262D" stroke-width="7" fill="none" stroke-linecap="round"/>
+<path d="M70 470 L112 424" stroke="#20262D" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+<path d="M112 424 L120 380" stroke="#20262D" stroke-width="3" fill="none" stroke-linecap="round"/>
+<path d="M66 400 L32 366" stroke="#20262D" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+<path d="M74 500 L44 486" stroke="#20262D" stroke-width="3" fill="none" stroke-linecap="round"/>
+</g>
+
+<g id="sign-post">
+<rect x="312" y="300" width="16" height="292" fill="#3A2E24"/>
+<rect x="308" y="300" width="24" height="10" fill="#4A3B2E"/>
+<rect x="180" y="188" width="280" height="182" rx="3" fill="#4A3B2E" stroke="#7A6A52" stroke-width="2"/>
+<rect x="192" y="200" width="256" height="158" fill="none" stroke="#7A6A52" stroke-width="1" opacity="0.7"/>
+<circle cx="196" cy="204" r="3" fill="#8A7A60"/>
+<circle cx="444" cy="204" r="3" fill="#8A7A60"/>
+<circle cx="196" cy="354" r="3" fill="#8A7A60"/>
+<circle cx="444" cy="354" r="3" fill="#8A7A60"/>
+<text x="320" y="300" text-anchor="middle" font-family="'Noto Serif SC','Songti SC','SimSun',serif" font-size="76" letter-spacing="10" fill="#EFE6CE">窝瓜</text>
+<text x="320" y="338" text-anchor="middle" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="15" letter-spacing="5" fill="#B8AC90">中式民俗怪谈</text>
+<path d="M196 188 L206 178 L216 188 Z" fill="#5A4A38"/>
+<path d="M424 188 L434 178 L444 188 Z" fill="#5A4A38"/>
+<rect x="180" y="368" width="280" height="4" fill="#2E241B"/>
+</g>
+
+<g id="paper-lantern">
+<ellipse cx="660" cy="560" rx="150" ry="74" fill="url(#lanternA)"/>
+<path d="M660 470 L660 508" stroke="#3A3428" stroke-width="1.5" fill="none"/>
+<path d="M636 508 L684 508 L678 560 L642 560 Z" fill="#C9884A" stroke="#8A5A2E" stroke-width="1.5"/>
+<rect x="632" y="504" width="56" height="7" rx="2" fill="#7A5A32"/>
+<rect x="638" y="558" width="44" height="6" rx="2" fill="#7A5A32"/>
+<path d="M662 566 L662 586" stroke="#B87A3E" stroke-width="2" fill="none"/>
+<ellipse cx="660" cy="534" rx="12" ry="16" fill="#FAC775" opacity="0.85"/>
+</g>
+
+<g id="menu">
+<rect x="812" y="352" width="6" height="24" fill="#EF9F27"/>
+<text x="840" y="372" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="26" letter-spacing="4" fill="#F2E8CE">开始游戏</text>
+<text x="840" y="428" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="24" letter-spacing="4" fill="#5C5F63">继续游戏</text>
+<text x="972" y="428" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" letter-spacing="1" fill="#454A50">无存档</text>
+<text x="840" y="484" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="24" letter-spacing="4" fill="#A49E8E">设置</text>
+<text x="840" y="540" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="24" letter-spacing="4" fill="#A49E8E">制作名单</text>
+<text x="840" y="596" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="24" letter-spacing="4" fill="#A49E8E">离开</text>
+</g>
+
+<g id="footer">
+<text x="64" y="682" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" fill="#43484E">v0.0.1　阶段一原型</text>
+<text x="1216" y="682" text-anchor="end" font-family="'Noto Sans SC','Microsoft YaHei',sans-serif" font-size="12" fill="#5C6167">↑ ↓ 选择　　Enter 确认</text>
+</g>
+</svg>

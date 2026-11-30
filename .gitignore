@@ -13,3 +13,7 @@
 
 # Obsidian 本地库配置（纯本地，不入库）
 docs/.obsidian/
+
+# 本地试玩 / 截图工具与产物（非工程内容，面试演示时现场生成）
+/tools/playtest/
+/tools/pixelart/
