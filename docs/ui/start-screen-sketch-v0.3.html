@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>窝瓜 · 开始界面草图 v0.3</title>
+<style>
+  html,body{margin:0;background:#04060A;display:flex;justify-content:center;align-items:center;min-height:100vh}
+  .stage{
+    position:relative;width:1920px;height:1080px;overflow:hidden;background:#07090D;
+    font-family:"Microsoft YaHei UI","Noto Sans SC","PingFang SC",sans-serif;
+  }
+  .bg{position:absolute;inset:0}
+  .ui{position:absolute;inset:0}
+
+  .title-wrap{position:absolute;left:372px;top:352px;width:640px}
+  .eyebrow{font-size:26px;letter-spacing:12px;color:#415671;margin-bottom:18px}
+  .title{
+    font-size:172px;font-weight:900;line-height:1;color:#E8E2D2;letter-spacing:22px;
+    text-shadow:6px 6px 0 #0B1019, 0 0 46px rgba(216,133,68,.22);
+    margin:0;
+  }
+  .sub{margin-top:22px;font-size:32px;letter-spacing:8px;color:#607691;font-weight:400}
+  .divider{margin:26px 0 0;width:150px;height:14px}
+  .divider svg{display:block}
+
+  .menu{position:absolute;left:372px;top:710px;width:504px}
+  .btn{
+    position:relative;display:flex;align-items:center;justify-content:center;
+    box-sizing:border-box;margin-bottom:26px;cursor:pointer;
+  }
+  .btn.primary{
+    height:112px;border:2px solid #D88544;background:rgba(216,133,68,.12);
+    color:#FFE3B1;font-size:44px;letter-spacing:14px;
+    box-shadow:0 0 40px rgba(216,133,68,.16), inset 0 0 0 1px rgba(255,227,177,.16);
+  }
+  .btn.primary::after{content:"";position:absolute;inset:10px;border:1px solid rgba(255,227,177,.20)}
+  .btn.secondary{
+    height:96px;border:2px solid #3E4E68;color:#8A95AA;
+    font-size:36px;letter-spacing:14px;background:rgba(10,16,26,.55);
+  }
+  .btn.secondary::after{content:"";position:absolute;inset:10px;border:1px solid rgba(124,135,155,.10)}
+
+  .hero{position:absolute;image-rendering:pixelated}
+  .soul{position:absolute}
+  .lamp-glow{
+    position:absolute;border-radius:50%;pointer-events:none;
+    background:radial-gradient(circle, rgba(255,193,120,.26) 0%, rgba(216,133,68,.10) 42%, transparent 70%);
+  }
+
+  .foot{position:absolute;left:64px;bottom:54px;font-size:24px;letter-spacing:3px;color:#415671}
+</style>
+</head>
+<body>
+<div class="stage">
+
+  <!-- ================= 背景 ================= -->
+  <svg class="bg" viewBox="0 0 1920 1080" preserveAspectRatio="none">
+    <defs>
+      <radialGradient id="vig" cx="46%" cy="46%" r="74%">
+        <stop offset="50%" stop-color="#000" stop-opacity="0"/>
+        <stop offset="100%" stop-color="#000" stop-opacity=".58"/>
+      </radialGradient>
+      <linearGradient id="skyG" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#05080E"/>
+        <stop offset="55%" stop-color="#0C1421"/>
+        <stop offset="100%" stop-color="#0A121D"/>
+      </linearGradient>
+    </defs>
+
+    <rect width="1920" height="1080" fill="url(#skyG)"/>
+
+    <!-- 星：大小两档，避免均匀 -->
+    <g fill="#A8B0BA">
+      <rect x="238" y="126" width="4" height="4" opacity=".55"/>
+      <rect x="486" y="88" width="3" height="3" opacity=".42"/>
+      <rect x="742" y="164" width="4" height="4" opacity=".38"/>
+      <rect x="1046" y="96" width="3" height="3" opacity=".5"/>
+      <rect x="1228" y="196" width="4" height="4" opacity=".3"/>
+      <rect x="1420" y="118" width="3" height="3" opacity=".46"/>
+      <rect x="1826" y="88" width="4" height="4" opacity=".34"/>
+      <rect x="1852" y="212" width="3" height="3" opacity=".4"/>
+      <rect x="330" y="252" width="3" height="3" opacity=".28"/>
+      <rect x="880" y="238" width="3" height="3" opacity=".3"/>
+      <rect x="1548" y="288" width="3" height="3" opacity=".26"/>
+      <rect x="128" y="330" width="3" height="3" opacity=".22"/>
+      <rect x="612" y="308" width="3" height="3" opacity=".24"/>
+      <rect x="1004" y="340" width="3" height="3" opacity=".2"/>
+      <rect x="1748" y="352" width="3" height="3" opacity=".22"/>
+    </g>
+
+    <!-- 云带：三条低对比横带，制造夜空层次 -->
+    <g fill="#3A4458">
+      <path d="M0 268 C 180 256, 330 274, 520 264 C 700 254, 830 272, 1010 262 L1010 278 C 830 288, 700 270, 520 280 C 330 290, 180 272, 0 284 Z" opacity=".05"/>
+      <path d="M760 372 C 940 362, 1090 380, 1280 370 C 1470 360, 1630 378, 1920 366 L1920 382 C 1630 394, 1470 376, 1280 386 C 1090 396, 940 378, 760 388 Z" opacity=".045"/>
+      <path d="M60 448 C 260 438, 430 456, 640 446 L640 460 C 430 470, 260 452, 60 462 Z" opacity=".04"/>
+    </g>
+
+    <!-- 冷月 -->
+    <g>
+      <circle cx="1668" cy="176" r="130" fill="#C8D2E0" opacity=".035"/>
+      <circle cx="1668" cy="176" r="94" fill="#C8D2E0" opacity=".05"/>
+      <circle cx="1668" cy="176" r="54" fill="#DDE3F0" opacity=".78"/>
+      <circle cx="1650" cy="162" r="9" fill="#B9C4D4" opacity=".32"/>
+      <circle cx="1682" cy="188" r="6" fill="#B9C4D4" opacity=".26"/>
+      <circle cx="1662" cy="200" r="4" fill="#B9C4D4" opacity=".20"/>
+    </g>
+
+    <!-- ===== 远景山脊 ===== -->
+    <path d="M0 512 L188 452 L362 496 L540 430 L700 486 L864 424 L1030 480 L1206 432 L1372 486 L1560 440 L1730 494 L1920 452 L1920 700 L0 700 Z" fill="#111C2B"/>
+
+    <!-- 山脊上的远村：人字顶 + 出檐 + 墙 + 窗光 -->
+    <g fill="#0A121D" transform="matrix(1.2 0 0 1.2 -274 -98)">
+      <path d="M1206 500 L1210 496 L1234 468 L1258 496 L1262 500 Z"/>
+      <rect x="1214" y="498" width="40" height="14"/>
+      <path d="M1272 506 L1275 503 L1294 480 L1313 503 L1316 506 Z"/>
+      <rect x="1279" y="504" width="30" height="12"/>
+      <path d="M1340 496 L1345 491 L1374 454 L1403 491 L1408 496 Z"/>
+      <rect x="1350" y="494" width="48" height="18"/>
+      <path d="M1426 506 L1429 503 L1446 484 L1463 503 L1466 506 Z"/>
+      <rect x="1432" y="504" width="28" height="12"/>
+      <path d="M1494 500 L1498 496 L1520 470 L1542 496 L1546 500 Z"/>
+      <rect x="1502" y="498" width="36" height="14"/>
+      <path d="M1176 512 L1182 456 L1188 512 Z"/>
+      <path d="M1182 464 C 1166 456, 1162 442, 1168 432 C 1176 442, 1178 452, 1182 464 Z"/>
+      <path d="M1590 504 L1598 450 L1606 504 Z"/>
+      <path d="M1598 460 C 1584 452, 1580 438, 1586 428 C 1594 438, 1595 448, 1598 460 Z"/>
+    </g>
+    <g fill="#D88544" transform="matrix(1.2 0 0 1.2 -274 -98)">
+      <rect x="1228" y="502" width="5" height="6" opacity=".55"/>
+      <rect x="1290" y="507" width="4" height="5" opacity=".42"/>
+      <rect x="1366" y="500" width="6" height="7" opacity=".60"/>
+      <rect x="1442" y="507" width="4" height="4" opacity=".35"/>
+      <rect x="1514" y="502" width="5" height="5" opacity=".40"/>
+    </g>
+
+    <!-- ===== 中景山脊 ===== -->
+    <path d="M0 604 L166 556 L352 598 L520 544 L706 596 L892 548 L1064 600 L1250 552 L1430 602 L1616 556 L1794 600 L1920 566 L1920 780 L0 780 Z" fill="#16202F"/>
+
+    <!-- 中景：左侧坡上的枯林（比山脊更暗，靠对比辨识） -->
+    <g stroke="#0A121D" fill="none" stroke-linecap="round">
+      <path d="M84 604 L76 500" stroke-width="9"/>
+      <path d="M76 528 L44 506" stroke-width="5"/>
+      <path d="M76 548 L110 528" stroke-width="5"/>
+      <path d="M44 506 L30 484" stroke-width="3"/>
+      <path d="M172 606 L162 512" stroke-width="8"/>
+      <path d="M162 536 L132 516" stroke-width="4"/>
+      <path d="M162 558 L194 540" stroke-width="4"/>
+      <path d="M262 602 L256 520" stroke-width="7"/>
+      <path d="M256 540 L230 524" stroke-width="3.5"/>
+      <path d="M330 600 L324 534" stroke-width="6"/>
+    </g>
+
+    <!-- ===== 近景山脊 ===== -->
+    <path d="M0 706 L204 664 L420 704 L612 656 L824 700 L1020 658 L1236 704 L1440 660 L1650 702 L1830 668 L1920 686 L1920 860 L0 860 Z" fill="#1C2738"/>
+
+    <!-- 近景：右侧门楼，立在坡上，给右半一个实体积 -->
+    <g fill="#0A1119">
+      <rect x="1688" y="782" width="16" height="204"/>
+      <rect x="1778" y="782" width="16" height="204"/>
+      <path d="M1662 790 L1686 758 L1796 758 L1820 790 L1802 790 L1788 768 L1694 768 L1680 790 Z"/>
+      <rect x="1674" y="790" width="134" height="12"/>
+      <rect x="1726" y="808" width="44" height="30"/>
+      <rect x="1688" y="764" width="16" height="8"/>
+      <rect x="1778" y="764" width="16" height="8"/>
+      <rect x="1692" y="978" width="26" height="10"/>
+      <rect x="1768" y="978" width="26" height="10"/>
+    </g>
+    <g fill="#D88544">
+      <rect x="1732" y="816" width="13" height="9" opacity=".55"/>
+      <rect x="1754" y="816" width="9" height="9" opacity=".32"/>
+    </g>
+
+    <!-- 雾带 -->
+    <g fill="#3A4458">
+      <rect y="628" width="1920" height="26" opacity=".10"/>
+      <rect y="702" width="1920" height="20" opacity=".08"/>
+      <rect y="782" width="1920" height="30" opacity=".06"/>
+      <rect y="840" width="1920" height="22" opacity=".045"/>
+    </g>
+
+    <!-- 地面 -->
+    <path d="M0 946 C 300 924, 620 940, 900 932 C 1180 924, 1440 938, 1920 928 L1920 1080 L0 1080 Z" fill="#1B2534"/>
+    <path d="M0 986 C 260 962, 520 976, 760 966 C 1010 956, 1230 972, 1470 962 C 1690 954, 1820 966, 1920 960 L1920 1080 L0 1080 Z" fill="#2A3648"/>
+    <path d="M0 1004 C 280 986, 560 998, 820 990 C 1080 982, 1320 996, 1580 988 C 1750 982, 1850 990, 1920 986 L1920 1080 L0 1080 Z" fill="#0D141F"/>
+    <!-- 地平线月光边 -->
+    <path d="M0 986 C 260 962, 520 976, 760 966 C 1010 956, 1230 972, 1470 962 C 1690 954, 1820 966, 1920 960"
+          fill="none" stroke="#4E6484" stroke-width="2.5" opacity=".38"/>
+
+    <!-- 地面细节：碎石与草 -->
+    <g fill="#2A3648">
+      <rect x="612" y="1004" width="9" height="5"/>
+      <rect x="628" y="1011" width="6" height="4"/>
+      <rect x="1184" y="1006" width="11" height="5"/>
+      <rect x="864" y="1012" width="7" height="4"/>
+      <rect x="1476" y="1008" width="8" height="4"/>
+    </g>
+    <g stroke="#2A3648" fill="none" stroke-linecap="round">
+      <path d="M236 1000 L232 972" stroke-width="3"/>
+      <path d="M248 1002 L252 976" stroke-width="3"/>
+      <path d="M262 1000 L258 978" stroke-width="2.5"/>
+      <path d="M940 1004 L936 982" stroke-width="3"/>
+      <path d="M952 1006 L956 984" stroke-width="2.5"/>
+    </g>
+
+    <!-- 右侧芦苇：细长，不挡人物 -->
+    <g stroke="#26313F" fill="none" stroke-linecap="round">
+      <path d="M1596 978 L1588 872" stroke-width="3"/>
+      <path d="M1608 980 L1604 884" stroke-width="2.5"/>
+      <path d="M1620 978 L1626 876" stroke-width="2.5"/>
+      <path d="M1852 972 L1844 880" stroke-width="3"/>
+      <path d="M1866 974 L1860 892" stroke-width="2.5"/>
+      <path d="M1880 972 L1888 886" stroke-width="2.5"/>
+    </g>
+    <g fill="#3A4458" opacity=".55">
+      <ellipse cx="1588" cy="868" rx="4" ry="12" transform="rotate(-8 1588 868)"/>
+      <ellipse cx="1627" cy="872" rx="4" ry="12" transform="rotate(9 1627 872)"/>
+      <ellipse cx="1844" cy="876" rx="4" ry="12" transform="rotate(-6 1844 876)"/>
+      <ellipse cx="1889" cy="882" rx="4" ry="12" transform="rotate(10 1889 882)"/>
+    </g>
+
+    <!-- 飘起的纸钱：斜方片，几点就够 -->
+    <g fill="#E8E2D2">
+      <path d="M948 566 L960 560 L966 572 L954 578 Z" opacity=".26"/>
+      <path d="M1092 486 L1102 481 L1107 491 L1097 496 Z" opacity=".20"/>
+      <path d="M1180 640 L1190 635 L1195 645 L1185 650 Z" opacity=".24"/>
+      <path d="M1452 612 L1462 607 L1467 617 L1457 622 Z" opacity=".18"/>
+      <path d="M1620 520 L1629 516 L1633 525 L1624 529 Z" opacity=".22"/>
+    </g>
+
+    <!-- 左上枯枝 + 挂灯 -->
+    <g>
+      <path d="M0 74 C 96 88, 168 122, 246 148 C 300 166, 336 178, 372 176"
+            fill="none" stroke="#05080D" stroke-width="11" stroke-linecap="round"/>
+      <path d="M118 96 C 142 132, 148 168, 140 208" fill="none" stroke="#05080D" stroke-width="7" stroke-linecap="round"/>
+      <path d="M250 150 C 276 128, 300 112, 330 104" fill="none" stroke="#05080D" stroke-width="6" stroke-linecap="round"/>
+      <path d="M330 104 C 356 96, 384 96, 410 106" fill="none" stroke="#05080D" stroke-width="4" stroke-linecap="round"/>
+      <line x1="300" y1="150" x2="300" y2="188" stroke="#3A4458" stroke-width="3"/>
+      <rect x="278" y="188" width="44" height="58" rx="2" fill="#68412C"/>
+      <rect x="284" y="194" width="32" height="46" fill="#D88544" opacity=".92"/>
+      <rect x="284" y="194" width="32" height="14" fill="#FFE3B1" opacity=".85"/>
+      <rect x="272" y="182" width="56" height="8" fill="#392B2A"/>
+      <rect x="290" y="246" width="20" height="6" fill="#392B2A"/>
+    </g>
+
+    <circle cx="300" cy="218" r="150" fill="#D88544" opacity=".055"/>
+    <circle cx="300" cy="218" r="86" fill="#D88544" opacity=".07"/>
+    <circle cx="300" cy="218" r="44" fill="#FFE3B1" opacity=".06"/>
+
+    <rect width="1920" height="1080" fill="url(#vig)"/>
+  </svg>
+
+  <!-- ================= UI ================= -->
+  <div class="ui">
+    <div class="title-wrap">
+      <div class="eyebrow">民 俗 横 版 · 限 时 护 送</div>
+      <h1 class="title">窝瓜</h1>
+      <div class="sub">提灯引魂　夜路西行</div>
+      <div class="divider">
+        <svg width="150" height="14" viewBox="0 0 150 14">
+          <g fill="#9D5D35">
+            <rect x="0" y="4" width="26" height="6"/>
+            <rect x="30" y="0" width="6" height="14"/>
+            <rect x="40" y="4" width="6" height="6"/>
+            <rect x="50" y="0" width="6" height="14"/>
+            <rect x="60" y="4" width="26" height="6"/>
+            <rect x="90" y="0" width="6" height="14"/>
+            <rect x="100" y="4" width="6" height="6"/>
+            <rect x="110" y="0" width="6" height="14"/>
+            <rect x="120" y="4" width="30" height="6"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="menu">
+      <div class="btn primary">开始护送</div>
+      <div class="btn secondary">退出</div>
+    </div>
+
+    <div class="lamp-glow" style="left:1150px;top:782px;width:260px;height:260px"></div>
+    <img class="hero" src="../../assets/art/chr/player/player_walk_00.png"
+         style="left:1108px;top:668px;width:384px;height:384px">
+
+    <svg class="soul" style="left:1516px;top:764px;width:64px;height:96px" viewBox="0 0 32 48">
+      <path d="M16 4 C 24 4, 28 12, 28 22 L 28 38 C 24 44, 8 44, 4 38 L 4 22 C 4 12, 8 4, 16 4 Z"
+            fill="#DDE3F0" opacity=".30"/>
+      <path d="M16 10 C 22 10, 25 16, 25 24 L 25 36 C 22 40, 10 40, 7 36 L 7 24 C 7 16, 10 10, 16 10 Z"
+            fill="#DDE3F0" opacity=".55"/>
+      <circle cx="12" cy="22" r="2" fill="#0C1421"/>
+      <circle cx="20" cy="22" r="2" fill="#0C1421"/>
+    </svg>
+
+    <div class="foot">Godot 4.7　·　像素原型　·　v0.0.1</div>
+  </div>
+</div>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720">
+<title>窝瓜 开始界面 UI v0.0.1 · 优化版</title>
+<desc>1280x720 画板。分层：BG 背景 / ATM 氛围 / SYM 玩法符号 / DEC 纹样 / UI 界面。导入 Figma 后按 start-screen-spec.md 替换字体。</desc>
+
+<g id="BG-夜空">
+<rect x="0" y="0" width="1280" height="720" fill="#141B28"/>
+</g>
+<g id="BG-月晕与月">
+<circle cx="980" cy="150" r="96" fill="#C8D2E0" opacity="0.05"/>
+<circle cx="980" cy="150" r="72" fill="#C8D2E0" opacity="0.07"/>
+<circle cx="980" cy="150" r="54" fill="#C8D2E0" opacity="0.82"/>
+</g>
+<g id="BG-远山层1">
+<path d="M0 330 L240 263 L390 305 L540 230 L710 295 L865 220 L1015 285 L1165 235 L1280 300 L1280 440 L0 440 Z" fill="#222B3C"/>
+</g>
+<g id="BG-远山层2">
+<path d="M0 405 L260 345 L445 392 L625 328 L800 382 L970 316 L1140 375 L1280 340 L1280 520 L0 520 Z" fill="#1B2433"/>
+</g>
+<g id="BG-远山层3">
+<path d="M0 505 L280 458 L475 496 L670 446 L865 490 L1060 440 L1240 485 L1280 475 L1280 620 L0 620 Z" fill="#252E40"/>
+</g>
+<g id="BG-雾气">
+<rect x="0" y="432" width="1280" height="16" fill="#3A4458" opacity="0.12"/>
+<rect x="0" y="502" width="1280" height="12" fill="#3A4458" opacity="0.10"/>
+<rect x="0" y="562" width="1280" height="18" fill="#3A4458" opacity="0.08"/>
+</g>
+<g id="BG-近坡">
+<path d="M0 620 L325 592 L560 614 L795 584 L1030 610 L1280 588 L1280 720 L0 720 Z" fill="#2D3648"/>
+</g>
+<g id="BG-地面剪影">
+<path d="M0 690 Q255 660 430 694 Q600 728 775 686 Q950 648 1120 694 Q1200 716 1280 698 L1280 720 L0 720 Z" fill="#333C50"/>
+</g>
+
+<g id="ATM-框景-左上枯枝">
+<path d="M0 0 L0 150 Q40 105 165 128 Q225 138 275 75 Q315 22 375 40" fill="none" stroke="#0B1019" stroke-width="18" stroke-linecap="round"/>
+<path d="M75 118 Q45 180 0 205 M190 132 Q220 195 265 210 M275 75 Q292 150 345 175 M330 32 Q360 70 410 82" fill="none" stroke="#0B1019" stroke-width="9" stroke-linecap="round"/>
+</g>
+<g id="ATM-框景-右上飞檐">
+<path d="M1280 88 L1280 132 Q1205 118 1148 156 Q1098 188 1038 172 L1038 190 Q1102 208 1156 176 Q1212 142 1280 156 Z" fill="#0B1019"/>
+<path d="M1130 168 L1130 190 M1170 148 L1170 172 M1210 134 L1210 158 M1250 128 L1250 152" stroke="#0B1019" stroke-width="6"/>
+<path d="M1038 172 Q1020 164 1008 142 L1024 146 Q1030 160 1044 162 Z" fill="#0B1019"/>
+</g>
+<g id="ATM-灯笼光晕">
+<circle cx="300" cy="205" r="124" fill="#E89A4E" opacity="0.05"/>
+<circle cx="300" cy="205" r="84" fill="#E89A4E" opacity="0.08"/>
+<circle cx="300" cy="205" r="50" fill="#F2B96B" opacity="0.16"/>
+</g>
+<g id="ATM-灯笼">
+<line x1="300" y1="146" x2="300" y2="180" stroke="#0B1019" stroke-width="5"/>
+<rect x="284" y="180" width="32" height="46" rx="4" fill="#C97A3C"/>
+<rect x="291" y="188" width="18" height="30" rx="2" fill="#F7D9A0"/>
+<rect x="280" y="176" width="40" height="6" rx="2" fill="#8A542C"/>
+<rect x="280" y="224" width="40" height="6" rx="2" fill="#8A542C"/>
+</g>
+<g id="ATM-荒草">
+<path d="M30 742 L74 662 L118 742 M158 750 L202 670 L246 750 M1042 746 L1086 666 L1130 746 M1152 738 L1196 658 L1240 738" fill="none" stroke="#575B62" stroke-width="4" stroke-linecap="round"/>
+</g>
+<g id="ATM-浮尘">
+<path d="M470 220 l6 0 l0 -6 M620 180 l5 0 l0 -5 M760 260 l6 0 l0 -6 M1080 400 l5 0 l0 -5 M180 460 l6 0 l0 -6 M540 540 l5 0 l0 -5" fill="none" stroke="#D9C9A8" stroke-width="2" opacity="0.35"/>
+</g>
+
+<g id="SYM-提灯人剪影">
+<circle cx="890" cy="576" r="14" fill="#0B1019"/>
+<circle cx="884" cy="568" r="6" fill="#0B1019"/>
+<path d="M878 590 L902 590 L910 632 L870 632 Z" fill="#0B1019"/>
+<path d="M902 598 L922 608" fill="none" stroke="#0B1019" stroke-width="6" stroke-linecap="round"/>
+</g>
+<g id="SYM-人物手中灯笼">
+<circle cx="928" cy="616" r="30" fill="#E89A4E" opacity="0.10"/>
+<rect x="920" y="606" width="14" height="20" rx="2" fill="#C97A3C"/>
+<rect x="923" y="609" width="8" height="14" fill="#F7D9A0"/>
+</g>
+<g id="SYM-魂魄">
+<circle cx="1010" cy="596" r="34" fill="#DDE3F0" opacity="0.07"/>
+<circle cx="1010" cy="590" r="7" fill="#DDE3F0" opacity="0.85"/>
+<path d="M1010 598 L1010 626 M1010 606 L999 618 M1010 606 L1021 618 M1010 626 L1003 642 M1010 626 L1017 642" fill="none" stroke="#DDE3F0" stroke-width="4" stroke-linecap="round" opacity="0.55"/>
+</g>
+
+<g id="DEC-回纹分隔">
+<path d="M367 250 h22 v-9 h18 v9 h44 v9 h-18 v-9 M451 250 h22" fill="none" stroke="#C99A5E" stroke-width="2" opacity="0.8"/>
+<path d="M455 241 l8 9 l-8 9 l-8 -9 Z" fill="#C99A5E" opacity="0.9"/>
+</g>
+
+<g id="UI-标题组">
+<text x="364" y="350" font-family="'Songti SC','Noto Serif SC',serif" font-size="110" font-weight="500" letter-spacing="16" fill="#0B1019" opacity="0.7">窝瓜</text>
+<text x="360" y="346" font-family="'Songti SC','Noto Serif SC',serif" font-size="110" font-weight="500" letter-spacing="16" fill="#EDE6D7">窝瓜</text>
+<text x="371" y="396" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="30" letter-spacing="2" fill="#98A0B0">提灯引魂 · 夜路护送</text>
+<rect x="371" y="418" width="200" height="2" fill="#C99A5E"/>
+</g>
+<g id="UI-主按钮-开始护送">
+<rect x="367" y="458" width="320" height="82" rx="4" fill="#E8A65C" fill-opacity="0.14" stroke="#E8A65C" stroke-width="2"/>
+<rect x="373" y="464" width="308" height="70" rx="2" fill="none" stroke="#E8A65C" stroke-width="1" opacity="0.45"/>
+<text x="527" y="513" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="32" font-weight="500" letter-spacing="3" fill="#F2C98B">开始护送</text>
+</g>
+<g id="UI-次按钮-退出">
+<rect x="367" y="556" width="320" height="72" rx="4" fill="none" stroke="#5C6477" stroke-width="1"/>
+<rect x="373" y="562" width="308" height="60" rx="2" fill="none" stroke="#5C6477" stroke-width="0.5" opacity="0.5"/>
+<text x="527" y="604" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="28" letter-spacing="3" fill="#A6AEBC">退出</text>
+</g>
+<g id="UI-版本印章">
+<text x="1148" y="688" text-anchor="end" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="20" fill="#7C8598">原型演示</text>
+<rect x="1164" y="652" width="60" height="60" rx="2" fill="#7A3B3B" opacity="0.9"/>
+<rect x="1170" y="658" width="48" height="48" rx="1" fill="none" stroke="#E8D8C8" stroke-width="1" opacity="0.8"/>
+<text x="1194" y="689" text-anchor="middle" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="16" fill="#F0E4D4">v0.0.1</text>
+</g>
+<g id="UI-引擎标识">
+<text x="44" y="694" font-family="'PingFang SC','Microsoft YaHei',sans-serif" font-size="22" fill="#6B7488">Godot 4 · 横版卷轴</text>
+</g>
+</svg>
