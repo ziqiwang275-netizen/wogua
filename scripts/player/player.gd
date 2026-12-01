@@ -16,6 +16,7 @@ const WALK_FRAMES := 8          ## 行走循环帧数
 const ANIM_BASE_FPS := 13.3333  ## SpriteFrames 中 walk 的基准帧率（对应 110 W px/s）
 const ANIM_WALK := &"walk"
 const ANIM_IDLE := &"idle"
+const ANIM_BELL_SHORT := &"bell_short"
 
 const BELL_REST := Vector2(-22.5, -72)
 const LAMP_REST := Vector2(28, -86)  ## 玩法沿用此灯位，灯的画面跟随手部。
@@ -25,6 +26,11 @@ const HANDLE_GRIP_Y := -30.0  ## 灯体局部坐标，握柄上端。
 const WALK_GRIPS := [Vector2(55,50), Vector2(54,54), Vector2(55,53), Vector2(53,53),
 		Vector2(55,50), Vector2(56,46), Vector2(56,44), Vector2(55,48)]
 const IDLE_GRIPS := [Vector2(53,52), Vector2(53,52), Vector2(53,51), Vector2(53,52)]
+
+## 短摇时低手持灯，高举的手持铃；位置取自优化双帧原稿。
+const SHORT_LAMP_GRIP := Vector2(53, 57)
+const SHORT_BELL_GRIPS := [Vector2(58, 43), Vector2(62, 45)]
+const SHORT_BELL_ANGLES := [-0.28, -0.72]
 
 ## 平时：随步伐的轻微晃动。幅度小、频率低，只传达「铃在随人动」，不抢注意力
 const BELL_SHAKE_IDLE := 0.75
@@ -113,9 +119,17 @@ func _unhandled_input(event: InputEvent) -> void:
 	if event.is_action_pressed("bell"):
 		_bell_down = true
 		_bell_held_time = 0.0
+		_visual.animation = ANIM_BELL_SHORT
+		_visual.pause()
+		_visual.set_frame_and_progress(0, 0.0)
+		_pose_short_bell()
 	elif event.is_action_released("bell"):
 		# 短按才是摇铃；长按已转成「收铃」，松手不再补一次急召
 		if _bell_down and not holding_bell:
+			_visual.speed_scale = 1.0
+			_visual.play(ANIM_BELL_SHORT)
+			_visual.set_frame_and_progress(1, 0.0)
+			_pose_short_bell()
 			bell_used.emit()
 		_bell_down = false
 		holding_bell = false
@@ -145,6 +159,10 @@ func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> v
 	# 混合权重：停下时不出戏地淡回站姿
 	_gait_blend = lerpf(_gait_blend, 1.0 if moving else 0.0, clampf(delta * 9.0, 0.0, 1.0))
 	var gait := _gait_blend
+
+	if _visual.animation == ANIM_BELL_SHORT and ((_bell_down and not holding_bell) or _visual.is_playing()):
+		_pose_short_bell()
+		return
 
 	# 播放：走用 8 帧循环，静止回四帧 idle
 	if moving:
@@ -178,9 +196,26 @@ func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> v
 	_clapper.rotation += body_rot
 
 
+func _pose_short_bell() -> void:
+	_visual.position = Vector2.ZERO
+	_visual.rotation = 0.0
+	_visual.flip_h = facing_dir < 0.0
+	_update_lamp_visual()
+	var grip: Vector2 = SHORT_BELL_GRIPS[_visual.frame] + _visual.offset
+	grip.x *= facing_dir
+	_bell.rotation = SHORT_BELL_ANGLES[_visual.frame] * facing_dir
+	# 铃绳顶点在铃局部 y=-27，铃舌基点在 y=4。
+	_bell.position = _visual.transform * grip - _bell.transform.basis_xform(Vector2(0, -27))
+	_clapper.position = _bell.transform * Vector2(0, 4)
+	_clapper.rotation = _bell.rotation
+
+
 func _update_lamp_visual() -> void:
-	var grips := WALK_GRIPS if _visual.animation == ANIM_WALK else IDLE_GRIPS
-	var grip: Vector2 = grips[_visual.frame] + _visual.offset
+	var grip := SHORT_LAMP_GRIP
+	if _visual.animation != ANIM_BELL_SHORT:
+		var grips := WALK_GRIPS if _visual.animation == ANIM_WALK else IDLE_GRIPS
+		grip = grips[_visual.frame]
+	grip += _visual.offset
 	grip.x *= facing_dir
 	var hand := _visual.transform * grip
 	var center := hand - Vector2(0, HANDLE_GRIP_Y * LAMP_BODY_SCALE)
