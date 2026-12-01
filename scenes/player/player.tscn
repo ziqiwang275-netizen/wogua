@@ -1,4 +1,4 @@
-[gd_scene load_steps=13 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/lamp/lamp.tscn" id="2_lamp"]
@@ -10,6 +10,10 @@
 [ext_resource type="Texture2D" path="res://assets/art/chr/player/player_walk_05.png" id="8_w5"]
 [ext_resource type="Texture2D" path="res://assets/art/chr/player/player_walk_06.png" id="9_w6"]
 [ext_resource type="Texture2D" path="res://assets/art/chr/player/player_walk_07.png" id="10_w7"]
+[ext_resource type="Texture2D" path="res://assets/art/chr/player/player_idle_00.png" id="11_i0"]
+[ext_resource type="Texture2D" path="res://assets/art/chr/player/player_idle_01.png" id="12_i1"]
+[ext_resource type="Texture2D" path="res://assets/art/chr/player/player_idle_02.png" id="13_i2"]
+[ext_resource type="Texture2D" path="res://assets/art/chr/player/player_idle_03.png" id="14_i3"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_body"]
 size = Vector2(44, 120)
@@ -47,7 +51,16 @@ animations = [{
 }, {
 "frames": [{
 "duration": 1.0,
-"texture": ExtResource("3_w0")
+"texture": ExtResource("11_i0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_i1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_i2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_i3")
 }],
 "loop": true,
 "name": &"idle",
@@ -59,7 +72,7 @@ z_index = 6
 script = ExtResource("1_player")
 
 [node name="Visual" type="AnimatedSprite2D" parent="."]
-scale = Vector2(4, 4)
+scale = Vector2(3, 3)
 sprite_frames = SubResource("SpriteFrames_walk")
 animation = &"idle"
 autoplay = "idle"
@@ -74,7 +87,8 @@ shape = SubResource("RectangleShape2D_body")
 position = Vector2(28, -86)
 
 [node name="Bell" type="Polygon2D" parent="."]
-position = Vector2(-30, -96)
+position = Vector2(-22.5, -72)
+scale = Vector2(0.75, 0.75)
 color = Color(0.88, 0.72, 0.42, 1)
 polygon = PackedVector2Array(-10, 0, 10, 0, 8, -3, 7, -13, 4, -18, -4, -18, -7, -13, -8, -3)
 
@@ -93,7 +107,8 @@ color = Color(0.55, 0.2, 0.16, 1)
 polygon = PackedVector2Array(-1, -18, 1, -18, 2, -27, -2, -27)
 
 [node name="BellClapper" type="Polygon2D" parent="."]
-position = Vector2(-30, -92)
+position = Vector2(-22.5, -69)
+scale = Vector2(0.75, 0.75)
 color = Color(0.62, 0.52, 0.26, 1)
 polygon = PackedVector2Array(-3, 0, 3, 0, 0, 5)
 

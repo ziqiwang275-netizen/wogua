@@ -87,6 +87,13 @@ func set_facing(dir: float) -> void:
 	_cone.scale.x = -1.0 if dir < 0.0 else 1.0
 
 
+## 灯图、光源与光锥共享画面中心。玩法读取的 Lamp 根节点沿用原位置。
+func set_visual_offset(local_offset: Vector2) -> void:
+	$Body.position = local_offset
+	_light.position = local_offset
+	_cone.position = local_offset
+
+
 ## 灯焰转青（槐下摇铃的禁忌表现）：只换光色，不改半径、不影响任何判定
 func set_flame_blue(blue: bool) -> void:
 	if blue == flame_blue:

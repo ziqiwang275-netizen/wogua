@@ -4,35 +4,35 @@ class_name Player
 ## 慢走（P18）是为了让暗区里存在「与魂同速」的一档——只有走与冲时，玩家做不出「陪魂走」。
 ## 摇铃只发信号，扣油与归位由 Level 协调——避免 Player 同时持有魂魄与灯的引用。
 ##
-## 视觉（2026-11-29，D06 v0.4.1）：改用 player_walk 8 帧贴图。96×96 A px 画布、脚底锚点 (48,79)、
-## 按 1 A px = 4 W px 接入（Visual.scale = 4，可见高 61 A px → 244 W px）。
-## 肢体摆动由贴图承担，脚本只负责：步幅对齐的播放速率、躯干起伏、被追前倾、镜像与腰间铃抖。
+## 角色采用 96×96 源帧、脚底锚点 (48,79)，按 3 倍显示。
 
 signal bell_used          ## 短按铃：瞬移召魂（Level 扣 OIL_BELL）
 signal bell_hold_started  ## 按住铃转为「收铃」：魂被拽向灯，持续耗油
 signal interact_pressed   ## 交互键（E）：目前只用于「同意提交供品」
 
-## ---- 贴图接入参数（D06 v0.4.1 §4.2 / §11.1）----
+## ---- 贴图接入参数（D06 §4.2 / §11.1）----
 const STRIDE_W := 66.0          ## 一个行走循环的世界步程（W px）
 const WALK_FRAMES := 8          ## 行走循环帧数
 const ANIM_BASE_FPS := 13.3333  ## SpriteFrames 中 walk 的基准帧率（对应 110 W px/s）
 const ANIM_WALK := &"walk"
 const ANIM_IDLE := &"idle"
 
-const BELL_REST := Vector2(-30, -96)  ## 腰间铃铛静止位置（贴图接入后重新对腰）
-## 提灯相对脚底锚点的静止位置（清单 §4.1 试挂点 (55,51) → 相对 (48,79) 为 (7,28) A px）
-const LAMP_REST := Vector2(28, -86)
-## 灯体放大倍数：贴图接入后人物 61 A px（244 W px），原灯体按 165 W px 身高制作，
-## 按 244/165 补回「灯 / 人」的原有视觉比例。只放大视觉分件 Body，光照与锥体不缩放。
-const LAMP_SCALE := 1.45
+const BELL_REST := Vector2(-22.5, -72)
+const LAMP_REST := Vector2(28, -86)  ## 玩法沿用此灯位，灯的画面跟随手部。
+const LAMP_BODY_SCALE := 1.0875
+const HANDLE_GRIP_Y := -30.0  ## 灯体局部坐标，握柄上端。
+## 各帧握柄位置采用未裁切的 96×96 画布坐标。
+const WALK_GRIPS := [Vector2(55,50), Vector2(54,54), Vector2(55,53), Vector2(53,53),
+		Vector2(55,50), Vector2(56,46), Vector2(56,44), Vector2(55,48)]
+const IDLE_GRIPS := [Vector2(53,52), Vector2(53,52), Vector2(53,51), Vector2(53,52)]
 
 ## 平时：随步伐的轻微晃动。幅度小、频率低，只传达「铃在随人动」，不抢注意力
-const BELL_SHAKE_IDLE := 1.0
+const BELL_SHAKE_IDLE := 0.75
 const BELL_HZ_IDLE_WALK := 5.0
 const BELL_HZ_IDLE_SPRINT := 8.0
 
 ## 暗区：剧烈抖动。幅度大、频率高、双频叠加，作为「此处不祥」的视觉警报
-const BELL_SHAKE_DARK := 5.0
+const BELL_SHAKE_DARK := 3.75
 const BELL_HZ_DARK := 28.0
 
 var facing_dir := 1.0
@@ -43,8 +43,6 @@ var in_water := false
 ## 是否被拦路鬼逼近（由 Level 每帧写入）：真时身体前倾，表现"被追"
 var threat := false
 
-const BREATH_BOB := 3.0   ## 停步呼吸的上下幅度（px，随贴图放大）
-const BREATH_HZ := 1.4    ## 呼吸频率（Hz）
 const LEAN_RAD := 0.10    ## 被追时的前倾角度（rad）
 
 ## 三档步态 [躯干起伏px, 前倾rad]。肢体摆动已由 8 帧贴图承担，此处只管躯干
@@ -52,7 +50,6 @@ const GAIT_SLOW := [1.6, 0.01]
 const GAIT_WALK := [3.6, 0.03]
 const GAIT_SPRINT := [6.4, 0.12]
 
-var _breath := 0.0
 var _gait_blend := 0.0   ## 0=停 / 1=全速，平滑过渡避免起步跳帧
 
 @onready var _visual: AnimatedSprite2D = $Visual
@@ -68,12 +65,9 @@ var _bell_held_time := 0.0
 
 
 func _ready() -> void:
-	# 贴图接入后人物变高：灯体按同一比例放大，保持原有「灯 / 人」的视觉比例。
-	# 只动 Body（壳、盖、流苏），Light 与 Cone 保持原尺寸——光照半径与锥体判定不受影响。
-	var lamp_body := lamp.get_node_or_null("Body")
-	if lamp_body:
-		lamp_body.scale = Vector2(LAMP_SCALE, LAMP_SCALE)
+	$Lamp/Body.scale = Vector2.ONE * LAMP_BODY_SCALE
 	_apply_side(facing_dir)
+	_update_lamp_visual()
 
 
 ## 灯与铃整体随朝向换边：朝右时灯在右手、铃在左腰后；朝左时全部镜像。
@@ -152,7 +146,7 @@ func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> v
 	_gait_blend = lerpf(_gait_blend, 1.0 if moving else 0.0, clampf(delta * 9.0, 0.0, 1.0))
 	var gait := _gait_blend
 
-	# 播放：走用 8 帧循环，静止回 idle（单帧，待机帧未交付前复用 walk_00）
+	# 播放：走用 8 帧循环，静止回四帧 idle
 	if moving:
 		if _visual.animation != ANIM_WALK:
 			_visual.play(ANIM_WALK)
@@ -163,22 +157,10 @@ func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> v
 			_visual.play(ANIM_IDLE)
 		_visual.speed_scale = 1.0
 
-	# 停步呼吸（走动时淡出）：躯干上下轻微起伏
-	if not moving:
-		_breath += delta * TAU * BREATH_HZ
-	else:
-		_breath = 0.0
-	var breath_bob := sin(_breath) * BREATH_BOB * (1.0 - gait)
-
-	# 走动起伏：相位直接取当前帧，起伏与脚步天然同步。双脚并拢（帧 0 / 4）时重心最高，
-	# 跨步最大时最低——与原程序化步态的相位关系保持一致。
+	# 待机呼吸已画在四帧内，停步后脚底稳定在原点。
 	var bob_phase := TAU * float(_visual.frame) / float(WALK_FRAMES)
-	var walk_bob := (1.0 - absf(sin(bob_phase))) * bob_amp * gait
-	var body_bob := breath_bob + walk_bob
-
-	## 左右重心：走动随帧摆；停步时另起一条更慢的呼吸级微移，站着不会像钉在地上
-	var idle_sway := sin(_breath * 0.37) * 1.2 * (1.0 - gait)
-	var body_sway := sin(bob_phase) * 1.8 * gait + idle_sway
+	var body_bob := (1.0 - absf(sin(bob_phase))) * bob_amp * gait * 0.75
+	var body_sway := sin(bob_phase) * 1.35 * gait
 
 	var tilt := (LEAN_RAD if threat else 0.0) + lean_amp * gait
 	var body_rot := tilt * facing_dir
@@ -186,6 +168,7 @@ func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> v
 	_visual.position = Vector2(body_sway, body_bob)
 	_visual.rotation = body_rot
 	_visual.flip_h = facing_dir < 0.0
+	_update_lamp_visual()
 
 	# 铃与铃舌是 Player 的直接子节点，不随 Visual 变换；这里把躯干位移与倾角映射过去，
 	# 腰带才不会脱开。_shake_bell 每帧从 BELL_REST 重算基准位置。
@@ -193,6 +176,15 @@ func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> v
 	_bell.rotation += body_rot
 	_clapper.position = Vector2(body_sway, body_bob) + _clapper.position.rotated(body_rot)
 	_clapper.rotation += body_rot
+
+
+func _update_lamp_visual() -> void:
+	var grips := WALK_GRIPS if _visual.animation == ANIM_WALK else IDLE_GRIPS
+	var grip: Vector2 = grips[_visual.frame] + _visual.offset
+	grip.x *= facing_dir
+	var hand := _visual.transform * grip
+	var center := hand - Vector2(0, HANDLE_GRIP_Y * LAMP_BODY_SCALE)
+	lamp.set_visual_offset(center - lamp.position)
 
 
 ## 腰间铃铛抖动：平时随步伐轻微晃动，进入暗区转为剧烈抖动
@@ -210,7 +202,7 @@ func _shake_bell(sprinting: bool, moving: bool, delta: float) -> void:
 	var sway := sin(_bell_phase)
 	_bell.position = _bell_rest() + Vector2(sway * BELL_SHAKE_IDLE, absf(sway) * BELL_SHAKE_IDLE * 0.6)
 	_bell.rotation = sway * 0.10
-	_clapper.position = _bell.position + Vector2(sway * 0.5, 4)
+	_clapper.position = _bell.position + Vector2(sway * 0.375, 3)
 	_clapper.rotation = sway * 0.25
 
 
@@ -221,12 +213,12 @@ func _shake_bell_dark(delta: float) -> void:
 	var swing := sin(_bell_phase) * 0.72 + sin(_bell_phase * 1.9) * 0.28
 	_bell.position = _bell_rest() + Vector2(swing * BELL_SHAKE_DARK, absf(swing) * BELL_SHAKE_DARK * 0.9)
 	_bell.rotation = swing * 0.9
-	_clapper.position = _bell.position + Vector2(-swing * BELL_SHAKE_DARK * 0.9, 5)
+	_clapper.position = _bell.position + Vector2(-swing * BELL_SHAKE_DARK * 0.9, 3.75)
 	_clapper.rotation = -swing * 1.5
 
 
 func _reset_bell() -> void:
 	_bell.position = _bell_rest()
 	_bell.rotation = 0.0
-	_clapper.position = _bell_rest() + Vector2(0, 4)
+	_clapper.position = _bell_rest() + Vector2(0, 3)
 	_clapper.rotation = 0.0
