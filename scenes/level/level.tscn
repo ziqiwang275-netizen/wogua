@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=8 format=3]
 
 [ext_resource type="Script" path="res://scripts/level/level.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -6,11 +6,15 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/hud.tscn" id="4_hud"]
 [ext_resource type="PackedScene" path="res://scenes/ui/result_panel.tscn" id="5_result"]
 
+[ext_resource type="PackedScene" path="res://scenes/level/ridge_backdrop.tscn" id="6_ridges"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(5400, 60)
 
 [node name="Level" type="Node2D"]
 script = ExtResource("1_level")
+
+[node name="RidgeBackdrop" parent="." instance=ExtResource("6_ridges")]
 
 [node name="Night" type="CanvasModulate" parent="."]
 color = Color(0.46, 0.49, 0.6, 1)

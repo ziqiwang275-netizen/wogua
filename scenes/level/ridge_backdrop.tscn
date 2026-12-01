@@ -1,0 +1,85 @@
+[gd_scene load_steps=10 format=3]
+
+[ext_resource type="Shader" path="res://assets/art/env/parallax/ridge_mist.gdshader" id="1_shader"]
+[ext_resource type="Texture2D" path="res://assets/art/env/parallax/sky_ridge_far_00.png" id="tex_00"]
+[ext_resource type="Texture2D" path="res://assets/art/env/parallax/sky_ridge_far_01.png" id="tex_01"]
+[ext_resource type="Texture2D" path="res://assets/art/env/parallax/sky_ridge_far_02.png" id="tex_02"]
+
+[sub_resource type="FastNoiseLite" id="MistNoise"]
+seed = 1947
+frequency = 0.019
+fractal_octaves = 3
+
+[sub_resource type="NoiseTexture2D" id="MistTexture"]
+width = 256
+height = 128
+seamless = true
+noise = SubResource("MistNoise")
+
+[sub_resource type="ShaderMaterial" id="Mist_02"]
+shader = ExtResource("1_shader")
+shader_parameter/ridge = ExtResource("tex_02")
+shader_parameter/fog_noise = SubResource("MistTexture")
+shader_parameter/trim_left = 0
+shader_parameter/density = 0.36
+shader_parameter/wind = 0.005
+shader_parameter/phase = 0
+
+[sub_resource type="ShaderMaterial" id="Mist_01"]
+shader = ExtResource("1_shader")
+shader_parameter/ridge = ExtResource("tex_01")
+shader_parameter/fog_noise = SubResource("MistTexture")
+shader_parameter/trim_left = 16
+shader_parameter/density = 0.28
+shader_parameter/wind = -0.004
+shader_parameter/phase = 0.37
+
+[sub_resource type="ShaderMaterial" id="Mist_00"]
+shader = ExtResource("1_shader")
+shader_parameter/ridge = ExtResource("tex_00")
+shader_parameter/fog_noise = SubResource("MistTexture")
+shader_parameter/trim_left = 0
+shader_parameter/density = 0.15
+shader_parameter/wind = 0.006
+shader_parameter/phase = 0.68
+
+[node name="RidgeBackdrop" type="Node2D"]
+
+[node name="Ridge02" type="Parallax2D" parent="."]
+z_index = -12
+scroll_scale = Vector2(0.15, 0)
+repeat_size = Vector2(3840, 0)
+repeat_times = 2
+
+[node name="MountainAndMist" type="ColorRect" parent="Ridge02"]
+material = SubResource("Mist_02")
+offset_top = 344.0
+offset_right = 3840.0
+offset_bottom = 1424.0
+mouse_filter = 2
+
+[node name="Ridge01" type="Parallax2D" parent="."]
+z_index = -11
+scroll_scale = Vector2(0.3, 0)
+repeat_size = Vector2(3712, 0)
+repeat_times = 2
+
+[node name="MountainAndMist" type="ColorRect" parent="Ridge01"]
+material = SubResource("Mist_01")
+offset_top = 428.0
+offset_right = 3712.0
+offset_bottom = 1508.0
+mouse_filter = 2
+
+[node name="Ridge00" type="Parallax2D" parent="."]
+z_index = -10
+scroll_scale = Vector2(0.46, 0)
+repeat_size = Vector2(3840, 0)
+repeat_times = 2
+
+[node name="MountainAndMist" type="ColorRect" parent="Ridge00"]
+material = SubResource("Mist_00")
+offset_top = 528.0
+offset_right = 3840.0
+offset_bottom = 1608.0
+mouse_filter = 2

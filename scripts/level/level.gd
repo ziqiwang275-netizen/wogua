@@ -18,6 +18,7 @@ const GROUND_Y := 940.0
 var _chapters: Array = [
 	{
 		"name": "村落",
+		"ridge_drop_a": Vector3i.ZERO,  # 图一使用背景场景的基准构图
 		"length": 3600.0,
 		"cut_x": 3560.0,          ## 越过此线切场景；0 = 本章无切点
 		"goal_x": 0.0,            ## 0 = 本章不判胜，交给切场景
@@ -57,6 +58,7 @@ var _chapters: Array = [
 	},
 	{
 		"name": "墓地",
+		"ridge_drop_a": Vector3i(13, 10, 6),  # 图二村口再压低远、中、近三层（美术像素）
 		## 2026-11-21 用户指令「场景二整体右移，在村口增加河流」：
 		## 村口牌 150 与出生 300 保持不动，溪流插在 450–630，其右侧内容整体 +200。
 		## 偏移量 RIVER_SHIFT 只在这一节算过一次，后续坐标都是新值。
@@ -216,6 +218,10 @@ var _fade: ColorRect = null  ## 切场景的黑幕（纯表现）
 func _load_chapter(idx: int) -> void:
 	_chapter = idx
 	_data = _chapters[idx]
+	var drop: Vector3i = _data["ridge_drop_a"]
+	$RidgeBackdrop/Ridge02.scroll_offset.y = drop.x * 4
+	$RidgeBackdrop/Ridge01.scroll_offset.y = drop.y * 4
+	$RidgeBackdrop/Ridge00.scroll_offset.y = drop.z * 4
 	_clear_chapter()
 
 	# 章内引用先归零（必须在 build 之前，否则会把刚建的墙/桥板引用抹掉）
@@ -1166,7 +1172,7 @@ func _disperse_carried_ghost(announce: bool) -> void:
 # 一局 = 一夜：t=0 深夜 → t=1 拂晓，呼应结算文案「天亮鸡鸣」。
 # ============================================================
 
-const SKY_NIGHT := Color(0.09, 0.12, 0.22)   ## 深夜天顶
+const SKY_NIGHT := Color("#2d405c")   ## 深夜天顶
 const SKY_DAWN := Color(0.36, 0.34, 0.40)    ## 拂晓天顶（灰青泛白）
 const MOON_START := Vector2(1580.0, 250.0)   ## 开局月亮位置（右上）
 const MOON_END := Vector2(360.0, 470.0)      ## 拂晓月亮位置（左下，西沉）
@@ -1179,10 +1185,13 @@ func _build_sky() -> void:
 
 	# 天顶底色：整屏矩形，颜色由 _update_sky 按 t 从深夜插值到拂晓
 	_sky_base = Polygon2D.new()
-	_sky_base.color = SKY_NIGHT
+	_sky_base.self_modulate = SKY_NIGHT
 	_sky_base.polygon = PackedVector2Array([
 		Vector2(0, 0), Vector2(1920, 0), Vector2(1920, 1080), Vector2(0, 1080),
 	])
+	# 地平线取 D09 黛山色，天顶压暗；拂晓时保留由下而上的天光。
+	var zenith := Color(0.44, 0.48, 0.55)
+	_sky_base.vertex_colors = PackedColorArray([zenith, zenith, Color.WHITE, Color.WHITE])
 	_sky_layer.add_child(_sky_base)
 
 	# 星点：固定伪随机分布在上半屏，拂晓前渐隐
@@ -1199,10 +1208,6 @@ func _build_sky() -> void:
 		])
 		_sky_stars.append(s)
 		_sky_layer.add_child(s)
-
-	# 远山剪影：两层折线，压在月亮之下，给夜空一个地平线
-	_add_ridge(760.0, Color(0.13, 0.16, 0.23), 7, 0.0)
-	_add_ridge(830.0, Color(0.08, 0.10, 0.16), 9, 1.7)
 
 	# 月亮：外圈柔光 + 月盘 + 两块环形山暗斑；挂在 Node2D 上整体随时间移动
 	_moon = Node2D.new()
@@ -1227,27 +1232,13 @@ func _build_sky() -> void:
 		_moon.add_child(crater)
 
 
-## 远山：一条起伏折线填充到底边。phase 错开两层的峰谷
-func _add_ridge(base_y: float, color: Color, segments: int, phase: float) -> void:
-	var pts := PackedVector2Array([Vector2(0, 1080), Vector2(0, base_y)])
-	for i in range(segments + 1):
-		var x := 1920.0 * float(i) / float(segments)
-		var y := base_y - 46.0 * (0.5 + 0.5 * sin(float(i) * 1.35 + phase))
-		pts.append(Vector2(x, y))
-	pts.append(Vector2(1920, 1080))
-	var ridge := Polygon2D.new()
-	ridge.color = color
-	ridge.polygon = pts
-	_sky_layer.add_child(ridge)
-
-
 ## 每帧按剩余时间推进时辰：月亮由右上向西沉到左下，天色渐亮、星渐隐、月转暖白。
 func _update_sky() -> void:
 	if _sky_layer == null or GameConfig.T_LIMIT <= 0.0:
 		return
 	var t := clampf(1.0 - GameClock.time_left / GameConfig.T_LIMIT, 0.0, 1.0)
 	if _sky_base != null:
-		_sky_base.color = SKY_NIGHT.lerp(SKY_DAWN, t)
+		_sky_base.self_modulate = SKY_NIGHT.lerp(SKY_DAWN, t)
 	if _moon != null:
 		_moon.position = MOON_START.lerp(MOON_END, t)
 		if _moon_disc != null:
