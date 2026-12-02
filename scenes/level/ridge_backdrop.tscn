@@ -1,9 +1,11 @@
-[gd_scene load_steps=10 format=3]
+[gd_scene load_steps=11 format=3]
 
 [ext_resource type="Shader" path="res://assets/art/env/parallax/ridge_mist.gdshader" id="1_shader"]
 [ext_resource type="Texture2D" path="res://assets/art/env/parallax/sky_ridge_far_00.png" id="tex_00"]
 [ext_resource type="Texture2D" path="res://assets/art/env/parallax/sky_ridge_far_01.png" id="tex_01"]
 [ext_resource type="Texture2D" path="res://assets/art/env/parallax/sky_ridge_far_02.png" id="tex_02"]
+
+[ext_resource type="Script" path="res://scripts/level/ridge_backdrop.gd" id="script_layers"]
 
 [sub_resource type="FastNoiseLite" id="MistNoise"]
 seed = 1947
@@ -17,20 +19,28 @@ seamless = true
 noise = SubResource("MistNoise")
 
 [sub_resource type="ShaderMaterial" id="Mist_02"]
+resource_local_to_scene = true
 shader = ExtResource("1_shader")
 shader_parameter/ridge = ExtResource("tex_02")
 shader_parameter/fog_noise = SubResource("MistTexture")
-shader_parameter/trim_left = 0
-shader_parameter/density = 0.36
+shader_parameter/front_ridge = ExtResource("tex_01")
+shader_parameter/has_front_ridge = true
+shader_parameter/bank_height = 10.0
+shader_parameter/mist_color = Color(0.420, 0.502, 0.592, 1)
+shader_parameter/density = 0.91
 shader_parameter/wind = 0.005
 shader_parameter/phase = 0
 
 [sub_resource type="ShaderMaterial" id="Mist_01"]
+resource_local_to_scene = true
 shader = ExtResource("1_shader")
 shader_parameter/ridge = ExtResource("tex_01")
 shader_parameter/fog_noise = SubResource("MistTexture")
-shader_parameter/trim_left = 16
-shader_parameter/density = 0.28
+shader_parameter/front_ridge = ExtResource("tex_00")
+shader_parameter/has_front_ridge = true
+shader_parameter/bank_height = 13.0
+shader_parameter/mist_color = Color(0.376, 0.459, 0.553, 1)
+shader_parameter/density = 0.90
 shader_parameter/wind = -0.004
 shader_parameter/phase = 0.37
 
@@ -38,12 +48,14 @@ shader_parameter/phase = 0.37
 shader = ExtResource("1_shader")
 shader_parameter/ridge = ExtResource("tex_00")
 shader_parameter/fog_noise = SubResource("MistTexture")
-shader_parameter/trim_left = 0
-shader_parameter/density = 0.15
-shader_parameter/wind = 0.006
+shader_parameter/bank_height = 20.0
+shader_parameter/mist_color = Color(0.310, 0.392, 0.490, 1)
+shader_parameter/density = 0.84
+shader_parameter/wind = 0.003
 shader_parameter/phase = 0.68
 
 [node name="RidgeBackdrop" type="Node2D"]
+script = ExtResource("script_layers")
 
 [node name="Ridge02" type="Parallax2D" parent="."]
 z_index = -12
@@ -53,22 +65,22 @@ repeat_times = 2
 
 [node name="MountainAndMist" type="ColorRect" parent="Ridge02"]
 material = SubResource("Mist_02")
-offset_top = 344.0
+offset_top = 172.0
 offset_right = 3840.0
-offset_bottom = 1424.0
+offset_bottom = 1252.0
 mouse_filter = 2
 
 [node name="Ridge01" type="Parallax2D" parent="."]
 z_index = -11
 scroll_scale = Vector2(0.3, 0)
-repeat_size = Vector2(3712, 0)
+repeat_size = Vector2(3840, 0)
 repeat_times = 2
 
 [node name="MountainAndMist" type="ColorRect" parent="Ridge01"]
 material = SubResource("Mist_01")
-offset_top = 428.0
-offset_right = 3712.0
-offset_bottom = 1508.0
+offset_top = 172.0
+offset_right = 3840.0
+offset_bottom = 1252.0
 mouse_filter = 2
 
 [node name="Ridge00" type="Parallax2D" parent="."]
@@ -79,7 +91,7 @@ repeat_times = 2
 
 [node name="MountainAndMist" type="ColorRect" parent="Ridge00"]
 material = SubResource("Mist_00")
-offset_top = 528.0
+offset_top = 172.0
 offset_right = 3840.0
-offset_bottom = 1608.0
+offset_bottom = 1252.0
 mouse_filter = 2

@@ -18,7 +18,7 @@ const GROUND_Y := 940.0
 var _chapters: Array = [
 	{
 		"name": "村落",
-		"ridge_drop_a": Vector3i.ZERO,  # 图一使用背景场景的基准构图
+		"ridge_drop_a": 0,  # 图一使用背景场景的基准构图
 		"length": 3600.0,
 		"cut_x": 3560.0,          ## 越过此线切场景；0 = 本章无切点
 		"goal_x": 0.0,            ## 0 = 本章不判胜，交给切场景
@@ -58,7 +58,7 @@ var _chapters: Array = [
 	},
 	{
 		"name": "墓地",
-		"ridge_drop_a": Vector3i(13, 10, 6),  # 图二村口再压低远、中、近三层（美术像素）
+		"ridge_drop_a": 6,  # 图二村口整体下移，保持源稿内的三层构图
 		## 2026-11-21 用户指令「场景二整体右移，在村口增加河流」：
 		## 村口牌 150 与出生 300 保持不动，溪流插在 450–630，其右侧内容整体 +200。
 		## 偏移量 RIVER_SHIFT 只在这一节算过一次，后续坐标都是新值。
@@ -218,10 +218,10 @@ var _fade: ColorRect = null  ## 切场景的黑幕（纯表现）
 func _load_chapter(idx: int) -> void:
 	_chapter = idx
 	_data = _chapters[idx]
-	var drop: Vector3i = _data["ridge_drop_a"]
-	$RidgeBackdrop/Ridge02.scroll_offset.y = drop.x * 4
-	$RidgeBackdrop/Ridge01.scroll_offset.y = drop.y * 4
-	$RidgeBackdrop/Ridge00.scroll_offset.y = drop.z * 4
+	var ridge_drop: float = _data["ridge_drop_a"] * 4.0
+	$RidgeBackdrop/Ridge02.scroll_offset.y = ridge_drop
+	$RidgeBackdrop/Ridge01.scroll_offset.y = ridge_drop
+	$RidgeBackdrop/Ridge00.scroll_offset.y = ridge_drop
 	_clear_chapter()
 
 	# 章内引用先归零（必须在 build 之前，否则会把刚建的墙/桥板引用抹掉）
