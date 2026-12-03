@@ -1,0 +1,190 @@
+[gd_scene load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/env/roadside/village_boundary.png" id="extra_tex_0"]
+[ext_resource type="Texture2D" path="res://assets/art/env/roadside/road_pine.png" id="extra_tex_1"]
+[ext_resource type="Texture2D" path="res://assets/art/env/roadside/village_fence.png" id="tex_0"]
+[ext_resource type="Texture2D" path="res://assets/art/env/roadside/grave_wall.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/art/env/roadside/road_grasses.png" id="tex_2"]
+
+[node name="VillageRoadside" type="Node2D"]
+
+[node name="village_fence0" type="Sprite2D" parent="."]
+position = Vector2(290, 4)
+scale = Vector2(2.5, 2.5)
+texture = ExtResource("tex_0")
+centered = false
+offset = Vector2(-41.5, -45)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="village_fence1" type="Sprite2D" parent="."]
+position = Vector2(795, 4)
+scale = Vector2(-2.1, 2.1)
+texture = ExtResource("tex_0")
+centered = false
+offset = Vector2(-41.5, -45)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="grave_wall2" type="Sprite2D" parent="."]
+position = Vector2(1100, 4)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("tex_1")
+centered = false
+offset = Vector2(-102, -61)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="village_fence3" type="Sprite2D" parent="."]
+position = Vector2(1520, 4)
+scale = Vector2(2.15, 2.15)
+texture = ExtResource("tex_0")
+centered = false
+offset = Vector2(-41.5, -45)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="village_fence4" type="Sprite2D" parent="."]
+position = Vector2(2090, 4)
+scale = Vector2(-2.4, 2.4)
+texture = ExtResource("tex_0")
+centered = false
+offset = Vector2(-41.5, -45)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="grave_wall5" type="Sprite2D" parent="."]
+position = Vector2(2610, 4)
+scale = Vector2(-1.3, 1.3)
+texture = ExtResource("tex_1")
+centered = false
+offset = Vector2(-102, -61)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="village_fence6" type="Sprite2D" parent="."]
+position = Vector2(3190, 4)
+scale = Vector2(2.7, 2.7)
+texture = ExtResource("tex_0")
+centered = false
+offset = Vector2(-41.5, -45)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="Reeds0" type="Sprite2D" parent="."]
+position = Vector2(155, 72)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+[node name="Reeds1" type="Sprite2D" parent="."]
+position = Vector2(750, 81)
+scale = Vector2(-1.65, 1.65)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+[node name="Reeds2" type="Sprite2D" parent="."]
+position = Vector2(1240, 90)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+[node name="Reeds3" type="Sprite2D" parent="."]
+position = Vector2(1775, 72)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+[node name="Reeds4" type="Sprite2D" parent="."]
+position = Vector2(2260, 81)
+scale = Vector2(-1.65, 1.65)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+[node name="Reeds5" type="Sprite2D" parent="."]
+position = Vector2(2680, 90)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+[node name="Reeds6" type="Sprite2D" parent="."]
+position = Vector2(3100, 72)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+[node name="Reeds7" type="Sprite2D" parent="."]
+position = Vector2(3490, 81)
+scale = Vector2(-1.65, 1.65)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+
+[node name="Boundary0" type="Sprite2D" parent="."]
+position = Vector2(260, 11)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("extra_tex_0")
+centered = false
+offset = Vector2(-62, -119)
+z_index = -2
+modulate = Color(0.65, 0.72, 0.81, 1)
+
+[node name="Boundary1" type="Sprite2D" parent="."]
+position = Vector2(1110, 11)
+scale = Vector2(-1.54, 1.54)
+texture = ExtResource("extra_tex_0")
+centered = false
+offset = Vector2(-62, -119)
+z_index = -2
+modulate = Color(0.65, 0.72, 0.81, 1)
+
+[node name="Boundary2" type="Sprite2D" parent="."]
+position = Vector2(2110, 11)
+scale = Vector2(1.32, 1.32)
+texture = ExtResource("extra_tex_0")
+centered = false
+offset = Vector2(-62, -119)
+z_index = -2
+modulate = Color(0.65, 0.72, 0.81, 1)
+
+[node name="Boundary3" type="Sprite2D" parent="."]
+position = Vector2(3210, 11)
+scale = Vector2(-1.47, 1.47)
+texture = ExtResource("extra_tex_0")
+centered = false
+offset = Vector2(-62, -119)
+z_index = -2
+modulate = Color(0.65, 0.72, 0.81, 1)
+
+[node name="VillagePine" type="Sprite2D" parent="."]
+position = Vector2(425, 4)
+scale = Vector2(-3.95, 3.95)
+texture = ExtResource("extra_tex_1")
+centered = false
+offset = Vector2(-170.5, -209)
+z_index = -2
+modulate = Color(0.67, 0.72, 0.80, 1)

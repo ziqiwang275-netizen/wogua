@@ -1,0 +1,526 @@
+{
+  "batch": "村口亮灯屋与牌坊-v0.0.1",
+  "date": "2026-12-03",
+  "project": "窝瓜",
+  "chapter": "图二 · 村口",
+  "project_version": "v0.0.1",
+  "reference_commit": "76db8e6",
+  "palette": "D09 夜路 32 色 v0.0.7",
+  "status": "已导出候选，已作临时关卡试摆",
+  "scale": "A 为 1× 美术像素，W 为关卡世界像素，1 A = 4 W。锚点从未裁切画布左上边界向右、向下计。",
+  "ground_y_w": 940,
+  "format": "RGBA PNG 1×，直通 Alpha，最近邻采样",
+  "assets": [
+    {
+      "id": "lit_house",
+      "title": "亮灯屋壳体",
+      "files": [
+        "png/lit_house.png"
+      ],
+      "canvas_a": [
+        75,
+        60
+      ],
+      "anchor_a": [
+        37.5,
+        60
+      ],
+      "anchor_name": "底边中心",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "墙、茅顶、木柱、石脚及暗门框",
+      "native": "分层稿/lit_house.aseprite"
+    },
+    {
+      "id": "lit_house_window",
+      "title": "木窗棂",
+      "files": [
+        "png/lit_house_window.png"
+      ],
+      "canvas_a": [
+        11,
+        12
+      ],
+      "anchor_a": [
+        5.5,
+        5.5
+      ],
+      "anchor_name": "窗心",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "同一张木框在左右两窗各挂一次",
+      "native": "分层稿/lit_house.aseprite"
+    },
+    {
+      "id": "lit_house_window_glow",
+      "title": "窗纸暖光",
+      "files": [
+        "png/lit_house_window_glow.png"
+      ],
+      "canvas_a": [
+        11,
+        12
+      ],
+      "anchor_a": [
+        5.5,
+        5.5
+      ],
+      "anchor_name": "窗心",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "置于同尺寸窗棂之下，两窗共用",
+      "native": "分层稿/lit_house.aseprite"
+    },
+    {
+      "id": "lit_house_door_left",
+      "title": "左门扇",
+      "files": [
+        "png/lit_house_door_left.png"
+      ],
+      "canvas_a": [
+        9,
+        27
+      ],
+      "anchor_a": [
+        0,
+        27
+      ],
+      "anchor_name": "左铰边下端",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "门外侧的铰边落位，内侧向门缝",
+      "native": "分层稿/lit_house.aseprite"
+    },
+    {
+      "id": "lit_house_door_right",
+      "title": "右门扇",
+      "files": [
+        "png/lit_house_door_right.png"
+      ],
+      "canvas_a": [
+        9,
+        27
+      ],
+      "anchor_a": [
+        9,
+        27
+      ],
+      "anchor_name": "右铰边下端",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "与左门扇分开，木纹及门钉左右有别",
+      "native": "分层稿/lit_house.aseprite"
+    },
+    {
+      "id": "lit_house_door_glow",
+      "title": "门缝光",
+      "files": [
+        "png/lit_house_door_glow.png"
+      ],
+      "canvas_a": [
+        3,
+        27
+      ],
+      "anchor_a": [
+        1.5,
+        26.5
+      ],
+      "anchor_name": "亮线底心",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "中间一列发光，两侧各留 1 A 透明边",
+      "native": "分层稿/lit_house.aseprite"
+    },
+    {
+      "id": "lit_house_light_spill",
+      "title": "门槛地面反光",
+      "files": [
+        "png/lit_house_light_spill.png"
+      ],
+      "canvas_a": [
+        48,
+        6
+      ],
+      "anchor_a": [
+        46.5,
+        5
+      ],
+      "anchor_name": "门前地线",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "薄光向来路左侧铺开，透明度随离门距离衰减",
+      "native": "分层稿/lit_house.aseprite"
+    },
+    {
+      "id": "archway",
+      "title": "牌坊主体",
+      "files": [
+        "png/archway.png"
+      ],
+      "canvas_a": [
+        50,
+        80
+      ],
+      "anchor_a": [
+        25,
+        80
+      ],
+      "anchor_name": "双柱底边中心",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "包含石柱、额枋与小瓦顶，柱间通透",
+      "native": "分层稿/archway.aseprite"
+    },
+    {
+      "id": "archway_plaque",
+      "title": "可换字匾底",
+      "files": [
+        "png/archway_plaque.png"
+      ],
+      "canvas_a": [
+        24,
+        7
+      ],
+      "anchor_a": [
+        12,
+        3
+      ],
+      "anchor_name": "匾心",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "留出空牌面，沿用关卡字面",
+      "native": "分层稿/archway.aseprite"
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "lit_house",
+      "world_anchor_w": [
+        1980,
+        940
+      ],
+      "master_canvas_a": [
+        96,
+        68
+      ],
+      "base_origin_in_master_a": [
+        12,
+        4
+      ],
+      "world_px_per_source_px": 4,
+      "parts": [
+        {
+          "asset": "lit_house",
+          "role": "结构",
+          "top_left_a": [
+            0,
+            0
+          ],
+          "anchor_at_a": [
+            37.5,
+            60
+          ],
+          "world_anchor_w": [
+            1980.0,
+            940
+          ]
+        },
+        {
+          "asset": "lit_house_light_spill",
+          "role": "地面光",
+          "top_left_a": [
+            -9,
+            55
+          ],
+          "anchor_at_a": [
+            37.5,
+            60
+          ],
+          "world_anchor_w": [
+            1980.0,
+            940
+          ]
+        },
+        {
+          "asset": "lit_house_window_glow",
+          "role": "窗光",
+          "top_left_a": [
+            9,
+            19
+          ],
+          "anchor_at_a": [
+            14.5,
+            24.5
+          ],
+          "world_anchor_w": [
+            1888.0,
+            798.0
+          ]
+        },
+        {
+          "asset": "lit_house_window",
+          "role": "木窗",
+          "top_left_a": [
+            9,
+            19
+          ],
+          "anchor_at_a": [
+            14.5,
+            24.5
+          ],
+          "world_anchor_w": [
+            1888.0,
+            798.0
+          ]
+        },
+        {
+          "asset": "lit_house_window_glow",
+          "role": "窗光",
+          "top_left_a": [
+            55,
+            19
+          ],
+          "anchor_at_a": [
+            60.5,
+            24.5
+          ],
+          "world_anchor_w": [
+            2072.0,
+            798.0
+          ]
+        },
+        {
+          "asset": "lit_house_window",
+          "role": "木窗",
+          "top_left_a": [
+            55,
+            19
+          ],
+          "anchor_at_a": [
+            60.5,
+            24.5
+          ],
+          "world_anchor_w": [
+            2072.0,
+            798.0
+          ]
+        },
+        {
+          "asset": "lit_house_door_left",
+          "role": "木门",
+          "top_left_a": [
+            28,
+            29
+          ],
+          "anchor_at_a": [
+            28,
+            56
+          ],
+          "world_anchor_w": [
+            1942.0,
+            924
+          ]
+        },
+        {
+          "asset": "lit_house_door_right",
+          "role": "木门",
+          "top_left_a": [
+            38,
+            29
+          ],
+          "anchor_at_a": [
+            47,
+            56
+          ],
+          "world_anchor_w": [
+            2018.0,
+            924
+          ]
+        },
+        {
+          "asset": "lit_house_door_glow",
+          "role": "门缝光",
+          "top_left_a": [
+            36,
+            29
+          ],
+          "anchor_at_a": [
+            37.5,
+            55.5
+          ],
+          "world_anchor_w": [
+            1980.0,
+            922.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "archway",
+      "world_anchor_w": [
+        2450,
+        940
+      ],
+      "master_canvas_a": [
+        50,
+        80
+      ],
+      "base_origin_in_master_a": [
+        0,
+        0
+      ],
+      "world_px_per_source_px": 4,
+      "parts": [
+        {
+          "asset": "archway",
+          "role": "结构",
+          "top_left_a": [
+            0,
+            0
+          ],
+          "anchor_at_a": [
+            25,
+            80
+          ],
+          "world_anchor_w": [
+            2450,
+            940
+          ]
+        },
+        {
+          "asset": "archway_plaque",
+          "role": "匾面",
+          "top_left_a": [
+            13,
+            36
+          ],
+          "anchor_at_a": [
+            25,
+            39
+          ],
+          "world_anchor_w": [
+            2450,
+            776
+          ]
+        }
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "title": "门缝引魂",
+      "caption": "魂停在亮灯屋门外，提灯人走过后回望，门缝与手灯形成两处相隔的暖光。",
+      "canvas_a": [
+        480,
+        270
+      ],
+      "frame_count": 1,
+      "master": "概念原画/门缝引魂.aseprite",
+      "source_1x": "概念原画/门缝引魂-480x270.png",
+      "review_filename": "村口-门缝引魂-v0.0.1.png",
+      "review_size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "title": "牌坊暗区",
+      "caption": "提灯人从左边走近牌坊，魂跟在身后。牌坊两柱之间可以看见后方延伸的路。",
+      "canvas_a": [
+        480,
+        270
+      ],
+      "frame_count": 1,
+      "master": "概念原画/牌坊暗区.aseprite",
+      "source_1x": "概念原画/牌坊暗区-480x270.png",
+      "review_filename": "村口-牌坊暗区-v0.0.1.png",
+      "review_size": [
+        1920,
+        1080
+      ]
+    }
+  ],
+  "generation_originals": [
+    {
+      "file": "生成底稿/亮灯屋-壳体原图.png",
+      "purpose": "建筑生成底稿",
+      "canvas_px": [
+        1402,
+        1122
+      ],
+      "frame_count": 1
+    },
+    {
+      "file": "生成底稿/牌坊-结构原图.png",
+      "purpose": "建筑生成底稿",
+      "canvas_px": [
+        992,
+        1586
+      ],
+      "frame_count": 1
+    },
+    {
+      "file": "生成底稿/门缝引魂-场景原图.png",
+      "purpose": "概念生成底稿",
+      "canvas_px": [
+        1672,
+        941
+      ],
+      "frame_count": 1
+    },
+    {
+      "file": "生成底稿/牌坊暗区-场景原图.png",
+      "purpose": "概念生成底稿",
+      "canvas_px": [
+        1672,
+        941
+      ],
+      "frame_count": 1
+    }
+  ]
+}

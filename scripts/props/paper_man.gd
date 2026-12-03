@@ -1,6 +1,6 @@
 extends Node2D
 class_name PaperMan
-## 纸人：被灯光连续照到 2 秒以上就会「活过来」并追赶魂。
+## 纸人：被灯光连续照到 1.5 秒就会「活过来」并追赶魂。
 ##
 ## 「照到」按 FR-04 判定：距离在照明半径内 **且** 在灯的朝向一侧（灯只照前路）。
 ## 因此走速通过会被照 2 s（触发），冲刺通过只被照 1.1 s（躲过）——这是可学习的规则。
@@ -30,8 +30,8 @@ var _rest_timer := 0.0
 ## 暗区内没有光（2026-11-21）：由 Level 每帧按自身位置写入，写入后灯照不活它
 var in_dark := false
 
-@onready var _body: Polygon2D = $Body
-@onready var _head: Polygon2D = $Head
+@onready var _body: AnimatedSprite2D = $Facing/Body
+@onready var _scraps: AnimatedSprite2D = $Facing/Scraps
 
 
 func _ready() -> void:
@@ -69,17 +69,23 @@ func _physics_process(delta: float) -> void:
 		if _lit_time >= AWAKEN_TIME:
 			_awake = true
 			_rest_timer = WAKE_DELAY  # 起身顿一下，给玩家 1 秒逃跑窗口
-			_set_awake_visual()
+			_face_player()
+			_body.play(&"paper_doll_awaken")
+			_scraps.show()
+			_scraps.play(&"fx_paper_wake")
 			awakened.emit()
 		return
 
 	if d > GIVE_UP_DIST:
+		_body.pause()
 		return
 
 	# 追玩家（魂始终在玩家身后 24 px，追上玩家就等于摸到魂）；
 	# 不能追魂——魂速 170 高于纸人 130，会变成永远追不上
 	var d_target := absf(global_position.x - _player.global_position.x)
+	_face_player()
 	if d_target > HOLD_DIST:
+		_body.play(&"paper_doll_chase")
 		global_position.x += signf(_player.global_position.x - global_position.x) * CHASE_SPEED * delta
 	elif _soul != null and not _soul.captured:
 		_grab()
@@ -94,10 +100,7 @@ func _soul_distance() -> float:
 func _grab() -> void:
 	_holding = true
 	_hold_timer = HOLD_TIME
-	# 用 modulate 整组染色：纸人已拆成 40 余块部件，逐块改 color 会让袖口、
-	# 衣襟、发髻留在原色上，看起来像「只有躯干变红」。modulate 对整棵子树相乘。
-	_body.modulate = Color(1.10, 0.26, 0.24)
-	_head.modulate = Color(1.10, 0.26, 0.24)
+	_body.play(&"held")
 	if _soul != null:
 		_soul.set_held(true)
 	soul_grabbed.emit()
@@ -107,11 +110,14 @@ func _release() -> void:
 	_holding = false
 	_hold_timer = 0.0
 	_rest_timer = REST_TIME
-	_set_awake_visual()
+	_body.play(&"paper_doll_awaken")
+	_body.set_frame_and_progress(2, 0.0)
+	_body.pause()
 	if _soul != null:
 		_soul.set_held(false)
 
 
-func _set_awake_visual() -> void:
-	_body.modulate = Color(0.72, 0.30, 0.30)
-	_head.modulate = Color(0.72, 0.30, 0.30)
+func _face_player() -> void:
+	var direction := signf(_player.global_position.x - global_position.x)
+	if direction != 0.0:
+		$Facing.transform = Transform2D(Vector2(direction, 0), Vector2.DOWN, Vector2.ZERO)

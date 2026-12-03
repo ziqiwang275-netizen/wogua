@@ -1,5 +1,6 @@
-[gd_scene load_steps=20 format=3]
+[gd_scene load_steps=21 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/common/bell.png" id="bell_art"]
 [ext_resource type="Script" path="res://scripts/player/player.gd" id="1_player"]
 [ext_resource type="PackedScene" path="res://scenes/lamp/lamp.tscn" id="2_lamp"]
 [ext_resource type="Texture2D" path="res://assets/art/chr/player/player_walk_00.png" id="3_w0"]
@@ -93,7 +94,7 @@ z_index = 6
 script = ExtResource("1_player")
 
 [node name="Visual" type="AnimatedSprite2D" parent="."]
-scale = Vector2(3, 3)
+scale = Vector2(2.4, 2.4)
 sprite_frames = SubResource("SpriteFrames_walk")
 animation = &"idle"
 autoplay = "idle"
@@ -107,34 +108,25 @@ shape = SubResource("RectangleShape2D_body")
 [node name="Lamp" parent="." instance=ExtResource("2_lamp")]
 position = Vector2(28, -86)
 
-[node name="Bell" type="Polygon2D" parent="."]
-position = Vector2(-22.5, -72)
-scale = Vector2(0.75, 0.75)
-color = Color(0.88, 0.72, 0.42, 1)
-polygon = PackedVector2Array(-10, 0, 10, 0, 8, -3, 7, -13, 4, -18, -4, -18, -7, -13, -8, -3)
+[node name="Bell" type="Node2D" parent="."]
+position = Vector2(-18, -57.6)
+scale = Vector2(0.6, 0.6)
 
-[node name="BellRim" type="Polygon2D" parent="Bell"]
-z_index = 1
-color = Color(0.55, 0.42, 0.2, 1)
-polygon = PackedVector2Array(-11, 0, 11, 0, 11, -3, -11, -3)
+[node name="Cord" type="Line2D" parent="Bell"]
+points = PackedVector2Array(0,-27, 0,-11)
+width = 2.0
+default_color = Color(0.53, 0.42, 0.39, 1)
 
-[node name="BellBand" type="Polygon2D" parent="Bell"]
-z_index = 1
-color = Color(0.55, 0.42, 0.2, 1)
-polygon = PackedVector2Array(-6, -9, 6, -9, 6, -7, -6, -7)
-
-[node name="BellCord" type="Polygon2D" parent="Bell"]
-color = Color(0.55, 0.2, 0.16, 1)
-polygon = PackedVector2Array(-1, -18, 1, -18, 2, -27, -2, -27)
-
-[node name="BellClapper" type="Polygon2D" parent="."]
-position = Vector2(-22.5, -69)
-scale = Vector2(0.75, 0.75)
-color = Color(0.62, 0.52, 0.26, 1)
-polygon = PackedVector2Array(-3, 0, 3, 0, 0, 5)
+[node name="Casting" type="Sprite2D" parent="Bell"]
+position = Vector2(0, -11)
+texture = ExtResource("bell_art")
+scale = Vector2(5.33333, 5.33333)
+centered = false
+offset = Vector2(-2, -0.5)
 
 [node name="Camera" type="Camera2D" parent="."]
-position = Vector2(140, -340)
+position = Vector2(140, -320)
+zoom = Vector2(1.25, 1.25)
 limit_left = 0
 limit_right = 5400
 limit_top = 0

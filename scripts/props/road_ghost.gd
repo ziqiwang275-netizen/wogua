@@ -22,9 +22,7 @@ var in_dark := false
 ## 是否涉水（2026-11-21，§9.49）：由 Level 每帧写入。水中追击打折 150 → 60
 var water := false
 
-@onready var _body: Polygon2D = $Body
-@onready var _eye: Polygon2D = $Eye
-@onready var _eye_left: Polygon2D = $EyeLeft
+@onready var _body: AnimatedSprite2D = $Facing/Body
 
 
 func _ready() -> void:
@@ -46,18 +44,24 @@ func _physics_process(delta: float) -> void:
 		_retreat_timer -= delta
 		global_position.x -= RETREAT_SPEED * delta
 		if _retreat_timer <= 0.0:
-			_set_visual(false)
+			_body.play(&"ghost_drift")
 		return
+
+	var direction := signf(_player.global_position.x - global_position.x)
+	if direction != 0.0:
+		$Facing.transform = Transform2D(Vector2(direction, 0), Vector2.DOWN, Vector2.ZERO)
 
 	# 被灯照到 → 灼退（FR-04：只在灯照到的方向有效）
 	if _is_lit():
 		_retreat_timer = RETREAT_TIME
-		_set_visual(true)
+		_body.play(&"ghost_recoil")
 		return
 
 	# 与灯拉开太远就不再追（避免全场堆积）
 	if absf(global_position.x - _lamp.global_position.x) > LOSE_DIST:
+		_body.play(&"still")
 		return
+	_body.play(&"ghost_drift")
 
 	# 追玩家：150 > 走速 110，正常走会被追上；冲刺 200 能甩开。
 	# 水里打折到 60（< 涉水 70）：过溪时距离反而拉开，这是溪流给的呼吸窗口
@@ -92,11 +96,13 @@ func _catch() -> void:
 		return
 	_soul.global_position.x -= CATCH_DRAG
 	_retreat_timer = RETREAT_TIME
-	_set_visual(true)
+	_body.play(&"ghost_drag")
+	_soul.show_drag_contact($Facing.transform.x.x)
 	caught.emit()
 
 
-func _set_visual(angry: bool) -> void:
-	_body.color = Color(0.20, 0.13, 0.15, 0.92) if angry else Color(0.10, 0.11, 0.16, 0.9)
-	_eye.color = Color(1.0, 0.34, 0.20, 1) if angry else Color(0.78, 0.16, 0.12, 1)
-	_eye_left.color = _eye.color  # 新左眼随右眼同步，灼退/抓魂时一起变亮
+func _on_pose_finished() -> void:
+	if _body.animation == &"ghost_drag" and _retreat_timer > 0.0:
+		_body.animation = &"ghost_recoil"
+		_body.set_frame_and_progress(2, 0.0)
+		_body.pause()

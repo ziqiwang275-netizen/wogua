@@ -20,13 +20,6 @@ const FLAME_WARM_CONE := Color(1, 0.85, 0.42, 0.2)
 const FLAME_BLUE_LIGHT := Color(0.45, 0.92, 0.86, 1)
 const FLAME_BLUE_CONE := Color(0.36, 0.86, 0.80, 0.2)
 
-## 灯体配色（2026-11-19）：纸罩窗芯与火苗随暖/青两态切换，纯表现
-const FLAME_WARM_SHADE := Color(0.96, 0.62, 0.32, 1)
-const FLAME_BLUE_SHADE := Color(0.38, 0.80, 0.78, 1)
-const FLAME_WARM_TIP := Color(1, 0.95, 0.70, 1)
-const FLAME_BLUE_TIP := Color(0.55, 0.98, 0.92, 1)
-const FLAME_WARM_CORE := Color(1, 1, 0.92, 1)
-const FLAME_BLUE_CORE := Color(0.82, 1, 0.98, 1)
 ## 四档火苗尺寸：油量越少火苗越小（step 0..3 → 0.55..1.0）
 const FLAME_SCALES := [0.55, 0.72, 0.87, 1.0]
 
@@ -41,9 +34,7 @@ var _base_energy := 1.0  ## 油量档位决定的基准亮度，fade 在它之�
 
 @onready var _light: PointLight2D = $Light
 @onready var _cone: Polygon2D = $Cone
-@onready var _shade_core: Polygon2D = $Body/ShadeCore
-@onready var _flame: Polygon2D = $Body/Flame
-@onready var _flame_core: Polygon2D = $Body/FlameCore
+@onready var _flame: AnimatedSprite2D = $Body/Flame
 
 
 func _ready() -> void:
@@ -101,9 +92,7 @@ func set_flame_blue(blue: bool) -> void:
 	flame_blue = blue
 	_light.color = FLAME_BLUE_LIGHT if blue else FLAME_WARM_LIGHT
 	_cone.color = FLAME_BLUE_CONE if blue else FLAME_WARM_CONE
-	_shade_core.color = FLAME_BLUE_SHADE if blue else FLAME_WARM_SHADE
-	_flame.color = FLAME_BLUE_TIP if blue else FLAME_WARM_TIP
-	_flame_core.color = FLAME_BLUE_CORE if blue else FLAME_WARM_CORE
+	_flame.play(&"flame_cold" if blue else &"flame_warm")
 
 
 ## 暗区压光（2026-11-21 按用户指令）：灯光照不进暗区，光锥随进入深度逐渐熄灭。
@@ -146,10 +135,10 @@ func _refresh() -> void:
 	var step := GameConfig.flame_step(oil)
 	# 可见火苗随油量四档缩放（纯表现；半径/档位判定仍由 GameConfig 唯一决定）
 	var fs := float(FLAME_SCALES[clampi(step, 0, 3)])
-	_flame.scale = Vector2(fs, fs)
-	_flame_core.scale = Vector2(fs, fs)
+	_flame.scale = Vector2.ONE * fs * 1.35
+	(_cone.material as ShaderMaterial).set_shader_parameter("reach", r)
 	_light.texture_scale = r / 128.0
-	_base_energy = 0.85 + 0.22 * float(step)
+	_base_energy = 0.36 + 0.14 * float(step)
 	var half := deg_to_rad(CONE_HALF_DEG)
 	_cone.polygon = PackedVector2Array([
 		Vector2.ZERO,

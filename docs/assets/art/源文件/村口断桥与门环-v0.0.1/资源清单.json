@@ -1,0 +1,560 @@
+{
+  "batch": "村口断桥与门环-v0.0.1",
+  "date": "2026-12-03",
+  "project": "窝瓜",
+  "chapter": "图二 · 村口",
+  "project_version": "v0.0.1",
+  "reference_commit": "76db8e6",
+  "palette": "D09 夜路 32 色 v0.0.7",
+  "palette_file": "色板/夜路32色-v0.0.7.gpl",
+  "status": "美术候选，已在村口原坐标临时试摆，待正式接入",
+  "scale": "1 A = 4 W。锚点从未裁切画布左上边界向右、向下计。",
+  "ground_y_w": 940,
+  "format": "1× RGBA PNG，直通 Alpha，最近邻采样",
+  "assets": [
+    {
+      "id": "bridge_abutment_left",
+      "title": "左岸断木",
+      "files": [
+        "png/bridge_abutment_left.png"
+      ],
+      "canvas_a": [
+        16,
+        18
+      ],
+      "anchor_a": [
+        8.5,
+        1
+      ],
+      "anchor_name": "近岸断口的行走线",
+      "position_w": [
+        2850,
+        940
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "断茬朝右，搭住左岸崖口。",
+      "native": "分层稿/bridge_deck.aseprite",
+      "provenance": "本批新制"
+    },
+    {
+      "id": "bridge_abutment_right",
+      "title": "右岸断木",
+      "files": [
+        "png/bridge_abutment_right.png"
+      ],
+      "canvas_a": [
+        16,
+        18
+      ],
+      "anchor_a": [
+        7.5,
+        1
+      ],
+      "anchor_name": "远岸断口的行走线",
+      "position_w": [
+        2970,
+        940
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "断茬朝左，撑木和绳结另画。",
+      "native": "分层稿/bridge_deck.aseprite",
+      "provenance": "本批新制"
+    },
+    {
+      "id": "bridge_plank_left",
+      "title": "左桥板",
+      "files": [
+        "png/bridge_plank_left.png"
+      ],
+      "canvas_a": [
+        12,
+        5
+      ],
+      "anchor_a": [
+        5.5,
+        0
+      ],
+      "anchor_name": "板面上沿中心",
+      "position_w": [
+        2870,
+        940
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "左节，偏左木结。",
+      "native": "分层稿/bridge_deck.aseprite",
+      "provenance": "本批新制"
+    },
+    {
+      "id": "bridge_plank_middle",
+      "title": "中桥板",
+      "files": [
+        "png/bridge_plank_middle.png"
+      ],
+      "canvas_a": [
+        12,
+        5
+      ],
+      "anchor_a": [
+        5.5,
+        0
+      ],
+      "anchor_name": "板面上沿中心",
+      "position_w": [
+        2910,
+        940
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "中节，木结靠右。",
+      "native": "分层稿/bridge_deck.aseprite",
+      "provenance": "本批新制"
+    },
+    {
+      "id": "bridge_plank_right",
+      "title": "右桥板",
+      "files": [
+        "png/bridge_plank_right.png"
+      ],
+      "canvas_a": [
+        12,
+        5
+      ],
+      "anchor_a": [
+        5.5,
+        0
+      ],
+      "anchor_name": "板面上沿中心",
+      "position_w": [
+        2950,
+        940
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "右节，中部木结与端头缺口。",
+      "native": "分层稿/bridge_deck.aseprite",
+      "provenance": "本批新制"
+    },
+    {
+      "id": "bridge_ring_post",
+      "title": "门环石柱",
+      "files": [
+        "png/bridge_ring_post.png"
+      ],
+      "canvas_a": [
+        10,
+        28
+      ],
+      "anchor_a": [
+        5,
+        28
+      ],
+      "anchor_name": "柱础底边中心",
+      "position_w": [
+        2985,
+        940
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "冷色石帽、石身、柱础三层。",
+      "native": "分层稿/bridge_ring_post.aseprite",
+      "provenance": "本批新制"
+    },
+    {
+      "id": "bridge_ring",
+      "title": "铜门环",
+      "files": [
+        "png/bridge_ring.png"
+      ],
+      "canvas_a": [
+        6,
+        6
+      ],
+      "anchor_a": [
+        3,
+        3
+      ],
+      "anchor_name": "环孔中心",
+      "position_w": [
+        2985,
+        836
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "琥珀点左上缘，中央 2×2 全透明。",
+      "native": "分层稿/bridge_ring_post.aseprite",
+      "provenance": "本批新制"
+    },
+    {
+      "id": "cliff_right",
+      "title": "左岸崖口",
+      "files": [
+        "复用地块/cliff_right.png"
+      ],
+      "canvas_a": [
+        16,
+        16
+      ],
+      "anchor_a": [
+        16,
+        0
+      ],
+      "anchor_name": "崖沿右上角",
+      "position_w": [
+        2848,
+        944
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "复用已校色地块，垂面朝右。",
+      "native": "分层稿/bridge_deck.aseprite",
+      "provenance": "夜路画板校色-v0.0.2 / 首屏地块"
+    },
+    {
+      "id": "cliff_left",
+      "title": "右岸崖口",
+      "files": [
+        "复用地块/cliff_left.png"
+      ],
+      "canvas_a": [
+        16,
+        16
+      ],
+      "anchor_a": [
+        0,
+        0
+      ],
+      "anchor_name": "崖沿左上角",
+      "position_w": [
+        2972,
+        944
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "placement": "复用已校色地块，垂面朝左。",
+      "native": "分层稿/bridge_deck.aseprite",
+      "provenance": "夜路画板校色-v0.0.2 / 首屏地块"
+    }
+  ],
+  "assemblies": {
+    "bridge_deck": {
+      "file": "分层稿/bridge_deck.aseprite",
+      "canvas_a": [
+        80,
+        90
+      ],
+      "frame_count": 7,
+      "frame_durations_ms": [
+        800,
+        70,
+        70,
+        70,
+        70,
+        70,
+        850
+      ],
+      "layers": [
+        "cliff_right",
+        "cliff_left",
+        "bridge_abutment_left",
+        "bridge_abutment_right",
+        "bridge_plank_left",
+        "bridge_plank_middle",
+        "bridge_plank_right"
+      ],
+      "tags": [
+        {
+          "name": "gap",
+          "from_frame": 1,
+          "to_frame": 1
+        },
+        {
+          "name": "fall",
+          "from_frame": 2,
+          "to_frame": 6
+        },
+        {
+          "name": "settled",
+          "from_frame": 7,
+          "to_frame": 7
+        }
+      ],
+      "rest_top_left_a": {
+        "bridge_abutment_left": [
+          18,
+          63
+        ],
+        "bridge_abutment_right": [
+          49,
+          63
+        ],
+        "bridge_plank_left": [
+          26,
+          64
+        ],
+        "bridge_plank_middle": [
+          36,
+          64
+        ],
+        "bridge_plank_right": [
+          46,
+          64
+        ],
+        "cliff_right": [
+          10,
+          65
+        ],
+        "cliff_left": [
+          57,
+          65
+        ]
+      },
+      "art_origin_world_w": [
+        2744,
+        684
+      ],
+      "ground_row_a": 64,
+      "gap_w": [
+        2850,
+        2970
+      ],
+      "start_dy_w": -240,
+      "fall_duration_ms": 350,
+      "fade_in_ms": 210,
+      "pre_hold_ms": 800,
+      "review_end_hold_ms": 850,
+      "fall_sample_ms": [
+        0,
+        70,
+        140,
+        210,
+        280,
+        350
+      ]
+    },
+    "bridge_ring_post": {
+      "file": "分层稿/bridge_ring_post.aseprite",
+      "canvas_a": [
+        14,
+        32
+      ],
+      "frame_count": 1,
+      "frame_durations_ms": [
+        100
+      ],
+      "layers": [
+        "post_base",
+        "post_shaft",
+        "post_cap",
+        "bridge_ring"
+      ],
+      "tags": [],
+      "post_top_left_a": [
+        2,
+        3
+      ],
+      "ring_top_left_a": [
+        4,
+        2
+      ],
+      "foot_anchor_a": [
+        7,
+        31
+      ],
+      "ring_center_a": [
+        7,
+        5
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "title": "魂认铜环",
+      "caption": "断口两岸隔开。来魂从暗处伸手，右上方的铜环接住一点灯色。",
+      "canvas_a": [
+        480,
+        270
+      ],
+      "frame_count": 1,
+      "master": "概念原画/魂认铜环.aseprite",
+      "source_1x": "概念原画/魂认铜环-480x270.png",
+      "light_overlay": "概念原画/魂认铜环-局部暖光-透明.png",
+      "layers": [
+        "scene_at_night",
+        "bronze_rim",
+        "lantern_light"
+      ],
+      "review_filename": "村口-魂认铜环-v0.0.1.png",
+      "review_size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "title": "过桥回灯",
+      "caption": "镜头贴近桥面，三块落木连成一条可走的路，魂已回到提灯人身后。",
+      "canvas_a": [
+        480,
+        270
+      ],
+      "frame_count": 1,
+      "master": "概念原画/过桥回灯.aseprite",
+      "source_1x": "概念原画/过桥回灯-480x270.png",
+      "light_overlay": "概念原画/过桥回灯-局部暖光-透明.png",
+      "layers": [
+        "scene_at_night",
+        "bronze_rim",
+        "lantern_light"
+      ],
+      "review_filename": "村口-过桥回灯-v0.0.1.png",
+      "review_size": [
+        1920,
+        1080
+      ]
+    }
+  ],
+  "generation_originals": [
+    {
+      "file": "生成底稿/左岸断木-生成底稿.png",
+      "purpose": "左岸断木",
+      "canvas_px": [
+        1182,
+        1330
+      ],
+      "frame_count": 1,
+      "mode": "RGBA",
+      "prompt": "Use case: stylized-concept. One isolated true transparent background game sprite of the BROKEN LEFT REMNANT of a humble ancient Chinese plank footbridge, strict orthographic SIDE ELEVATION in a 2D side scrolling folklore night game. One short HORIZONTAL beam of the WALKING DECK at the very TOP, sawn and anchored on the left, its jagged splintered free end pointing RIGHT to the empty ravine. Three or four visibly torn fibers at its right end. Below the upper lip a short vertical square timber bearer near the LEFT, and a single diagonal knee brace up to the right tip, lashed with two turns of faded hemp rope, one very short loose hanging tail. An airy roughly triangular silhouette, taller than the small projecting deck: target 16x18 art pixels. No deck or connection to a second bank, no ground, rock cliff, horizon, vertical posts above the walking surface, railing, floor shadow, characters or letter shapes. Full object centered with margin. Hand-clustered 16-bit pixel art with a few eloquent chunky pixels rather than thin lines or elaborate detail; cool near-black timbers #1D252E and #2F262A, old wood faces #47393C, #6D5349 along a few worn fibers and #334662 blue reflected from the valley. Near-black outline; subtle glint just at broken end, no glowing wood. No light source. Ragged handcrafted rural mortise-and-tenon carpentry, straightforward physical structure, silhouette and alpha holes clearly visible."
+    },
+    {
+      "file": "生成底稿/右岸断木-生成底稿.png",
+      "purpose": "右岸断木",
+      "canvas_px": [
+        1182,
+        1330
+      ],
+      "frame_count": 1,
+      "mode": "RGBA",
+      "prompt": "Use case: stylized-concept. ONE transparent cutout environmental sprite for a side-scrolling Chinese mountain night, the FAR / right-bank timber remnant of a broken plank bridge, viewed exactly from the SIDE, a primitive weathered rural timber bracket. The walkable surface is the SHORT HORIZONTAL BOARD ACROSS THE VERY TOP, protruding jaggedly to the LEFT over empty air; the squared back of the deck and notched VERTICAL support are on the RIGHT, down below the surface. A worn diagonal wooden support runs from the low right socket up to the left-projecting nose. A single square nail/wooden peg mostly dark, and simple frayed rope tied close to the right joint. This is a separate small 16-by-18 pixel side-view timber element, lean silhouette with an actual empty triangular space below the deck, all floating on genuine transparent alpha. No stone, cliff, floor, grass, railing over deck, people, Chinese lettering or second bank. Compact top bar with a deeper bracket underneath. Same late-imperial poor Chinese mountainside carpentry: chipped dark strips of #47393C and #2F262A, damp shadow faces #1D252E #22354C, just one or two old warm-brown #6D5349 edge highlights and cold moonlight. Carefully hand-clustered 16-bit pixel game art, coarse crisp stepped pixels, front parallel elevations, deep silent night. No golden glowing wood, gradients, soft shadow or background. Entire interesting irregular silhouette centered, including the low right vertical beam and the LEFT broken end."
+    },
+    {
+      "file": "生成底稿/门环石柱-生成底稿.png",
+      "purpose": "门环石柱",
+      "canvas_px": [
+        749,
+        2098
+      ],
+      "frame_count": 1,
+      "mode": "RGBA",
+      "prompt": "Use case: stylized-concept. Genuine transparent background. One small OLD CHINESE MOUNTAIN BRIDGE MOORING PILLAR only, upright squared hewn dark stone, an ancient roadside mechanism in a 2D side-scrolling nighttime folklore game. Orthographic near FRONT elevation, a narrow 10:28 width-to-height silhouette, whole pillar visible. A shallow chipped square projecting cap at the VERY TOP, a long slim four-sided shaft with two subtle horizontal incised grooves and a weathered worn facet, and a short slightly broader battered square stone foundation. Very simple block construction, do not make a gravestone, memorial tablet, pagoda, giant slab, metal bollard or ornate lantern. The region just under the top cap is subdued plain stone where a separate small brass ring will be added later: NO RING, hook, metal detail, text, talismans, lamp, carved face or emblem. Concise hand-placed 16-bit pixel clusters, cold midnight slate from #171E27 #22354C #2D405C #3A4E6C #475B77 #5D728C with 2-3 interrupted moon-gray highlights on upper left bevel. Keep the whole isolated pillar legible at 10x28 art pixels. No horizon, ground, pebbles, cast shadow, fog or gradient; background fully transparent."
+    },
+    {
+      "file": "生成底稿/桥板木纹-生成底稿.png",
+      "purpose": "桥板木纹",
+      "canvas_px": [
+        1774,
+        887
+      ],
+      "frame_count": 1,
+      "mode": "RGBA",
+      "prompt": "Use case: stylized-concept. A single isolated SHORT RECTANGULAR DECK PLANK in side profile, traditional old hand-adzed Chinese footbridge carpentry, genuine transparency. One horizontal flat board viewed parallel to its board edge with very thin top face visible. Width about twice depth; SHORT chunky slab, with an almost level intact upper walking edge, small chipped corners on lower edge, compact irregular endgrain visible on the right half. One subdued square wooden peg near one edge; two interrupted dark longitudinal woodgrain splits. No supports, no rope, no other boards, no background, no cast shadow. Deep nighttime side-scrolling game: cool damp side plane #2F262A, old wood #47393C #6D5349, narrow subdued upper-edge bevel #866C64, one blue-slate lower note #334662. A real 16-bit pixel sprite, tiny legible woodcut piece; very few bold clusters, original final asset only nine pixels wide. Shape unobstructed on all sides, no lettering, no paint, no luminous gold, no ground or sky."
+    },
+    {
+      "file": "生成底稿/魂认铜环-场景原图.png",
+      "purpose": "魂认铜环",
+      "canvas_px": [
+        1672,
+        941
+      ],
+      "frame_count": 1,
+      "mode": "RGB",
+      "prompt": "Use case: stylized-concept. Recompose the first reference landscape into a NEW intimate cinematic keyframe of the moment a small escort spirit recognizes the brass ring, immediately before the bridge boards appear. A close side view FROM THE FAR BANK, NOT the existing wide shot. Use image 2 for the actual stone pillar design (add a separately fitted ring), image 3 only for traveler and spirit identity and blue night palette. WIDE 16:9 full scene, designed on a 480x270 pixel art canvas. Dominant foreground on the RIGHT half: the complete modest hip-high cold stone mooring pillar, chipped short projecting cap, narrow grooved shaft, short square foot in stone; attached to its UPPER FRONT just below the cap is ONE circular hollow tarnished brass mooring ring, fastened by a small pin. Bronze is subdued, one tiny amber nick along the left edge of the ring. The opening in the metal reads as a ring. The little blue-grey childlike hooded spirit hovers to the immediate LEFT of it, pale face and sleeve leaning toward the ring, gently recognizing it. No sparkling magical trail. On the distant LEFT shore, a smaller adult Chinese courier in simple dark wrapped tunic and topknot, belt and low square oil lantern, waits with both boots on the jagged near-bank timber. A compact but obvious gap separates the two banks, no continuous deck and no suspended planks yet. Broken end grain, a simple diagonal lashed knee brace below near edge from an old village footbridge. Create a different editorial frame: foreground rock and crooked reed silhouettes contour lower right, cropped weight of stone, human and soul readable at different depths, soft open negative space between shores. Still, cool blue-grey mountain tiers, restrained mist lies only low at the mountain feet and deep in the bottom of the valley. Peaks and the playing surface clear, no white fog, no orange sky, no lantern on the stone, no gates, red talismans, statues,文字 or UI. Nuanced hand-clustered 16-bit pixel art, atmospheric massing and warm-to-cool contrast consistent with Wogua reference, crisp visible artist-controlled square clusters, far ranges #1E2E43 #22354C #2D405C #3A4E6C, cool stone #475B77 #5D728C, near silhouette #171E27, muted bronze #684835 #B67C54 and a tiny #E4B677. Avoid realistic CGI, chibi cartoon outlines and smooth painting. Full bleed scenic art, no border, title, labels, captions or graphical indicators."
+    },
+    {
+      "file": "生成底稿/过桥回灯-场景原图.png",
+      "purpose": "过桥回灯",
+      "canvas_px": [
+        1672,
+        941
+      ],
+      "frame_count": 1,
+      "mode": "RGB",
+      "prompt": "Use case: stylized-concept. Transform the first reference into a NEW keyframe AFTER the same broken bridge reconnects. The second reference is the dark weathered triangular timber bracket under its left bank. The third is the current style and identity sheet for the Chinese topknot lantern bearer and his small gray-blue escort spirit. Compose a distinctly new LOW THREE-QUARTER side view from a little below the route, seeing the underside of the short bridge and the trail leading out along the far RIGHT bank. Wide 16:9 horizontal landscape on a 480 by 270 art-pixel grid. Exact event: three broad SHORT LEVEL TIMBER PLANKS have already SETTLED into the small gap, forming one modest straight continuous WALKABLE surface at the same height on both sides. Only three deck sections bridging a very short break, hairline joints; NO remaining hole or suspended pieces. No railings above the surface. The dark gorge and two matched crooked timber knee braces are seen THROUGH THE SPACE UNDER the small span. At about 62% of frame, the brown-clothed adult Chinese courier with topknot and short cross-collar robe is stepping off the last plank toward the right shore, low square oil lantern in his leading hand lights his boot and a narrow piece of the board. The little gray-blue hooded child spirit already RETURNING TO HIS LAMP after the interaction, floating just BEHIND his left shoulder or hip over the last plank, together rather than waiting at the pillar. At the right landing a hip-high blue slate square pillar with chipped cap, two shallow grooves, ONE small brass ring secured near the top, nonluminous. Behind the travelers the valley opens to the left; pines, wind-bent grass, eroded rock layers, distant long cool ridges, slight dark slate mist pinned low to mountain bases far below the walking surface. No moon spotlight, sunbeams, white haze, village buildings crowding the scene, guardrails, pet animal, kneeling worshiper, monsters, extra characters, magical bridge glow, text, labels, frame or control prompts. Excellent made-by-hand dark Chinese folk-tale pixel environment art, controlled square clusters, strong dark shapes, cool blue slate #22354C #2D405C #3A4E6C #475B77 and #171E27 for the gorge. Cool damp mid-brown wood, amber concentrated on the oil lantern and one edge at his feet. Full bleed, complete scene, cinematic low viewpoint."
+    }
+  ],
+  "runtime_trial": {
+    "engine": "Godot 4.7.2",
+    "scene": "res://scenes/main/main.tscn",
+    "chapter_index": 1,
+    "trigger": "interact",
+    "recognition_dwell_ms": 250,
+    "ring_center_w": [
+      2985,
+      836
+    ],
+    "documented_fall_ms": 350,
+    "evidence": {
+      "原静态占位替换数": 9,
+      "取景倍率": 1.7,
+      "截图尺寸": [
+        960,
+        540
+      ],
+      "断桥前止步X": 2815.9990234375,
+      "落定桥板数": 3,
+      "落板中Y偏移": -160.0,
+      "落板中透明度": 0.555555582046509,
+      "认环前桥板隐藏": true,
+      "认环时魂X": 2984.83471679688,
+      "过桥后玩家X": 2997.41723632813,
+      "通行墙已卸下": true,
+      "魂已召回": true
+    }
+  }
+}

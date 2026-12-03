@@ -1,0 +1,566 @@
+{
+  "batch": "墓地拦路鬼追击与灼退-v0.0.1",
+  "date": "2026-12-03",
+  "project": "窝瓜",
+  "chapter": "图一 · 墓地",
+  "project_version": "v0.0.1",
+  "reference_commit": "76db8e6",
+  "status": "已导出候选，拦路鬼三组动作已临时试摆，正式接入待选稿",
+  "palette": "D09 夜路 32 色 v0.0.7",
+  "palette_file": "色板/夜路32色-v0.0.7.gpl",
+  "scale": "1 A 为一个原画像素，对应 4 W 世界像素；坐标起点为未裁画布左上边界。",
+  "anchor_convention": "挂点以 A 边界计，像素中心为半整数。可见包围框为 [左,上,右开,下开]。",
+  "format": "1× RGBA PNG，透明像素为 Alpha 0，可见像素使用 D09。工程采样用最近邻。",
+  "assets": [
+    {
+      "id": "ghost_drift",
+      "title": "尾随浮行",
+      "canvas_a": [
+        32,
+        64
+      ],
+      "anchor_a": [
+        16,
+        60
+      ],
+      "anchor_name": "足底中心",
+      "frame_count": 4,
+      "frame_order": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "frame_durations_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "fps": 6.666667,
+      "loop": true,
+      "one_pass_ms": 600,
+      "frame_sheet": "帧表/ghost_drift_sheet.png",
+      "sheet_size_a": [
+        128,
+        64
+      ],
+      "master": "动作源稿/road_ghost_actions.aseprite",
+      "tag": "ghost_drift",
+      "trigger": "拦路鬼在亮处追随时循环",
+      "frames": [
+        {
+          "index": 0,
+          "file": "png/ghost_drift_00.png",
+          "duration_ms": 150,
+          "sheet_rect_a": [
+            0,
+            0,
+            32,
+            64
+          ],
+          "native_frame": 1,
+          "visible_bounds_a": [
+            8,
+            17,
+            25,
+            60
+          ],
+          "hand_tip_a": [
+            24.5,
+            41.5
+          ],
+          "eye_a": [
+            23.5,
+            22.5
+          ]
+        },
+        {
+          "index": 1,
+          "file": "png/ghost_drift_01.png",
+          "duration_ms": 150,
+          "sheet_rect_a": [
+            32,
+            0,
+            32,
+            64
+          ],
+          "native_frame": 2,
+          "visible_bounds_a": [
+            6,
+            16,
+            26,
+            60
+          ],
+          "hand_tip_a": [
+            24.5,
+            39.5
+          ],
+          "eye_a": [
+            24.5,
+            21.5
+          ]
+        },
+        {
+          "index": 2,
+          "file": "png/ghost_drift_02.png",
+          "duration_ms": 150,
+          "sheet_rect_a": [
+            64,
+            0,
+            32,
+            64
+          ],
+          "native_frame": 3,
+          "visible_bounds_a": [
+            6,
+            17,
+            25,
+            60
+          ],
+          "hand_tip_a": [
+            24.5,
+            41.5
+          ],
+          "eye_a": [
+            23.5,
+            22.5
+          ]
+        },
+        {
+          "index": 3,
+          "file": "png/ghost_drift_03.png",
+          "duration_ms": 150,
+          "sheet_rect_a": [
+            96,
+            0,
+            32,
+            64
+          ],
+          "native_frame": 4,
+          "visible_bounds_a": [
+            8,
+            18,
+            25,
+            60
+          ],
+          "hand_tip_a": [
+            24.5,
+            41.5
+          ],
+          "eye_a": [
+            22.5,
+            23.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ghost_drag",
+      "title": "牵袖拖魂",
+      "canvas_a": [
+        32,
+        64
+      ],
+      "anchor_a": [
+        16,
+        60
+      ],
+      "anchor_name": "足底中心",
+      "frame_count": 3,
+      "frame_order": [
+        0,
+        1,
+        2
+      ],
+      "frame_durations_ms": [
+        90,
+        110,
+        160
+      ],
+      "fps": null,
+      "loop": false,
+      "one_pass_ms": 360,
+      "frame_sheet": "帧表/ghost_drag_sheet.png",
+      "sheet_size_a": [
+        96,
+        64
+      ],
+      "master": "动作源稿/road_ghost_actions.aseprite",
+      "tag": "ghost_drag",
+      "trigger": "caught 信号抵达即显示接触帧，手臂随后收回",
+      "frames": [
+        {
+          "index": 0,
+          "file": "png/ghost_drag_00.png",
+          "duration_ms": 90,
+          "sheet_rect_a": [
+            0,
+            0,
+            32,
+            64
+          ],
+          "native_frame": 5,
+          "visible_bounds_a": [
+            5,
+            18,
+            28,
+            60
+          ],
+          "hand_tip_a": [
+            27.5,
+            32.5
+          ],
+          "eye_a": [
+            21.5,
+            24.5
+          ]
+        },
+        {
+          "index": 1,
+          "file": "png/ghost_drag_01.png",
+          "duration_ms": 110,
+          "sheet_rect_a": [
+            32,
+            0,
+            32,
+            64
+          ],
+          "native_frame": 6,
+          "visible_bounds_a": [
+            6,
+            16,
+            25,
+            60
+          ],
+          "hand_tip_a": [
+            22.5,
+            27.5
+          ],
+          "eye_a": [
+            23.5,
+            21.5
+          ]
+        },
+        {
+          "index": 2,
+          "file": "png/ghost_drag_02.png",
+          "duration_ms": 160,
+          "sheet_rect_a": [
+            64,
+            0,
+            32,
+            64
+          ],
+          "native_frame": 7,
+          "visible_bounds_a": [
+            6,
+            18,
+            25,
+            60
+          ],
+          "hand_tip_a": [
+            22.5,
+            29.5
+          ],
+          "eye_a": [
+            23.5,
+            23.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ghost_recoil",
+      "title": "回灯灼退",
+      "canvas_a": [
+        32,
+        64
+      ],
+      "anchor_a": [
+        16,
+        60
+      ],
+      "anchor_name": "足底中心",
+      "frame_count": 3,
+      "frame_order": [
+        0,
+        1,
+        2
+      ],
+      "frame_durations_ms": [
+        100,
+        140,
+        240
+      ],
+      "fps": null,
+      "loop": false,
+      "one_pass_ms": 480,
+      "frame_sheet": "帧表/ghost_recoil_sheet.png",
+      "sheet_size_a": [
+        96,
+        64
+      ],
+      "master": "动作源稿/road_ghost_actions.aseprite",
+      "tag": "ghost_recoil",
+      "trigger": "正面受灯照后开始，末帧维持到本轮后退结束",
+      "frames": [
+        {
+          "index": 0,
+          "file": "png/ghost_recoil_00.png",
+          "duration_ms": 100,
+          "sheet_rect_a": [
+            0,
+            0,
+            32,
+            64
+          ],
+          "native_frame": 8,
+          "visible_bounds_a": [
+            6,
+            18,
+            28,
+            60
+          ],
+          "hand_tip_a": [
+            19.5,
+            21.5
+          ],
+          "eye_a": [
+            15.5,
+            24.5
+          ]
+        },
+        {
+          "index": 1,
+          "file": "png/ghost_recoil_01.png",
+          "duration_ms": 140,
+          "sheet_rect_a": [
+            32,
+            0,
+            32,
+            64
+          ],
+          "native_frame": 9,
+          "visible_bounds_a": [
+            4,
+            17,
+            26,
+            60
+          ],
+          "hand_tip_a": [
+            17.5,
+            20.5
+          ],
+          "eye_a": [
+            13.5,
+            23.5
+          ]
+        },
+        {
+          "index": 2,
+          "file": "png/ghost_recoil_02.png",
+          "duration_ms": 240,
+          "sheet_rect_a": [
+            64,
+            0,
+            32,
+            64
+          ],
+          "native_frame": 10,
+          "visible_bounds_a": [
+            5,
+            19,
+            28,
+            60
+          ],
+          "hand_tip_a": [
+            18.5,
+            22.5
+          ],
+          "eye_a": [
+            14.5,
+            25.5
+          ]
+        }
+      ]
+    },
+    {
+      "id": "soul_drag_contact",
+      "title": "魂衣受牵姿势",
+      "canvas_a": [
+        32,
+        32
+      ],
+      "anchor_a": [
+        16,
+        28
+      ],
+      "anchor_name": "本体底锚",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "frame_durations_ms": [],
+      "fps": null,
+      "loop": false,
+      "contact_tip_a": [
+        3.5,
+        16.5
+      ],
+      "files": [
+        "png/soul_drag_contact.png"
+      ],
+      "master": "动作源稿/soul_drag_contact.aseprite",
+      "status": "配对姿势参考，已核对与鬼手的像素接点"
+    }
+  ],
+  "paired_registration": {
+    "master": "动作源稿/拖魂接触对位.aseprite",
+    "png": "动作源稿/拖魂接触对位-透明.png",
+    "canvas_a": [
+      64,
+      64
+    ],
+    "frame_count": 1,
+    "ghost_pose": "ghost_drag_00",
+    "ghost_top_left_a": [
+      5,
+      0
+    ],
+    "soul_top_left_a": [
+      29,
+      16
+    ],
+    "shared_contact_a": [
+      32.5,
+      32.5
+    ]
+  },
+  "concepts": [
+    {
+      "title": "破袖拖魂",
+      "frame_count": 1,
+      "canvas_a": [
+        480,
+        270
+      ],
+      "composite": "概念原画/破袖拖魂-480x270.png",
+      "background": "概念原画/破袖拖魂-场景底图.png",
+      "foreground": "概念原画/破袖拖魂-角色前景-透明.png",
+      "registration_a": [
+        0,
+        0
+      ],
+      "foreground_visible_bounds_a": [
+        123,
+        129,
+        370,
+        225
+      ],
+      "master": "概念原画/破袖拖魂.aseprite",
+      "layers": [
+        "cemetery_night",
+        "lantern_on_ground",
+        "actors"
+      ],
+      "review_size": [
+        1920,
+        1080
+      ],
+      "review_file": "墓地-破袖拖魂-v0.0.1.png",
+      "review_alpha_file": "墓地-破袖拖魂-角色前景-透明-v0.0.1.png"
+    },
+    {
+      "title": "回身照退",
+      "frame_count": 1,
+      "canvas_a": [
+        480,
+        270
+      ],
+      "composite": "概念原画/回身照退-480x270.png",
+      "background": "概念原画/回身照退-场景底图.png",
+      "foreground": "概念原画/回身照退-角色前景-透明.png",
+      "registration_a": [
+        0,
+        0
+      ],
+      "foreground_visible_bounds_a": [
+        94,
+        74,
+        388,
+        232
+      ],
+      "master": "概念原画/回身照退.aseprite",
+      "layers": [
+        "cemetery_night",
+        "lantern_on_ground",
+        "actors"
+      ],
+      "review_size": [
+        1920,
+        1080
+      ],
+      "review_file": "墓地-回身照退-v0.0.1.png",
+      "review_alpha_file": "墓地-回身照退-角色前景-透明-v0.0.1.png"
+    }
+  ],
+  "runtime_trial": {
+    "engine": "Godot 4.7.2",
+    "chapter_index": 0,
+    "entry_scene": "res://scenes/main/main.tscn",
+    "placement": "RoadGhost 子节点，美术缩放 4×。魂衣接触稿在独立对位板核验。",
+    "trigger_x_w": 3500,
+    "spawn_x_w": 3260,
+    "ground_y_w": 940,
+    "catch_distance_w": 50,
+    "catch_drag_w": 120,
+    "retreat_time_s": 3,
+    "retreat_speed_w_per_s": 90,
+    "tested": {
+      "capture_px": [
+        960,
+        540
+      ],
+      "catch_frame": 0,
+      "catch_shift_w": 120.0,
+      "catch_soul_after_x": 3389.49829101563,
+      "catch_soul_before_x": 3509.49829101563,
+      "catch_timer_s": 3.0,
+      "drag_frames_seen": 3,
+      "drag_hold_frame": 2,
+      "drift_frames_seen": 4,
+      "facing_when_lit": -1.0,
+      "light_trial_catches": 0,
+      "recoil_frames_seen": 3,
+      "recoil_hold_frame": 2,
+      "retreat_distance_w": 269.0,
+      "retreat_on_light_s": 3.0,
+      "returned_to_drift": true,
+      "sample_frame": 1,
+      "spawn_x_w": 3260.0
+    }
+  },
+  "source_originals": {
+    "tool": "内置 imagegen",
+    "references": [
+      "夜路画板校色 v0.0.2 / road_ghost",
+      "村口断桥与门环 v0.0.1 / 过桥回灯",
+      "墓地第二批 v0.0.1 / 槐下纸人抱魂"
+    ],
+    "prompts": {
+      "drift": "Use case: identity-preserve, camera side-on orthographic game production. Transform the supplied enlarged 1× pixel sprite of the Chinese roadside revenant (拦路鬼) into a newly drawn ACTION KEY for the sidewalking folk ghost game 窝瓜. Preserve this same individual's unusually thin elongated human silhouette, bowed head with lank dark hair and a small sliver of a desaturated blue-grey gaunt face, dense vertical ink-blue ragged shroud, meagre sleeve and long irregular trailing split hems; NO skull, scythe, hat, horns, western hooded reaper, ostentatious armour, skeletal anatomy or gore. It does not carry a lamp. A single pale, bony human hand is permitted. Only one tiny desaturated garnet glint in the eye. Same character proportions throughout. Exact SIDE PROFILE, head facing RIGHT, clear open negative space around limbs. Draw a readable hand-crafted pixel silhouette designed to reduce to ~19x43 logical pixels, larger clustered shapes, sparing moonlit blue edge, unoutlined, matte and austere. Palette of #0D1117 #171E27 #1D252E #1E2E43 #283A54 #2D405C #334662 #3A4E6C #475B77, tiny #798590 face edge; muted #763744 eye. Entire one full figure from crown to tattered hem on GENUINE TRANSPARENT RGBA canvas with all fingers and trailing strips comfortably in-frame. No background or floor, cast shadows, ground debris, lettering, labels or additional objects. Pose: the spectre glides to the RIGHT, shoulders drawn forward a little, one skinny right-facing sleeve hangs slightly away from the body, lower hem flush with imagined ground and its left-hand tassels lag behind. Front eye/face visible, one glint only. Calm pursuit, low contrast. Single figure, no duplication.",
+      "reach": "Use case: identity-preserve, camera side-on orthographic game production. Transform the supplied enlarged 1× pixel sprite of the Chinese roadside revenant (拦路鬼) into a newly drawn ACTION KEY for the sidewalking folk ghost game 窝瓜. Preserve this same individual's unusually thin elongated human silhouette, bowed head with lank dark hair and a small sliver of a desaturated blue-grey gaunt face, dense vertical ink-blue ragged shroud, meagre sleeve and long irregular trailing split hems; NO skull, scythe, hat, horns, western hooded reaper, ostentatious armour, skeletal anatomy or gore. It does not carry a lamp. A single pale, bony human hand is permitted. Only one tiny desaturated garnet glint in the eye. Same character proportions throughout. Exact SIDE PROFILE, head facing RIGHT, clear open negative space around limbs. Draw a readable hand-crafted pixel silhouette designed to reduce to ~19x43 logical pixels, larger clustered shapes, sparing moonlit blue edge, unoutlined, matte and austere. Palette of #0D1117 #171E27 #1D252E #1E2E43 #283A54 #2D405C #334662 #3A4E6C #475B77, tiny #798590 face edge; muted #763744 eye. Entire one full figure from crown to tattered hem on GENUINE TRANSPARENT RGBA canvas with all fingers and trailing strips comfortably in-frame. No background or floor, cast shadows, ground debris, lettering, labels or additional objects. Pose: full reach to the RIGHT at chest height, one long sleeve and pale open claw-like hand near horizontal in front of the body, the trailing sleeve stays low, torso leaning forward and lower cloth streaming back to the LEFT. The reaching hand angled to catch an unseen floating wisp. All digits and hem visible, readable triangular negative space beneath reaching forearm. Single living silhouette; subject to be caught is NOT drawn.",
+      "pull": "Use case: identity-preserve, camera side-on orthographic game production. Transform the supplied enlarged 1× pixel sprite of the Chinese roadside revenant (拦路鬼) into a newly drawn ACTION KEY for the sidewalking folk ghost game 窝瓜. Preserve this same individual's unusually thin elongated human silhouette, bowed head with lank dark hair and a small sliver of a desaturated blue-grey gaunt face, dense vertical ink-blue ragged shroud, meagre sleeve and long irregular trailing split hems; NO skull, scythe, hat, horns, western hooded reaper, ostentatious armour, skeletal anatomy or gore. It does not carry a lamp. A single pale, bony human hand is permitted. Only one tiny desaturated garnet glint in the eye. Same character proportions throughout. Exact SIDE PROFILE, head facing RIGHT, clear open negative space around limbs. Draw a readable hand-crafted pixel silhouette designed to reduce to ~19x43 logical pixels, larger clustered shapes, sparing moonlit blue edge, unoutlined, matte and austere. Palette of #0D1117 #171E27 #1D252E #1E2E43 #283A54 #2D405C #334662 #3A4E6C #475B77, tiny #798590 face edge; muted #763744 eye. Entire one full figure from crown to tattered hem on GENUINE TRANSPARENT RGBA canvas with all fingers and trailing strips comfortably in-frame. No background or floor, cast shadows, ground debris, lettering, labels or additional objects. Pose: having caught something, the bent wrist is pulling its empty curled hand BACK towards the RIGHT-facing chest; shoulder rotates, elbow swings back to the LEFT, ragged sleeve hangs like a narrow bent hook, weight shifts slightly backwards. Keep the palm visible in profile against empty transparent space. No victim or other object. One full figure; posture is the second, tightening phase of a pulling action.",
+      "recoil": "Use case: identity-preserve, camera side-on orthographic game production. Transform the supplied enlarged 1× pixel sprite of the Chinese roadside revenant (拦路鬼) into a newly drawn ACTION KEY for the sidewalking folk ghost game 窝瓜. Preserve this same individual's unusually thin elongated human silhouette, bowed head with lank dark hair and a small sliver of a desaturated blue-grey gaunt face, dense vertical ink-blue ragged shroud, meagre sleeve and long irregular trailing split hems; NO skull, scythe, hat, horns, western hooded reaper, ostentatious armour, skeletal anatomy or gore. It does not carry a lamp. A single pale, bony human hand is permitted. Only one tiny desaturated garnet glint in the eye. Same character proportions throughout. Exact SIDE PROFILE, head facing RIGHT, clear open negative space around limbs. Draw a readable hand-crafted pixel silhouette designed to reduce to ~19x43 logical pixels, larger clustered shapes, sparing moonlit blue edge, unoutlined, matte and austere. Palette of #0D1117 #171E27 #1D252E #1E2E43 #283A54 #2D405C #334662 #3A4E6C #475B77, tiny #798590 face edge; muted #763744 eye. Entire one full figure from crown to tattered hem on GENUINE TRANSPARENT RGBA canvas with all fingers and trailing strips comfortably in-frame. No background or floor, cast shadows, ground debris, lettering, labels or additional objects. Pose: recoils AWAY TO THE LEFT while facing RIGHT towards unseen lamplight. Arch torso back to the LEFT, one raised sleeve/forearm in front of the right-facing tiny eye to shield from a low light source on the RIGHT, fingers spread, and lower hems sweep RIGHT with inertia. A very narrow burnt umber reflective line along raised cuff where illuminated, tiny garnet eye. No visible flame or lamp. A closed folding silhouette different from reaching.",
+      "dragfg": "Use case: illustration-story layered game concept. Reinterpret the user project's reference art. First reference fixes the courier identity and small escorted soul: young Chinese courier with a dark topknot, brown cross-collar jacket, short cape and flat cloth shoes, square warm paper-and-wood lantern; the escorted soul is a small cool-grey ragged shrouded childlike wisp, round head and one tiny pale eye. Second reference fixes the roadside revenant silhouette, taller narrow ribboned blue-black humanoid in long ragged shroud, lank hair, sliver of blue-grey face, tiny dark garnet eye. Distinguish the big indigo pursuer from the MUCH smaller grey-blue wisp. Proportions courier height:ghost height about 1:1.12; soul about one third of them. ONE courier, ONE tall revenant and ONE small escorted soul only. Produce one clean grouped ACTOR CUTOUT in landscape layout on GENUINE alpha, all of all figures and thin trailing hems visible with breathing space. Wide low horizontal footprint, feet/lowest hems on the same baseline, natural side-on silhouettes. Keep every visible pixel part of their bodies or actual lamp: no backdrop, ground, cast shadows, painted mist, halo, rays, environment, frame or text. Dry clustered pixel edges, folk tale illustration optimized for 480x270. Restrained midnight slate blues #171E27 #1E2E43 #283A54 #2D405C #475B77, soul #798590 #B0BFCA, umber #47393C #6D5349 #866C64, gold entirely within portable wick and a few edges #B67C54 #E4B677 #F8E9BF, small garnet eye #763744. Crisp selective pixel highlights, visually distinct hands, moody storybook craft. Wide tableau: the spectre occupies the LEFT third, leaning to RIGHT visibly snagging the tiny pale soul's trailing cloth with an extended sleeve. The soul is centre-left, being drawn back toward the pursuer, feet lifted just above ground; their hand and cloth nearly meet. Courier several body widths ahead at the far RIGHT stepping RIGHT, his lantern held FORWARD to the RIGHT, head just beginning to glance back to the LEFT. Keep courier and pursuer separated, clear gap between soul and courier; don't illuminate the ghost. Graceful long strip of kinetic tension, full costume and soles visible.",
+      "turnfg": "Use case: illustration-story layered game concept. Reinterpret the user project's reference art. First reference fixes the courier identity and small escorted soul: young Chinese courier with a dark topknot, brown cross-collar jacket, short cape and flat cloth shoes, square warm paper-and-wood lantern; the escorted soul is a small cool-grey ragged shrouded childlike wisp, round head and one tiny pale eye. Second reference fixes the roadside revenant silhouette, taller narrow ribboned blue-black humanoid in long ragged shroud, lank hair, sliver of blue-grey face, tiny dark garnet eye. Distinguish the big indigo pursuer from the MUCH smaller grey-blue wisp. Proportions courier height:ghost height about 1:1.12; soul about one third of them. ONE courier, ONE tall revenant and ONE small escorted soul only. Produce one clean grouped ACTOR CUTOUT in landscape layout on GENUINE alpha, all of all figures and thin trailing hems visible with breathing space. Wide low horizontal footprint, feet/lowest hems on the same baseline, natural side-on silhouettes. Keep every visible pixel part of their bodies or actual lamp: no backdrop, ground, cast shadows, painted mist, halo, rays, environment, frame or text. Dry clustered pixel edges, folk tale illustration optimized for 480x270. Restrained midnight slate blues #171E27 #1E2E43 #283A54 #2D405C #475B77, soul #798590 #B0BFCA, umber #47393C #6D5349 #866C64, gold entirely within portable wick and a few edges #B67C54 #E4B677 #F8E9BF, small garnet eye #763744. Crisp selective pixel highlights, visually distinct hands, moody storybook craft. Intimate medium portrait group in landscape. Courier occupies RIGHT third, has firmly turned his torso AND face LEFT, feet braced; he holds the tiny square amber lantern out towards the LEFT at chest height so its light touches the revenant. The big ghost on the LEFT still faces RIGHT but draws its head and shoulders BACK towards the LEFT, raising a sleeve over its eye, warm light catching a few right-facing folds. The small soul hovers near the courier's BACK, to his RIGHT, separate and quiet grey-blue. All three in a strong asymmetrical arc, readable angle of wrists and eyes. No light cone or environmental effects outside actor silhouettes. Full figure group, clear fully transparent space between lantern and ghost.",
+      "dragbg": "Use case: stylized-concept, recompose the reference cemetery painting into a completely NEW environmental background plate for 窝瓜. Match its lateral staging, handmade pixel clusters, restrained Chinese folk night setting and D09 palette: ink #0D1117 #171E27, blue-black #1E2E43, cool slate #283A54 #2D405C #3A4E6C, edges #475B77 #5D728C. Scene is an EMPTY side-scrolling cemetery lane with weathered earth and slate; absolutely no human, ghost, soul, animal, lamplight, fire, silhouette resembling a person or letters, no interface. Keep the central play area clear for later character layers and its local values in medium DARK blue so both black revenant and grey soul silhouettes read. Barely visible blue-grey mist lies ONLY at feet of distant mountains in the gaps between ridges, no pale sky wash. Landscape 16:9 full bleed, camera stays horizontal, old rural China, superlative pixel art silhouette design for final logical 480×270. Wide long shot at the bend just AFTER a dark stretch of road. Wind-bent low brush silhouettes, two short rounded and weather-beaten rural Chinese burial stones off to the far left edge, a low boundary wall dissolving into the distant valley and saw-toothed blue mountain crests with muted mist at their bases. Slightly damp level dirt-and-stone path crosses the bottom at around 78 percent of screen height. A few larger stone planes in foreground, handsome asymmetrical landscape composition, open negative space across the middle two thirds. No moon spotlight; more horizontal and less close than the reference.",
+      "turnbg": "Use case: stylized-concept, recompose the reference cemetery painting into a completely NEW environmental background plate for 窝瓜. Match its lateral staging, handmade pixel clusters, restrained Chinese folk night setting and D09 palette: ink #0D1117 #171E27, blue-black #1E2E43, cool slate #283A54 #2D405C #3A4E6C, edges #475B77 #5D728C. Scene is an EMPTY side-scrolling cemetery lane with weathered earth and slate; absolutely no human, ghost, soul, animal, lamplight, fire, silhouette resembling a person or letters, no interface. Keep the central play area clear for later character layers and its local values in medium DARK blue so both black revenant and grey soul silhouettes read. Barely visible blue-grey mist lies ONLY at feet of distant mountains in the gaps between ridges, no pale sky wash. Landscape 16:9 full bleed, camera stays horizontal, old rural China, superlative pixel art silhouette design for final logical 480×270. Closer camera looking along a LOW STONE CAUSEWAY outside the graveyard, not a temple and not a bridge over water. A handsome massive rough trunk and exposed root at extreme RIGHT FRAME only, a skew chunk of half-buried grave marker far LEFT, quiet open space in centre including the left half for two figures, faint blue ridge and low veil down in the far hollow. Eye level slightly lower than the other composition. The broad largely flat stone tread crosses the lower fifth of the shot, darker shattered rocks as a near foreground strip. Off-centre wind-shaped pine behind left marker. No sources of warm colour anywhere. A different environment and camerawork from the reference."
+    }
+  },
+  "production_time": {
+    "minutes": 11.7,
+    "scope": "首张本批生成原图落盘至制表的本机历时，含等待"
+  }
+}

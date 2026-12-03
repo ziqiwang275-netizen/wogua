@@ -1,0 +1,153 @@
+[gd_scene load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/env/roadside/road_pine.png" id="extra_tex_0"]
+[ext_resource type="Texture2D" path="res://assets/art/env/roadside/grave_markers.png" id="tex_0"]
+[ext_resource type="Texture2D" path="res://assets/art/env/roadside/grave_wall.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/art/env/roadside/road_grasses.png" id="tex_2"]
+
+[node name="CemeteryRoadside" type="Node2D"]
+
+[node name="grave_markers0" type="Sprite2D" parent="."]
+position = Vector2(315, 4)
+scale = Vector2(1.4, 1.4)
+texture = ExtResource("tex_0")
+centered = false
+offset = Vector2(-90.5, -67)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="grave_wall1" type="Sprite2D" parent="."]
+position = Vector2(720, 4)
+scale = Vector2(1.7, 1.7)
+texture = ExtResource("tex_1")
+centered = false
+offset = Vector2(-102, -61)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="grave_wall2" type="Sprite2D" parent="."]
+position = Vector2(1370, 4)
+scale = Vector2(-1.45, 1.45)
+texture = ExtResource("tex_1")
+centered = false
+offset = Vector2(-102, -61)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="grave_markers3" type="Sprite2D" parent="."]
+position = Vector2(1900, 4)
+scale = Vector2(-1.6, 1.6)
+texture = ExtResource("tex_0")
+centered = false
+offset = Vector2(-90.5, -67)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="grave_wall4" type="Sprite2D" parent="."]
+position = Vector2(2360, 4)
+scale = Vector2(1.9, 1.9)
+texture = ExtResource("tex_1")
+centered = false
+offset = Vector2(-102, -61)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="grave_markers5" type="Sprite2D" parent="."]
+position = Vector2(2845, 4)
+scale = Vector2(1.65, 1.65)
+texture = ExtResource("tex_0")
+centered = false
+offset = Vector2(-90.5, -67)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="grave_wall6" type="Sprite2D" parent="."]
+position = Vector2(3360, 4)
+scale = Vector2(-1.6, 1.6)
+texture = ExtResource("tex_1")
+centered = false
+offset = Vector2(-102, -61)
+z_index = -1
+modulate = Color(0.82, 0.88, 0.94, 1)
+
+[node name="Reeds0" type="Sprite2D" parent="."]
+position = Vector2(80, 72)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+[node name="Reeds1" type="Sprite2D" parent="."]
+position = Vector2(640, 81)
+scale = Vector2(-1.65, 1.65)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+[node name="Reeds2" type="Sprite2D" parent="."]
+position = Vector2(1170, 90)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+[node name="Reeds3" type="Sprite2D" parent="."]
+position = Vector2(1740, 72)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+[node name="Reeds4" type="Sprite2D" parent="."]
+position = Vector2(2220, 81)
+scale = Vector2(-1.65, 1.65)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+[node name="Reeds5" type="Sprite2D" parent="."]
+position = Vector2(2735, 90)
+scale = Vector2(1.25, 1.25)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+[node name="Reeds6" type="Sprite2D" parent="."]
+position = Vector2(3310, 72)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-103.5, -41)
+z_index = 1
+modulate = Color(0.83, 0.86, 0.9, 1)
+
+
+[node name="EntryPine" type="Sprite2D" parent="."]
+position = Vector2(525, 4)
+scale = Vector2(-3.95, 3.95)
+texture = ExtResource("extra_tex_0")
+centered = false
+offset = Vector2(-170.5, -209)
+z_index = -2
+modulate = Color(0.65, 0.72, 0.81, 1)
+
+[node name="ExitPine" type="Sprite2D" parent="."]
+position = Vector2(3250, 3)
+scale = Vector2(4, 4)
+texture = ExtResource("extra_tex_0")
+centered = false
+offset = Vector2(-170.5, -209)
+z_index = -2
+modulate = Color(0.61, 0.69, 0.77, 1)

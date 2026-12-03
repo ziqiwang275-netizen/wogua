@@ -1,6 +1,6 @@
 extends Node2D
 ## 关卡装载层（D02 §2.1）：按概念图摆放地标，串联 Player / Soul / Lamp / HUD，
-## 并做三件事——暗区判定、摇铃协调、结算归因。地标只做参照，不含交互。
+## 美术跟随原有的暗区、交互、拾取、摇铃与结算状态。
 
 signal run_finished(result: String)
 
@@ -11,13 +11,13 @@ const ROAD_GHOST_SCENE := preload("res://scenes/props/road_ghost.tscn")
 
 const GROUND_Y := 940.0
 ## === 两张地图的坐标表（2026-11-18 用户指令：同局两段）===
-## 图一「村落」走到 cut_x 过门切场景；图二「墓地」走到 goal_soul_x 判胜。
+## 图一从墓地过门切场景，图二在村口的土地庙判胜。
 ## 两章共用同一个 Level 实例：Player / Soul / Lamp / HUD 不重建，
 ## 灯油、怨念、素供、红烛、已做规则跨章继承（见 _switch_chapter）。
 ## 每张表是本章坐标的唯一真源：把机制挪图只改这里，构建函数不写死坐标。
 var _chapters: Array = [
 	{
-		"name": "村落",
+		"name": "墓地",
 		"ridge_drop_a": 0,  # 图一使用背景场景的基准构图
 		"length": 3600.0,
 		"cut_x": 3560.0,          ## 越过此线切场景；0 = 本章无切点
@@ -57,7 +57,7 @@ var _chapters: Array = [
 		],
 	},
 	{
-		"name": "墓地",
+		"name": "村口",
 		"ridge_drop_a": 6,  # 图二村口整体下移，保持源稿内的三层构图
 		## 2026-11-21 用户指令「场景二整体右移，在村口增加河流」：
 		## 村口牌 150 与出生 300 保持不动，溪流插在 450–630，其右侧内容整体 +200。
@@ -77,7 +77,7 @@ var _chapters: Array = [
 		"huai_x": 0.0,
 		"paper_x": 0.0,
 		## 亮灯的屋子（§9.50）：放在烛台 1650 与暗区③ 2350 之间的空档，
-		## 门缝中心 1980，屋子占 1830–2130。门缝的光把魂吸住，是图二唯一「魂主动离开你」的地方。
+		## 门缝中心 1980，台基底心与吸附线分开定位。门缝的光会把魂吸住。
 		"lit_house_x": 1980.0,
 		"offerings": [],          ## 素供在图一已捡完，图二不再补
 		## 村口小溪：浅水可涉，不挡路、不改碰撞。水中摇铃招河童（§9.49）
@@ -167,11 +167,14 @@ var _bell_mute_timer := 0.0  ## 剩余铃哑时长（s）：>0 时短按与收�
 var _blue_timer := 0.0     ## 灯焰转青剩余时间
 var _hold_taboo_cd := 0.0  ## 收铃犯忌的冷却（按「8 点油 = 一次声」换算）
 var _shard_armed := true   ## 碎瓦是否还没被这一趟踩响（离开带子后重新武装）
-var _shard_polys: Array = []
+var _shards: Array[Sprite2D] = []
 ## --- 村口小溪与河童（2026-11-21）：溪流是地形，河童是「水中摇铃」的代价 ---
 var _river_from := -1.0    ## 溪流左界；-1 = 本章无溪流
 var _river_to := -1.0
 var _kappa: Node2D = null  ## 河童节点（挂在 _landmarks 下，随章清理）
+var _water_splash: AnimatedSprite2D
+var _water_reflection: Sprite2D
+var _kappa_art: AnimatedSprite2D
 var _kappa_state := 0      ## 0 潜伏 / 1 冒头 / 2 抱魂 / 3 沉回
 var _kappa_t := 0.0
 var _kappa_cd := 0.0       ## 两次现身之间的冷却
@@ -179,20 +182,16 @@ var _altar_lit := false        ## 牌坊前是否已点灯（不耗红烛；站�
 var _altar_charging := false   ## 点灯蓄力中：站定满 ALTAR_LIGHT_TIME 才生效
 var _altar_charge_t := 0.0
 var _altar_ward := false       ## 镇魂：点灯后免疫下一次铃哑（一次）
-var _altar_flame: Polygon2D = null
+var _altar_flame: Node2D = null
 var _altar_glow: Polygon2D = null       ## 点亮后烛台周围的暖光晕（纯表现，不参与判定）
 var _altar_light_t := -1.0              ## 火苗窜起动画进度；-1 = 未点亮或动画已结束
 var _bridge_wall: StaticBody2D = null
-var _bridge_planks: Array = []
+var _bridge_planks: Array[Sprite2D] = []
 var _send_state := 0   ## 0 = 未遣 / 1 = 魂在途中或正在认门环 / 2 = 桥已落
 var _send_dwell := 0.0
 var _banner: Node2D = null
 ## 魂幡飘动（2026-11-19）：幡布与飘带绕自身悬挂点轻摆，纯表现
-var _banner_cloth: Node2D = null
-var _banner_ribbon_l: Node2D = null
-var _banner_ribbon_r: Node2D = null
 var _banner_reveal := 0.0   ## 显现进度 0→1（自上方飘落淡入）
-var _banner_sway := 0.0
 var _log: PackedStringArray = PackedStringArray()
 
 ## 夜空与时辰（2026-11-19）：屏幕空间背景层，月亮/天色/星随倒计时变化。
@@ -201,7 +200,7 @@ var _sky_layer: CanvasLayer = null
 var _sky_base: Polygon2D = null
 var _sky_stars: Array = []
 var _moon: Node2D = null
-var _moon_disc: Polygon2D = null
+var _moon_disc: ColorRect = null
 
 
 var _switching := false  ## 切场景过场中：暂停一切判定，避免过渡帧误判掉队
@@ -219,18 +218,15 @@ func _load_chapter(idx: int) -> void:
 	_chapter = idx
 	_data = _chapters[idx]
 	var ridge_drop: float = _data["ridge_drop_a"] * 4.0
-	$RidgeBackdrop/Ridge02.scroll_offset.y = ridge_drop
-	$RidgeBackdrop/Ridge01.scroll_offset.y = ridge_drop
-	$RidgeBackdrop/Ridge00.scroll_offset.y = ridge_drop
+	$RidgeBackdrop.place_for_chapter(ridge_drop, GROUND_Y)
 	_clear_chapter()
 
 	# 章内引用先归零（必须在 build 之前，否则会把刚建的墙/桥板引用抹掉）
 	_banner = null
-	_banner_cloth = null
-	_banner_ribbon_l = null
-	_banner_ribbon_r = null
+
+
 	_banner_reveal = 0.0
-	_banner_sway = 0.0
+
 	_altar_lit = false
 	_altar_charging = false
 	_altar_charge_t = 0.0
@@ -243,12 +239,15 @@ func _load_chapter(idx: int) -> void:
 	_ghosts = []
 	_send_state = 0
 	_send_dwell = 0.0
-	_shard_polys = []
+	_shards = []
 	_shard_armed = true
 	_hold_taboo_cd = 0.0
 	_lure_noticed = false
 	_lure_patient = 0.0
 	_bell_mute_timer = 0.0
+	_water_splash = null
+	_water_reflection = null
+	_kappa_art = null
 	_kappa = null
 	_kappa_state = 0
 	_kappa_t = 0.0
@@ -328,7 +327,7 @@ func _clear_chapter() -> void:
 	_ghost_triggers = []
 	_ghosts = []
 	_paper = null
-	_shard_polys = []
+	_shards = []
 	_bridge_planks = []
 
 
@@ -584,7 +583,8 @@ func _finish(result: String) -> void:
 	GameClock.stop()
 	player.set_physics_process(false)
 	soul.set_physics_process(false)
-	get_tree().call_group("hazards", "set_physics_process", false)
+	for hazard in get_tree().get_nodes_in_group("hazards"):
+		hazard.process_mode = Node.PROCESS_MODE_DISABLED
 	hud.set_interact_hint(false)
 	hud.set_rule_hint(false)
 	_hint_key = ""
@@ -621,13 +621,13 @@ func _finish(result: String) -> void:
 const SHADE_COLOR := Color(0.02, 0.04, 0.10)  ## 冷夜影；纯黑在冷蓝夜空上像贴片
 ## 竖向浓度曲线：[y, 不透明度]。顶部全透明，贴地最浓
 const SHADE_PROFILE := [
-	[460.0, 0.0],
-	[600.0, 0.08],
-	[700.0, 0.22],
-	[790.0, 0.40],
-	[870.0, 0.58],
-	[940.0, 0.70],
-	[1080.0, 0.78],
+	[635.0, 0.0],
+	[704.0, 0.015],
+	[764.0, 0.065],
+	[820.0, 0.17],
+	[879.0, 0.32],
+	[940.0, 0.45],
+	[1080.0, 0.55],
 ]
 const SHADE_FEATHER_MAX := 150.0  ## 左右羽化上限宽度，画在判定区之外，不参与判定
 ## 灯光照不进暗区（2026-11-21 按用户指令）：光锥从**羽化外缘**开始衰减，在**暗区边界处恰好归零**。
@@ -656,7 +656,6 @@ func _dark_light_factor(pos: Vector2) -> float:
 	return 0.0
 
 
-
 func _build_dark_shades() -> void:
 	_dark_zones = []
 	for pair in _data.get("dark", []):
@@ -667,7 +666,7 @@ func _build_dark_shades() -> void:
 		_draw_dark_zone(zone as Rect2)
 
 
-## 一块暗区的视觉：主体渐变条 + 左右双段羽化 + 贴地雾团。只读 zone，不写回任何判定量。
+## 一块暗区的视觉：主体渐变条与两侧羽化。只读 zone，不写回任何判定量。
 func _draw_dark_zone(zone: Rect2) -> void:
 	var x0 := zone.position.x
 	var x1 := zone.position.x + zone.size.x
@@ -681,25 +680,6 @@ func _draw_dark_zone(zone: Rect2) -> void:
 		var far: float = edge + dir * feather
 		_add_shade_band(edge, mid, 1.0, 0.55)   # 内段：全浓度 → 半浓度
 		_add_shade_band(mid, far, 0.55, 0.0)    # 外段：半浓度 → 全透明
-	_add_dark_mist(zone)
-
-
-## 贴地雾团：低透明度冷灰椭圆，压在遮罩之上，让暗区有体积感而不是一块平涂。
-## seed 由暗区左边界派生，切章重建时形状稳定，不会每帧跳动。
-func _add_dark_mist(zone: Rect2) -> void:
-	var rng := RandomNumberGenerator.new()
-	rng.seed = int(zone.position.x) * 7 + 131
-	var count := clampi(int(zone.size.x / 70.0), 3, 6)
-	for i in range(count):
-		var mist := Polygon2D.new()
-		mist.polygon = _make_ellipse(rng.randf_range(56.0, 96.0), rng.randf_range(14.0, 26.0), 16)
-		mist.position = Vector2(
-			rng.randf_range(zone.position.x + 24.0, zone.position.x + zone.size.x - 24.0),
-			rng.randf_range(900.0, 1010.0)
-		)
-		mist.color = Color(0.60, 0.70, 0.82, rng.randf_range(0.045, 0.085))
-		mist.z_index = 5
-		_landmarks.add_child(mist)
 
 
 ## 一条竖向渐变带：x_in 侧按 in_mix、x_out 侧按 out_mix 乘到 α 上（0 = 全透明）。
@@ -735,31 +715,86 @@ func _in_dark(pos: Vector2) -> bool:
 	return false
 
 
-## 一段与地面同高的桥面/断茬（世界坐标 y 940–958），用于断桥的板与断口
-func _make_deck(x0: float, x1: float, color: Color) -> Polygon2D:
-	var poly := Polygon2D.new()
-	poly.z_index = 6
-	poly.color = color
-	poly.polygon = PackedVector2Array([
-		Vector2(x0, GROUND_Y), Vector2(x1, GROUND_Y),
-		Vector2(x1, GROUND_Y + 18.0), Vector2(x0, GROUND_Y + 18.0),
-	])
-	return poly
-
-
 # --- 地标：按概念图从左到右排布，纯参照物，无任何交互 ---
 
+## 单件保留未裁切画布的原锚点，倍率从贴图像素换算到世界单位。
+func _place_sprite(texture: Texture2D, point: Vector2, pivot: Vector2, density: float = 4.0, depth: int = 6) -> Sprite2D:
+	var sprite := Sprite2D.new()
+	sprite.texture = texture
+	sprite.centered = false
+	sprite.offset = -pivot
+	sprite.position = point
+	sprite.scale = Vector2.ONE * density
+	sprite.z_index = depth
+	_landmarks.add_child(sprite)
+	return sprite
+
+
+func _place_scene(scene: PackedScene, point: Vector2, depth: int = 6) -> void:
+	var assembly := scene.instantiate() as Node2D
+	assembly.position = point
+	assembly.z_index = depth
+	_landmarks.add_child(assembly)
+
+
+func _place_animation(parent: Node2D, frames: SpriteFrames, clip: StringName, point: Vector2, pivot: Vector2, density: float, depth: int) -> AnimatedSprite2D:
+	var sprite := AnimatedSprite2D.new()
+	sprite.sprite_frames = frames
+	sprite.centered = false
+	sprite.offset = -pivot
+	sprite.position = point
+	sprite.scale = Vector2.ONE * density
+	sprite.z_index = depth
+	parent.add_child(sprite)
+	sprite.play(clip)
+	return sprite
+
+
+func _tile_strip(texture: Texture2D, origin: Vector2, extent: Vector2, tint: Color, depth: int) -> void:
+	var strip := _place_sprite(texture, origin, Vector2.ZERO, 4.0, depth)
+	strip.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
+	strip.region_enabled = true
+	strip.region_rect = Rect2(Vector2.ZERO, extent / 4.0)
+	strip.self_modulate = tint
+
+
+func _build_road(length: float) -> void:
+	var verge: Texture2D
+	var verge_y: float
+	if _chapter == 0:
+		verge = preload("res://assets/art/env/roadside/grave_verge.png")
+		verge_y = GROUND_Y - 130.0
+	else:
+		verge = preload("res://assets/art/env/roadside/rural_verge.png")
+		verge_y = GROUND_Y - 108.0
+	_painted_strip(verge, 0.0, length, verge_y, -3, Color(0.78, 0.85, 0.94))
+	var bridge = _data.get("bridge")
+	if bridge == null:
+		_road_segment(0.0, length)
+	else:
+		_road_segment(0.0, float(bridge["gap_from"]))
+		_road_segment(float(bridge["gap_to"]), length)
+
+
+func _road_segment(left: float, right: float) -> void:
+	var width := right - left
+	_tile_strip(preload("res://assets/art/common/cliff_face.png"), Vector2(left, GROUND_Y + 26), Vector2(width, 172), Color(0.53, 0.60, 0.69), 0)
+	_tile_strip(preload("res://assets/art/common/ground_top.png"), Vector2(left, GROUND_Y), Vector2(width, 32), Color(0.76, 0.81, 0.86), 1)
+	_painted_strip(preload("res://assets/art/env/roadside/night_path.png"), left, right, GROUND_Y - 29.0, 2, Color(0.90, 0.93, 0.96))
+
+
+func _painted_strip(image: Texture2D, left: float, right: float, top: float, depth: int, tint: Color) -> void:
+	var strip := _place_sprite(image, Vector2(left, top), Vector2.ZERO, 2.0, depth)
+	strip.texture_repeat = CanvasItem.TEXTURE_REPEAT_MIRROR
+	strip.region_enabled = true
+	strip.region_rect = Rect2(left / 2.0, 0, (right - left) / 2.0, image.get_height())
+	strip.self_modulate = tint
+
+
 func _build_landmarks() -> void:
-	var length := float(_data["length"])
-	# 天空已移到屏幕空间背景层（_build_sky）：摄像机跟随玩家，世界坐标天空会被甩出画面。
-	var ground := Polygon2D.new()
-	ground.color = Color(0.22, 0.21, 0.23)
-	ground.polygon = PackedVector2Array([
-		Vector2(0, 0), Vector2(length, 0),
-		Vector2(length, 140), Vector2(0, 140),
-	])
-	ground.position = Vector2(0, GROUND_Y)
-	_landmarks.add_child(ground)
+	_build_road(float(_data["length"]))
+	var roadside := preload("res://scenes/art/cemetery_roadside.tscn") if _chapter == 0 else preload("res://scenes/art/village_roadside.tscn")
+	_place_scene(roadside, Vector2(0, GROUND_Y), 0)
 
 	# 村口小溪：只在本章有 river 键时建（图二 450–630）
 	if _data.get("river") != null:
@@ -775,7 +810,7 @@ func _build_landmarks() -> void:
 		var plaque_text: String = str(item[6]) if item.size() > 6 else ""
 		_build_landmark(kind, item[1], item[2], item[3], plaque_text)
 		# 名称为空 = 不画浮动标签（路牌自己的牌面上已经有字）
-		if str(item[0]) != "":
+		if kind in ["offering_table", "tombstone"] and str(item[0]) != "":
 			_add_label(item[0], item[1], GROUND_Y - item[3] - 36.0)
 
 	if float(_data.get("huai_x", 0.0)) > 0.0:
@@ -797,10 +832,9 @@ func _build_landmarks() -> void:
 	var goal_x := float(_data.get("goal_x", 0.0))
 	var door_x := goal_x if goal_x > 0.0 else float(_data["cut_x"])
 	_build_gatehouse(door_x, goal_x > 0.0)
-	_add_label("门", door_x, GROUND_Y - 260.0)
 
 
-## 纸人：被灯光连续照到 2 秒即活化追赶（判定在 PaperMan 内部，这里只负责装配与埋点）
+## 纸人：被灯光连续照到 1.5 秒即活化追赶（判定在 PaperMan 内部，这里只负责装配与埋点）
 func _add_paper_man() -> void:
 	var x := float(_data["paper_x"])
 	var paper: PaperMan = PAPER_MAN_SCENE.instantiate()
@@ -875,101 +909,38 @@ func _in_river(x: float) -> bool:
 ## 溪流视觉：下切的河床 + 分层水面 + 河岸土壁 + 涟漪 + 踏石 + 芦苇。z=4，压在人物（6）之下
 ## 地面在 GROUND_Y 以下还有 140 px，所以水面必须往下分层，否则会读成一块贴地的蓝垫子
 func _build_river() -> void:
-	if _river_to <= _river_from:
-		return
-	var x0 := _river_from
-	var x1 := _river_to
-	var w := x1 - x0
-	# 河床：整条下切的水道，深 48 px，比地面暗两档
-	_rect(_landmarks, x0, GROUND_Y - 2.0, w, 48.0, Color(0.07, 0.10, 0.15), 4)
-	# 水主体
-	_rect(_landmarks, x0 + 3.0, GROUND_Y + 3.0, w - 6.0, 40.0, Color(0.12, 0.26, 0.40), 4)
-	# 深水：底部再压一档，制造「有深度」的读法
-	_rect(_landmarks, x0 + 3.0, GROUND_Y + 28.0, w - 6.0, 15.0, Color(0.08, 0.18, 0.29), 4)
-	# 水面亮线：夜色里唯一能读出「这里有水」的东西
-	_rect(_landmarks, x0 + 3.0, GROUND_Y, w - 6.0, 3.0, Color(0.52, 0.70, 0.88), 4)
-	# 涟漪：三条不等宽的浅色横线，错开横向位置与高度，避免读成规则条纹
-	for r in [[0.10, 30.0, 7.0], [0.44, 46.0, 12.0], [0.72, 24.0, 19.0]]:
-		var rt: float = r[0]
-		var rw: float = r[1]
-		var ry: float = r[2]
-		_rect(_landmarks, x0 + w * rt, GROUND_Y + ry, rw, 1.5, Color(0.40, 0.60, 0.78, 0.55), 4)
-	# 踏石：三块露出水面的石头，暗示「可以踩」，但判定上并不需要踩
-	for s in [[0.30, 16.0, 5.0], [0.58, 20.0, 6.0], [0.84, 14.0, 4.0]]:
-		var st: float = s[0]
-		var srx: float = s[1]
-		var sry: float = s[2]
-		_ellipse_at(_landmarks, x0 + w * st, GROUND_Y + 1.0, srx * 0.5, sry, Color(0.30, 0.32, 0.34), 4)
-	# 两岸：土壁 + 顶沿湿土。垂直截面把「这是一条切下去的水道」画实
-	for edge in [x0, x1]:
-		var ex := float(edge)
-		_rect(_landmarks, ex - 7.0, GROUND_Y - 2.0, 7.0, 48.0, Color(0.29, 0.26, 0.22), 4)
-		_rect(_landmarks, ex - 7.0, GROUND_Y - 6.0, 7.0, 4.0, Color(0.38, 0.34, 0.28), 4)
-	# 芦苇：两岸各三丛，压深一档的橄榄绿，别让它们抢主角
-	for i in range(3):
-		var lx: float = x0 - 6.0 + 2.0 * float(i)
-		_pl(_landmarks, [
-			Vector2(lx, GROUND_Y + 2.0),
-			Vector2(lx + 2.0, GROUND_Y - 44.0 - 8.0 * float(i)),
-			Vector2(lx + 5.0, GROUND_Y + 2.0),
-		], Color(0.24, 0.28, 0.18), 4)
-		var rx2: float = x1 + 1.0 + 2.0 * float(i)
-		_pl(_landmarks, [
-			Vector2(rx2, GROUND_Y + 2.0),
-			Vector2(rx2 + 2.0, GROUND_Y - 40.0 - 8.0 * float(i)),
-			Vector2(rx2 + 5.0, GROUND_Y + 2.0),
-		], Color(0.24, 0.28, 0.18), 4)
+	var width := _river_to - _river_from
+	var start := Vector2(_river_from, GROUND_Y)
+	_place_sprite(preload("res://assets/art/village/stream_bed.png"), start, Vector2.ZERO, 4, 3)
+	_tile_strip(preload("res://assets/art/village/stream_surface.png"), start, Vector2(width, 48), Color.WHITE, 4)
+	_place_sprite(preload("res://assets/art/village/stream_bank_left.png"), start, Vector2.ZERO, 4, 4)
+	_place_sprite(preload("res://assets/art/village/stream_bank_right.png"), start + Vector2(width, 0), Vector2(24, 0), 4, 4)
+	var fx := preload("res://assets/art/village/water_effects.tres")
+	_place_animation(_landmarks, fx, &"ripple", start + Vector2(width * 0.52, 24), Vector2(12, 6), 4, 4)
+	_place_sprite(preload("res://assets/art/village/step_stone_low.png"), start + Vector2(width * 0.32, 7), Vector2(8, 4), 4, 4)
+	_place_sprite(preload("res://assets/art/village/step_stone_high.png"), start + Vector2(width * 0.69, 4), Vector2(8, 4), 4, 4)
+	_water_reflection = _place_sprite(preload("res://assets/art/village/lamp_reflection.png"), start, Vector2(12, 6), 4, 4)
+	_water_reflection.hide()
+	_water_splash = _place_animation(_landmarks, fx, &"splash", start, Vector2(15, 8), 4, 6)
+	_water_splash.stop()
+	_water_splash.hide()
+	_water_splash.animation_finished.connect(_water_splash.hide)
 
 
-## 河童：纯多边形拼装，不新建场景。蹲在水下，冒头后抱住魂。
+## 四个独立姿态共用水线锚点。
 func _build_kappa() -> void:
-	if _river_to <= _river_from:
-		return
-	var root := Node2D.new()
-	root.z_index = 6
-	root.visible = false
-	_landmarks.add_child(root)
-	_kappa = root
-
-	# 水花：把「它刚从水里出来」画出来。跟随根节点，z=-1 → 压在本体之后
-	var splash := Polygon2D.new()
-	splash.color = Color(0.45, 0.66, 0.86, 0.5)
-	splash.z_index = -1
-	splash.polygon = _make_ellipse(32.0, 5.0, 12)
-	root.add_child(splash)
-
-	# 躯干（深青，蹲姿）
-	_pl(root, [
-		Vector2(-26, -8), Vector2(-30, -36), Vector2(-18, -54),
-		Vector2(18, -54), Vector2(30, -36), Vector2(26, -8),
-	], Color(0.09, 0.30, 0.25))
-	# 背甲：亮一档的凸椭圆
-	_ellipse_at(root, -4.0, -32.0, 19.0, 13.0, Color(0.15, 0.42, 0.34))
-	# 头
-	_ellipse_at(root, 4.0, -64.0, 16.0, 14.0, Color(0.36, 0.66, 0.55))
-	# 头顶的碟：河童的标志
-	_ellipse_at(root, 4.0, -78.0, 11.0, 3.5, Color(0.76, 0.87, 0.82))
-	# 喙
-	_pl(root, [Vector2(18, -66), Vector2(31, -63), Vector2(18, -59)], Color(0.86, 0.60, 0.26))
-	# 眼
-	_ellipse_at(root, -2.0, -68.0, 2.6, 2.6, Color(0.04, 0.10, 0.09))
-	_ellipse_at(root, 11.0, -68.0, 2.6, 2.6, Color(0.04, 0.10, 0.09))
-	# 前爪：伸向魂
-	_pl(root, [
-		Vector2(22, -42), Vector2(42, -46), Vector2(43, -36), Vector2(22, -33),
-	], Color(0.28, 0.56, 0.46))
+	_kappa = Node2D.new()
+	_kappa.z_index = 6
+	_kappa.hide()
+	_landmarks.add_child(_kappa)
+	_kappa_art = _place_animation(_kappa, preload("res://assets/art/village/kappa_poses.tres"), &"peek", Vector2(0, -KAPPA_BASE_Y), Vector2(20, 30), 4, 0)
 
 
-## 凸椭圆定位版：把圆心放到父节点局部坐标 (cx, cy)。
-## 不能走 _pl()——它的参数是 Array，PackedVector2Array 不能传进去。
-func _ellipse_at(parent: Node2D, cx: float, cy: float, rx: float, ry: float, color: Color, z: int = 6) -> Polygon2D:
-	var p := Polygon2D.new()
-	p.color = color
-	p.z_index = z
-	p.polygon = _make_ellipse(rx, ry)
-	p.position = Vector2(cx, cy)
-	parent.add_child(p)
-	return p
+func _splash_at(x: float) -> void:
+	_water_splash.position = Vector2(clampf(x, _river_from + 16, _river_to - 16), GROUND_Y + 6)
+	_water_splash.show()
+	_water_splash.stop()
+	_water_splash.play(&"splash")
 
 
 ## 溪水：把「是否涉水」写进玩家与每只鬼。判定在各自脚本里，这里只做单一来源的写值
@@ -977,7 +948,11 @@ func _update_water() -> void:
 	if _river_to <= _river_from:
 		return
 	var wading := _in_river(player.global_position.x)
+	_water_reflection.visible = wading
+	if wading:
+		_water_reflection.position = Vector2(clampf(player.lamp.global_position.x, _river_from + 26, _river_to - 26), GROUND_Y + 25)
 	if wading != player.in_water:
+		_splash_at(player.global_position.x)
 		_log_event("river_enter" if wading else "river_exit", "x=%.0f" % player.global_position.x)
 	player.in_water = wading
 	for ghost in _ghosts:
@@ -996,6 +971,12 @@ func _update_kappa(delta: float) -> void:
 			_kappa_t += delta
 			var rise := clampf(_kappa_t / GameConfig.KAPPA_EMERGE_TIME, 0.0, 1.0)
 			_kappa.position.y = GROUND_Y + KAPPA_BASE_Y + KAPPA_DEPTH * (1.0 - rise)
+			if rise < 0.30:
+				_kappa_art.animation = &"peek"
+			elif rise < 0.66:
+				_kappa_art.animation = &"rise"
+			else:
+				_kappa_art.animation = &"reach"
 			if _kappa_t >= GameConfig.KAPPA_EMERGE_TIME:
 				_kappa.position.y = GROUND_Y + KAPPA_BASE_Y
 				if _in_river(soul.global_position.x) \
@@ -1025,6 +1006,7 @@ func _update_kappa(delta: float) -> void:
 			_kappa_t += delta
 			var sink := clampf(_kappa_t / GameConfig.KAPPA_SINK_TIME, 0.0, 1.0)
 			_kappa.position.y = GROUND_Y + KAPPA_BASE_Y + KAPPA_DEPTH * sink
+			_kappa_art.animation = &"rise" if sink < 0.38 else &"peek"
 			_kappa.modulate.a = 1.0 - 0.9 * sink
 			if _kappa_t >= GameConfig.KAPPA_SINK_TIME:
 				_kappa_state = 0
@@ -1048,6 +1030,9 @@ func _trigger_kappa() -> bool:
 	var x := clampf(soul.global_position.x - 52.0, _river_from + 20.0, _river_to - 20.0)
 	_kappa.position = Vector2(x, GROUND_Y + KAPPA_BASE_Y + KAPPA_DEPTH)
 	_kappa.modulate.a = 1.0
+	_kappa_art.flip_h = soul.global_position.x > x
+	_kappa_art.animation = &"peek"
+	_splash_at(x)
 	_kappa.visible = true
 	_kappa_state = 1
 	_kappa_t = 0.0
@@ -1058,6 +1043,7 @@ func _trigger_kappa() -> bool:
 ## 抱住魂：2 s 内不跟灯、掉队计时照走；再摇一次铃或同向灯照都能解开
 func _grip_soul() -> void:
 	soul.set_held(true)
+	_kappa_art.animation = &"hold"
 	_kappa_state = 2
 	_kappa_t = 0.0
 	hud.flash_bell_notice("水　里　有　东　西")
@@ -1209,27 +1195,17 @@ func _build_sky() -> void:
 		_sky_stars.append(s)
 		_sky_layer.add_child(s)
 
-	# 月亮：外圈柔光 + 月盘 + 两块环形山暗斑；挂在 Node2D 上整体随时间移动
+	# 月盘、微弱的月晕与原时钟一起西沉
 	_moon = Node2D.new()
 	_sky_layer.add_child(_moon)
-	var halo := Polygon2D.new()
-	halo.color = Color(1.0, 0.95, 0.76, 0.12)
-	halo.polygon = _make_ellipse(96.0, 96.0, 20)
-	_moon.add_child(halo)
-	var ring2 := Polygon2D.new()
-	ring2.color = Color(1.0, 0.95, 0.78, 0.18)
-	ring2.polygon = _make_ellipse(68.0, 68.0, 20)
-	_moon.add_child(ring2)
-	_moon_disc = Polygon2D.new()
-	_moon_disc.color = Color(1.0, 0.97, 0.84)
-	_moon_disc.polygon = _make_ellipse(50.0, 50.0, 24)
+	_moon_disc = ColorRect.new()
+	_moon_disc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	_moon_disc.position = Vector2(-96, -96)
+	_moon_disc.size = Vector2(192, 192)
+	var moonlight := ShaderMaterial.new()
+	moonlight.shader = preload("res://assets/art/env/parallax/moon.gdshader")
+	_moon_disc.material = moonlight
 	_moon.add_child(_moon_disc)
-	for spot in [[-15.0, -10.0, 11.0], [14.0, 12.0, 8.0], [-6.0, 20.0, 6.0]]:
-		var crater := Polygon2D.new()
-		crater.color = Color(0.90, 0.87, 0.73, 0.55)
-		crater.position = Vector2(spot[0], spot[1])
-		crater.polygon = _make_ellipse(float(spot[2]), float(spot[2]), 12)
-		_moon.add_child(crater)
 
 
 ## 每帧按剩余时间推进时辰：月亮由右上向西沉到左下，天色渐亮、星渐隐、月转暖白。
@@ -1242,7 +1218,7 @@ func _update_sky() -> void:
 	if _moon != null:
 		_moon.position = MOON_START.lerp(MOON_END, t)
 		if _moon_disc != null:
-			_moon_disc.color = Color(1.0, 0.97, 0.84).lerp(Color(1.0, 0.90, 0.72), t)
+			_moon_disc.color = Color(0.81, 0.84, 0.83).lerp(Color(0.91, 0.84, 0.73), t)
 	for s in _sky_stars:
 		var star := s as Polygon2D
 		if star != null:
@@ -1250,21 +1226,11 @@ func _update_sky() -> void:
 
 
 # ============================================================
-# 中式建筑构件（2026-11-18：地标从纯色矩形升级为像素风建筑）
-# 全部 Polygon2D 硬边色块，无外部贴图；z_index 与旧 _make_block 一致（6），
-# 同层靠添加顺序叠细节。本节几何量纯视觉——判定只读 _chapters 坐标表。
-# ============================================================
+# 未列入两图美术配置的通用石碑与后备色块。
 
-var C_TILE := Color(0.23, 0.26, 0.31)       ## 青灰瓦
-var C_RIDGE := Color(0.16, 0.18, 0.22)      ## 正脊 / 瓦沟 / 檐口
-var C_WOOD := Color(0.42, 0.27, 0.21)       ## 赭木
-var C_WOOD_DARK := Color(0.26, 0.17, 0.14)  ## 深木
 var C_WALL := Color(0.60, 0.52, 0.41)       ## 黄土墙
 var C_STONE := Color(0.54, 0.53, 0.49)      ## 青石
 var C_STONE_DARK := Color(0.35, 0.34, 0.33)
-var C_DOOR := Color(0.14, 0.12, 0.11)       ## 门洞
-var C_GOLD := Color(0.88, 0.72, 0.42)       ## 匾字 / 门钉
-var C_RED := Color(0.60, 0.20, 0.16)        ## 桌围 / 灯笼
 
 ## 任意多边形：pts 为世界坐标点列
 func _pl(parent: Node2D, pts: Array, color: Color, z: int = 6) -> Polygon2D:
@@ -1298,90 +1264,6 @@ func _make_ellipse(rx: float, ry: float, segments: int = 16) -> PackedVector2Arr
 	return pts
 
 
-## 中式屋顶：梯形坡面 + 五道瓦沟 + 正脊 + 檐口 + 两端翘角。eave_y 为檐口 y
-func _roof(parent: Node2D, cx: float, eave_y: float, w: float, h: float, z: int = 6) -> void:
-	var half := w * 0.5
-	var top := half * 0.40
-	_pl(parent, [
-		Vector2(cx - top, eave_y - h), Vector2(cx + top, eave_y - h),
-		Vector2(cx + half, eave_y), Vector2(cx - half, eave_y),
-	], C_TILE, z)
-	# 瓦沟：上窄下宽，跟着坡面透视走
-	var i := 1.0
-	while i < 6.0:
-		var t := i / 6.0
-		var xt := cx - top + 2.0 * top * t
-		var xe := cx - half + 2.0 * half * t
-		_pl(parent, [
-			Vector2(xt - 2.0, eave_y - h + 3.0), Vector2(xt + 2.0, eave_y - h + 3.0),
-			Vector2(xe + 3.0, eave_y - 4.0), Vector2(xe - 3.0, eave_y - 4.0),
-		], C_RIDGE, z)
-		i += 1.0
-	_rect(parent, cx - top - 8.0, eave_y - h - 5.0, 2.0 * top + 16.0, 9.0, C_RIDGE, z)
-	_rect(parent, cx - half - 5.0, eave_y - 4.0, w + 10.0, 7.0, C_RIDGE, z)
-	_pl(parent, [
-		Vector2(cx - half - 3.0, eave_y - 1.0), Vector2(cx - half - 16.0, eave_y - 16.0),
-		Vector2(cx - half + 17.0, eave_y - 2.0),
-	], C_TILE, z)
-	_pl(parent, [
-		Vector2(cx + half + 3.0, eave_y - 1.0), Vector2(cx + half + 16.0, eave_y - 16.0),
-		Vector2(cx + half - 17.0, eave_y - 2.0),
-	], C_TILE, z)
-
-
-## 窗：深木外框 + 暗窗心 + 十字窗棂
-func _window(parent: Node2D, cx: float, cy: float, w: float, h: float, z: int = 6) -> void:
-	_rect(parent, cx - w * 0.5 - 3.0, cy - h * 0.5 - 3.0, w + 6.0, h + 6.0, C_WOOD_DARK, z)
-	_rect(parent, cx - w * 0.5, cy - h * 0.5, w, h, Color(0.18, 0.19, 0.23), z)
-	_rect(parent, cx - 1.5, cy - h * 0.5, 3.0, h, C_WOOD, z)
-	_rect(parent, cx - w * 0.5, cy - 1.5, w, 3.0, C_WOOD, z)
-
-
-## 墙体：石基 + 土墙 + 木柱 + 门洞 + 门框 + 门钉 + 双窗
-func _wall(parent: Node2D, cx: float, bottom: float, w: float, h: float, z: int = 6) -> void:
-	_rect(parent, cx - w * 0.5, bottom - h, w, h, C_WALL, z)
-	_rect(parent, cx - w * 0.5 - 4.0, bottom - 16.0, w + 8.0, 16.0, C_STONE_DARK, z)
-	_rect(parent, cx - w * 0.5 + 2.0, bottom - h, 13.0, h, C_WOOD, z)
-	_rect(parent, cx + w * 0.5 - 15.0, bottom - h, 13.0, h, C_WOOD, z)
-	var dw := minf(64.0, w * 0.30)
-	var dh := h * 0.64
-	_rect(parent, cx - dw * 0.5, bottom - dh, dw, dh, C_DOOR, z)
-	_rect(parent, cx - dw * 0.5 - 5.0, bottom - dh - 5.0, 5.0, dh + 5.0, C_WOOD_DARK, z)
-	_rect(parent, cx + dw * 0.5, bottom - dh - 5.0, 5.0, dh + 5.0, C_WOOD_DARK, z)
-	_rect(parent, cx - dw * 0.5 - 5.0, bottom - dh - 5.0, dw + 10.0, 5.0, C_WOOD_DARK, z)
-	_rect(parent, cx - 12.0, bottom - dh * 0.45, 5.0, 5.0, C_GOLD, z)
-	_rect(parent, cx + 7.0, bottom - dh * 0.45, 5.0, 5.0, C_GOLD, z)
-	var wx := dw * 0.5 + 30.0
-	if wx + 24.0 < w * 0.5 - 18.0:
-		_window(parent, cx - wx, bottom - h * 0.62, 30.0, 34.0, z)
-		_window(parent, cx + wx, bottom - h * 0.62, 30.0, 34.0, z)
-
-
-## 匾额：深木框 + 木底 + 金字（Label 挂在传入容器下，切场景随容器一起清理）
-func _plaque(parent: Node2D, cx: float, cy: float, w: float, text: String, z: int = 6) -> void:
-	_rect(parent, cx - w * 0.5 - 3.0, cy - 17.0, w + 6.0, 34.0, C_WOOD_DARK, z)
-	_rect(parent, cx - w * 0.5, cy - 14.0, w, 28.0, C_WOOD, z)
-	_rect(parent, cx - w * 0.5 + 3.0, cy - 11.0, w - 6.0, 22.0, Color(0.20, 0.15, 0.12), z)
-	var label := Label.new()
-	label.text = text
-	label.size = Vector2(w, 26.0)
-	label.position = Vector2(cx - w * 0.5, cy - 13.0)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 18)
-	label.add_theme_color_override("font_color", C_GOLD)
-	label.z_index = z
-	parent.add_child(label)
-
-
-## 灯笼：挂檐下，夜景里的暖色识别点
-func _lantern(parent: Node2D, cx: float, cy: float, z: int = 6) -> void:
-	_rect(parent, cx - 9.0, cy - 15.0, 18.0, 4.0, C_WOOD_DARK, z)
-	_rect(parent, cx - 13.0, cy - 11.0, 26.0, 23.0, Color(0.72, 0.26, 0.19), z)
-	_rect(parent, cx - 9.0, cy - 7.0, 18.0, 15.0, Color(0.96, 0.55, 0.30), z)
-	_rect(parent, cx - 9.0, cy + 12.0, 18.0, 3.0, C_WOOD_DARK, z)
-
-
 func _make_block(center_x: float, w: float, h: float, color: Color) -> Polygon2D:
 	var poly := Polygon2D.new()
 	# 地标一律画在暗区遮罩（z=5）之上：牌坊整座落在暗区里，压下去就完全读不出来
@@ -1400,136 +1282,27 @@ func _make_block(center_x: float, w: float, h: float, color: Color) -> Polygon2D
 ## 分发器：kind → 建筑绘制。未知类型退回旧色块，避免数据表加错字导致地标消失
 ## plaque_text 只在路牌上用（牌面文字由数据表给，不再写死）
 func _build_landmark(kind: String, cx: float, w: float, h: float, plaque_text: String = "") -> void:
+	var foot := Vector2(cx, GROUND_Y)
 	match kind:
 		"road_sign":
-			_build_road_sign(cx, GROUND_Y, w, h, plaque_text)
+			if plaque_text == "墓地":
+				_place_scene(preload("res://scenes/art/cemetery_sign.tscn"), foot)
+			else:
+				_place_scene(preload("res://scenes/art/village_sign.tscn"), foot)
 		"offering_table":
-			_build_offering_table(cx, GROUND_Y, w, h)
+			_place_sprite(preload("res://assets/art/cemetery/offering_table.png"), foot, Vector2(27.5, 23))
 		"tombstone":
-			_build_tombstone(cx, GROUND_Y, w, h)
+			_place_sprite(preload("res://assets/art/cemetery/tombstone_gate.png"), foot, Vector2(19, 50))
+		"ancestral_hall":
+			_place_scene(preload("res://scenes/art/ancestral_hall.tscn"), foot)
+		"archway":
+			_place_scene(preload("res://scenes/art/archway.tscn"), foot)
+		"temple":
+			_place_scene(preload("res://scenes/art/earth_temple.tscn"), foot)
 		"stone_tablet":
 			_build_stone_tablet(cx, GROUND_Y, w, h)
-		"ancestral_hall":
-			_build_ancestral_hall(cx, GROUND_Y, w, h)
-		"archway":
-			_build_archway(cx, GROUND_Y, w, h)
-		"temple":
-			_build_temple(cx, GROUND_Y, w, h)
 		_:
 			_landmarks.add_child(_make_block(cx, w, h, C_WALL))
-
-
-## 起点路牌：石座 + 木柱 + 横板 + 小瓦顶。牌面文字由数据表第 7 项传入
-## （2026-11-19：图一「墓地」、图二「村口」，不再写死「村口」）
-func _build_road_sign(cx: float, bottom: float, w: float, h: float, text: String = "村口") -> void:
-	_rect(_landmarks, cx - w * 0.5, bottom - 12.0, w, 12.0, C_STONE_DARK)
-	_rect(_landmarks, cx - 5.0, bottom - h + 16.0, 10.0, h - 28.0, C_WOOD_DARK)
-	_rect(_landmarks, cx - w * 0.5, bottom - h, w, 30.0, C_WOOD)
-	_rect(_landmarks, cx - w * 0.5 + 3.0, bottom - h + 3.0, w - 6.0, 24.0, Color(0.24, 0.17, 0.13))
-	var l := Label.new()
-	l.text = text
-	l.size = Vector2(w, 26.0)
-	l.position = Vector2(cx - w * 0.5, bottom - h + 2.0)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	l.add_theme_font_size_override("font_size", 17)
-	l.add_theme_color_override("font_color", C_GOLD)
-	l.z_index = 6
-	_landmarks.add_child(l)
-	_roof(_landmarks, cx, bottom - h - 2.0, w + 14.0, 18.0)
-
-
-## 供桌：桌面 + 桌腿 + 红桌围与折纹。素供摆在桌面（y = GROUND_Y - 90）不变
-func _build_offering_table(cx: float, bottom: float, w: float, h: float) -> void:
-	_rect(_landmarks, cx - w * 0.5 - 8.0, bottom - h - 4.0, w + 16.0, 4.0, C_WOOD_DARK)
-	_rect(_landmarks, cx - w * 0.5 - 8.0, bottom - h, w + 16.0, 12.0, C_WOOD)
-	_rect(_landmarks, cx - w * 0.5 + 12.0, bottom - h + 12.0, 14.0, h - 12.0, C_WOOD_DARK)
-	_rect(_landmarks, cx + w * 0.5 - 26.0, bottom - h + 12.0, 14.0, h - 12.0, C_WOOD_DARK)
-	_rect(_landmarks, cx - w * 0.5 + 20.0, bottom - h + 18.0, w - 40.0, h - 28.0, C_RED)
-	_rect(_landmarks, cx - w * 0.5 + 24.0, bottom - h + 22.0, w - 48.0, 4.0, Color(0.76, 0.32, 0.24))
-	var i := 0
-	while i < 6:
-		_rect(_landmarks, cx - w * 0.5 + 28.0 + float(i) * 32.0,
-			bottom - h + 30.0, 3.0, h - 40.0, Color(0.42, 0.14, 0.12))
-		i += 1
-
-
-## 墓碑（图一墓地的门禁，2026-11-20 按用户指令替换「石敢当」）：
-## 坟包 + 石基 + 拱顶碑身 + 竖排碑文 + 碑前香炉。纯视觉——判定只读 _chapters.gates。
-## 数据表给的中心 2040 比门禁触发线 2100 靠左 60 px：玩家停在 2160 空气墙前
-## （身体左缘约 2134），碑身右缘 2106，留 28 px 身位，读作「站在碑前」。
-## 坟包再左移 52 px，露在碑的左侧——两者同宽时坟包会被碑整块挡住。
-func _build_tombstone(cx: float, bottom: float, w: float, h: float) -> void:
-	# 坟包：两枚地面以上的半椭圆（暗土 + 顶面受光），落在碑的左侧
-	var mound_cx := cx - 52.0
-	var mound_rx := w * 0.52
-	_add_mound(mound_cx, bottom, mound_rx, 52.0, Color(0.27, 0.23, 0.19))
-	_add_mound(mound_cx - 8.0, bottom, mound_rx * 0.66, 34.0, Color(0.33, 0.28, 0.23))
-	# 坟头枯草（高低交错，压在土丘上缘）
-	var g := 0
-	while g < 4:
-		var gx := mound_cx - mound_rx * 0.70 + float(g) * (mound_rx * 0.42)
-		var gtop := 26.0 + float(g % 2) * 6.0
-		_pl(_landmarks, [
-			Vector2(gx - 3.0, bottom),
-			Vector2(gx, bottom - gtop),
-			Vector2(gx + 3.0, bottom),
-		], Color(0.36, 0.34, 0.22))
-		g += 1
-
-	# 碑身：半椭圆碑首 + 直身（凸多边形，避免凹多边形剖分出错）
-	var cap := w * 0.44
-	var base_y := bottom - 16.0
-	var top_y := base_y - (h - 18.0)
-	var pts := []
-	var steps := 12
-	var s := 0
-	while s <= steps:
-		var a := PI - PI * float(s) / float(steps)
-		pts.append(Vector2(cx + cos(a) * cap, top_y + cap - sin(a) * cap))
-		s += 1
-	pts.append(Vector2(cx + cap, base_y))
-	pts.append(Vector2(cx - cap, base_y))
-	_pl(_landmarks, pts, C_STONE)
-
-	# 碑面：深色阴刻底 + 内嵌一层浅石
-	var face_w := cap * 2.0 - 16.0
-	var face_top := top_y + 22.0
-	var face_h := base_y - face_top - 30.0
-	_rect(_landmarks, cx - face_w * 0.5, face_top, face_w, face_h, Color(0.44, 0.43, 0.40))
-	_rect(_landmarks, cx - face_w * 0.5 + 3.0, face_top + 3.0,
-		face_w - 6.0, face_h - 6.0, Color(0.49, 0.48, 0.45))
-	# 竖排碑文：四行 × 字号 18 约 96 px，碑面留 130 px（数据表 h=200）
-	var t := Label.new()
-	t.text = "亡\n者\n之\n墓"
-	t.size = Vector2(face_w - 6.0, face_h - 6.0)
-	t.position = Vector2(cx - (face_w - 6.0) * 0.5, face_top + 3.0)
-	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	t.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	t.add_theme_font_size_override("font_size", 18)
-	t.add_theme_color_override("font_color", Color(0.20, 0.19, 0.18))
-	t.z_index = 6
-	_landmarks.add_child(t)
-
-	# 石基：压住碑身底缝
-	_rect(_landmarks, cx - cap - 12.0, base_y, (cap + 12.0) * 2.0, 16.0, C_STONE_DARK)
-	_rect(_landmarks, cx - cap - 6.0, base_y - 4.0, (cap + 6.0) * 2.0, 6.0, C_STONE)
-
-	# 碑前香炉：深铜色，与灰石拉开明度差。整体压在碑面下缘与石基之间的空档里，
-	# 炉身不遮碑文（第一版炉口顶到碑面上，把「墓」字盖掉了）
-	_pl(_landmarks, [
-		Vector2(cx - 15.0, bottom - 34.0), Vector2(cx + 15.0, bottom - 34.0),
-		Vector2(cx + 11.0, bottom - 20.0), Vector2(cx - 11.0, bottom - 20.0),
-	], Color(0.31, 0.25, 0.19))
-	_rect(_landmarks, cx - 19.0, bottom - 38.0, 38.0, 5.0, Color(0.42, 0.34, 0.26))
-	_rect(_landmarks, cx - 14.0, bottom - 37.0, 28.0, 3.0, Color(0.15, 0.12, 0.10))
-	_rect(_landmarks, cx - 16.0, bottom - 20.0, 4.0, 5.0, Color(0.26, 0.21, 0.16))
-	_rect(_landmarks, cx + 12.0, bottom - 20.0, 4.0, 5.0, Color(0.26, 0.21, 0.16))
-	var k := 0
-	while k < 3:
-		var sx := cx - 9.0 + float(k) * 9.0
-		_rect(_landmarks, sx, bottom - 54.0, 2.0, 17.0, Color(0.72, 0.62, 0.50))
-		_rect(_landmarks, sx - 0.5, bottom - 57.0, 3.0, 3.0, Color(0.96, 0.58, 0.30))
-		k += 1
 
 
 ## 石敢当：石基 + 上窄下宽的碑身 + 兽面双角 + 竖排刻字
@@ -1565,89 +1338,18 @@ func _build_stone_tablet(cx: float, bottom: float, w: float, h: float) -> void:
 	_landmarks.add_child(t)
 
 
-## 祠堂：台基 + 阶 + 土墙木构 + 大屋顶 + 匾额 + 两盏灯笼
-func _build_ancestral_hall(cx: float, bottom: float, w: float, h: float) -> void:
-	_rect(_landmarks, cx - w * 0.5 - 10.0, bottom - 22.0, w + 20.0, 22.0, C_STONE_DARK)
-	_rect(_landmarks, cx - 60.0, bottom - 22.0, 120.0, 22.0, C_STONE)
-	_wall(_landmarks, cx, bottom - 22.0, w - 24.0, h - 86.0)
-	_roof(_landmarks, cx, bottom - h + 66.0, w + 40.0, 78.0)
-	_plaque(_landmarks, cx, bottom - h + 84.0, 116.0, "祠堂")
-	_lantern(_landmarks, cx - w * 0.30, bottom - h * 0.52)
-	_lantern(_landmarks, cx + w * 0.30, bottom - h * 0.52)
-
-
-## 牌坊：双石柱 + 两道横梁 + 匾额 + 小瓦顶。整座落在暗区内，z 仍在遮罩之上
-func _build_archway(cx: float, bottom: float, w: float, h: float) -> void:
-	var half := w * 0.5
-	for s in [-1.0, 1.0]:
-		var px: float = cx + float(s) * (half - 16.0)
-		_rect(_landmarks, px - 16.0, bottom - 14.0, 32.0, 14.0, C_STONE_DARK)
-		_rect(_landmarks, px - 11.0, bottom - h + 48.0, 22.0, h - 62.0, C_STONE)
-		_rect(_landmarks, px - 13.0, bottom - h + 44.0, 26.0, 8.0, C_STONE_DARK)
-	_rect(_landmarks, cx - half, bottom - h * 0.54, w, 18.0, C_WOOD_DARK)
-	_rect(_landmarks, cx - half - 8.0, bottom - h + 50.0, w + 16.0, 22.0, C_WOOD)
-	_plaque(_landmarks, cx, bottom - h * 0.54 + 9.0, 96.0, "牌坊")
-	_roof(_landmarks, cx, bottom - h + 46.0, w + 34.0, 52.0)
-
-
-## 土地庙：台基 + 墙体 + 屋顶 + 匾额 + 灯笼 + 门前香炉
-func _build_temple(cx: float, bottom: float, w: float, h: float) -> void:
-	_rect(_landmarks, cx - w * 0.5 - 12.0, bottom - 20.0, w + 24.0, 20.0, C_STONE_DARK)
-	_wall(_landmarks, cx, bottom - 20.0, w - 40.0, h - 96.0)
-	_roof(_landmarks, cx, bottom - h + 72.0, w + 44.0, 88.0)
-	_plaque(_landmarks, cx, bottom - h + 88.0, 128.0, "土地庙")
-	_lantern(_landmarks, cx - w * 0.32, bottom - h * 0.50)
-	_lantern(_landmarks, cx + w * 0.32, bottom - h * 0.50)
-	_rect(_landmarks, cx - 30.0, bottom - 30.0, 60.0, 8.0, C_STONE_DARK)
-	_rect(_landmarks, cx - 24.0, bottom - 30.0, 48.0, 26.0, C_STONE)
-	_rect(_landmarks, cx - 18.0, bottom - 26.0, 36.0, 12.0, C_STONE_DARK)
-
-
 ## 门楼：图一是过门切场景（青石框），图二是终点庙门（暖光，C13 唯一暖色光源）
 func _build_gatehouse(cx: float, warm: bool) -> void:
-	var frame := C_WOOD if warm else C_STONE
-	var glow := Color(0.98, 0.78, 0.46) if warm else Color(0.62, 0.60, 0.56)
-	var bottom := GROUND_Y
-	_rect(_landmarks, cx - 66.0, bottom - 210.0, 22.0, 210.0, frame)
-	_rect(_landmarks, cx + 44.0, bottom - 210.0, 22.0, 210.0, frame)
-	_rect(_landmarks, cx - 76.0, bottom - 214.0, 152.0, 22.0, C_WOOD_DARK)
-	_rect(_landmarks, cx - 42.0, bottom - 192.0, 84.0, 192.0, glow)
-	_rect(_landmarks, cx - 1.5, bottom - 192.0, 3.0, 192.0, C_WOOD_DARK)
-	var row := 0
-	while row < 3:
-		var y := bottom - 44.0 - float(row) * 42.0
-		_rect(_landmarks, cx - 28.0, y, 6.0, 6.0, C_WOOD_DARK)
-		_rect(_landmarks, cx + 22.0, y, 6.0, 6.0, C_WOOD_DARK)
-		row += 1
-	_roof(_landmarks, cx, bottom - 218.0, 168.0, 34.0)
+	var gate := preload("res://scenes/art/temple_gate.tscn") if warm else preload("res://scenes/art/cemetery_exit.tscn")
+	_place_scene(gate, Vector2(cx, GROUND_Y))
 
 
 ## 神龛：瓦顶 + 龛内暗腔 + 立柱 + 神位牌 + 香案 + 案上红烛（坐标由表驱动）。
 ## 除红烛外均为静态景物，不触发任何规则（C14）。
 func _add_shrine() -> void:
-	var X := float(_data["shrine_x"])
-	const W := 200.0
-	const H := 256.0
-	var altar_top := GROUND_Y - 92.0   # 红烛落点：与旧版一致，不改拾取判定
-
-	# 石基 + 龛室暗腔
-	_rect(_landmarks, X - W * 0.5 - 6.0, GROUND_Y - 18.0, W + 12.0, 18.0, C_STONE_DARK)
-	_rect(_landmarks, X - 70.0, GROUND_Y - 232.0, 140.0, 214.0, Color(0.22, 0.18, 0.16))
-	# 左右朱漆立柱 + 柱础
-	_rect(_landmarks, X - 84.0, GROUND_Y - 232.0, 16.0, 214.0, C_WOOD)
-	_rect(_landmarks, X + 68.0, GROUND_Y - 232.0, 16.0, 214.0, C_WOOD)
-	_rect(_landmarks, X - 88.0, GROUND_Y - 18.0, 24.0, 10.0, C_STONE_DARK)
-	_rect(_landmarks, X + 64.0, GROUND_Y - 18.0, 24.0, 10.0, C_STONE_DARK)
-	# 龛内神位牌 + 出檐小瓦顶
-	_plaque(_landmarks, X, GROUND_Y - 190.0, 76.0, "神位")
-	_roof(_landmarks, X, GROUND_Y - 236.0, W + 26.0, 34.0)
-	# 龛内香案：案面 + 两条案腿（案面 y 保持旧值，红烛仍落在原位）
-	_rect(_landmarks, X - 58.0, altar_top, 116.0, 10.0, C_WOOD)
-	_rect(_landmarks, X - 52.0, altar_top + 10.0, 12.0, 42.0, C_WOOD_DARK)
-	_rect(_landmarks, X + 40.0, altar_top + 10.0, 12.0, 42.0, C_WOOD_DARK)
-
-	_add_label("神龛", X, GROUND_Y - H - 36.0)
-	_spawn_red_candles(X, altar_top)
+	var x := float(_data["shrine_x"])
+	_place_scene(preload("res://scenes/art/shrine.tscn"), Vector2(x, GROUND_Y))
+	_spawn_red_candles(x, GROUND_Y - 92.0)
 
 
 # --- 红烛：神龛香案上的可拾取物，拾取即消失 ---
@@ -1675,235 +1377,59 @@ func _on_red_candle_picked(candle: Node2D) -> void:
 
 func _add_altar() -> void:
 	var x := float(_data["altar_x"])
-	# 石础 + 刻纹柱身 + 烛盘；火苗仍落在 GROUND_Y - 88（点烛判定的视觉锚点不变）
-	_rect(_landmarks, x - 34.0, GROUND_Y - 12.0, 68.0, 12.0, C_STONE_DARK)
-	_rect(_landmarks, x - 20.0, GROUND_Y - 76.0, 40.0, 64.0, C_STONE)
-	_rect(_landmarks, x - 20.0, GROUND_Y - 56.0, 40.0, 4.0, C_STONE_DARK)
-	_rect(_landmarks, x - 20.0, GROUND_Y - 36.0, 40.0, 4.0, C_STONE_DARK)
-	_rect(_landmarks, x - 28.0, GROUND_Y - 88.0, 56.0, 12.0, C_STONE_DARK)
-	_rect(_landmarks, x - 22.0, GROUND_Y - 92.0, 44.0, 6.0, C_STONE)
-	_add_label("烛台", x, GROUND_Y - 190.0)  # 抬高：否则玩家站在烛台前会把标签挡住
-	# 点亮后才出现的暖光晕：先添加，让火苗盖在光晕之上。
-	# 旧版 8 点手绘顶点是凹多边形，Godot 剖分后只画出一块三角形亮斑（2026-11-19 实测）；
-	# 改为按角度均分的凸椭圆，圆心对齐火苗，不再偏下。
+	_place_sprite(preload("res://assets/art/village/candle_altar.png"), Vector2(x, GROUND_Y), Vector2(11.5, 40))
+	var wick := Vector2(x, GROUND_Y - 88.0)
 	_altar_glow = Polygon2D.new()
-	_altar_glow.color = Color(1.0, 0.80, 0.45, 1.0)
-	_altar_glow.modulate.a = 0.0
+	_altar_glow.color = Color(0.95, 0.71, 0.37)
 	_altar_glow.z_index = 6
-	_altar_glow.position = Vector2(x, GROUND_Y - 88.0)
-	_altar_glow.polygon = _make_ellipse(92.0, 64.0, 16)
-	_altar_glow.visible = false
+	_altar_glow.position = wick
+	_altar_glow.polygon = _make_ellipse(36, 27)
+	_altar_glow.modulate.a = 0.0
+	_altar_glow.hide()
 	_landmarks.add_child(_altar_glow)
-
-	# 火苗初始缩在烛盘里，点烛时窜起（缩放只影响画面，不影响拾取/判定）
-	_altar_flame = Polygon2D.new()
-	_altar_flame.color = Color(1.0, 0.86, 0.52, 0.95)
+	_altar_flame = Node2D.new()
+	_altar_flame.position = wick
 	_altar_flame.z_index = 6
-	_altar_flame.polygon = PackedVector2Array([
-		Vector2(0, 0), Vector2(-7, -12), Vector2(0, -30), Vector2(7, -12),
-	])
-	_altar_flame.position = Vector2(x, GROUND_Y - 88.0)
-	_altar_flame.scale = Vector2(0.35, 0.10)
-	_altar_flame.visible = false
+	_altar_flame.hide()
 	_landmarks.add_child(_altar_flame)
+	_place_animation(_altar_flame, preload("res://assets/art/common/lantern_flames.tres"), &"flame_warm", Vector2.ZERO, Vector2(4, 15), 2.0, 0)
 
 
 # --- 亮灯的屋子（§9.50）：一间还点着灯的民居，门缝的光会把魂吸住 ---
 
 ## 民居：台基 + 土墙 + 瓦顶 + 两扇亮窗 + 门缝暖光 + 洒到地上的光斑。
-## 与祠堂/土地庙同一套视觉语言，但更矮更窄——民居不该比祠堂气派。
+## 村口的门扇以提灯人的站姿为参照，屋壳和门窗共用台基底心。
 ## 窗口与门缝的暖光是本机制唯一的视觉诱因：「屋里有人」→ 魂不肯走。
 ## 全部 z=6（与地标同层），门缝最后加所以压在门洞与门框之上；地面光斑 z=5，让玩家踩在光上。
 func _build_lit_house(cx: float) -> void:
-	var w := 300.0
-	var wall_h := 188.0
-	var wall_bottom := GROUND_Y - 18.0
-	var wall_top := wall_bottom - wall_h
-	# 台基 + 土墙 + 两根木柱
-	_rect(_landmarks, cx - w * 0.5 - 10.0, GROUND_Y - 18.0, w + 20.0, 18.0, C_STONE_DARK)
-	_rect(_landmarks, cx - w * 0.5, wall_top, w, wall_h, C_WALL)
-	_rect(_landmarks, cx - w * 0.5 + 2.0, wall_top, 13.0, wall_h, C_WOOD)
-	_rect(_landmarks, cx + w * 0.5 - 15.0, wall_top, 13.0, wall_h, C_WOOD)
-	# 瓦顶：檐口压在墙顶
-	_roof(_landmarks, cx, wall_top, w + 28.0, 64.0)
-	# 门洞 + 三边门框 + 门楣。`_wall()` 会顺带画暗窗与门钉，这里自己画以便把窗换成亮窗
-	var dh := wall_h * 0.56
-	var dw := 76.0
-	_rect(_landmarks, cx - dw * 0.5, wall_bottom - dh, dw, dh, C_DOOR)
-	# 两扇门板虚掩，中间留 5 px 缝——只看一条亮线会读成「门板中间的缝」，
-	# 配上门板才读得成「一扇没关严的门」
-	var leaf_w := (dw - 5.0) * 0.5
-	_rect(_landmarks, cx - dw * 0.5, wall_bottom - dh, leaf_w, dh, C_WOOD)
-	_rect(_landmarks, cx + 2.5, wall_bottom - dh, leaf_w, dh, C_WOOD)
-	_rect(_landmarks, cx - dw * 0.5 - 5.0, wall_bottom - dh - 5.0, 5.0, dh + 5.0, C_WOOD_DARK)
-	_rect(_landmarks, cx + dw * 0.5, wall_bottom - dh - 5.0, 5.0, dh + 5.0, C_WOOD_DARK)
-	_rect(_landmarks, cx - dw * 0.5 - 5.0, wall_bottom - dh - 5.0, dw + 10.0, 5.0, C_WOOD_DARK)
-	_rect(_landmarks, cx - dw * 0.5 - 14.0, wall_bottom - dh - 18.0, dw + 28.0, 9.0, C_WOOD)
-	# 两扇亮窗：暖黄窗纸 + 十字窗棂。alpha 压在 0.75——太亮会过曝成白块，读不出窗棂
-	for side in [-1.0, 1.0]:
-		var dir: float = float(side)
-		var wx: float = cx + dir * 92.0
-		var cy := wall_top + wall_h * 0.34
-		_rect(_landmarks, wx - 21.0, cy - 23.0, 42.0, 46.0, C_WOOD_DARK)
-		_rect(_landmarks, wx - 18.0, cy - 20.0, 36.0, 40.0, Color(0.96, 0.74, 0.42, 0.75))
-		_rect(_landmarks, wx - 1.5, cy - 20.0, 3.0, 40.0, C_WOOD)
-		_rect(_landmarks, wx - 18.0, cy - 1.5, 36.0, 3.0, C_WOOD)
-	# 门缝的光：从两扇门板之间漏出来
-	_rect(_landmarks, cx - 2.5, wall_bottom - dh, 5.0, dh, Color(0.98, 0.78, 0.46, 0.72))
-	# 亮芯：比整条更亮，让它在夜里读成「里面点着灯」而不是「一条黄线」
-	_rect(_landmarks, cx - 0.7, wall_bottom - dh + 6.0, 1.4, dh - 12.0, Color(1.0, 0.92, 0.70, 0.78))
-	# 洒到地上的光斑：朝玩家来向（左）铺开，是「门就在这」的第二条线索
-	_pl(_landmarks, [
-		Vector2(cx - 4.0, wall_bottom), Vector2(cx + 4.0, wall_bottom),
-		Vector2(cx + 4.0, GROUND_Y), Vector2(cx - 186.0, GROUND_Y),
-	], Color(0.98, 0.78, 0.46, 0.13), 5)
+	_place_scene(preload("res://scenes/art/lit_house.tscn"), Vector2(cx, GROUND_Y))
 
 
 # --- 槐树禁忌：槐下摇铃 → 铃声闷响、灯焰转青、怨念增加、魂幡显现 ---
 
 const BANNER_REVEAL_TIME := 0.55  ## 魂幡自上方飘落的时长（纯表现）
-const BANNER_SWAY_HZ := 0.55      ## 幡布飘摆频率（纯表现）
 
 ## 魂幡（2026-11-19 重做）：悬在半空的招魂幡，不落地。
 ## 结构：横杆悬于 y=GROUND_Y-372，两端细索向上收拢到一点再渐隐（读作「被无形之物提着」），
 ## 幡布自横杆垂下 226 px，两侧各一条细飘带。初始隐藏，首次槐下摇铃才自上方飘落淡入。
 ## 全部挂在 root 下，root.z_index=6（暗区遮罩 5 之上，因此暗处也能看见）。纯表现，零判定。
 func _add_soul_banner() -> void:
-	var x := float(_data["banner_x"])
-	var y_bar := GROUND_Y - 372.0     # 横杆高度
-	var y_anchor := GROUND_Y - 496.0  # 两端细索的汇聚点：抬到树冠之上，才读作「从空中提下来」
-
-	var root := Node2D.new()
-	root.z_index = 5  # 与暗区遮罩同层但后添加（因此不被压暗），低于人物 z=6（玩家可从幡前走过）
-	root.visible = false
-	_landmarks.add_child(root)
-	_banner = root
-
-	# --- 悬索：横杆两端向上收拢到一点，越往上越淡（无形提手） ---
-	for side in [-1.0, 1.0]:
-		var dir: float = float(side)   # 必须显式转型：数组元素是 Variant
-		var ex := x + dir * 44.0
-		_pl(root, [
-			Vector2(ex, y_bar + 1.0), Vector2(x - dir * 3.0, y_anchor + 2.0),
-			Vector2(x + dir * 3.0, y_anchor - 2.0), Vector2(ex + dir * 3.0, y_bar + 1.0),
-		], Color(0.17, 0.16, 0.17, 0.72))
-	# 汇聚点以上：两段更淡的短索，渐渐化进夜色
-	_pl(root, [
-		Vector2(x - 3.0, y_anchor + 2.0), Vector2(x + 3.0, y_anchor - 2.0),
-		Vector2(x + 2.0, y_anchor - 44.0), Vector2(x - 2.0, y_anchor - 40.0),
-	], Color(0.17, 0.16, 0.17, 0.34))
-	_pl(root, [
-		Vector2(x - 2.0, y_anchor - 40.0), Vector2(x + 2.0, y_anchor - 44.0),
-		Vector2(x + 1.0, y_anchor - 88.0), Vector2(x - 1.0, y_anchor - 84.0),
-	], Color(0.17, 0.16, 0.17, 0.12))
-
-	# --- 横杆：深木 + 亮棱 + 两端铜箍 ---
-	_rect(root, x - 50.0, y_bar, 100.0, 7.0, C_WOOD_DARK)
-	_rect(root, x - 50.0, y_bar, 100.0, 2.4, Color(0.46, 0.36, 0.26))
-	_rect(root, x - 53.0, y_bar - 1.0, 5.0, 9.0, C_GOLD)
-	_rect(root, x + 48.0, y_bar - 1.0, 5.0, 9.0, C_GOLD)
-
-	# --- 幡布：独立节点，绕横杆中点摆动 ---
-	var cloth := Node2D.new()
-	cloth.position = Vector2(x, y_bar + 7.0)
-	root.add_child(cloth)
-	_banner_cloth = cloth
-
-	# 主布：略上收下放的梯形（凸），米黄纸色——不能太白，否则被灯光一照就过曝成光柱
-	_pl(cloth, [
-		Vector2(-38.0, 0.0), Vector2(38.0, 0.0),
-		Vector2(33.0, 226.0), Vector2(-33.0, 226.0),
-	], Color(0.69, 0.66, 0.57))
-	# 左右两道折痕暗面：给平面布一点体积
-	_pl(cloth, [
-		Vector2(-38.0, 0.0), Vector2(-23.0, 0.0),
-		Vector2(-20.0, 226.0), Vector2(-33.0, 226.0),
-	], Color(0.57, 0.54, 0.46))
-	_pl(cloth, [
-		Vector2(25.0, 0.0), Vector2(38.0, 0.0),
-		Vector2(33.0, 226.0), Vector2(22.0, 226.0),
-	], Color(0.62, 0.59, 0.51))
-	# 中央折线
-	_pl(cloth, [
-		Vector2(-2.0, 8.0), Vector2(2.0, 8.0),
-		Vector2(3.0, 220.0), Vector2(-1.0, 220.0),
-	], Color(0.62, 0.59, 0.51, 0.55))
-	# 横向布纹：三道淡压痕，灯光打上来时能读出「布」而不是一块光
-	var wefts := [58.0, 116.0, 174.0]
-	for wy in wefts:
-		var wyy: float = float(wy)
-		_pl(cloth, [
-			Vector2(-35.0, wyy), Vector2(35.0, wyy),
-			Vector2(35.0, wyy + 3.0), Vector2(-35.0, wyy + 3.0),
-		], Color(0.58, 0.55, 0.47, 0.20))
-	# 顶部系布：压在横杆下方的一道暗带
-	_pl(cloth, [
-		Vector2(-40.0, -4.0), Vector2(40.0, -4.0),
-		Vector2(38.0, 11.0), Vector2(-38.0, 11.0),
-	], Color(0.54, 0.49, 0.40))
-	# 撕裂下摆：四枚下垂尖齿（三角恒凸，避免凹多边形剖分出错）
-	var teeth := [
-		[-31.0, -12.0, 30.0], [-11.0, 9.0, 20.0],
-		[10.0, 30.0, 34.0], [31.0, 31.0, 16.0],
-	]
-	for t in teeth:
-		var ta: float = float(t[0])
-		var tb: float = float(t[1])
-		var tl: float = float(t[2])
-		_pl(cloth, [
-			Vector2(ta, 224.0), Vector2(tb, 224.0), Vector2((ta + tb) * 0.5, 224.0 + tl),
-		], Color(0.66, 0.63, 0.55))
-
-	# 幡上竖排字：z 用绝对值，避免被布层按相对 z 覆盖
-	var label := Label.new()
-	label.z_as_relative = false
-	label.z_index = 20
-	label.text = "槐\n下\n莫\n摇\n铃"
-	label.size = Vector2(66.0, 200.0)
-	label.position = Vector2(-33.0, 28.0)
-	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 21)
-	label.add_theme_color_override("font_color", Color(0.26, 0.06, 0.05))
-	label.add_theme_color_override("font_shadow_color", Color(0.62, 0.58, 0.49, 0.7))
-	label.add_theme_constant_override("shadow_offset_x", 1)
-	label.add_theme_constant_override("shadow_offset_y", 1)
-	cloth.add_child(label)
-
-	# --- 飘带：横杆两端各一条，比幡布更轻、摆幅更大 ---
-	for side in [-1.0, 1.0]:
-		var dir: float = float(side)
-		var ribbon := Node2D.new()
-		ribbon.position = Vector2(x + dir * 47.0, y_bar + 5.0)
-		root.add_child(ribbon)
-		_pl(ribbon, [
-			Vector2(-5.0, 0.0), Vector2(5.0, 0.0),
-			Vector2(3.0, 118.0), Vector2(-3.0, 118.0),
-		], Color(0.70, 0.67, 0.59, 0.92))
-		_pl(ribbon, [
-			Vector2(-3.0, 116.0), Vector2(3.0, 116.0), Vector2(0.0, 142.0),
-		], Color(0.70, 0.67, 0.59, 0.92))
-		if dir < 0.0:
-			_banner_ribbon_l = ribbon
-		else:
-			_banner_ribbon_r = ribbon
+	_banner = Node2D.new()
+	_banner.z_index = 5
+	_banner.hide()
+	_landmarks.add_child(_banner)
+	var bar := Vector2(float(_data["banner_x"]), GROUND_Y - 372.0)
+	_place_animation(_banner, preload("res://assets/art/cemetery/banner_actions.tres"), &"huai_banner_sway", bar, Vector2(20.5, 55), 4.0, 0)
 
 
 ## 魂幡的显现与飘摆：只改自身 transform / modulate，不参与任何判定。
 func _update_banner(delta: float) -> void:
-	if _banner == null or not _banner.visible:
+	if _banner == null or not _banner.visible or _banner_reveal >= 1.0:
 		return
-	_banner_sway += delta * TAU * BANNER_SWAY_HZ
-	if _banner_reveal < 1.0:
-		_banner_reveal = minf(_banner_reveal + delta / BANNER_REVEAL_TIME, 1.0)
-		var k: float = 1.0 - pow(1.0 - _banner_reveal, 3.0)   # 缓出
-		_banner.position.y = -64.0 * (1.0 - k)
-		_banner.modulate.a = k
-	if _banner_cloth != null:
-		_banner_cloth.rotation = sin(_banner_sway) * 0.026
-	if _banner_ribbon_l != null:
-		_banner_ribbon_l.rotation = sin(_banner_sway + 0.8) * 0.070
-	if _banner_ribbon_r != null:
-		_banner_ribbon_r.rotation = sin(_banner_sway + 0.4) * 0.062
+	_banner_reveal = minf(_banner_reveal + delta / BANNER_REVEAL_TIME, 1.0)
+	var ease := 1.0 - pow(1.0 - _banner_reveal, 3.0)
+	_banner.position.y = -64.0 * (1.0 - ease)
+	_banner.modulate.a = ease
 
 
 ## 槐下摇铃的四项表现：闷响提示、灯焰转青、怨念累加、魂幡显现
@@ -1925,34 +1451,14 @@ func _trigger_huai_taboo(source: String = "huai_bell") -> void:
 # --- 暗区碎瓦：重步即出声，与「暗处忌出声」同源 ---
 
 ## 碎瓦带：暗区里唯一需要「轻步」通过的一段。
-## 先铺一条比地面亮的瓦砾底衬（读作「这段地面不一样」），再撒碎片——只靠碎片在暗处读不出来
+## 三种瓦片沿原判定带错落排布，触发时各自提亮。
 func _build_shards() -> void:
-	var from_x: float = _data["shards"][0]
-	var to_x: float = _data["shards"][1]
-	var root := Node2D.new()
-	root.z_index = 4  # 遮罩（5）之下：会被压暗，保留「暗处只在反光里看见」的读法
-	_landmarks.add_child(root)
-
-	var bed := Polygon2D.new()
-	bed.color = Color(0.58, 0.60, 0.66, 0.55)
-	bed.polygon = PackedVector2Array([
-		Vector2(from_x, GROUND_Y - 14.0), Vector2(to_x, GROUND_Y - 14.0),
-		Vector2(to_x, GROUND_Y), Vector2(from_x, GROUND_Y),
-	])
-	root.add_child(bed)
-
-	var i := 0
-	while i < 9:
-		var x := from_x + 14.0 + float(i) * 15.0
-		var shard := Polygon2D.new()
-		shard.color = Color(0.88, 0.90, 0.94, 0.95)
-		shard.polygon = PackedVector2Array([
-			Vector2(-10, 0), Vector2(-2, -9), Vector2(7, -6), Vector2(11, 0),
-		])
-		shard.position = Vector2(x, GROUND_Y)
-		root.add_child(shard)
-		_shard_polys.append(shard)
-		i += 1
+	var scatter := [preload("res://assets/art/cemetery/roof_shard_00.png"), preload("res://assets/art/cemetery/roof_shard_01.png"), preload("res://assets/art/cemetery/roof_shard_02.png")]
+	var bounds: Array = _data["shards"]
+	for i in range(9):
+		var x := lerpf(float(bounds[0]) + 6.0, float(bounds[1]) - 6.0, i / 8.0)
+		var point := Vector2(x, GROUND_Y + [2, 7, 1, 4][i % 4])
+		_shards.append(_place_sprite(scatter[i % 3], point, Vector2(3, 3), 4, 6))
 
 
 ## 每趟最多响一次：走与冲刺都踩碎，只有慢走/站定不响；离开带子后重新武装
@@ -1978,11 +1484,10 @@ func _trigger_shard() -> void:
 	hud.flash_bell_notice("脚下瓦片响了")
 	_add_resentment(GameConfig.RESENTMENT_SHARD, "shard")
 	_log_event("shard", "x=%.0f" % player.global_position.x)
-	for shard in _shard_polys:
-		var poly := shard as Polygon2D
-		var tw := create_tween()
-		tw.tween_property(poly, "color", Color(1.0, 0.96, 0.80, 1.0), 0.06)
-		tw.tween_property(poly, "color", Color(0.80, 0.82, 0.86, 0.75), 0.35)
+	for shard in _shards:
+		var tw := shard.create_tween()
+		tw.tween_property(shard, "self_modulate", Color(1.65, 1.45, 1.20), 0.06)
+		tw.tween_property(shard, "self_modulate", Color.WHITE, 0.35)
 
 
 # --- 怨念与铃哑：四条来源都是「做错事」，满阈值让铃暂时哑掉 ---
@@ -2058,43 +1563,23 @@ func _build_bridge() -> void:
 	])
 	_landmarks.add_child(void_poly)
 
-	# 断茬：两侧各伸进缺口一小段，浅一档，读作「桥面在这里断了」
-	var stub_col := Color(0.40, 0.37, 0.34)
-	_landmarks.add_child(_make_deck(gap_from - 26.0, gap_from + 22.0, stub_col))
-	_landmarks.add_child(_make_deck(gap_to - 22.0, gap_to + 26.0, stub_col))
-	_add_label("断桥", (gap_from + gap_to) * 0.5, GROUND_Y - 236.0)
-
-	# 对岸门环：石柱 + 中空金环，是魂要够的那个点
-	# 门环石柱：柱础 + 刻纹柱身 + 柱头帽（金环落点 GROUND_Y-104 不变）
-	_rect(_landmarks, switch_x - 20.0, GROUND_Y - 12.0, 40.0, 12.0, C_STONE_DARK)
-	_rect(_landmarks, switch_x - 15.0, GROUND_Y - 108.0, 30.0, 96.0, C_STONE)
-	_rect(_landmarks, switch_x - 15.0, GROUND_Y - 80.0, 30.0, 3.0, C_STONE_DARK)
-	_rect(_landmarks, switch_x - 15.0, GROUND_Y - 52.0, 30.0, 3.0, C_STONE_DARK)
-	_rect(_landmarks, switch_x - 19.0, GROUND_Y - 112.0, 38.0, 8.0, C_STONE_DARK)
-	for i in [0, 1]:
-		var ring := Polygon2D.new()
-		ring.z_index = 6
-		# 外圈金、内圈夜色 → 读作「环」而不是「一条金条」
-		ring.color = Color(0.90, 0.76, 0.46) if i == 0 else Color(0.10, 0.11, 0.15)
-		var r := 15.0 if i == 0 else 8.0
-		ring.polygon = PackedVector2Array([
-			Vector2(0, -r), Vector2(r, 0), Vector2(0, r), Vector2(-r, 0),
-		])
-		ring.position = Vector2(switch_x, GROUND_Y - 104.0)
-		_landmarks.add_child(ring)
-	_add_label("门环", switch_x, GROUND_Y - 300.0)
-
-	# 三块桥板：与地面同高（y 940–958），触发前不可见；落下时从上方掉到位
-	var span := (gap_to - gap_from) / 3.0
-	var i := 0
-	while i < 3:
-		var x0 := gap_from + span * float(i) + 2.0
-		var x1 := gap_from + span * float(i + 1) - 2.0
-		var plank := _make_deck(x0, x1, Color(0.50, 0.46, 0.41))
-		plank.visible = false
-		_landmarks.add_child(plank)
-		_bridge_planks.append(plank)
-		i += 1
+	_place_sprite(preload("res://assets/art/common/cliff_right.png"), Vector2(gap_from - 2, GROUND_Y + 4), Vector2(16, 0), 4, 4)
+	_place_sprite(preload("res://assets/art/common/cliff_left.png"), Vector2(gap_to + 2, GROUND_Y + 4), Vector2.ZERO, 4, 4)
+	_place_sprite(preload("res://assets/art/village/bridge_abutment_left.png"), Vector2(gap_from, GROUND_Y), Vector2(17, 2), 2)
+	_place_sprite(preload("res://assets/art/village/bridge_abutment_right.png"), Vector2(gap_to, GROUND_Y), Vector2(15, 2), 2)
+	_place_sprite(preload("res://assets/art/village/bridge_ring_post.png"), Vector2(switch_x, GROUND_Y), Vector2(10, 56), 2)
+	_place_sprite(preload("res://assets/art/village/bridge_ring.png"), Vector2(switch_x, GROUND_Y - 104), Vector2(3, 3))
+	var boards := [
+		preload("res://assets/art/village/bridge_plank_left.png"),
+		preload("res://assets/art/village/bridge_plank_middle.png"),
+		preload("res://assets/art/village/bridge_plank_right.png"),
+	]
+	var span := (gap_to - gap_from) / boards.size()
+	for i in range(boards.size()):
+		var point := Vector2(gap_from + span * (i + 0.5), GROUND_Y)
+		var board := _place_sprite(boards[i], point, Vector2(11, 0), 2)
+		board.hide()
+		_bridge_planks.append(board)
 
 	var body := StaticBody2D.new()
 	var rect := RectangleShape2D.new()
@@ -2249,7 +1734,7 @@ func _update_altar_light(delta: float) -> void:
 			(0.10 + 0.90 * ease) * overshoot
 		)
 	if _altar_glow != null:
-		_altar_glow.modulate.a = 0.22 * ease
+		_altar_glow.modulate.a = 0.11 * ease
 	if p >= 1.0:
 		_altar_light_t = -1.0
 
@@ -2319,14 +1804,13 @@ func _trigger_bridge() -> void:
 	_rule_key = ""
 	hud.set_rule_hint(false)
 	hud.flash_bell_notice("桥 板 落 下")
-	for plank in _bridge_planks:
-		var p := plank as Polygon2D
+	for p in _bridge_planks:
 		p.visible = true
-		p.position.y = -240.0
+		p.position.y = GROUND_Y - 240.0
 		p.modulate.a = 0.0
 		var tw := create_tween()
 		tw.set_parallel(true)
-		tw.tween_property(p, "position:y", 0.0, GameConfig.BRIDGE_FALL_TIME)
+		tw.tween_property(p, "position:y", GROUND_Y, GameConfig.BRIDGE_FALL_TIME)
 		tw.tween_property(p, "modulate:a", 1.0, GameConfig.BRIDGE_FALL_TIME * 0.6)
 	_log_event("bridge", "x=%.0f" % player.global_position.x)
 
@@ -2440,269 +1924,11 @@ func _knock_door() -> void:
 	_log_event("door_knock", "x=%.0f" % player.global_position.x)
 
 
-## 树冠叶团：一颗凸椭圆的叶簇，按绝对坐标落位（纯表现，z=6）
-func _add_canopy_blob(px: float, py: float, rx: float, ry: float, color: Color) -> void:
-	var blob := Polygon2D.new()
-	blob.color = color
-	blob.z_index = 6
-	blob.position = Vector2(px, py)
-	blob.polygon = _make_ellipse(rx, ry, 14)
-	_landmarks.add_child(blob)
-
-
-## 地上的坟包：只画地面线以上的半椭圆（底边就是地面线），读作「隆起的丘」。
-## 2026-11-21 按用户反馈改：原来是整颗椭圆且中心比地面低 10 px，下半截沉进地面还
-## 盖住地面色，看起来像碑底贴着一块椭圆；同时坟包是暖褐色，被灯笼照亮后成了
-## 碑左一团暖光，被读成「香火的光跑偏了」。故不吃 2D 光照，夜里保持暗土剪影。
-func _add_mound(px: float, py: float, rx: float, ry: float, color: Color) -> void:
-	var blob := Polygon2D.new()
-	blob.color = color
-	blob.z_index = 6
-	blob.position = Vector2(px, py)
-	var mat := CanvasItemMaterial.new()
-	mat.light_mode = CanvasItemMaterial.LIGHT_MODE_UNSHADED
-	blob.material = mat
-	var pts := PackedVector2Array()
-	var seg := 16
-	var i := 0
-	while i <= seg:
-		var a := PI * float(i) / float(seg)
-		pts.append(Vector2(cos(a) * rx, -sin(a) * ry))
-		i += 1
-	blob.polygon = pts
-	_landmarks.add_child(blob)
-
-
-## 槐树：单独画树干 + 树冠，并越过暗区遮罩取值（剪影可见，但本身不被照亮）
+## 槐树底锚贴地，树冠与悬幡独立显示。
 func _add_huai_tree() -> void:
-	var TRUNK_X := float(_data["huai_x"])
-	const TRUNK_H := 300.0
-	var cy := GROUND_Y - TRUNK_H   # 树冠锚点：与原实现一致，标签位置不动
+	var foot := Vector2(float(_data["huai_x"]), GROUND_Y)
+	_place_sprite(preload("res://assets/art/cemetery/scholar_tree.png"), foot, Vector2(47.5, 115), 4.0, 4)
 
-	# --- 树根：两条斜撑扎进地面（保留原锚点） ---
-	_pl(_landmarks, [
-		Vector2(TRUNK_X - 34.0, GROUND_Y - 36.0), Vector2(TRUNK_X - 10.0, GROUND_Y - 104.0),
-		Vector2(TRUNK_X - 4.0, GROUND_Y), Vector2(TRUNK_X - 26.0, GROUND_Y),
-	], Color(0.30, 0.24, 0.19))
-	_pl(_landmarks, [
-		Vector2(TRUNK_X + 34.0, GROUND_Y - 36.0), Vector2(TRUNK_X + 10.0, GROUND_Y - 104.0),
-		Vector2(TRUNK_X + 4.0, GROUND_Y), Vector2(TRUNK_X + 26.0, GROUND_Y),
-	], Color(0.30, 0.24, 0.19))
-
-	# --- 树干：上窄下宽的锥形，代替原矩形 ---
-	_pl(_landmarks, [
-		Vector2(TRUNK_X - 33.0, GROUND_Y), Vector2(TRUNK_X - 21.0, cy + 6.0),
-		Vector2(TRUNK_X + 21.0, cy + 6.0), Vector2(TRUNK_X + 33.0, GROUND_Y),
-	], Color(0.40, 0.32, 0.26))
-	# 树皮竖纹：沿锥度斜排，深一档
-	_pl(_landmarks, [
-		Vector2(TRUNK_X - 19.0, GROUND_Y - 12.0), Vector2(TRUNK_X - 12.0, cy + 14.0),
-		Vector2(TRUNK_X - 8.0, cy + 14.0), Vector2(TRUNK_X - 13.0, GROUND_Y - 12.0),
-	], Color(0.32, 0.25, 0.20))
-	_pl(_landmarks, [
-		Vector2(TRUNK_X + 9.0, GROUND_Y - 24.0), Vector2(TRUNK_X + 5.0, cy + 30.0),
-		Vector2(TRUNK_X + 9.0, cy + 30.0), Vector2(TRUNK_X + 14.0, GROUND_Y - 24.0),
-	], Color(0.32, 0.25, 0.20))
-
-	# --- 枝干：从树干上端分四叉伸出，作为树冠的骨架 ---
-	# 左大枝 / 右大枝
-	_pl(_landmarks, [
-		Vector2(TRUNK_X - 16.0, cy + 44.0), Vector2(TRUNK_X - 122.0, cy - 44.0),
-		Vector2(TRUNK_X - 116.0, cy - 56.0), Vector2(TRUNK_X - 8.0, cy + 30.0),
-	], Color(0.36, 0.28, 0.22))
-	_pl(_landmarks, [
-		Vector2(TRUNK_X + 16.0, cy + 40.0), Vector2(TRUNK_X + 128.0, cy - 52.0),
-		Vector2(TRUNK_X + 121.0, cy - 64.0), Vector2(TRUNK_X + 8.0, cy + 26.0),
-	], Color(0.36, 0.28, 0.22))
-	# 中上部两小枝
-	_pl(_landmarks, [
-		Vector2(TRUNK_X - 8.0, cy + 10.0), Vector2(TRUNK_X - 58.0, cy - 122.0),
-		Vector2(TRUNK_X - 50.0, cy - 128.0), Vector2(TRUNK_X - 2.0, cy - 6.0),
-	], Color(0.36, 0.28, 0.22))
-	_pl(_landmarks, [
-		Vector2(TRUNK_X + 8.0, cy + 8.0), Vector2(TRUNK_X + 66.0, cy - 116.0),
-		Vector2(TRUNK_X + 57.0, cy - 124.0), Vector2(TRUNK_X + 2.0, cy - 8.0),
-	], Color(0.36, 0.28, 0.22))
-
-	# --- 树冠：三叠叶团（2026-11-19 重做）---
-	# 原来是一整块九边形，边缘是平直的八角硬边，读作「伞盖」。改为三层重叠凸椭圆：
-	# 外轮廓 → 中层主色 → 顶层高光，边缘由圆团咬合而成，才有老槐蓬乱的感觉。
-	# 表项：[相对树冠锚点 x, y, 半宽, 半高]
-	var canopy_outer := [
-		[-146.0, -44.0, 48.0, 38.0], [-116.0, -98.0, 52.0, 42.0],
-		[-62.0, -152.0, 48.0, 40.0], [-2.0, -172.0, 52.0, 42.0],
-		[58.0, -150.0, 50.0, 40.0], [112.0, -98.0, 52.0, 42.0],
-		[146.0, -42.0, 46.0, 36.0], [-112.0, -12.0, 52.0, 34.0],
-		[-40.0, -34.0, 68.0, 42.0], [44.0, -30.0, 66.0, 42.0],
-		[108.0, -8.0, 48.0, 32.0], [4.0, -96.0, 62.0, 44.0],
-	]
-	for co in canopy_outer:
-		_add_canopy_blob(TRUNK_X + float(co[0]), cy + float(co[1]),
-			float(co[2]), float(co[3]), Color(0.24, 0.34, 0.26))
-	var canopy_mid := [
-		[-110.0, -88.0, 38.0, 30.0], [-64.0, -132.0, 40.0, 32.0],
-		[-6.0, -150.0, 42.0, 33.0], [52.0, -130.0, 38.0, 30.0],
-		[102.0, -80.0, 36.0, 28.0], [-58.0, -46.0, 46.0, 32.0],
-		[40.0, -44.0, 44.0, 31.0], [6.0, -84.0, 40.0, 30.0],
-	]
-	for cm in canopy_mid:
-		_add_canopy_blob(TRUNK_X + float(cm[0]), cy + float(cm[1]),
-			float(cm[2]), float(cm[3]), Color(0.33, 0.45, 0.33))
-	# 顶层高光：只压在受光的上半侧，下半侧留深色，避免整体发亮
-	var canopy_top := [
-		[-92.0, -104.0, 26.0, 20.0], [-34.0, -146.0, 24.0, 18.0],
-		[26.0, -134.0, 25.0, 19.0], [78.0, -92.0, 22.0, 17.0],
-		[-14.0, -108.0, 20.0, 15.0],
-	]
-	for ct in canopy_top:
-		_add_canopy_blob(TRUNK_X + float(ct[0]), cy + float(ct[1]),
-			float(ct[2]), float(ct[3]), Color(0.41, 0.53, 0.39))
-
-	# --- 垂枝：国槐的标志性下垂细枝，挂在树冠下沿 ---
-	var i := -3.0
-	while i <= 3.0:
-		var bx := TRUNK_X + i * 40.0
-		var drop := 22.0 + absf(3.0 - absf(i)) * 5.0
-		_pl(_landmarks, [
-			Vector2(bx - 2.0, cy + 4.0), Vector2(bx + 2.0, cy + 4.0),
-			Vector2(bx + 1.0, cy + drop), Vector2(bx - 1.0, cy + drop),
-		], Color(0.30, 0.42, 0.31))
-		i += 1.0
-
-	# --- 气根垂须（2026-11-19 增）：老槐标志性长须，从各大枝垂下，末端坠一团叶 ---
-	# [相对树冠锚点的 x, y, 须长, 末端横向漂移]
-	var beards := [
-		[-118.0, -36.0, 132.0, -10.0],
-		[-64.0, -120.0, 104.0, 8.0],
-		[-20.0, -168.0, 86.0, -6.0],
-		[46.0, -152.0, 116.0, 10.0],
-		[108.0, -60.0, 140.0, -8.0],
-		[152.0, -8.0, 92.0, 6.0],
-	]
-	for bd in beards:
-		var bdx: float = float(bd[0])
-		var bdy: float = float(bd[1])
-		var bdl: float = float(bd[2])
-		var bdw: float = float(bd[3])
-		var bsx := TRUNK_X + bdx
-		var bsy := cy + bdy
-		# 两段折线：先直后飘，须身才不是一根直棍
-		var mid_y := bsy + bdl * 0.58
-		var mid_x := bsx + bdw * 0.35
-		_pl(_landmarks, [
-			Vector2(bsx - 1.5, bsy), Vector2(bsx + 1.5, bsy),
-			Vector2(mid_x + 1.1, mid_y), Vector2(mid_x - 1.1, mid_y),
-		], Color(0.29, 0.39, 0.30))
-		_pl(_landmarks, [
-			Vector2(mid_x - 1.1, mid_y), Vector2(mid_x + 1.1, mid_y),
-			Vector2(bsx + bdw + 0.9, bsy + bdl), Vector2(bsx + bdw - 0.9, bsy + bdl),
-		], Color(0.31, 0.41, 0.32))
-		# 末端：倒垂的小叶尖（三角，恒凸）
-		_pl(_landmarks, [
-			Vector2(bsx + bdw - 3.0, bsy + bdl - 2.0),
-			Vector2(bsx + bdw + 3.0, bsy + bdl - 2.0),
-			Vector2(bsx + bdw + 1.0, bsy + bdl + 9.0),
-		], Color(0.36, 0.48, 0.36))
-
-	# --- 穿出树冠的枯枝：主干两段 + 一根分叉，暗示这棵槐已枯了一半 ---
-	# [起点 x, 起点 y, 终点 x, 终点 y]（均相对树冠锚点）
-	var dead_boughs := [
-		[-150.0, -96.0, -206.0, -168.0],
-		[36.0, -196.0, 92.0, -268.0],
-		[140.0, -104.0, 214.0, -150.0],
-	]
-	for db in dead_boughs:
-		var dax: float = float(db[0])
-		var day: float = float(db[1])
-		var dbx: float = float(db[2])
-		var dby: float = float(db[3])
-		var stx := TRUNK_X + dax
-		var sty := cy + day
-		var edx := TRUNK_X + dbx
-		var edy := cy + dby
-		var mdx := (stx + edx) * 0.5 - (edy - sty) * 0.06
-		var mdy := (sty + edy) * 0.5 + (edx - stx) * 0.06
-		# 主干两段：根部粗、梢部细
-		_pl(_landmarks, [
-			Vector2(stx - 5.0, sty), Vector2(stx + 5.0, sty),
-			Vector2(mdx + 3.2, mdy), Vector2(mdx - 3.2, mdy),
-		], Color(0.22, 0.26, 0.22))
-		_pl(_landmarks, [
-			Vector2(mdx - 3.2, mdy), Vector2(mdx + 3.2, mdy), Vector2(edx, edy),
-		], Color(0.22, 0.26, 0.22))
-		# 中段分叉出一根小枯枝
-		var fkx := mdx + (edx - mdx) * 0.45
-		var fky := mdy + (edy - mdy) * 0.45
-		_pl(_landmarks, [
-			Vector2(fkx - 1.6, fky), Vector2(fkx + 1.6, fky),
-			Vector2(fkx + (edx - stx) * 0.22, fky - absf(edy - sty) * 0.30 - 18.0),
-		], Color(0.22, 0.26, 0.22))
-
-	# --- 树干：树瘤与裂口（树干本体在 GROUND_Y..cy+6 之间） ---
-	# 树瘤三处，用凸椭圆画鼓包
-	var burls := [
-		[-16.0, -168.0, 13.0, 20.0],
-		[15.0, -102.0, 10.0, 15.0],
-		[-8.0, -58.0, 8.0, 12.0],
-	]
-	for bu in burls:
-		var bux: float = float(bu[0])
-		var buy: float = float(bu[1])
-		var burx: float = float(bu[2])
-		var bury: float = float(bu[3])
-		var burl := Polygon2D.new()
-		burl.color = Color(0.35, 0.28, 0.22)
-		burl.position = Vector2(TRUNK_X + bux, GROUND_Y + buy)
-		burl.polygon = _make_ellipse(burx, bury, 12)
-		burl.z_index = 6
-		_landmarks.add_child(burl)
-	# 一道纵向裂口
-	_pl(_landmarks, [
-		Vector2(TRUNK_X + 4.0, GROUND_Y - 206.0), Vector2(TRUNK_X + 9.0, GROUND_Y - 200.0),
-		Vector2(TRUNK_X + 7.0, GROUND_Y - 98.0), Vector2(TRUNK_X + 2.0, GROUND_Y - 104.0),
-	], Color(0.21, 0.16, 0.13))
-
-	# --- 地面：外扩根系 + 落叶 + 枯草，把树扎进地里 ---
-	_pl(_landmarks, [
-		Vector2(TRUNK_X - 88.0, GROUND_Y + 6.0),
-		Vector2(TRUNK_X - 26.0, GROUND_Y - 34.0),
-		Vector2(TRUNK_X - 14.0, GROUND_Y + 4.0),
-	], Color(0.28, 0.22, 0.17))
-	_pl(_landmarks, [
-		Vector2(TRUNK_X + 88.0, GROUND_Y + 8.0),
-		Vector2(TRUNK_X + 30.0, GROUND_Y - 30.0),
-		Vector2(TRUNK_X + 16.0, GROUND_Y + 2.0),
-	], Color(0.28, 0.22, 0.17))
-	# 落叶：几片菱形（凸），散在树根周围
-	var litter := [
-		[-128.0, 6.0, 6.0], [-98.0, 16.0, 4.0], [-52.0, 9.0, 5.0],
-		[58.0, 7.0, 6.0], [98.0, 18.0, 4.0], [136.0, 4.0, 5.0],
-	]
-	for lt in litter:
-		var ltx: float = float(lt[0])
-		var lty: float = float(lt[1])
-		var lts: float = float(lt[2])
-		var leaf := Polygon2D.new()
-		leaf.color = Color(0.42, 0.38, 0.24, 0.85)
-		leaf.position = Vector2(TRUNK_X + ltx, GROUND_Y + lty)
-		leaf.polygon = PackedVector2Array([
-			Vector2(0, -lts), Vector2(lts, 0), Vector2(0, lts), Vector2(-lts, 0),
-		])
-		leaf.z_index = 6
-		_landmarks.add_child(leaf)
-	# 枯草三簇（三角形，纯剪影）
-	var tufts := [[-72.0, 14.0], [24.0, -46.0], [70.0, 12.0]]
-	for tf in tufts:
-		var tfx: float = float(tf[0])
-		var tfh: float = float(tf[1])
-		_pl(_landmarks, [
-			Vector2(TRUNK_X + tfx - 4.0, GROUND_Y + 8.0),
-			Vector2(TRUNK_X + tfx + 4.0, GROUND_Y + 8.0),
-			Vector2(TRUNK_X + tfx + 2.0, GROUND_Y + tfh - 10.0),
-		], Color(0.24, 0.26, 0.19))
-
-	var label := _add_label("槐树", TRUNK_X, GROUND_Y - TRUNK_H - 258.0)
-	label.z_index = 6
 
 func _add_label(text: String, center_x: float, y: float) -> Label:
 	var label := Label.new()
@@ -2711,8 +1937,8 @@ func _add_label(text: String, center_x: float, y: float) -> Label:
 	label.size = Vector2(200, 32)
 	label.position = Vector2(center_x - 100.0, y)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	label.add_theme_font_size_override("font_size", 22)
-	label.add_theme_color_override("font_color", Color(0.74, 0.75, 0.80))
+	label.add_theme_font_size_override("font_size", 17)
+	label.add_theme_color_override("font_color", Color(0.67, 0.71, 0.72))
 	_landmarks.add_child(label)
 	return label
 
@@ -2727,6 +1953,7 @@ func _spawn_offerings() -> void:
 	var i := 0
 	while i < xs.size():
 		var offering: Offering = OFFERING_SCENE.instantiate()
+		offering.z_index = 6
 		offering.position = Vector2(float(xs[i]), table_top)
 		offering.picked_up.connect(_on_offering_picked)
 		_landmarks.add_child(offering)

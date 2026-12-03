@@ -17,7 +17,7 @@ script = ExtResource("1_level")
 [node name="RidgeBackdrop" parent="." instance=ExtResource("6_ridges")]
 
 [node name="Night" type="CanvasModulate" parent="."]
-color = Color(0.46, 0.49, 0.6, 1)
+color = Color(0.80, 0.84, 0.91, 1)
 
 [node name="Landmarks" type="Node2D" parent="."]
 

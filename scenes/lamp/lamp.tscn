@@ -1,6 +1,13 @@
-[gd_scene load_steps=2 format=3]
+[gd_scene load_steps=6 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/common/lantern_body.png" id="shell"]
+[ext_resource type="SpriteFrames" path="res://assets/art/common/lantern_flames.tres" id="flames"]
+[ext_resource type="Shader" path="res://assets/art/common/lantern_beam.gdshader" id="beam"]
 [ext_resource type="Script" path="res://scripts/lamp/lamp.gd" id="1_lamp"]
+
+[sub_resource type="ShaderMaterial" id="Beam"]
+resource_local_to_scene = true
+shader = ExtResource("beam")
 
 [node name="Lamp" type="Node2D"]
 script = ExtResource("1_lamp")
@@ -11,54 +18,25 @@ energy = 1.0
 texture_scale = 1.5
 
 [node name="Cone" type="Polygon2D" parent="."]
+material = SubResource("Beam")
 z_as_relative = false
 z_index = 7
 color = Color(1, 0.85, 0.42, 0.2)
 
 [node name="Body" type="Node2D" parent="."]
 
-[node name="Handle" type="Polygon2D" parent="Body"]
-color = Color(0.36, 0.28, 0.22, 1)
-polygon = PackedVector2Array(-2, -22, 2, -22, 2, -32, -2, -32)
+[node name="Shell" type="Sprite2D" parent="Body"]
+position = Vector2(0, -30)
+scale = Vector2(4, 4)
+centered = false
+offset = Vector2(-5, -1)
+texture = ExtResource("shell")
 
-[node name="Cap" type="Polygon2D" parent="Body"]
-color = Color(0.26, 0.17, 0.14, 1)
-polygon = PackedVector2Array(-11, -20, 11, -20, 16, -12, -16, -12)
-
-[node name="CapTop" type="Polygon2D" parent="Body"]
-color = Color(0.42, 0.27, 0.21, 1)
-polygon = PackedVector2Array(-6, -24, 6, -24, 6, -20, -6, -20)
-
-[node name="Shade" type="Polygon2D" parent="Body"]
-color = Color(0.72, 0.26, 0.19, 1)
-polygon = PackedVector2Array(-16, -12, 16, -12, 19, 0, 16, 12, -16, 12, -19, 0)
-
-[node name="ShadeCore" type="Polygon2D" parent="Body"]
-color = Color(0.96, 0.62, 0.32, 1)
-polygon = PackedVector2Array(-11, -10, 11, -10, 13, 0, 11, 10, -11, 10, -13, 0)
-
-[node name="RibL" type="Polygon2D" parent="Body"]
-color = Color(0.55, 0.20, 0.16, 1)
-polygon = PackedVector2Array(-8, -11, -6, -11, -7, 11, -9, 11)
-
-[node name="RibR" type="Polygon2D" parent="Body"]
-color = Color(0.55, 0.20, 0.16, 1)
-polygon = PackedVector2Array(6, -11, 8, -11, 9, 11, 7, 11)
-
-[node name="Flame" type="Polygon2D" parent="Body"]
-z_index = 1
-color = Color(1, 0.95, 0.70, 1)
-polygon = PackedVector2Array(0, -6, 3, 0, 2, 5, -2, 5, -3, 0)
-
-[node name="FlameCore" type="Polygon2D" parent="Body"]
-z_index = 2
-color = Color(1, 1, 0.92, 1)
-polygon = PackedVector2Array(0, -2, 1.5, 2, -1.5, 2)
-
-[node name="Base" type="Polygon2D" parent="Body"]
-color = Color(0.26, 0.17, 0.14, 1)
-polygon = PackedVector2Array(-11, 12, 11, 12, 9, 16, -9, 16)
-
-[node name="Tassel" type="Polygon2D" parent="Body"]
-color = Color(0.62, 0.20, 0.16, 1)
-polygon = PackedVector2Array(-2, 16, 2, 16, 2, 24, 0, 27, -2, 24)
+[node name="Flame" type="AnimatedSprite2D" parent="Body"]
+position = Vector2(0, 5)
+scale = Vector2(1.35, 1.35)
+centered = false
+offset = Vector2(-4, -15)
+sprite_frames = ExtResource("flames")
+animation = &"flame_warm"
+autoplay = "flame_warm"

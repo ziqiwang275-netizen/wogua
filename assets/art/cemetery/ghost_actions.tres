@@ -1,0 +1,43 @@
+[gd_resource type="SpriteFrames" load_steps=12 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/road_ghost.png" id="tex_road_ghost"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/ghost_drift_00.png" id="tex_ghost_drift_00"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/ghost_drift_01.png" id="tex_ghost_drift_01"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/ghost_drift_02.png" id="tex_ghost_drift_02"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/ghost_drift_03.png" id="tex_ghost_drift_03"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/ghost_drag_00.png" id="tex_ghost_drag_00"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/ghost_drag_01.png" id="tex_ghost_drag_01"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/ghost_drag_02.png" id="tex_ghost_drag_02"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/ghost_recoil_00.png" id="tex_ghost_recoil_00"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/ghost_recoil_01.png" id="tex_ghost_recoil_01"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/ghost_recoil_02.png" id="tex_ghost_recoil_02"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.000, "texture": ExtResource("tex_road_ghost")}],
+"loop": false,
+"name": &"still",
+"speed": 1.0
+}, {
+"frames": [{"duration": 0.150, "texture": ExtResource("tex_ghost_drift_00")},
+{"duration": 0.150, "texture": ExtResource("tex_ghost_drift_01")},
+{"duration": 0.150, "texture": ExtResource("tex_ghost_drift_02")},
+{"duration": 0.150, "texture": ExtResource("tex_ghost_drift_03")}],
+"loop": true,
+"name": &"ghost_drift",
+"speed": 1.0
+}, {
+"frames": [{"duration": 0.090, "texture": ExtResource("tex_ghost_drag_00")},
+{"duration": 0.110, "texture": ExtResource("tex_ghost_drag_01")},
+{"duration": 0.160, "texture": ExtResource("tex_ghost_drag_02")}],
+"loop": false,
+"name": &"ghost_drag",
+"speed": 1.0
+}, {
+"frames": [{"duration": 0.100, "texture": ExtResource("tex_ghost_recoil_00")},
+{"duration": 0.140, "texture": ExtResource("tex_ghost_recoil_01")},
+{"duration": 0.240, "texture": ExtResource("tex_ghost_recoil_02")}],
+"loop": false,
+"name": &"ghost_recoil",
+"speed": 1.0
+}]

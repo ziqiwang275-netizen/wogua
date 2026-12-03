@@ -1,0 +1,39 @@
+[gd_resource type="SpriteFrames" load_steps=10 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/paper_doll_idle.png" id="tex_paper_doll_idle"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/paper_doll_awaken_00.png" id="tex_paper_doll_awaken_00"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/paper_doll_awaken_01.png" id="tex_paper_doll_awaken_01"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/paper_doll_awaken_02.png" id="tex_paper_doll_awaken_02"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/paper_doll_chase_00.png" id="tex_paper_doll_chase_00"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/paper_doll_chase_01.png" id="tex_paper_doll_chase_01"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/paper_doll_chase_02.png" id="tex_paper_doll_chase_02"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/paper_doll_chase_03.png" id="tex_paper_doll_chase_03"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/paper_doll_grab.png" id="tex_paper_doll_grab"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.000, "texture": ExtResource("tex_paper_doll_idle")}],
+"loop": false,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{"duration": 0.300, "texture": ExtResource("tex_paper_doll_awaken_00")},
+{"duration": 0.340, "texture": ExtResource("tex_paper_doll_awaken_01")},
+{"duration": 0.360, "texture": ExtResource("tex_paper_doll_awaken_02")}],
+"loop": false,
+"name": &"paper_doll_awaken",
+"speed": 1.0
+}, {
+"frames": [{"duration": 0.150, "texture": ExtResource("tex_paper_doll_chase_00")},
+{"duration": 0.150, "texture": ExtResource("tex_paper_doll_chase_01")},
+{"duration": 0.150, "texture": ExtResource("tex_paper_doll_chase_02")},
+{"duration": 0.150, "texture": ExtResource("tex_paper_doll_chase_03")}],
+"loop": true,
+"name": &"paper_doll_chase",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.000, "texture": ExtResource("tex_paper_doll_grab")}],
+"loop": false,
+"name": &"held",
+"speed": 1.0
+}]

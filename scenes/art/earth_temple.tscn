@@ -1,0 +1,71 @@
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/village/earth_temple_wall.png" id="tex_0"]
+[ext_resource type="Texture2D" path="res://assets/art/village/earth_temple_plinth.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/art/village/earth_temple_roof.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/art/village/earth_temple_plaque.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/art/village/hall_lantern.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/art/village/incense_burner.png" id="tex_5"]
+
+[node name="EarthTemple" type="Node2D"]
+
+[node name="earth_temple_wall" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("tex_0")
+centered = false
+offset = Vector2(-115, -180)
+
+[node name="earth_temple_plinth" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("tex_1")
+centered = false
+offset = Vector2(-121, -12)
+
+[node name="earth_temple_roof" type="Sprite2D" parent="."]
+position = Vector2(0, -288)
+scale = Vector2(2, 2)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-134, -47)
+
+[node name="earth_temple_plaque" type="Sprite2D" parent="."]
+position = Vector2(0, -272)
+scale = Vector2(2, 2)
+texture = ExtResource("tex_3")
+centered = false
+offset = Vector2(-34, -9)
+
+[node name="hall_lantern_left" type="Sprite2D" parent="."]
+position = Vector2(-147.2, -208)
+scale = Vector2(4, 4)
+texture = ExtResource("tex_4")
+centered = false
+offset = Vector2(-3, 0)
+
+[node name="hall_lantern_right" type="Sprite2D" parent="."]
+position = Vector2(147.2, -208)
+scale = Vector2(4, 4)
+texture = ExtResource("tex_4")
+centered = false
+offset = Vector2(-3, 0)
+
+[node name="incense_burner" type="Sprite2D" parent="."]
+position = Vector2(0, -4)
+scale = Vector2(4, 4)
+texture = ExtResource("tex_5")
+centered = false
+offset = Vector2(-4, -6)
+
+[node name="Inscription" type="Label" parent="."]
+offset_left = -57.5
+offset_top = -286.0
+offset_right = 57.5
+offset_bottom = -258.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.84,0.72,0.55,1)
+theme_override_font_sizes/font_size = 18
+text = "土地庙"
+horizontal_alignment = 1
+vertical_alignment = 1

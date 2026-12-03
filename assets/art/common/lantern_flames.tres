@@ -1,0 +1,21 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/common/flame_warm_00.png" id="tex_flame_warm_00"]
+[ext_resource type="Texture2D" path="res://assets/art/common/flame_warm_01.png" id="tex_flame_warm_01"]
+[ext_resource type="Texture2D" path="res://assets/art/common/flame_cold_00.png" id="tex_flame_cold_00"]
+[ext_resource type="Texture2D" path="res://assets/art/common/flame_cold_01.png" id="tex_flame_cold_01"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.250, "texture": ExtResource("tex_flame_warm_00")},
+{"duration": 0.250, "texture": ExtResource("tex_flame_warm_01")}],
+"loop": true,
+"name": &"flame_warm",
+"speed": 1.0
+}, {
+"frames": [{"duration": 0.250, "texture": ExtResource("tex_flame_cold_00")},
+{"duration": 0.250, "texture": ExtResource("tex_flame_cold_01")}],
+"loop": true,
+"name": &"flame_cold",
+"speed": 1.0
+}]

@@ -1,0 +1,15 @@
+[gd_resource type="SpriteFrames" load_steps=4 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/fx_paper_wake_00.png" id="tex_fx_paper_wake_00"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/fx_paper_wake_01.png" id="tex_fx_paper_wake_01"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/fx_paper_wake_02.png" id="tex_fx_paper_wake_02"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.100, "texture": ExtResource("tex_fx_paper_wake_00")},
+{"duration": 0.140, "texture": ExtResource("tex_fx_paper_wake_01")},
+{"duration": 0.160, "texture": ExtResource("tex_fx_paper_wake_02")}],
+"loop": false,
+"name": &"fx_paper_wake",
+"speed": 1.0
+}]

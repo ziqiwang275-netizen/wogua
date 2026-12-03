@@ -1,0 +1,648 @@
+{
+  "batch": "村口土地庙与交付门槛-v0.0.1",
+  "date": "2026-12-03",
+  "project": "窝瓜",
+  "project_version": "v0.0.1",
+  "chapter": "图二 · 村口",
+  "reference_commit": "76db8e6",
+  "status": "已导出并在关卡临时试摆的美术候选，正式接入待定",
+  "palette": "D09 夜路 32 色 v0.0.7",
+  "palette_file": "色板/夜路32色-v0.0.7.gpl",
+  "scale": "A 为原画像素，W 为世界像素，1 A 对应 4 W，未裁切画布以左上边界为原点",
+  "format": "单帧 RGBA PNG，直通 Alpha，最近邻采样",
+  "ground_y_w": 940,
+  "assets": [
+    {
+      "id": "earth_temple_wall",
+      "title": "三开间庙身",
+      "files": [
+        "png/earth_temple_wall.png"
+      ],
+      "canvas_a": [
+        115,
+        90
+      ],
+      "anchor_a": [
+        57.5,
+        90
+      ],
+      "anchor_name": "台基底线中心",
+      "instances_w": [
+        [
+          3500,
+          940
+        ]
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "native": "分层稿/earth_temple.aseprite",
+      "source": "本批新制",
+      "art_basis": "生成底稿/三开间庙身.png"
+    },
+    {
+      "id": "earth_temple_roof",
+      "title": "灰瓦大屋顶",
+      "files": [
+        "png/earth_temple_roof.png"
+      ],
+      "canvas_a": [
+        134,
+        25
+      ],
+      "anchor_a": [
+        67,
+        23.5
+      ],
+      "anchor_name": "檐口轴心",
+      "instances_w": [
+        [
+          3500,
+          652
+        ]
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "native": "分层稿/earth_temple.aseprite",
+      "source": "本批新制",
+      "art_basis": "生成底稿/庙顶灰瓦.png"
+    },
+    {
+      "id": "earth_temple_plinth",
+      "title": "庙身台基",
+      "files": [
+        "png/earth_temple_plinth.png"
+      ],
+      "canvas_a": [
+        121,
+        6
+      ],
+      "anchor_a": [
+        60.5,
+        6
+      ],
+      "anchor_name": "台基底线中心",
+      "instances_w": [
+        [
+          3500,
+          940
+        ]
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "native": "分层稿/earth_temple.aseprite",
+      "source": "本批新制",
+      "art_basis": "生成底稿/青石门槛.png"
+    },
+    {
+      "id": "earth_temple_plaque",
+      "title": "庙额匾底",
+      "files": [
+        "png/earth_temple_plaque.png"
+      ],
+      "canvas_a": [
+        34,
+        9
+      ],
+      "anchor_a": [
+        17,
+        4.5
+      ],
+      "anchor_name": "匾心",
+      "instances_w": [
+        [
+          3500,
+          668
+        ]
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "native": "分层稿/earth_temple.aseprite",
+      "source": "本批新制",
+      "art_basis": "生成底稿/无字木匾.png"
+    },
+    {
+      "id": "earth_temple_gate",
+      "title": "前门楼",
+      "files": [
+        "png/earth_temple_gate.png"
+      ],
+      "canvas_a": [
+        50,
+        64
+      ],
+      "anchor_a": [
+        25,
+        64
+      ],
+      "anchor_name": "双柱落脚中心",
+      "instances_w": [
+        [
+          3400,
+          940
+        ]
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "native": "分层稿/earth_temple_gate.aseprite",
+      "source": "本批新制",
+      "art_basis": "生成底稿/前门楼.png"
+    },
+    {
+      "id": "earth_temple_door",
+      "title": "终点双扇门",
+      "files": [
+        "png/earth_temple_door.png"
+      ],
+      "canvas_a": [
+        21,
+        48
+      ],
+      "anchor_a": [
+        10.5,
+        48
+      ],
+      "anchor_name": "门缝底心",
+      "instances_w": [
+        [
+          3400,
+          940
+        ]
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "native": "分层稿/earth_temple_gate.aseprite",
+      "source": "本批新制",
+      "art_basis": "生成底稿/内门双扇.png"
+    },
+    {
+      "id": "earth_temple_threshold",
+      "title": "两级石门槛",
+      "files": [
+        "png/earth_temple_threshold.png"
+      ],
+      "canvas_a": [
+        44,
+        6
+      ],
+      "anchor_a": [
+        22,
+        1
+      ],
+      "anchor_name": "踏面中心",
+      "instances_w": [
+        [
+          3400,
+          940
+        ]
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "native": "分层稿/earth_temple_gate.aseprite",
+      "source": "本批新制",
+      "art_basis": "生成底稿/青石门槛.png"
+    },
+    {
+      "id": "earth_temple_steady_light",
+      "title": "门缝与门槛稳光",
+      "files": [
+        "png/earth_temple_steady_light.png"
+      ],
+      "canvas_a": [
+        49,
+        54
+      ],
+      "anchor_a": [
+        24.5,
+        48
+      ],
+      "anchor_name": "门缝与行走线交点",
+      "instances_w": [
+        [
+          3400,
+          940
+        ]
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "native": "分层稿/earth_temple_gate.aseprite",
+      "source": "本批新制",
+      "art_basis": "Aseprite 原像素分层"
+    },
+    {
+      "id": "hall_lantern",
+      "title": "双檐挂灯",
+      "files": [
+        "复用分件/hall_lantern.png"
+      ],
+      "canvas_a": [
+        7,
+        13
+      ],
+      "anchor_a": [
+        3,
+        0
+      ],
+      "anchor_name": "灯绳上端",
+      "instances_w": [
+        [
+          3352.8,
+          732
+        ],
+        [
+          3647.2,
+          732
+        ]
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "native": "分层稿/earth_temple.aseprite",
+      "source": "夜路画板校色-v0.0.2 / 村口香火",
+      "art_basis": "沿用校色原件"
+    },
+    {
+      "id": "incense_burner",
+      "title": "门前香炉",
+      "files": [
+        "复用分件/incense_burner.png"
+      ],
+      "canvas_a": [
+        9,
+        6
+      ],
+      "anchor_a": [
+        4,
+        6
+      ],
+      "anchor_name": "炉足",
+      "instances_w": [
+        [
+          3500,
+          936
+        ]
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "native": "分层稿/earth_temple.aseprite",
+      "source": "夜路画板校色-v0.0.2 / 村口香火",
+      "art_basis": "沿用校色原件"
+    }
+  ],
+  "assemblies": {
+    "hall": {
+      "file": "分层稿/earth_temple.aseprite",
+      "composite": "分层稿/earth_temple-合成.png",
+      "canvas_a": [
+        142,
+        100
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "native_anchor_a": [
+        71,
+        98
+      ],
+      "position_w": [
+        3500,
+        940
+      ],
+      "layers": [
+        {
+          "id": "earth_temple_wall",
+          "name": "earth_temple_wall",
+          "top_left_a": [
+            14,
+            8
+          ]
+        },
+        {
+          "id": "earth_temple_plinth",
+          "name": "earth_temple_plinth",
+          "top_left_a": [
+            11,
+            92
+          ]
+        },
+        {
+          "id": "earth_temple_roof",
+          "name": "earth_temple_roof",
+          "top_left_a": [
+            4,
+            3
+          ]
+        },
+        {
+          "id": "earth_temple_plaque",
+          "name": "earth_temple_plaque",
+          "top_left_a": [
+            54,
+            26
+          ]
+        },
+        {
+          "id": "hall_lantern",
+          "name": "hall_lantern_left",
+          "top_left_a": [
+            31,
+            46
+          ]
+        },
+        {
+          "id": "hall_lantern",
+          "name": "hall_lantern_right",
+          "top_left_a": [
+            105,
+            46
+          ]
+        },
+        {
+          "id": "incense_burner",
+          "name": "incense_burner",
+          "top_left_a": [
+            67,
+            91
+          ]
+        }
+      ]
+    },
+    "gate": {
+      "file": "分层稿/earth_temple_gate.aseprite",
+      "composite": "分层稿/earth_temple_gate-合成.png",
+      "canvas_a": [
+        56,
+        72
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "native_anchor_a": [
+        28,
+        66
+      ],
+      "position_w": [
+        3400,
+        940
+      ],
+      "layers": [
+        {
+          "id": "earth_temple_door",
+          "name": "earth_temple_door",
+          "top_left_a": [
+            18,
+            18
+          ]
+        },
+        {
+          "id": "earth_temple_gate",
+          "name": "earth_temple_gate",
+          "top_left_a": [
+            3,
+            2
+          ]
+        },
+        {
+          "id": "earth_temple_threshold",
+          "name": "earth_temple_threshold",
+          "top_left_a": [
+            6,
+            65
+          ]
+        },
+        {
+          "id": "earth_temple_steady_light",
+          "name": "earth_temple_steady_light",
+          "top_left_a": [
+            4,
+            18
+          ]
+        }
+      ]
+    }
+  },
+  "concepts": [
+    {
+      "title": "檐下候魂",
+      "caption": "提灯人停在檐下回望。魂还在左侧的夜路上，微暖的石槛标出两者要会合的地方。",
+      "canvas_a": [
+        480,
+        270
+      ],
+      "frame_count": 1,
+      "source_1x": "概念原画/檐下候魂-480x270.png",
+      "master": "概念原画/檐下候魂.aseprite",
+      "layers": [
+        "night_scene",
+        "threshold_light",
+        "lantern_light"
+      ],
+      "light_overlay": "概念原画/檐下候魂-局部暖光-透明.png",
+      "review_filename": "村口-檐下候魂-v0.0.1.png",
+      "review_size": [
+        1920,
+        1080
+      ]
+    },
+    {
+      "title": "魂越门槛",
+      "caption": "视线从门内贴近石阶。灰蓝魂影越过石槛，右侧手灯和门边的一线暖光照出磨损的石棱。",
+      "canvas_a": [
+        480,
+        270
+      ],
+      "frame_count": 1,
+      "source_1x": "概念原画/魂越门槛-480x270.png",
+      "master": "概念原画/魂越门槛.aseprite",
+      "layers": [
+        "night_scene",
+        "threshold_light",
+        "lantern_light"
+      ],
+      "light_overlay": "概念原画/魂越门槛-局部暖光-透明.png",
+      "review_filename": "村口-魂越门槛-v0.0.1.png",
+      "review_size": [
+        1920,
+        1080
+      ]
+    }
+  ],
+  "generation_tool": "内置 imagegen",
+  "generation_originals": [
+    {
+      "file": "生成底稿/庙顶灰瓦.png",
+      "role": "透明物件底稿",
+      "frame_count": 1,
+      "canvas_px": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "prompt": "Production sprite for 《窝瓜》, a quiet hand-pixelled 2D sidewalking indie game in a rural southern Chinese mountain village at midnight. Build a crisp rectilinear clustered pixel piece with a sparse palette and deliberate material shapes, proportioned to remain legible at 1x small resolution. Strict flat front elevation, no isometric plane, strong silhouette, symmetrical near-orthographic view. Authentic worn vernacular earth-god temple construction, modest in scale. Low-saturation night palette of #0D1117 #171E27 #1E2E43 #283A54 #2D405C #334662 #3A4E6C #475B77 for shadow stone, blue roof tile and plaster, dark plum-timber #2F262A #47393C #6D5349, faint clay #866C64. Isolate ONE entire object rested on an actual transparent RGBA background. Leave breathing margin all around, straight baseline; no ground plane, background, scenery, haze, cast shadow, typography, letters, extra objects, or border. Nearest-neighbour chunky pixel art, no white outline, no ambient glow. Subject is ONLY a graceful long single-tier grey-blue clay tiled ROOF, a 5.3:1 broad squat silhouette for a three-bay rural tudigong temple. Long low ridge with two small simple upturned tips. Dark converging tile barrel lines like broad ribbons, irregular small lichen nicks and broken glaze near gutter, fascia and few corbels below. Restrained fog-blue highlights catch a small patch of the left slope; dark right eave underneath. Horizontal fascia. No wall, columns, lanterns, plaques, pagoda tiers, dragons or foundation. Fill the width."
+    },
+    {
+      "file": "生成底稿/三开间庙身.png",
+      "role": "透明物件底稿",
+      "frame_count": 1,
+      "canvas_px": [
+        1586,
+        992
+      ],
+      "mode": "RGBA",
+      "prompt": "Production sprite for 《窝瓜》, a quiet hand-pixelled 2D sidewalking indie game in a rural southern Chinese mountain village at midnight. Build a crisp rectilinear clustered pixel piece with a sparse palette and deliberate material shapes, proportioned to remain legible at 1x small resolution. Strict flat front elevation, no isometric plane, strong silhouette, symmetrical near-orthographic view. Authentic worn vernacular earth-god temple construction, modest in scale. Low-saturation night palette of #0D1117 #171E27 #1E2E43 #283A54 #2D405C #334662 #3A4E6C #475B77 for shadow stone, blue roof tile and plaster, dark plum-timber #2F262A #47393C #6D5349, faint clay #866C64. Isolate ONE entire object rested on an actual transparent RGBA background. Leave breathing margin all around, straight baseline; no ground plane, background, scenery, haze, cast shadow, typography, letters, extra objects, or border. Nearest-neighbour chunky pixel art, no white outline, no ambient glow. Subject is a single humble roofless temple FACADE front elevation, a broad rectangular timber-framed plaster wall, width-to-height 1.6 to 1. Sole subject includes four aged structural posts, horizontal head beam, cracked slate-blue lime plaster panels, two dark small openwork vertical lattice windows with a few uneven slats and one shallow closed RECESSED dark wooden central inner service door. Wide plain section at upper center for a separate small plaque later. Ink-dark stillness within the windows, two large areas of cool flaked plaster, restrained sparse patches, silhouette with slight irregular endpoints. Flat top beam and continuous bottom rail. No roof, tiled eaves, masonry plinth, stairs, hanging lamp, plaque, text or furnishings. Ground-level camera straight on, not diagonal."
+    },
+    {
+      "file": "生成底稿/前门楼.png",
+      "role": "透明物件底稿",
+      "frame_count": 1,
+      "canvas_px": [
+        1108,
+        1419
+      ],
+      "mode": "RGBA",
+      "prompt": "Production sprite for 《窝瓜》, a quiet hand-pixelled 2D sidewalking indie game in a rural southern Chinese mountain village at midnight. Build a crisp rectilinear clustered pixel piece with a sparse palette and deliberate material shapes, proportioned to remain legible at 1x small resolution. Strict flat front elevation, no isometric plane, strong silhouette, symmetrical near-orthographic view. Authentic worn vernacular earth-god temple construction, modest in scale. Low-saturation night palette of #0D1117 #171E27 #1E2E43 #283A54 #2D405C #334662 #3A4E6C #475B77 for shadow stone, blue roof tile and plaster, dark plum-timber #2F262A #47393C #6D5349, faint clay #866C64. Isolate ONE entire object rested on an actual transparent RGBA background. Leave breathing margin all around, straight baseline; no ground plane, background, scenery, haze, cast shadow, typography, letters, extra objects, or border. Nearest-neighbour chunky pixel art, no white outline, no ambient glow. Subject is ONLY an independent small timber entrance portal with a shallow grey curved tile hood, two aged dark wood posts rising from small bluestone shoes, top lintel and two joined carved braces. Entire surroundings AND the large rectangular walk-through opening between the posts must be fully transparent. The design as a whole is 50 pixels wide x 64 tall when reduced. Empty center opening around 21 wide x 48 tall from baseline, with nearly vertical inner edges, posts framing the opening. One warm worn rim on inner jamb catching the light. No door leaves, no walls, threshold, gate sill, stairs, or objects blocking the center. Keep the two stone feet at exactly the same level, no crossbar across lower part. Simple single level Chinese shrine gate a little wider under its long shallow eaves."
+    },
+    {
+      "file": "生成底稿/内门双扇.png",
+      "role": "透明物件底稿",
+      "frame_count": 1,
+      "canvas_px": [
+        836,
+        1881
+      ],
+      "mode": "RGBA",
+      "prompt": "Production sprite for 《窝瓜》, a quiet hand-pixelled 2D sidewalking indie game in a rural southern Chinese mountain village at midnight. Build a crisp rectilinear clustered pixel piece with a sparse palette and deliberate material shapes, proportioned to remain legible at 1x small resolution. Strict flat front elevation, no isometric plane, strong silhouette, symmetrical near-orthographic view. Authentic worn vernacular earth-god temple construction, modest in scale. Low-saturation night palette of #0D1117 #171E27 #1E2E43 #283A54 #2D405C #334662 #3A4E6C #475B77 for shadow stone, blue roof tile and plaster, dark plum-timber #2F262A #47393C #6D5349, faint clay #866C64. Isolate ONE entire object rested on an actual transparent RGBA background. Leave breathing margin all around, straight baseline; no ground plane, background, scenery, haze, cast shadow, typography, letters, extra objects, or border. Nearest-neighbour chunky pixel art, no white outline, no ambient glow. Subject is a single tall rectangular pair of closed timber inner door leaves seen straight on. A 21:48 portrait proportion, absolutely straight top, sides and base. Well-worn dark muted umber and dull charcoal timbers, subtly recessed panels, one square stud on each lower leaf and faint iron nail silhouettes. A narrow continuous line of warm amber light between the two leaves at centre, brighter near the floor, a little broken amber along their bottom. Most of the door remains dark and readable. Limit warm colours to #684835 #B67C54 #E4B677 with only tiny focal highlights. Squared dark timber edging is part of object. No oversized metal ring handles, steps, stucco, gateposts, roof, drawn room or orange backdrop."
+    },
+    {
+      "file": "生成底稿/青石门槛.png",
+      "role": "透明物件底稿",
+      "frame_count": 1,
+      "canvas_px": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "prompt": "Production sprite for 《窝瓜》, a quiet hand-pixelled 2D sidewalking indie game in a rural southern Chinese mountain village at midnight. Build a crisp rectilinear clustered pixel piece with a sparse palette and deliberate material shapes, proportioned to remain legible at 1x small resolution. Strict flat front elevation, no isometric plane, strong silhouette, symmetrical near-orthographic view. Authentic worn vernacular earth-god temple construction, modest in scale. Low-saturation night palette of #0D1117 #171E27 #1E2E43 #283A54 #2D405C #334662 #3A4E6C #475B77 for shadow stone, blue roof tile and plaster, dark plum-timber #2F262A #47393C #6D5349, faint clay #866C64. Isolate ONE entire object rested on an actual transparent RGBA background. Leave breathing margin all around, straight baseline; no ground plane, background, scenery, haze, cast shadow, typography, letters, extra objects, or border. Nearest-neighbour chunky pixel art, no white outline, no ambient glow. Subject is ONLY the low horizontal threshold of an old Chinese earth-god temple, straight on. Two worn shallow tiers of slate-blue stone. Width:height about 7:1. Upper lip slightly shorter and chamfered at its two ends, bottom slab wider with two irregular chips. Ends taper visibly into alpha; it should read like a low stone sill, subtly faceted horizontal ashlar with one longitudinal fracture, damp but dry-looking with a very small umber edge at its upper center from a hidden lantern. No plinth building, footprints, smoke, embers, big reflections, background, extra slabs, lettering or plants."
+    },
+    {
+      "file": "生成底稿/无字木匾.png",
+      "role": "透明物件底稿",
+      "frame_count": 1,
+      "canvas_px": [
+        2172,
+        724
+      ],
+      "mode": "RGBA",
+      "prompt": "Production sprite for 《窝瓜》, a quiet hand-pixelled 2D sidewalking indie game in a rural southern Chinese mountain village at midnight. Build a crisp rectilinear clustered pixel piece with a sparse palette and deliberate material shapes, proportioned to remain legible at 1x small resolution. Strict flat front elevation, no isometric plane, strong silhouette, symmetrical near-orthographic view. Authentic worn vernacular earth-god temple construction, modest in scale. Low-saturation night palette of #0D1117 #171E27 #1E2E43 #283A54 #2D405C #334662 #3A4E6C #475B77 for shadow stone, blue roof tile and plaster, dark plum-timber #2F262A #47393C #6D5349, faint clay #866C64. Isolate ONE entire object rested on an actual transparent RGBA background. Leave breathing margin all around, straight baseline; no ground plane, background, scenery, haze, cast shadow, typography, letters, extra objects, or border. Nearest-neighbour chunky pixel art, no white outline, no ambient glow. Subject ONLY an oblong horizontal BLANK wooden name plaque, 34:9, straight-on. Dark lacquered relieved field inside a narrow bevelled weathered brown wood frame with tiny understated dull bronze end caps, small stepped and chipped corners. The central 75 percent of its face is clean, evenly dark timber for a separate in-game three-character text label. Grains follow length with one small crack off to a side. Leave full actual transparency around the squared silhouette and small notched corners. No text or pseudo-letters, no hanging chain, no illustration, no elaborate ornamental outline. Sober and faint moon sidelight."
+    },
+    {
+      "file": "生成底稿/檐下候魂.png",
+      "role": "场景原图",
+      "frame_count": 1,
+      "canvas_px": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "prompt": "Recompose the reference art into a NEW 16:9 narrative pixel-art shot of 《窝瓜》 called 檐下候魂. Image 1 is the reference for the humble rural Chinese earth-god temple and the exact old blue tile, wood, amber threshold and night atmosphere. Image 2 fixes character identity, small travelling spirit and art treatment. Make a notably different view from the references. WIDE side-on courtyard establishing shot, an ash tree with a few exposed branches cuts into upper LEFT, retaining generous open deep blue air and quiet on the left; the low temple body sits to the RIGHT behind a small independent tiled entry gate slightly LEFT of its main axis, a raised worn threshold on the path. Put the small brown-robed topknotted courier near the gate at 65 percent across, paused, body turned partly back toward the still visibly distant lone small grey-blue shrouded spirit on road about 35–42 percent across. Only one courier, one soul. The courier hand-lantern small amber point, eyes and direction convey that he waits instead of walking in. The stable amber seam in the gate lights one continuous narrow strip on the sill. One or two tiny quiet eave lanterns, no crowds. Render as refined low-resolution clustered pixel art intended for 480x270, big readable masses, worn handmade grey tile, cool battered plaster, asymmetry, stillness and Chinese folk ghost-story sensibility, a strong horizontal walking line. Deep desaturated blue #0D1117 #1E2E43 #2D405C #3A4E6C, faint fog #475B77 ONLY AT FEET OF DISTANT MOUNTAINS pooled in gaps behind courtyard. Wood in plum-brown, 25/26/27 amber limited to lit threshold and lantern. No upper haze, white mist, rain, moon spotlight, ornate palace, red festival lanterns, extra figures, borders, lettering, text, UI, watermark or modern objects. Landscape 16:9 entire complete painting, no mat."
+    },
+    {
+      "file": "生成底稿/魂越门槛.png",
+      "role": "场景原图",
+      "frame_count": 1,
+      "canvas_px": [
+        1672,
+        941
+      ],
+      "mode": "RGB",
+      "prompt": "Recompose these references into an entirely NEW 16:9 emotional cinematic CLOSE SHOT for the Chinese indiefolk pixel game 《窝瓜》: 魂越门槛, the instant the escorted little spirit is crossing a worn, amber-edged stone sill. First image preserves the exact courier / small grey-cloaked drifting wisp identities and scale relationship, warm portable square wood-framed lantern. Second is the material, architecture, bronze and slate night reference; change camera fully. Low camera from JUST INSIDE the dark entrance looking diagonally outward, worn doorjamb and cross-section of dark wood frame on the RIGHT, a diagonal strip of weathered blue stone across lower foreground. Place the ONE small, grey-cloaked translucent spirit with recognizable rounded head and ragged tail centre-left as it clears the sill, seen from side, subtle cool broken rim only. Bring in only lower edge of brown hemp sleeve, hand loosely holding portable paper lantern and cloth shoe of waiting young courier from the upper RIGHT edge; cropping his figure is intentional. The lantern MUST be legible silhouette with tiny honey core; the narrow steady light running down the interior door edge and along threshold is a second focus. A glimpse of cold blue courtyard and a few distant mountain silhouettes outside; any haze concentrated at mountain feet, no white fog. A grounded, intimate composition, very different from a wide facade view. Focus craftsmanship: chipped stone, worn raised grain on jamb, reflected amber in two tiny worn edges. Hand-placed pixel clusters with a controlled 480x270 logical pixel style, limited dusky palette #0D1117 #1E2E43 #2D405C #3A4E6C #475B77, quiet grey-blue soul #798590 #B0BFCA, brown 17–20 and muted honey #B67C54 #E4B677, tiny flame core. No blooming portal, halo/rays, new figures, ornate carvings, text, UI, borders, vignette matte or watermark. 16:9 opaque full-bleed scene."
+    }
+  ],
+  "concept_reference_titles": [
+    "19-土地庙交付-v0.0.6",
+    "村口-过桥回灯-v0.0.1"
+  ],
+  "production_timing": {
+    "measured_minutes": 11.4,
+    "scope": "首张本批生成底稿落盘至制表的本机历时，含等待"
+  },
+  "runtime_trial": {
+    "engine": "Godot 4.7.2",
+    "entry_scene": "res://scenes/main/main.tscn",
+    "chapter_index": 1,
+    "player_stop_x": 3400,
+    "soul_goal_x": 3370,
+    "temple_center_x": 3500,
+    "approach_start_x": 2816,
+    "observed": {
+      "bridge_cleared": true,
+      "capture_px": [
+        960,
+        540
+      ],
+      "closeup_right_limit": 3600,
+      "closeup_zoom": 1.9,
+      "normal_right_limit": 3600,
+      "normal_zoom": 1.0,
+      "original_polygon_count": 64,
+      "result": "WIN",
+      "result_player_x": 3400.0,
+      "result_soul_x": 3371.07543945313,
+      "sprite_instances": 11,
+      "title": "已抵土地庙",
+      "wait_panel_hidden": true,
+      "wait_player_x": 3400.0,
+      "wait_soul_x": 3320.07690429688
+    }
+  }
+}

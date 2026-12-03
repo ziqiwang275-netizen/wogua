@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/village/earth_temple_door.png" id="tex_0"]
+[ext_resource type="Texture2D" path="res://assets/art/village/earth_temple_gate.png" id="tex_1"]
+
+[node name="CemeteryExit" type="Node2D"]
+
+[node name="earth_temple_door" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("tex_0")
+centered = false
+offset = Vector2(-21, -96)
+modulate = Color(0.65, 0.76, 0.88, 1)
+
+[node name="earth_temple_gate" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("tex_1")
+centered = false
+offset = Vector2(-50, -128)
+modulate = Color(0.74, 0.83, 0.9, 1)

@@ -1,0 +1,80 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Material" path="res://assets/art/common/night_emission.tres" id="emission"]
+[ext_resource type="Texture2D" path="res://assets/art/village/lit_house.png" id="tex_0"]
+[ext_resource type="Texture2D" path="res://assets/art/village/lit_house_light_spill.png" id="tex_1"]
+[ext_resource type="Texture2D" path="res://assets/art/village/lit_house_window_glow.png" id="tex_2"]
+[ext_resource type="Texture2D" path="res://assets/art/village/lit_house_window.png" id="tex_3"]
+[ext_resource type="Texture2D" path="res://assets/art/village/lit_house_door_left.png" id="tex_4"]
+[ext_resource type="Texture2D" path="res://assets/art/village/lit_house_door_right.png" id="tex_5"]
+[ext_resource type="Texture2D" path="res://assets/art/village/lit_house_door_glow.png" id="tex_6"]
+
+[node name="LitHouse" type="Node2D"]
+scale = Vector2(1.5, 1.5)
+
+[node name="lit_house_0" type="Sprite2D" parent="."]
+position = Vector2(0, 0)
+scale = Vector2(2, 2)
+texture = ExtResource("tex_0")
+centered = false
+offset = Vector2(-75, -120)
+
+[node name="lit_house_light_spill_1" type="Sprite2D" parent="."]
+material = ExtResource("emission")
+position = Vector2(0, 0)
+scale = Vector2(4, 4)
+texture = ExtResource("tex_1")
+centered = false
+offset = Vector2(-46.5, -5)
+
+[node name="lit_house_window_glow_2" type="Sprite2D" parent="."]
+material = ExtResource("emission")
+position = Vector2(-92, -142)
+scale = Vector2(4, 4)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-5.5, -5.5)
+
+[node name="lit_house_window_3" type="Sprite2D" parent="."]
+position = Vector2(-92, -142)
+scale = Vector2(4, 4)
+texture = ExtResource("tex_3")
+centered = false
+offset = Vector2(-5.5, -5.5)
+
+[node name="lit_house_window_glow_4" type="Sprite2D" parent="."]
+material = ExtResource("emission")
+position = Vector2(92, -142)
+scale = Vector2(4, 4)
+texture = ExtResource("tex_2")
+centered = false
+offset = Vector2(-5.5, -5.5)
+
+[node name="lit_house_window_5" type="Sprite2D" parent="."]
+position = Vector2(92, -142)
+scale = Vector2(4, 4)
+texture = ExtResource("tex_3")
+centered = false
+offset = Vector2(-5.5, -5.5)
+
+[node name="lit_house_door_left_6" type="Sprite2D" parent="."]
+position = Vector2(-38, -16)
+scale = Vector2(4, 4)
+texture = ExtResource("tex_4")
+centered = false
+offset = Vector2(0, -27)
+
+[node name="lit_house_door_right_7" type="Sprite2D" parent="."]
+position = Vector2(38, -16)
+scale = Vector2(4, 4)
+texture = ExtResource("tex_5")
+centered = false
+offset = Vector2(-9, -27)
+
+[node name="lit_house_door_glow_8" type="Sprite2D" parent="."]
+material = ExtResource("emission")
+position = Vector2(0, -18)
+scale = Vector2(4, 4)
+texture = ExtResource("tex_6")
+centered = false
+offset = Vector2(-1.5, -26.5)

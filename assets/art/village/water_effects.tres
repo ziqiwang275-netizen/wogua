@@ -1,0 +1,23 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/village/ripple_00.png" id="tex_ripple_00"]
+[ext_resource type="Texture2D" path="res://assets/art/village/ripple_01.png" id="tex_ripple_01"]
+[ext_resource type="Texture2D" path="res://assets/art/village/splash_00.png" id="tex_splash_00"]
+[ext_resource type="Texture2D" path="res://assets/art/village/splash_01.png" id="tex_splash_01"]
+[ext_resource type="Texture2D" path="res://assets/art/village/splash_02.png" id="tex_splash_02"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.290, "texture": ExtResource("tex_ripple_00")},
+{"duration": 0.310, "texture": ExtResource("tex_ripple_01")}],
+"loop": true,
+"name": &"ripple",
+"speed": 1.0
+}, {
+"frames": [{"duration": 0.080, "texture": ExtResource("tex_splash_00")},
+{"duration": 0.110, "texture": ExtResource("tex_splash_01")},
+{"duration": 0.130, "texture": ExtResource("tex_splash_02")}],
+"loop": false,
+"name": &"splash",
+"speed": 1.0
+}]

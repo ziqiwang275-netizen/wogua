@@ -1,0 +1,1057 @@
+{
+  "batch": "墓地纸人起身与僵步-v0.0.1",
+  "date": "2026-12-03",
+  "status": "候选稿，图一临时试摆已完成，待正式选用",
+  "units": {
+    "A": "1× 原画像素",
+    "W": "关卡世界像素",
+    "A_to_W": 4,
+    "coordinates": "从原画布左上边界向右、向下计。可见边界 xyxy 的右、下端不计入，足底着地 x 范围含两端。",
+    "alpha": "单帧、帧表、对位图及角色前景为 RGBA 透明 PNG，色值以可见像素为准。"
+  },
+  "palette": {
+    "id": "D09",
+    "version": "v0.0.7",
+    "file": "色板/夜路32色-v0.0.7.gpl",
+    "colors": 32,
+    "sha256": "ed733f74fa5fd311e94e37684a4305a938a77765b6f67dea3a5616833421c9c5"
+  },
+  "assets": {
+    "paper_doll_awaken": {
+      "name_zh": "纸人起身",
+      "canvas_A": [
+        32,
+        56
+      ],
+      "anchor_A": [
+        16,
+        52
+      ],
+      "frame_count": 3,
+      "duration_ms": [
+        300,
+        340,
+        360
+      ],
+      "total_ms": 1000,
+      "playback": "单次",
+      "sheet": "帧表/paper_doll_awaken_sheet.png",
+      "sheet_size_A": [
+        96,
+        56
+      ],
+      "sheet_layout": "横向一排，完整帧原尺寸，间距为零。",
+      "native_file": "动作源稿/paper_doll_actions.aseprite",
+      "native_tag": "paper_doll_awaken",
+      "native_frames_zero_based_inclusive": [
+        0,
+        2
+      ],
+      "review_gif": "纸人起身-动作预览.gif",
+      "frames": [
+        {
+          "index": 0,
+          "file": "png/paper_doll_awaken_00.png",
+          "pose": "垂首收袖",
+          "duration_ms": 300,
+          "sheet_rect_xywh_A": [
+            0,
+            0,
+            32,
+            56
+          ],
+          "anchor_A": [
+            16,
+            52
+          ],
+          "canvas_A": [
+            32,
+            56
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "visible_box_xyxy_A": [
+            10,
+            17,
+            28,
+            52
+          ],
+          "palette_ids": [
+            2,
+            4,
+            6,
+            7,
+            8,
+            9,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            29,
+            30
+          ],
+          "sha256": "95363d1b8775d1006cc08a9ed1e3c4136dde9d4c0efe1bd01560dc7f9a26475e",
+          "sole_x_ranges_at_y51_inclusive": [
+            [
+              13,
+              18
+            ]
+          ]
+        },
+        {
+          "index": 1,
+          "file": "png/paper_doll_awaken_01.png",
+          "pose": "抬头折肘",
+          "duration_ms": 340,
+          "sheet_rect_xywh_A": [
+            32,
+            0,
+            32,
+            56
+          ],
+          "anchor_A": [
+            16,
+            52
+          ],
+          "canvas_A": [
+            32,
+            56
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "visible_box_xyxy_A": [
+            10,
+            15,
+            24,
+            52
+          ],
+          "palette_ids": [
+            2,
+            6,
+            7,
+            8,
+            9,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            29,
+            30,
+            31
+          ],
+          "sha256": "f1e266e33c35fdc0ade8e0eee726f8375aa96f667fdb59dd5c3922bf081b1f0f",
+          "sole_x_ranges_at_y51_inclusive": [
+            [
+              13,
+              18
+            ]
+          ]
+        },
+        {
+          "index": 2,
+          "file": "png/paper_doll_awaken_02.png",
+          "pose": "前伸定势",
+          "duration_ms": 360,
+          "sheet_rect_xywh_A": [
+            64,
+            0,
+            32,
+            56
+          ],
+          "anchor_A": [
+            16,
+            52
+          ],
+          "canvas_A": [
+            32,
+            56
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "visible_box_xyxy_A": [
+            11,
+            14,
+            29,
+            52
+          ],
+          "palette_ids": [
+            4,
+            7,
+            8,
+            9,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            29,
+            30,
+            31
+          ],
+          "sha256": "1135db52dc83e0381f07d5c1e4d749419dfb86294953abb68e4fcaca301d2490",
+          "sole_x_ranges_at_y51_inclusive": [
+            [
+              13,
+              18
+            ]
+          ]
+        }
+      ]
+    },
+    "paper_doll_chase": {
+      "name_zh": "折膝僵步",
+      "canvas_A": [
+        32,
+        56
+      ],
+      "anchor_A": [
+        16,
+        52
+      ],
+      "frame_count": 4,
+      "duration_ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "total_ms": 600,
+      "playback": "循环",
+      "sheet": "帧表/paper_doll_chase_sheet.png",
+      "sheet_size_A": [
+        128,
+        56
+      ],
+      "sheet_layout": "横向一排，完整帧原尺寸，间距为零。",
+      "native_file": "动作源稿/paper_doll_actions.aseprite",
+      "native_tag": "paper_doll_chase",
+      "native_frames_zero_based_inclusive": [
+        3,
+        6
+      ],
+      "review_gif": "折膝僵步-动作预览.gif",
+      "frames": [
+        {
+          "index": 0,
+          "file": "png/paper_doll_chase_00.png",
+          "pose": "前脚落下",
+          "duration_ms": 150,
+          "sheet_rect_xywh_A": [
+            0,
+            0,
+            32,
+            56
+          ],
+          "anchor_A": [
+            16,
+            52
+          ],
+          "canvas_A": [
+            32,
+            56
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "visible_box_xyxy_A": [
+            6,
+            14,
+            28,
+            52
+          ],
+          "palette_ids": [
+            1,
+            2,
+            7,
+            8,
+            9,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            29,
+            30,
+            31
+          ],
+          "sha256": "e14eac1c6f1729d76dfeccc50064f44fc015158cb28307b9df59b00f4bf0c0d3",
+          "sole_x_ranges_at_y51_inclusive": [
+            [
+              8,
+              9
+            ],
+            [
+              21,
+              25
+            ]
+          ]
+        },
+        {
+          "index": 1,
+          "file": "png/paper_doll_chase_01.png",
+          "pose": "后腿折膝",
+          "duration_ms": 150,
+          "sheet_rect_xywh_A": [
+            32,
+            0,
+            32,
+            56
+          ],
+          "anchor_A": [
+            16,
+            52
+          ],
+          "canvas_A": [
+            32,
+            56
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "visible_box_xyxy_A": [
+            9,
+            13,
+            28,
+            52
+          ],
+          "palette_ids": [
+            4,
+            7,
+            8,
+            9,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            29,
+            30,
+            31
+          ],
+          "sha256": "d8e5bdc091374aa47461b117a95e6250b353415dc809e91253ec463d19b5df79",
+          "sole_x_ranges_at_y51_inclusive": [
+            [
+              11,
+              15
+            ]
+          ]
+        },
+        {
+          "index": 2,
+          "file": "png/paper_doll_chase_02.png",
+          "pose": "换脚触地",
+          "duration_ms": 150,
+          "sheet_rect_xywh_A": [
+            64,
+            0,
+            32,
+            56
+          ],
+          "anchor_A": [
+            16,
+            52
+          ],
+          "canvas_A": [
+            32,
+            56
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "visible_box_xyxy_A": [
+            6,
+            14,
+            28,
+            52
+          ],
+          "palette_ids": [
+            1,
+            2,
+            4,
+            6,
+            7,
+            8,
+            9,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            29,
+            30,
+            31
+          ],
+          "sha256": "9c958d64e4146022eea7e2027ad0e7c8fa83c50d70a2e1fc9a5b1f36242a351d",
+          "sole_x_ranges_at_y51_inclusive": [
+            [
+              7,
+              8
+            ],
+            [
+              21,
+              25
+            ]
+          ]
+        },
+        {
+          "index": 3,
+          "file": "png/paper_doll_chase_03.png",
+          "pose": "反脚提膝",
+          "duration_ms": 150,
+          "sheet_rect_xywh_A": [
+            96,
+            0,
+            32,
+            56
+          ],
+          "anchor_A": [
+            16,
+            52
+          ],
+          "canvas_A": [
+            32,
+            56
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "visible_box_xyxy_A": [
+            9,
+            13,
+            28,
+            52
+          ],
+          "palette_ids": [
+            4,
+            7,
+            8,
+            9,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            29,
+            30,
+            31
+          ],
+          "sha256": "20bf91b1e4de84054280badb458448e080672dfe494859fe3f9ad65128e05402",
+          "sole_x_ranges_at_y51_inclusive": [
+            [
+              11,
+              16
+            ]
+          ]
+        }
+      ]
+    },
+    "fx_paper_wake": {
+      "name_zh": "活化纸屑",
+      "canvas_A": [
+        12,
+        12
+      ],
+      "anchor_A": [
+        6,
+        6
+      ],
+      "frame_count": 3,
+      "duration_ms": [
+        100,
+        140,
+        160
+      ],
+      "total_ms": 400,
+      "playback": "单次",
+      "sheet": "帧表/fx_paper_wake_sheet.png",
+      "sheet_size_A": [
+        36,
+        12
+      ],
+      "sheet_layout": "横向一排，完整帧原尺寸，间距为零。",
+      "native_file": "动作源稿/fx_paper_wake.aseprite",
+      "native_tag": "fx_paper_wake",
+      "native_frames_zero_based_inclusive": [
+        0,
+        2
+      ],
+      "review_gif": "活化纸屑-动作预览.gif",
+      "frames": [
+        {
+          "index": 0,
+          "file": "png/fx_paper_wake_00.png",
+          "pose": "折面崩开",
+          "duration_ms": 100,
+          "sheet_rect_xywh_A": [
+            0,
+            0,
+            12,
+            12
+          ],
+          "anchor_A": [
+            6,
+            6
+          ],
+          "canvas_A": [
+            12,
+            12
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "visible_box_xyxy_A": [
+            4,
+            4,
+            9,
+            8
+          ],
+          "palette_ids": [
+            19,
+            20,
+            21,
+            22
+          ],
+          "sha256": "be98473ec5187dbaa461358f59e1d0020cb4870beba48f73cbf8fb3db1c2087b"
+        },
+        {
+          "index": 1,
+          "file": "png/fx_paper_wake_01.png",
+          "pose": "向外散开",
+          "duration_ms": 140,
+          "sheet_rect_xywh_A": [
+            12,
+            0,
+            12,
+            12
+          ],
+          "anchor_A": [
+            6,
+            6
+          ],
+          "canvas_A": [
+            12,
+            12
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "visible_box_xyxy_A": [
+            2,
+            2,
+            11,
+            10
+          ],
+          "palette_ids": [
+            19,
+            20,
+            21,
+            22,
+            30
+          ],
+          "sha256": "2932e567f8a5e67b422bc41a726f3d28026b7e967660242c089db0a7982b35d6"
+        },
+        {
+          "index": 2,
+          "file": "png/fx_paper_wake_02.png",
+          "pose": "碎纸散尽前一拍",
+          "duration_ms": 160,
+          "sheet_rect_xywh_A": [
+            24,
+            0,
+            12,
+            12
+          ],
+          "anchor_A": [
+            6,
+            6
+          ],
+          "canvas_A": [
+            12,
+            12
+          ],
+          "alpha": [
+            0,
+            255
+          ],
+          "visible_box_xyxy_A": [
+            0,
+            0,
+            12,
+            11
+          ],
+          "palette_ids": [
+            19,
+            20,
+            21,
+            22,
+            30
+          ],
+          "sha256": "935e82f0bd01892f2363163a7ce73852c765d958a717c046e262d97b838a3c73"
+        }
+      ]
+    }
+  },
+  "registration": {
+    "facing": "向右，向左时绕足底镜像共同父节点",
+    "character_anchor_A": [
+      16,
+      52
+    ],
+    "wake_shoulder_A": [
+      14,
+      31
+    ],
+    "fx_anchor_A": [
+      6,
+      6
+    ],
+    "fx_top_left_on_character_A": [
+      8,
+      25
+    ],
+    "fx_mount_from_foot_A": [
+      -2,
+      -21
+    ],
+    "fx_mount_from_foot_W_at_4x": [
+      -8,
+      -84
+    ],
+    "proof_canvas_A": [
+      32,
+      56
+    ],
+    "proof_file": "动作源稿/后肩纸屑对位-透明.png",
+    "proof_layers": [
+      "png/paper_doll_awaken_00.png",
+      "png/fx_paper_wake_01.png"
+    ]
+  },
+  "concepts": [
+    {
+      "title": "灯落纸面",
+      "frame_count": 1,
+      "canvas_A": [
+        480,
+        270
+      ],
+      "scene": "概念原画/灯落纸面-480x270.png",
+      "empty_plate": "概念原画/灯落纸面-场景底图.png",
+      "alpha_foreground": "概念原画/灯落纸面-角色前景-透明.png",
+      "native_file": "概念原画/灯落纸面.aseprite",
+      "layers_bottom_to_top": [
+        "night_road",
+        "ground_light",
+        "paper_effigy",
+        "wake_scraps",
+        "following_soul",
+        "lamp_bearer"
+      ],
+      "empty_plate_layers": [
+        "night_road",
+        "ground_light"
+      ],
+      "foreground_layers": [
+        "paper_effigy",
+        "wake_scraps",
+        "following_soul",
+        "lamp_bearer"
+      ],
+      "foreground_origin_A": [
+        0,
+        0
+      ],
+      "foreground_details": {
+        "canvas_A": [
+          480,
+          270
+        ],
+        "alpha": [
+          0,
+          255
+        ],
+        "visible_box_xyxy_A": [
+          107,
+          120,
+          315,
+          225
+        ],
+        "palette_ids": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "sha256": "42a910cf15b45c430c4a72126ed43f5a5920ab5e7d55f05b4db0fcf2bd12b587"
+      },
+      "presentation": {
+        "size_px": [
+          1920,
+          1080
+        ],
+        "scale": 4,
+        "filter": "nearest",
+        "full": "墓地-灯落纸面-v0.0.1.png",
+        "foreground": "墓地-灯落纸面-角色前景-透明-v0.0.1.png"
+      }
+    },
+    {
+      "title": "折膝追魂",
+      "frame_count": 1,
+      "canvas_A": [
+        480,
+        270
+      ],
+      "scene": "概念原画/折膝追魂-480x270.png",
+      "empty_plate": "概念原画/折膝追魂-场景底图.png",
+      "alpha_foreground": "概念原画/折膝追魂-角色前景-透明.png",
+      "native_file": "概念原画/折膝追魂.aseprite",
+      "layers_bottom_to_top": [
+        "night_road",
+        "ground_light",
+        "paper_effigy",
+        "following_soul",
+        "lamp_bearer"
+      ],
+      "empty_plate_layers": [
+        "night_road",
+        "ground_light"
+      ],
+      "foreground_layers": [
+        "paper_effigy",
+        "following_soul",
+        "lamp_bearer"
+      ],
+      "foreground_origin_A": [
+        0,
+        0
+      ],
+      "foreground_details": {
+        "canvas_A": [
+          480,
+          270
+        ],
+        "alpha": [
+          0,
+          255
+        ],
+        "visible_box_xyxy_A": [
+          108,
+          109,
+          368,
+          219
+        ],
+        "palette_ids": [
+          1,
+          2,
+          3,
+          4,
+          6,
+          7,
+          8,
+          9,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31
+        ],
+        "sha256": "e919f940aec2c2d7151327a388854f5d9f149cd0eeeeddacf71d3c789d6ad252"
+      },
+      "presentation": {
+        "size_px": [
+          1920,
+          1080
+        ],
+        "scale": 4,
+        "filter": "nearest",
+        "full": "墓地-折膝追魂-v0.0.1.png",
+        "foreground": "墓地-折膝追魂-角色前景-透明-v0.0.1.png"
+      }
+    }
+  ],
+  "placement_trial": {
+    "scene": "图一 · 墓地",
+    "runtime_candidate_only": true,
+    "physics_hz": 60,
+    "light_threshold_s": 1.5,
+    "wake_delay_s": 1.0,
+    "nominal_chase_speed_W_s": 130,
+    "hold_trigger_player_distance_W": 52,
+    "hold_s": 2,
+    "threshold_source": "D02 §9.16 和 scripts/props/paper_man.gd 的 AWAKEN_TIME；§9.13 旧表为 2 秒。",
+    "captures_in_order": [
+      "墓地-纸人抬袖.png",
+      "墓地-僵步追近.png",
+      "墓地-抱持交接.png"
+    ],
+    "runs": [
+      {
+        "auto_release_after_ticks": 121,
+        "awake_to_motion_ticks": 61,
+        "capture_resolution": [
+          960,
+          540
+        ],
+        "captures": [
+          true,
+          false,
+          false
+        ],
+        "case": "left",
+        "continuous_light_s": 1.51666666666667,
+        "distance_to_player_at_grab_w": 50.3271484375,
+        "engine": "4.7.2-stable (steam)",
+        "failures": [],
+        "first_velocity_w_s": -130.0048828125,
+        "held_on_signal": true,
+        "hold_timer_at_grab_s": 2.0,
+        "particle_mount_error_w": 0.0,
+        "registered_anchor_error_w": 0.0,
+        "released_soul": true,
+        "seen_frame_counts": [
+          3,
+          4,
+          3
+        ],
+        "signal_counts": {
+          "awake": 1,
+          "grab": 1
+        },
+        "spawn_world": [
+          2600.0,
+          940.0
+        ],
+        "trial_start_x_w": 2385,
+        "trigger_x_w": 2600,
+        "wake_delay_at_signal_s": 1.0,
+        "x_at_first_step_w": 2597.83325195313
+      },
+      {
+        "auto_release_after_ticks": 121,
+        "awake_to_motion_ticks": 61,
+        "capture_resolution": [
+          960,
+          540
+        ],
+        "captures": [
+          false,
+          true,
+          true
+        ],
+        "case": "right",
+        "continuous_light_s": 1.51666666666667,
+        "distance_to_player_at_grab_w": 50.65283203125,
+        "engine": "4.7.2-stable (steam)",
+        "failures": [],
+        "first_velocity_w_s": 130.0048828125,
+        "held_on_signal": true,
+        "hold_timer_at_grab_s": 2.0,
+        "particle_mount_error_w": 0.0,
+        "registered_anchor_error_w": 0.0,
+        "released_soul": true,
+        "seen_frame_counts": [
+          3,
+          4,
+          3
+        ],
+        "signal_counts": {
+          "awake": 1,
+          "grab": 1
+        },
+        "spawn_world": [
+          2600.0,
+          940.0
+        ],
+        "trial_start_x_w": 2480,
+        "trigger_x_w": 2600,
+        "wake_delay_at_signal_s": 1.0,
+        "x_at_first_step_w": 2602.16674804688
+      }
+    ]
+  },
+  "production": {
+    "method": "内置 imagegen 生成造型与景片，Aseprite 制作逐帧、材质分层及 D09 调色，Godot 真关卡临时试摆。",
+    "reference_art": {
+      "idle": "docs/assets/art/源文件/夜路画板校色-v0.0.2/png/墓地/paper_doll_idle.png",
+      "grab": "docs/assets/art/源文件/夜路画板校色-v0.0.2/png/墓地/paper_doll_grab.png",
+      "hero": "assets/art/chr/player/player_idle_00.png"
+    },
+    "reference_view_sources": {
+      "已校色分件放大参考/idle_ref.png": "docs/assets/art/源文件/夜路画板校色-v0.0.2/png/墓地/paper_doll_idle.png",
+      "已校色分件放大参考/grab_ref.png": "docs/assets/art/源文件/夜路画板校色-v0.0.2/png/墓地/paper_doll_grab.png",
+      "已校色分件放大参考/actor_ref.png": "assets/art/chr/player/player_idle_00.png"
+    },
+    "prompts": {
+      "wake": {
+        "prompt": "Use case: stylized-concept. Production sprite animation master sheet for Wogua, a handcrafted Chinese folklore pixel adventure. Image 1 and image 2 are the APPROVED small paper effigy idle and grasp sprite: preserve its shape language, strict RIGHT-facing profile, featureless flat cold old-paper angular face with ink slit eye and a discreet cinnabar cheek spot, two round tied black-paper hair buns with crimson bindings, narrow gray-blue cross-collar funerary robe, same muted cinnabar edging on collar/sleeves/long skirt, folded flax hands, dark little paper slipper-feet visible below hem. It is a constructed human-shaped paper-and-bamboo EFFIGY, visibly angular folded paper, stiff joints, never a zombie, no decay or wounds. No changes of costume or lighting between frames. Implied native silhouette about 19x38 pixels on shared 32x56 canvas; make the artwork readable at that tiny size; hard stepped pixel clusters, crisp silhouette, restricted matte colors of Chinese night: ink #0D1117, stone #1D252E, gray-blue #475B77 #798590, face old paper #C4BBA8 #AC9487, cloth #866C64, vermilion details #763744 #B55752. Old fabric, no reflective metal or neon. True alpha isolated figures, no ground shadows, shadows only INSIDE the figures, no detached confetti on this sheet, no backdrop or glow. No labels, borders, numbers, text, guides or seams. All figures are seen in strict facing RIGHT, from head to soles, aligned on exactly the same baseline, same character height and apparent scale. Full body completely visible in every cell. Large invisible gutters between poses. Long horizontal format. One animation sheet, EXACTLY THREE separate images of that SAME paper doll in a SINGLE evenly spaced horizontal row. Three equal invisible cells centered respectively x=17%,50%,83%. The three frames describe a stiff WAKE, not a walk; keep the feet very close together in one spot throughout. 1 LEFT: chin tucked very sharply, head bowed until the bun projects behind, shoulder hunched, arms limp by knees. 2 MIDDLE: head and chin rotate upward to level, near arm folds into a triangular elbow and cuff lifts to chest, torso creases once. 3 RIGHT: gaze level directed to RIGHT, posture upright but tilted forward at the waist, one sleeve extends halfway in front, other still bent lower, poised to move. Three clearly different silhouettes; low restrained coloring with warm highlights limited to the paper face. Equal body scale across row, fixed shoes, only one character per cell. Orthographic side view, absolutely flat sprite art.",
+        "transparent": true,
+        "references": [
+          "已校色分件放大参考/idle_ref.png",
+          "已校色分件放大参考/grab_ref.png"
+        ],
+        "generated_master_sha256": "c1c2638a68b022ef41919e144b3a6b837ff3569ab388e3aae83770e04106562f",
+        "use": "取入本批源稿。"
+      },
+      "step": {
+        "prompt": "Use case: stylized-concept. Production sprite animation master sheet for Wogua, a handcrafted Chinese folklore pixel adventure. Image 1 and image 2 are the APPROVED small paper effigy idle and grasp sprite: preserve its shape language, strict RIGHT-facing profile, featureless flat cold old-paper angular face with ink slit eye and a discreet cinnabar cheek spot, two round tied black-paper hair buns with crimson bindings, narrow gray-blue cross-collar funerary robe, same muted cinnabar edging on collar/sleeves/long skirt, folded flax hands, dark little paper slipper-feet visible below hem. It is a constructed human-shaped paper-and-bamboo EFFIGY, visibly angular folded paper, stiff joints, never a zombie, no decay or wounds. No changes of costume or lighting between frames. Implied native silhouette about 19x38 pixels on shared 32x56 canvas; make the artwork readable at that tiny size; hard stepped pixel clusters, crisp silhouette, restricted matte colors of Chinese night: ink #0D1117, stone #1D252E, gray-blue #475B77 #798590, face old paper #C4BBA8 #AC9487, cloth #866C64, vermilion details #763744 #B55752. Old fabric, no reflective metal or neon. True alpha isolated figures, no ground shadows, shadows only INSIDE the figures, no detached confetti on this sheet, no backdrop or glow. No labels, borders, numbers, text, guides or seams. All figures are seen in strict facing RIGHT, from head to soles, aligned on exactly the same baseline, same character height and apparent scale. Full body completely visible in every cell. Large invisible gutters between poses. Long horizontal format. One LINEAR FOUR-FRAME STIFF PURSUIT WALK sprite sheet, EXACTLY FOUR distinct separate full-body poses in a SINGLE horizontal row of EQUAL CELLS, centers x=12.5%,37.5%,62.5%,87.5%. Character faces RIGHT in every pose, both rigid sleeves held in front like folded hanging paper; keep two small separate paper hands and feet visible. One planted shoe at same ground level in each cell. (1) leftmost CONTACT front near flat shoe reaches ahead, opposite back leg angles rearward; low stiff stride with triangular skirt opening. (2) PASSING pose near knee pivots up, other supporting leg vertical, body rises just a little. (3) next CONTACT far shoe reaches ahead (show far leg darker), slightly different upright head and extended sleeve. (4) opposite PASSING pose with opposite knee, arms recoiled a fraction. Broad stiff steps, no running or tiptoeing, thin papery angular hem separates each leg. Maintain identical full doll height in all four, one head per cell, no mirrored left-facing copy. Identical design across 4 consecutive frames, no facial expressions.",
+        "transparent": true,
+        "references": [
+          "已校色分件放大参考/idle_ref.png",
+          "已校色分件放大参考/grab_ref.png"
+        ],
+        "generated_master_sha256": "d825c1d9e68a6fb8a9d60cf7dc4ffa790f8e30bde595684fd15038f310982299",
+        "use": "僵步初稿，作为 step2 修订输入。"
+      },
+      "effect": {
+        "prompt": "Use case: stylized-concept. A SINGLE THREE-KEYFRAME particle effect sheet for the paper puppet in reference 1. THREE separated tiny groups across a long horizontal transparent canvas, precisely 3 equal cells. Folded fragments of antique thin Chinese funeral paper, walnut flecks, old flax paper, one little torn piece with dull cinnabar edging. Orthographic pixel art, deliberately simple and angular source art made for a 12x12 game effect. LEFT frame: 3 pieces nearly touch at a compact point, one tiny folded diamond starting to lift. MIDDLE frame: THREE individually recognizable torn angular chips opening apart horizontally and slightly upward within the cell, one triangular old-paper flake, one narrow red-tipped ribbon chip, one brown fragment. RIGHT frame: three smaller, widely spaced, twisting fragments, falling apart. Each group stays distinctly isolated in its own third. Fingernail sized chips, no sparkle, no flame, no radial lines, no magic runes, no paper dolls or other characters, no words. Palette #C4BBA8 #AC9487 #866C64 #47393C #763744, genuine clean transparent alpha, no shadow or background, pieces in clear flat blocky clusters.",
+        "transparent": true,
+        "references": [
+          "已校色分件放大参考/idle_ref.png"
+        ],
+        "generated_master_sha256": "d33f14a54af3352ce7fc3b80a22f13163f287b14d9eef5b69da4b9a03b34e2c3",
+        "use": "取入本批源稿。"
+      },
+      "bg_a": {
+        "prompt": "Use case: stylized-concept. An EMPTY game background in the Chinese graveyard beyond the first stone gate on the old funeral road, for the Wogua 480x270 pixel narrative. Reference gives the production's low muted blue palette, jagged crisp edge grouping and old country atmosphere. Invent the following composition. WIDE 16:9, eye level at the road in a 2D side-scroller, high quality hand-placed 16-bit pixel clusters with simplified strong negative shapes, directional chisel strokes, readable at 480x270, soft color is from a few nested banded shapes only. Ink #0D1117, deep pool #171E27, shadow #1E2E43 #22354C, ridges #283A54 #2D405C, gray-blue #3A4E6C #475B77, highest stone accent #798590. Sky quiet. Narrow blue-gray mist only in bands tucked under the FOOT of the distant ridges; keep ridge tops and the foreground walk path clear. No white all-over haze or strong moon, no glowing objects, no lights, people, ghosts, paper dolls, lantern, buildings, lettering, controls, captions or borders. Ground and horizon must be continuous, for placing separate transparent actors. SHOT A 'The light touches the paper face'. A slanted tall eroded blank stone marker and little fan of standing wild sorghum-like grass form a dark LEFT proscenium. Low piled dry stone embankment and flattened earth grave mound at far right; a few fine forked leafless shrubs, weathered angular broken slate, early-winter brush. Central strip x26–78% deliberately quiet for actor placements. Layered mountain silhouettes open in center and frame an asymmetric saddle. Horizontal dirt and shale walk path at y83%, ample room in front of the stones. The picture's character comes from angular rock, dry grasses and burial mounds; restrained, still wilderness, beautiful ink-blue woodcut detail concentrated along bottom corners.",
+        "transparent": false,
+        "references": [
+          "docs/assets/art/源文件/墓地拦路鬼追击与灼退-v0.0.1/概念原画/回身照退-480x270.png"
+        ],
+        "generated_master_sha256": "68c6039ab54f006d4e3833a0a56726ee48bccb952ceaf3fcdbcd2c651ea4c534",
+        "use": "取入本批源稿。"
+      },
+      "bg_b": {
+        "prompt": "Use case: stylized-concept. An EMPTY game background in the Chinese graveyard beyond the first stone gate on the old funeral road, for the Wogua 480x270 pixel narrative. Reference gives the production's low muted blue palette, jagged crisp edge grouping and old country atmosphere. Invent the following composition. WIDE 16:9, eye level at the road in a 2D side-scroller, high quality hand-placed 16-bit pixel clusters with simplified strong negative shapes, directional chisel strokes, readable at 480x270, soft color is from a few nested banded shapes only. Ink #0D1117, deep pool #171E27, shadow #1E2E43 #22354C, ridges #283A54 #2D405C, gray-blue #3A4E6C #475B77, highest stone accent #798590. Sky quiet. Narrow blue-gray mist only in bands tucked under the FOOT of the distant ridges; keep ridge tops and the foreground walk path clear. No white all-over haze or strong moon, no glowing objects, no lights, people, ghosts, paper dolls, lantern, buildings, lettering, controls, captions or borders. Ground and horizon must be continuous, for placing separate transparent actors. SHOT B 'On folded knees it follows'. Lower, dynamic side tracking view on an exposed wind-bent ridge path. RIGHT foreground is framed by coarse foxtail reeds, a leaning split timber post and angular broken brick of a short abandoned low roadside wall. LEFT middle ground small cairn and sawcut leaning grave-marker in front of a scalloped slope. The center remains open with a broad untraveled road. Distant three cool-blue descending ridges, very subdued valley mist directly along the foot of each. Stone and blade-grass silhouettes overlap in four distinct depth planes. Long left-to-right horizontal ground line at y84%, hints of angled wheel ruts. Striking use of negative lunar sky, no moon disc or golden ground light. Maintain the value hierarchy of the reference. Distinct shot, NEVER a central tree or gate.",
+        "transparent": false,
+        "references": [
+          "docs/assets/art/源文件/墓地拦路鬼追击与灼退-v0.0.1/概念原画/回身照退-480x270.png"
+        ],
+        "generated_master_sha256": "e67872cec62e537364b3e09d8a51373724175e00cde5eedb595842c3d4cbd8de",
+        "use": "取入本批源稿。"
+      },
+      "hero_a": {
+        "prompt": "Use case: stylized-concept. A GENUINE TRANSPARENT foreground of two companions only for Wogua. Reference 1 locks courier and soul model, reference 2 locks hero costume, hairstyle and proportion. Young Chinese rural male traveler with small tied topknot, worn brown jacket with diagonal collar, waist sash and pouch, dark cloth leggings, soft shoes. His lantern is a little rectangular amber paper lantern with old wooden frame and a loop handle; the only amber near it, #E4B677 and tiny #F8E9BF. With him a MUCH smaller waist-high soul in a cold slate gray-blue shroud, hood with no human face, one bead of pale light, softly tapering torn hems, floating behind off the ground. Generate full-body SIDE VIEW, both looking RIGHT, the SOUL BEHIND ON LEFT and TRAVELER ON RIGHT; leave a clear gap between the two silhouettes. Rich hand-authored pixel clusters as for authentic 90s adventure key art, single sharp stepped edge, restricted russet / muted skin / pale blue-gray values. Isolated opaque silhouettes in real alpha without exterior glow, no background, floor shadows, trees, paper effigy, extra figure, fog, signage or ground plane. Entire cluster including lantern and toes in frame. SHOT A: The traveler has STOPPED, weight on back heel, torso slightly leaning forward, studying something a few steps ahead. Extend the forward hand holding a small amber lantern at WAIST height toward the far right, chest open, other hand down. Give cloak and wrapped leggings deliberate angular folds. Soul trails left, slightly lifted off ground. Bell at waist stays silent. Quiet tentative gesture, not running. A wide little narrative two-figure grouping.",
+        "transparent": true,
+        "references": [
+          "docs/assets/art/源文件/墓地拦路鬼追击与灼退-v0.0.1/概念原画/回身照退-480x270.png",
+          "已校色分件放大参考/actor_ref.png"
+        ],
+        "generated_master_sha256": "bad4ccc62eaef50e6f761bb538ea9e91673f1bcea417d24a7024fbb856d416e9",
+        "use": "取入本批源稿。"
+      },
+      "hero_b": {
+        "prompt": "Use case: stylized-concept. A GENUINE TRANSPARENT foreground of two companions only for Wogua. Reference 1 locks courier and soul model, reference 2 locks hero costume, hairstyle and proportion. Young Chinese rural male traveler with small tied topknot, worn brown jacket with diagonal collar, waist sash and pouch, dark cloth leggings, soft shoes. His lantern is a little rectangular amber paper lantern with old wooden frame and a loop handle; the only amber near it, #E4B677 and tiny #F8E9BF. With him a MUCH smaller waist-high soul in a cold slate gray-blue shroud, hood with no human face, one bead of pale light, softly tapering torn hems, floating behind off the ground. Generate full-body SIDE VIEW, both looking RIGHT, the SOUL BEHIND ON LEFT and TRAVELER ON RIGHT; leave a clear gap between the two silhouettes. Rich hand-authored pixel clusters as for authentic 90s adventure key art, single sharp stepped edge, restricted russet / muted skin / pale blue-gray values. Isolated opaque silhouettes in real alpha without exterior glow, no background, floor shadows, trees, paper effigy, extra figure, fog, signage or ground plane. Entire cluster including lantern and toes in frame. SHOT B: Play a running / hurried stepping silhouette in side profile; body tilts toward RIGHT in a wide purposeful stride, one foot pushing off behind, short jacket tails lifting, small lantern swinging forward from right hand at knee-to-waist height, back hand bent at the hip. The pale companion soul flies toward him from the LEFT, horizontally streamed hem and pointed hood catching up, separated by one arm's length. Keep lantern warm amber, soul gray (no cyan lamp). Stable period costume, a little cautious look back over shoulder while both move RIGHT, keep distinct blocky silhouettes.",
+        "transparent": true,
+        "references": [
+          "docs/assets/art/源文件/墓地拦路鬼追击与灼退-v0.0.1/概念原画/回身照退-480x270.png",
+          "已校色分件放大参考/actor_ref.png"
+        ],
+        "generated_master_sha256": "9a53653f3596ff8f31dd57deb7c1e6174a861bac2ebe1682ca9a5d99258648d8",
+        "use": "取入本批源稿。"
+      },
+      "cine_a": {
+        "prompt": "Use case: stylized-concept. CINEMATIC FOREGROUND CHARACTER on a fully TRANSPARENT alpha, one entire 3/4 side-view Chinese funerary PAPER EFFIGY with two round black pasted-paper hair buns tied with faded red cord. Thin bamboo frame under folded garments, rigid angular neck and sharp folded pale paper face with one painted ink eye, small faded cinnabar circle on cheek. Mortuary effigy not human, not bloody or violent. First image is reference for the scene-illustration fidelity, nocturnal woodcut/pixel surface and detail only. Second image is definitive COLOR AND COSTUME reference for the same effigy, NOT a picture to upscale. Make a freshly drawn new larger key art illustration of this costume using small 1–2px clusters for a character roughly 100 to 120 native pixels tall in a 480x270 scene. Visible paper creases, corners of overlapped paper strips on chest, simple dark slate-blue-gray cross-collar long robe with muted wine-red tape at cuffs, hem and collar, small pasted paper shoes, face #C4BBA8 and #AC9487 with #866C64 crease on nose, gray-blue #475B77 #798590, dark joints #1D252E, red #763744 #B55752. Carefully drawn humane folktale horror, handcrafted pixel edges, no text, no halo, no ground or environment, no other character, no debris, no soft outer glows. Absolute full-body, center; see both soles, no cropping. Retain the original twin buns, flat little paper fingers, and folk-art face. Pose A for an illustration: facing clearly LEFT, the effigy is motionless below the knees. One rigid folded elbow has just lifted away from her chest and the angular chin is tilting upward into a sliver of warm amber lamp light arriving from the LEFT. Old-paper mask in 3/4 SIDE PROFILE, a couple of ochre glints on left cheek and paper fingers; garments stay blue slate with dark red trim. Subtle ominous stare rather than cartoon expression. Weight vertical, both flat shoes aligned close together.",
+        "transparent": true,
+        "references": [
+          "docs/assets/art/源文件/墓地拦路鬼追击与灼退-v0.0.1/概念原画/回身照退-480x270.png",
+          "已校色分件放大参考/idle_ref.png"
+        ],
+        "generated_master_sha256": "94f07a827525ac017f92bfe46bc32d54bd57285b5dc898d0f77fecfdcd661fdd",
+        "use": "取入本批源稿。"
+      },
+      "cine_b": {
+        "prompt": "Use case: stylized-concept. CINEMATIC FOREGROUND CHARACTER on a fully TRANSPARENT alpha, one entire 3/4 side-view Chinese funerary PAPER EFFIGY with two round black pasted-paper hair buns tied with faded red cord. Thin bamboo frame under folded garments, rigid angular neck and sharp folded pale paper face with one painted ink eye, small faded cinnabar circle on cheek. Mortuary effigy not human, not bloody or violent. First image is reference for the scene-illustration fidelity, nocturnal woodcut/pixel surface and detail only. Second image is definitive COLOR AND COSTUME reference for the same effigy, NOT a picture to upscale. Make a freshly drawn new larger key art illustration of this costume using small 1–2px clusters for a character roughly 100 to 120 native pixels tall in a 480x270 scene. Visible paper creases, corners of overlapped paper strips on chest, simple dark slate-blue-gray cross-collar long robe with muted wine-red tape at cuffs, hem and collar, small pasted paper shoes, face #C4BBA8 and #AC9487 with #866C64 crease on nose, gray-blue #475B77 #798590, dark joints #1D252E, red #763744 #B55752. Carefully drawn humane folktale horror, handcrafted pixel edges, no text, no halo, no ground or environment, no other character, no debris, no soft outer glows. Absolute full-body, center; see both soles, no cropping. Retain the original twin buns, flat little paper fingers, and folk-art face. Pose B, an angular puppet taking one impossible-looking but believable stiff forward stride toward the RIGHT, in full SIDE PROFILE. Front right knee folds at a sharp right angle and paper slipper extends, back leg pushes straight. Both narrow stiff sleeves and flat paper hands reach out at staggered heights toward the right, kept visible in silhouette. A crease breaks across the long skirt, a small corner flicks away from the heel, faded wine-red paper seam glints rather than a glowing whole red costume. Gaze entirely to RIGHT. Face remains mostly gray-old-paper in cold ambient moonlight, a very small dim warm edge light from far right. No magical effects, no rope, no strings, no scenery.",
+        "transparent": true,
+        "references": [
+          "docs/assets/art/源文件/墓地拦路鬼追击与灼退-v0.0.1/概念原画/回身照退-480x270.png",
+          "已校色分件放大参考/grab_ref.png"
+        ],
+        "generated_master_sha256": "58dc4f9506129165b526b276d7c03fae4c3aef01987e8f846015cb87515f93d5",
+        "use": "取入本批源稿。"
+      },
+      "step2": {
+        "prompt": "Use case: precise-object-edit. Edit THIS exact FOUR-pose paper-puppet walk sheet (image #1); image #2 is reference for the costume, paper hands and the raised arm shown at the far right of that sheet. Preserve the single row of FOUR right-facing bodies, outfit, twin buns, rag-paper gray palette, original chunky pixel style, real transparent alpha, top and foot baseline and separate spacing. Change the ARMS in every cell: both arms are now unnaturally rigid, reaching FORWARD toward the RIGHT at chest height; the closest sleeve projects horizontally beyond the nose by the width of a face, a squared paper mitten at its very tip. Slightly bend the other arm below it so a second cuff/hand can be seen. Keep the elbows sharply kinked as a cheap folded paper figure. Show a MUCH clearer four-beat step in the lower halves: long front-foot strike, passing HIGH fold with one knee above mid-shin, other leg's long strike with different back-shoe/near-shoe color, reverse passing fold with a tilted rear heel. Let one planted shoe touch the same baseline in every cell. Four distinct silhouettes, each entire body visible with large fully transparent gutters. No floor, shadow, words, framing marks or added characters. Hand-drawn production sprite strip for a spooky rural Chinese funeral paper effigy following the lamp bearer.",
+        "transparent": true,
+        "references": [
+          "step",
+          "wake"
+        ],
+        "generated_master_sha256": "0c369204ea90e2bf074c0fa22abde953c4acd524ce25c64221e0153e3f6ae07a",
+        "use": "交付僵步的取帧来源。"
+      }
+    }
+  }
+}

@@ -4,23 +4,23 @@ class_name Player
 ## 慢走（P18）是为了让暗区里存在「与魂同速」的一档——只有走与冲时，玩家做不出「陪魂走」。
 ## 摇铃只发信号，扣油与归位由 Level 协调——避免 Player 同时持有魂魄与灯的引用。
 ##
-## 角色采用 96×96 源帧、脚底锚点 (48,79)，按 3 倍显示。
+## 角色采用 96×96 源帧、脚底锚点 (48,79)，按 2.4 倍显示。
 
 signal bell_used          ## 短按铃：瞬移召魂（Level 扣 OIL_BELL）
 signal bell_hold_started  ## 按住铃转为「收铃」：魂被拽向灯，持续耗油
 signal interact_pressed   ## 交互键（E）：目前只用于「同意提交供品」
 
 ## ---- 贴图接入参数（D06 §4.2 / §11.1）----
-const STRIDE_W := 66.0          ## 一个行走循环的世界步程（W px）
+const STRIDE_ART := 22.0        ## 一个行走循环的源画步程，随人物显示倍率换算。
 const WALK_FRAMES := 8          ## 行走循环帧数
-const ANIM_BASE_FPS := 13.3333  ## SpriteFrames 中 walk 的基准帧率（对应 110 W px/s）
+const ANIM_BASE_FPS := 13.3333  ## SpriteFrames 中 walk 的基准帧率
 const ANIM_WALK := &"walk"
 const ANIM_IDLE := &"idle"
 const ANIM_BELL_SHORT := &"bell_short"
 
-const BELL_REST := Vector2(-22.5, -72)
+const BELL_REST_ART := Vector2(-7.5, -24)
 const LAMP_REST := Vector2(28, -86)  ## 玩法沿用此灯位，灯的画面跟随手部。
-const LAMP_BODY_SCALE := 1.0875
+const LAMP_SCALE_PER_ART_PIXEL := 0.3625
 const HANDLE_GRIP_Y := -30.0  ## 灯体局部坐标，握柄上端。
 ## 各帧握柄位置采用未裁切的 96×96 画布坐标。
 const WALK_GRIPS := [Vector2(55,50), Vector2(54,54), Vector2(55,53), Vector2(53,53),
@@ -61,8 +61,8 @@ var _gait_blend := 0.0   ## 0=停 / 1=全速，平滑过渡避免起步跳帧
 @onready var _visual: AnimatedSprite2D = $Visual
 
 @onready var lamp: Lamp = $Lamp
-@onready var _bell: Polygon2D = $Bell
-@onready var _clapper: Polygon2D = $BellClapper
+@onready var _bell: Node2D = $Bell
+@onready var _lamp_body: Node2D = $Lamp/Body
 
 var _bell_phase := 0.0
 var holding_bell := false   ## 是否正在「收铃」（按住铃超过 BELL_HOLD_TIME）
@@ -71,7 +71,8 @@ var _bell_held_time := 0.0
 
 
 func _ready() -> void:
-	$Lamp/Body.scale = Vector2.ONE * LAMP_BODY_SCALE
+	_lamp_body.scale = _visual.scale * LAMP_SCALE_PER_ART_PIXEL
+	_bell.scale = _visual.scale * 0.25
 	_apply_side(facing_dir)
 	_update_lamp_visual()
 
@@ -86,7 +87,7 @@ func _apply_side(dir: float) -> void:
 ## 铃的静止基准位置（按当前朝向镜像），_shake_bell 每帧从这里起算
 func _bell_rest() -> Vector2:
 	var f := -1.0 if facing_dir < 0.0 else 1.0
-	return Vector2(BELL_REST.x * f, BELL_REST.y)
+	return BELL_REST_ART * _visual.scale * Vector2(f, 1.0)
 
 
 func _physics_process(delta: float) -> void:
@@ -150,10 +151,10 @@ func _process(delta: float) -> void:
 ## 身体表现（2026-11-29 改为贴图驱动）：肢体在贴图里，脚本只做播放速率、躯干起伏、
 ## 被追前倾与镜像。播放速率按世界步程换算，速度变化时脚不打滑：
 ##   fps = 速度 ÷ 循环步程 × 循环帧数
-## 110 → 13.33 fps（基准 1.0 倍速）／70 → 8.48／200 → 24.24。
+## 2.4 倍显示时：110 → 16.67 fps／70 → 10.61／200 → 30.30。
 func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> void:
 	var tier: Array = GAIT_SPRINT if sprinting else (GAIT_SLOW if slow else GAIT_WALK)
-	var bob_amp: float = tier[0]
+	var bob_amp: float = tier[0] * _visual.scale.y / 3.0
 	var lean_amp: float = tier[1]
 
 	# 混合权重：停下时不出戏地淡回站姿
@@ -168,7 +169,7 @@ func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> v
 	if moving:
 		if _visual.animation != ANIM_WALK:
 			_visual.play(ANIM_WALK)
-		var fps := absf(velocity.x) / STRIDE_W * float(WALK_FRAMES)
+		var fps := absf(velocity.x) / (STRIDE_ART * _visual.scale.x) * float(WALK_FRAMES)
 		_visual.speed_scale = fps / ANIM_BASE_FPS
 	else:
 		if _visual.animation != ANIM_IDLE:
@@ -178,7 +179,7 @@ func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> v
 	# 待机呼吸已画在四帧内，停步后脚底稳定在原点。
 	var bob_phase := TAU * float(_visual.frame) / float(WALK_FRAMES)
 	var body_bob := (1.0 - absf(sin(bob_phase))) * bob_amp * gait * 0.75
-	var body_sway := sin(bob_phase) * 1.35 * gait
+	var body_sway := sin(bob_phase) * 0.45 * _visual.scale.x * gait
 
 	var tilt := (LEAN_RAD if threat else 0.0) + lean_amp * gait
 	var body_rot := tilt * facing_dir
@@ -192,8 +193,6 @@ func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> v
 	# 腰带才不会脱开。_shake_bell 每帧从 BELL_REST 重算基准位置。
 	_bell.position = Vector2(body_sway, body_bob) + _bell.position.rotated(body_rot)
 	_bell.rotation += body_rot
-	_clapper.position = Vector2(body_sway, body_bob) + _clapper.position.rotated(body_rot)
-	_clapper.rotation += body_rot
 
 
 func _pose_short_bell() -> void:
@@ -206,8 +205,6 @@ func _pose_short_bell() -> void:
 	_bell.rotation = SHORT_BELL_ANGLES[_visual.frame] * facing_dir
 	# 铃绳顶点在铃局部 y=-27，铃舌基点在 y=4。
 	_bell.position = _visual.transform * grip - _bell.transform.basis_xform(Vector2(0, -27))
-	_clapper.position = _bell.transform * Vector2(0, 4)
-	_clapper.rotation = _bell.rotation
 
 
 func _update_lamp_visual() -> void:
@@ -218,7 +215,7 @@ func _update_lamp_visual() -> void:
 	grip += _visual.offset
 	grip.x *= facing_dir
 	var hand := _visual.transform * grip
-	var center := hand - Vector2(0, HANDLE_GRIP_Y * LAMP_BODY_SCALE)
+	var center := hand - Vector2(0, HANDLE_GRIP_Y * _lamp_body.scale.y)
 	lamp.set_visual_offset(center - lamp.position)
 
 
@@ -237,8 +234,6 @@ func _shake_bell(sprinting: bool, moving: bool, delta: float) -> void:
 	var sway := sin(_bell_phase)
 	_bell.position = _bell_rest() + Vector2(sway * BELL_SHAKE_IDLE, absf(sway) * BELL_SHAKE_IDLE * 0.6)
 	_bell.rotation = sway * 0.10
-	_clapper.position = _bell.position + Vector2(sway * 0.375, 3)
-	_clapper.rotation = sway * 0.25
 
 
 ## 暗区剧烈抖动：双频叠加制造不规则颤动，铃舌与铃身反相甩动。
@@ -248,12 +243,8 @@ func _shake_bell_dark(delta: float) -> void:
 	var swing := sin(_bell_phase) * 0.72 + sin(_bell_phase * 1.9) * 0.28
 	_bell.position = _bell_rest() + Vector2(swing * BELL_SHAKE_DARK, absf(swing) * BELL_SHAKE_DARK * 0.9)
 	_bell.rotation = swing * 0.9
-	_clapper.position = _bell.position + Vector2(-swing * BELL_SHAKE_DARK * 0.9, 3.75)
-	_clapper.rotation = -swing * 1.5
 
 
 func _reset_bell() -> void:
 	_bell.position = _bell_rest()
 	_bell.rotation = 0.0
-	_clapper.position = _bell_rest() + Vector2(0, 3)
-	_clapper.rotation = 0.0

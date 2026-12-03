@@ -1,0 +1,29 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/village/kappa_peek.png" id="tex_kappa_peek"]
+[ext_resource type="Texture2D" path="res://assets/art/village/kappa_rise.png" id="tex_kappa_rise"]
+[ext_resource type="Texture2D" path="res://assets/art/village/kappa_reach.png" id="tex_kappa_reach"]
+[ext_resource type="Texture2D" path="res://assets/art/village/kappa_hold.png" id="tex_kappa_hold"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 1.000, "texture": ExtResource("tex_kappa_peek")}],
+"loop": false,
+"name": &"peek",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.000, "texture": ExtResource("tex_kappa_rise")}],
+"loop": false,
+"name": &"rise",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.000, "texture": ExtResource("tex_kappa_reach")}],
+"loop": false,
+"name": &"reach",
+"speed": 1.0
+}, {
+"frames": [{"duration": 1.000, "texture": ExtResource("tex_kappa_hold")}],
+"loop": false,
+"name": &"hold",
+"speed": 1.0
+}]

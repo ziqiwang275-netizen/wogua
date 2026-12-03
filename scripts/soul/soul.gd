@@ -29,7 +29,7 @@ var pulling := false
 ## 摇铃召回会清空它（铃＝叫它回来），因此「遣到一半摇铃」是合法的取消。
 var send_x := -1.0
 
-const FLOAT_BASE_Y := -72.0  ## 悬浮基准高度（相对魂的落点，即地面）
+const FLOAT_BASE_Y := -36.0  ## 悬浮基准高度（相对魂的落点，即地面）
 const FLOAT_BOB := 4.0       ## 上下浮动幅度（px）
 const FLOAT_HZ := 1.1        ## 浮动频率（Hz）
 const FLOAT_SWAY := 1.8      ## 左右摆幅（px）
@@ -43,7 +43,10 @@ var _last_x := 0.0
 
 @onready var _visual: Node2D = $Visual
 @onready var _halo: Polygon2D = $Visual/Halo
-@onready var _core: Polygon2D = $Visual/Core
+const DRAG_SKIN := preload("res://assets/art/cemetery/soul_drag_contact.png")
+const FLOAT_SKIN := preload("res://assets/art/common/soul_float.png")
+var _drag_pose_left := 0.0
+@onready var _core: Sprite2D = $Visual/Core
 
 
 func _ready() -> void:
@@ -140,7 +143,18 @@ func _physics_process(delta: float) -> void:
 
 ## 漂浮表现 + 离散后的观察窗口。
 ## 所有形变只写在 Visual 子节点上，判定用的 global_position 一律不动。
+func show_drag_contact(direction: float) -> void:
+	_drag_pose_left = 0.36
+	_core.texture = DRAG_SKIN
+	_core.flip_h = direction < 0.0
+
+
 func _process(delta: float) -> void:
+	if _drag_pose_left > 0.0:
+		_drag_pose_left -= delta
+		if _drag_pose_left <= 0.0:
+			_core.texture = FLOAT_SKIN
+			_core.flip_h = false
 	_animate(delta)
 	if state == State.DISPERSE:
 		modulate.a = maxf(0.0, modulate.a - delta * 0.9)

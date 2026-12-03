@@ -1,0 +1,1395 @@
+{
+  "batch": "夜路画板校色-v0.0.2",
+  "delivered": "2026-12-03",
+  "project": "窝瓜",
+  "status": "已导出候选，墓地与村口完成临时试摆，待选稿与正式接入",
+  "reference_commit": "76db8e6",
+  "palette": "D09 夜路 32 色 v0.0.7",
+  "project_palette_path": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "format": "1× 未裁切 RGBA PNG",
+  "coordinates": "A 坐标自画布左上边界向右、向下。底边 y 等于画布高，奇数宽地标允许半像素中心。W 为 Godot 世界坐标。",
+  "ground_y_w": 940,
+  "reviewed_png_count": 52,
+  "recolored_png_count": 17,
+  "pack_png_count": 27,
+  "unchanged_companion_png_count": 10,
+  "review": [
+    {
+      "previous_batch": "首屏资源-v0.0.1",
+      "png_count": 12,
+      "recolored": [
+        "cliff_face",
+        "cliff_left",
+        "cliff_right",
+        "ground_top"
+      ],
+      "retained_palette": [
+        "bell",
+        "flame_warm_00",
+        "flame_warm_01",
+        "lantern_body",
+        "player_bell_short_00",
+        "player_bell_short_01",
+        "sky_ridge_far",
+        "soul_float"
+      ]
+    },
+    {
+      "previous_batch": "墓地第二批-v0.0.1",
+      "png_count": 13,
+      "recolored": [
+        "offering_plate",
+        "offering_table",
+        "paper_doll_grab",
+        "paper_doll_idle",
+        "sign_cemetery_blank",
+        "sign_cemetery_text",
+        "soul_banner",
+        "tombstone_gate"
+      ],
+      "retained_palette": [
+        "road_ghost",
+        "roof_shard_00",
+        "roof_shard_01",
+        "roof_shard_02",
+        "scholar_tree"
+      ]
+    },
+    {
+      "previous_batch": "村口浅溪与河童-v0.0.1",
+      "png_count": 17,
+      "recolored": [],
+      "retained_palette": [
+        "kappa_hold",
+        "kappa_peek",
+        "kappa_reach",
+        "kappa_rise",
+        "lamp_reflection",
+        "ripple_00",
+        "ripple_01",
+        "splash_00",
+        "splash_01",
+        "splash_02",
+        "step_stone_high",
+        "step_stone_low",
+        "stream_bank_left",
+        "stream_bank_right",
+        "stream_bed",
+        "stream_section",
+        "stream_surface"
+      ]
+    },
+    {
+      "previous_batch": "村口香火地标-v0.0.1",
+      "png_count": 10,
+      "recolored": [
+        "ancestral_hall",
+        "candle_altar",
+        "incense_burner",
+        "shrine",
+        "shrine_table"
+      ],
+      "retained_palette": [
+        "flame_warm_00",
+        "flame_warm_01",
+        "hall_lantern",
+        "incense_bundle",
+        "red_candle_pickup"
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "cliff_face",
+      "title": "崖面",
+      "group": "首屏地块",
+      "files": [
+        "png/首屏地块/cliff_face.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/首屏资源-v0.0.1/cliff_face.png"
+      ],
+      "canvas_a": [
+        16,
+        16
+      ],
+      "anchor_a": [
+        0,
+        0
+      ],
+      "anchor_basis": "拼接原点",
+      "placement": "与崖口按原网格拼接",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/ground_tiles.aseprite",
+      "alpha": "满铺地块",
+      "recolored_visible_pixels": 5
+    },
+    {
+      "id": "cliff_left",
+      "title": "左崖口",
+      "group": "首屏地块",
+      "files": [
+        "png/首屏地块/cliff_left.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/首屏资源-v0.0.1/cliff_left.png"
+      ],
+      "canvas_a": [
+        16,
+        16
+      ],
+      "anchor_a": [
+        0,
+        0
+      ],
+      "anchor_basis": "拼接原点",
+      "placement": "地表左收边",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/ground_tiles.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 22
+    },
+    {
+      "id": "cliff_right",
+      "title": "右崖口",
+      "group": "首屏地块",
+      "files": [
+        "png/首屏地块/cliff_right.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/首屏资源-v0.0.1/cliff_right.png"
+      ],
+      "canvas_a": [
+        16,
+        16
+      ],
+      "anchor_a": [
+        0,
+        0
+      ],
+      "anchor_basis": "拼接原点",
+      "placement": "地表右收边",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/ground_tiles.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 29
+    },
+    {
+      "id": "ground_top",
+      "title": "土路顶边",
+      "group": "首屏地块",
+      "files": [
+        "png/首屏地块/ground_top.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/首屏资源-v0.0.1/ground_top.png"
+      ],
+      "canvas_a": [
+        16,
+        8
+      ],
+      "anchor_a": [
+        0,
+        0
+      ],
+      "anchor_basis": "拼接原点",
+      "placement": "可走面顶边 Y=940 W",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/ground_tiles.aseprite",
+      "alpha": "满铺地块",
+      "recolored_visible_pixels": 126
+    },
+    {
+      "id": "offering_plate",
+      "title": "素供碟",
+      "group": "墓地",
+      "files": [
+        "png/墓地/offering_plate.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/墓地第二批-v0.0.1/offering_plate.png"
+      ],
+      "canvas_a": [
+        13,
+        5
+      ],
+      "anchor_a": [
+        6.5,
+        5
+      ],
+      "anchor_basis": "试摆锚点",
+      "placement": "碟底接桌面，拾取后单独隐藏",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/cemetery_props.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 37
+    },
+    {
+      "id": "offering_table",
+      "title": "供桌",
+      "group": "墓地",
+      "files": [
+        "png/墓地/offering_table.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/墓地第二批-v0.0.1/offering_table.png"
+      ],
+      "canvas_a": [
+        55,
+        23
+      ],
+      "anchor_a": [
+        27.5,
+        23
+      ],
+      "anchor_basis": "试摆锚点",
+      "placement": "底锚落地，桌面承托素供",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/cemetery_props.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 687
+    },
+    {
+      "id": "paper_doll_grab",
+      "title": "纸人抱持",
+      "group": "墓地",
+      "files": [
+        "png/墓地/paper_doll_grab.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/墓地第二批-v0.0.1/paper_doll_grab.png"
+      ],
+      "canvas_a": [
+        32,
+        56
+      ],
+      "anchor_a": [
+        16,
+        52
+      ],
+      "anchor_basis": "D06 足底锚",
+      "placement": "脚底，与静止姿势同锚",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/cemetery_props.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 223
+    },
+    {
+      "id": "paper_doll_idle",
+      "title": "纸人静止",
+      "group": "墓地",
+      "files": [
+        "png/墓地/paper_doll_idle.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/墓地第二批-v0.0.1/paper_doll_idle.png"
+      ],
+      "canvas_a": [
+        32,
+        56
+      ],
+      "anchor_a": [
+        16,
+        52
+      ],
+      "anchor_basis": "D06 足底锚",
+      "placement": "脚底，与抱持姿势同锚",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/cemetery_props.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 165
+    },
+    {
+      "id": "road_ghost",
+      "title": "拦路鬼",
+      "group": "墓地",
+      "files": [
+        "png/墓地/road_ghost.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/墓地第二批-v0.0.1/road_ghost.png"
+      ],
+      "canvas_a": [
+        32,
+        64
+      ],
+      "anchor_a": [
+        16,
+        60
+      ],
+      "anchor_basis": "D06 足底锚",
+      "placement": "角色脚底",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": false,
+      "native": "分层稿/cemetery_props.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 0
+    },
+    {
+      "id": "roof_shard_00",
+      "title": "碎瓦变体",
+      "group": "墓地",
+      "files": [
+        "png/墓地/roof_shard_00.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/墓地第二批-v0.0.1/roof_shard_00.png"
+      ],
+      "canvas_a": [
+        6,
+        3
+      ],
+      "anchor_a": [
+        3,
+        3
+      ],
+      "anchor_basis": "试摆锚点",
+      "placement": "三种独立摆件",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": false,
+      "native": "分层稿/cemetery_props.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 0
+    },
+    {
+      "id": "roof_shard_01",
+      "title": "碎瓦变体",
+      "group": "墓地",
+      "files": [
+        "png/墓地/roof_shard_01.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/墓地第二批-v0.0.1/roof_shard_01.png"
+      ],
+      "canvas_a": [
+        6,
+        3
+      ],
+      "anchor_a": [
+        3,
+        3
+      ],
+      "anchor_basis": "试摆锚点",
+      "placement": "三种独立摆件",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": false,
+      "native": "分层稿/cemetery_props.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 0
+    },
+    {
+      "id": "roof_shard_02",
+      "title": "碎瓦变体",
+      "group": "墓地",
+      "files": [
+        "png/墓地/roof_shard_02.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/墓地第二批-v0.0.1/roof_shard_02.png"
+      ],
+      "canvas_a": [
+        6,
+        3
+      ],
+      "anchor_a": [
+        3,
+        3
+      ],
+      "anchor_basis": "试摆锚点",
+      "placement": "三种独立摆件",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": false,
+      "native": "分层稿/cemetery_props.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 0
+    },
+    {
+      "id": "scholar_tree",
+      "title": "老槐树",
+      "group": "墓地",
+      "files": [
+        "png/墓地/scholar_tree.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/墓地第二批-v0.0.1/scholar_tree.png"
+      ],
+      "canvas_a": [
+        95,
+        115
+      ],
+      "anchor_a": [
+        47.5,
+        115
+      ],
+      "anchor_basis": "试摆锚点",
+      "placement": "树根落地",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": false,
+      "native": "分层稿/cemetery_props.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 0
+    },
+    {
+      "id": "sign_cemetery_blank",
+      "title": "墓地牌体",
+      "group": "墓地",
+      "files": [
+        "png/墓地/sign_cemetery_blank.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/墓地第二批-v0.0.1/sign_cemetery_blank.png"
+      ],
+      "canvas_a": [
+        30,
+        23
+      ],
+      "anchor_a": [
+        15,
+        23
+      ],
+      "anchor_basis": "试摆锚点",
+      "placement": "与字面使用同一画布原点",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/cemetery_props.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 409
+    },
+    {
+      "id": "sign_cemetery_text",
+      "title": "墓地字面",
+      "group": "墓地",
+      "files": [
+        "png/墓地/sign_cemetery_text.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/墓地第二批-v0.0.1/sign_cemetery_text.png"
+      ],
+      "canvas_a": [
+        30,
+        23
+      ],
+      "anchor_a": [
+        15,
+        23
+      ],
+      "anchor_basis": "试摆锚点",
+      "placement": "与牌体同锚点",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/cemetery_props.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 124
+    },
+    {
+      "id": "soul_banner",
+      "title": "魂幡",
+      "group": "墓地",
+      "files": [
+        "png/墓地/soul_banner.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/墓地第二批-v0.0.1/soul_banner.png"
+      ],
+      "canvas_a": [
+        23,
+        65
+      ],
+      "anchor_a": [
+        11.5,
+        65
+      ],
+      "anchor_basis": "试摆锚点",
+      "placement": "底锚落地，原幡面与杆形状保留",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/cemetery_props.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 374
+    },
+    {
+      "id": "tombstone_gate",
+      "title": "门禁墓碑",
+      "group": "墓地",
+      "files": [
+        "png/墓地/tombstone_gate.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/墓地第二批-v0.0.1/tombstone_gate.png"
+      ],
+      "canvas_a": [
+        38,
+        50
+      ],
+      "anchor_a": [
+        19,
+        50
+      ],
+      "anchor_basis": "试摆锚点",
+      "placement": "视觉中心 X=2040 W",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/cemetery_props.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 915
+    },
+    {
+      "id": "ancestral_hall",
+      "title": "祠堂主体",
+      "group": "村口香火",
+      "files": [
+        "png/村口香火/ancestral_hall.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/村口香火地标-v0.0.1/png/ancestral_hall.png"
+      ],
+      "canvas_a": [
+        85,
+        75
+      ],
+      "anchor_a": [
+        42.5,
+        75
+      ],
+      "anchor_basis": "沿用上批元数据",
+      "placement": "台阶底边中心落地。空匾供关卡字面使用，两侧挂灯独立。",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/ancestral_hall.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 3475
+    },
+    {
+      "id": "candle_altar",
+      "title": "石烛台",
+      "group": "村口香火",
+      "files": [
+        "png/村口香火/candle_altar.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/村口香火地标-v0.0.1/png/candle_altar.png"
+      ],
+      "canvas_a": [
+        23,
+        40
+      ],
+      "anchor_a": [
+        11.5,
+        40
+      ],
+      "anchor_basis": "沿用上批元数据",
+      "placement": "底边中心落地，上部留空给火焰。石盘对齐现有关卡。",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/candle_altar.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 56
+    },
+    {
+      "id": "flame_warm",
+      "title": "烛台暖焰",
+      "group": "村口香火",
+      "files": [
+        "png/村口香火/flame_warm_00.png",
+        "png/村口香火/flame_warm_01.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/村口香火地标-v0.0.1/png/flame_warm_00.png",
+        "docs/assets/art/源文件/村口香火地标-v0.0.1/png/flame_warm_01.png"
+      ],
+      "canvas_a": [
+        9,
+        15
+      ],
+      "anchor_a": [
+        4,
+        15
+      ],
+      "anchor_basis": "沿用上批元数据",
+      "placement": "00 → 01 循环。点亮后显示，以 2 W/源像素试放，火高 30 W。",
+      "frame_count": 2,
+      "frame_order": [
+        0,
+        1
+      ],
+      "fps": 4,
+      "frame_duration_ms": [
+        250,
+        250
+      ],
+      "loop": true,
+      "recolored": false,
+      "native": "分层稿/flame_warm.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 0
+    },
+    {
+      "id": "hall_lantern",
+      "title": "祠堂挂灯",
+      "group": "村口香火",
+      "files": [
+        "png/村口香火/hall_lantern.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/村口香火地标-v0.0.1/png/hall_lantern.png"
+      ],
+      "canvas_a": [
+        7,
+        13
+      ],
+      "anchor_a": [
+        3,
+        0
+      ],
+      "anchor_basis": "沿用上批元数据",
+      "placement": "顶绳挂点对檐下铁钩，同图挂左右各一次。",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": false,
+      "native": "分层稿/ancestral_hall.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 0
+    },
+    {
+      "id": "incense_bundle",
+      "title": "香束",
+      "group": "村口香火",
+      "files": [
+        "png/村口香火/incense_bundle.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/村口香火地标-v0.0.1/png/incense_bundle.png"
+      ],
+      "canvas_a": [
+        5,
+        15
+      ],
+      "anchor_a": [
+        2,
+        15
+      ],
+      "anchor_basis": "沿用上批元数据",
+      "placement": "香脚入炉，三支香共用一个锚点。",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": false,
+      "native": "分层稿/shrine.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 0
+    },
+    {
+      "id": "incense_burner",
+      "title": "香炉",
+      "group": "村口香火",
+      "files": [
+        "png/村口香火/incense_burner.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/村口香火地标-v0.0.1/png/incense_burner.png"
+      ],
+      "canvas_a": [
+        9,
+        6
+      ],
+      "anchor_a": [
+        4,
+        6
+      ],
+      "anchor_basis": "沿用上批元数据",
+      "placement": "炉足落在案面左侧，炉口收住香脚。",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/shrine.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 30
+    },
+    {
+      "id": "red_candle_pickup",
+      "title": "可拾取红烛",
+      "group": "村口香火",
+      "files": [
+        "png/村口香火/red_candle_pickup.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/村口香火地标-v0.0.1/png/red_candle_pickup.png"
+      ],
+      "canvas_a": [
+        4,
+        15
+      ],
+      "anchor_a": [
+        2,
+        15
+      ],
+      "anchor_basis": "沿用上批元数据",
+      "placement": "独立一支，含小焰。拾取后整张隐藏，香案与香炉仍在。",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": false,
+      "native": "分层稿/shrine.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 0
+    },
+    {
+      "id": "shrine",
+      "title": "神龛龛体",
+      "group": "村口香火",
+      "files": [
+        "png/村口香火/shrine.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/村口香火地标-v0.0.1/png/shrine.png"
+      ],
+      "canvas_a": [
+        50,
+        64
+      ],
+      "anchor_a": [
+        25,
+        64
+      ],
+      "anchor_basis": "沿用上批元数据",
+      "placement": "石基底边中心落地。龛体保留神位牌，案、炉、香、红烛分别叠放。",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/shrine.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 221
+    },
+    {
+      "id": "shrine_table",
+      "title": "神龛香案",
+      "group": "村口香火",
+      "files": [
+        "png/村口香火/shrine_table.png"
+      ],
+      "original_files": [
+        "docs/assets/art/源文件/村口香火地标-v0.0.1/png/shrine_table.png"
+      ],
+      "canvas_a": [
+        29,
+        13
+      ],
+      "anchor_a": [
+        14,
+        0
+      ],
+      "anchor_basis": "沿用上批元数据",
+      "placement": "沿用图一供桌的木作，适配为宽 116 W、高 52 W。锚点在案面上沿。",
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "recolored": true,
+      "native": "分层稿/shrine.aseprite",
+      "alpha": "透明底",
+      "recolored_visible_pixels": 205
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "shrine",
+      "world_anchor_w": [
+        900,
+        940
+      ],
+      "parts": [
+        {
+          "asset": "shrine",
+          "anchor_at_a": [
+            25,
+            64
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            900,
+            940
+          ]
+        },
+        {
+          "asset": "shrine_table",
+          "anchor_at_a": [
+            25,
+            41
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            900,
+            848
+          ]
+        },
+        {
+          "asset": "incense_bundle",
+          "anchor_at_a": [
+            17,
+            37
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            868,
+            832
+          ]
+        },
+        {
+          "asset": "incense_burner",
+          "anchor_at_a": [
+            17,
+            41
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            868,
+            848
+          ]
+        },
+        {
+          "asset": "red_candle_pickup",
+          "anchor_at_a": [
+            25,
+            41
+          ],
+          "state": "拾取前可见",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            900,
+            848
+          ]
+        }
+      ],
+      "sockets_a": {
+        "桌面中心": [
+          25,
+          41
+        ],
+        "炉口": [
+          17,
+          37
+        ],
+        "红烛底": [
+          25,
+          41
+        ]
+      }
+    },
+    {
+      "id": "ancestral_hall",
+      "world_anchor_w": [
+        1400,
+        940
+      ],
+      "parts": [
+        {
+          "asset": "ancestral_hall",
+          "anchor_at_a": [
+            42.5,
+            75
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            1400.0,
+            940
+          ]
+        },
+        {
+          "asset": "hall_lantern",
+          "anchor_at_a": [
+            17,
+            29
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            1298.0,
+            756
+          ]
+        },
+        {
+          "asset": "hall_lantern",
+          "anchor_at_a": [
+            68,
+            29
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            1502.0,
+            756
+          ]
+        }
+      ],
+      "sockets_a": {
+        "匾心": [
+          42.5,
+          21
+        ],
+        "左灯顶绳": [
+          17,
+          29
+        ],
+        "右灯顶绳": [
+          68,
+          29
+        ]
+      }
+    },
+    {
+      "id": "candle_altar",
+      "world_anchor_w": [
+        1650,
+        940
+      ],
+      "parts": [
+        {
+          "asset": "candle_altar",
+          "anchor_at_a": [
+            11.5,
+            40
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            1650.0,
+            940
+          ]
+        },
+        {
+          "asset": "flame_warm",
+          "anchor_at_a": [
+            11.5,
+            18
+          ],
+          "state": "点亮后可见",
+          "world_px_per_source_px": 2,
+          "world_anchor_w": [
+            1650.0,
+            852
+          ]
+        }
+      ],
+      "sockets_a": {
+        "焰根": [
+          11.5,
+          18
+        ]
+      }
+    }
+  ],
+  "native_files": [
+    {
+      "id": "ground_tiles",
+      "file": "分层稿/ground_tiles.aseprite",
+      "canvas_a_px": [
+        100,
+        26
+      ],
+      "frame_count": 1,
+      "layers": [
+        "ground_top",
+        "cliff_left",
+        "cliff_face",
+        "cliff_right"
+      ],
+      "slices": [
+        {
+          "asset": "ground_top",
+          "rect_xywh": [
+            3,
+            3,
+            16,
+            8
+          ]
+        },
+        {
+          "asset": "cliff_left",
+          "rect_xywh": [
+            27,
+            3,
+            16,
+            16
+          ]
+        },
+        {
+          "asset": "cliff_face",
+          "rect_xywh": [
+            51,
+            3,
+            16,
+            16
+          ]
+        },
+        {
+          "asset": "cliff_right",
+          "rect_xywh": [
+            75,
+            3,
+            16,
+            16
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cemetery_props",
+      "file": "分层稿/cemetery_props.aseprite",
+      "canvas_a_px": [
+        290,
+        138
+      ],
+      "frame_count": 1,
+      "layers": [
+        "scholar_tree",
+        "soul_banner",
+        "tombstone_gate",
+        "paper_doll_idle",
+        "paper_doll_grab",
+        "road_ghost",
+        "sign_cemetery_blank",
+        "sign_cemetery_text",
+        "offering_table",
+        "offering_plate",
+        "roof_shard_00",
+        "roof_shard_01",
+        "roof_shard_02"
+      ],
+      "slices": [
+        {
+          "asset": "scholar_tree",
+          "rect_xywh": [
+            3,
+            12,
+            95,
+            115
+          ]
+        },
+        {
+          "asset": "soul_banner",
+          "rect_xywh": [
+            105,
+            8,
+            23,
+            65
+          ]
+        },
+        {
+          "asset": "tombstone_gate",
+          "rect_xywh": [
+            134,
+            8,
+            38,
+            50
+          ]
+        },
+        {
+          "asset": "paper_doll_idle",
+          "rect_xywh": [
+            180,
+            3,
+            32,
+            56
+          ]
+        },
+        {
+          "asset": "paper_doll_grab",
+          "rect_xywh": [
+            218,
+            3,
+            32,
+            56
+          ]
+        },
+        {
+          "asset": "road_ghost",
+          "rect_xywh": [
+            255,
+            3,
+            32,
+            64
+          ]
+        },
+        {
+          "asset": "sign_cemetery_blank",
+          "rect_xywh": [
+            106,
+            83,
+            30,
+            23
+          ]
+        },
+        {
+          "asset": "sign_cemetery_text",
+          "rect_xywh": [
+            147,
+            83,
+            30,
+            23
+          ]
+        },
+        {
+          "asset": "offering_table",
+          "rect_xywh": [
+            185,
+            83,
+            55,
+            23
+          ]
+        },
+        {
+          "asset": "offering_plate",
+          "rect_xywh": [
+            251,
+            89,
+            13,
+            5
+          ]
+        },
+        {
+          "asset": "roof_shard_00",
+          "rect_xywh": [
+            117,
+            123,
+            6,
+            3
+          ]
+        },
+        {
+          "asset": "roof_shard_01",
+          "rect_xywh": [
+            137,
+            123,
+            6,
+            3
+          ]
+        },
+        {
+          "asset": "roof_shard_02",
+          "rect_xywh": [
+            157,
+            123,
+            6,
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shrine",
+      "file": "分层稿/shrine.aseprite",
+      "canvas_a_px": [
+        50,
+        64
+      ],
+      "frame_count": 1,
+      "layers": [
+        "niche_posts",
+        "stone_base",
+        "roof_tiles",
+        "spirit_tablet",
+        "shrine_table",
+        "incense_bundle",
+        "incense_burner",
+        "red_candle_pickup"
+      ]
+    },
+    {
+      "id": "ancestral_hall",
+      "file": "分层稿/ancestral_hall.aseprite",
+      "canvas_a_px": [
+        85,
+        75
+      ],
+      "frame_count": 1,
+      "layers": [
+        "wall_posts_windows",
+        "roof_tiles",
+        "stone_steps",
+        "double_door",
+        "blank_plaque",
+        "hall_lantern_left",
+        "hall_lantern_right"
+      ]
+    },
+    {
+      "id": "candle_altar",
+      "file": "分层稿/candle_altar.aseprite",
+      "canvas_a_px": [
+        23,
+        40
+      ],
+      "frame_count": 1,
+      "layers": [
+        "carved_shaft",
+        "stone_foot",
+        "empty_bowl"
+      ]
+    },
+    {
+      "id": "flame_warm",
+      "file": "分层稿/flame_warm.aseprite",
+      "canvas_a_px": [
+        9,
+        15
+      ],
+      "frame_count": 2,
+      "layers": [
+        "flame_warm"
+      ]
+    }
+  ]
+}

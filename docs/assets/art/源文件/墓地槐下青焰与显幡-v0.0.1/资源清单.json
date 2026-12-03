@@ -1,0 +1,867 @@
+{
+  "batch": "墓地槐下青焰与显幡-v0.0.1",
+  "date": "2026-12-03",
+  "status": "关卡实机临时试摆通过，候选稿待选用",
+  "units": {
+    "A": "1× 美术像素",
+    "W": "关卡世界像素",
+    "A_to_W": 4,
+    "coordinates": "坐标原点在未裁切画布左上边界，向右及向下为正。",
+    "alpha": "PNG 单帧及前景为 RGBA 像素画，alpha 0 / 255；场景成图和环境底图全不透明。"
+  },
+  "palette": {
+    "id": "D09",
+    "version": "v0.0.7",
+    "file": "色板/夜路32色-v0.0.7.gpl",
+    "colors": 32,
+    "sha256": "ed733f74fa5fd311e94e37684a4305a938a77765b6f67dea3a5616833421c9c5"
+  },
+  "assets": {
+    "huai_banner_cord": {
+      "name_zh": "悬索",
+      "frame_count": 1,
+      "canvas_A": [
+        27,
+        55
+      ],
+      "anchor_A": [
+        13.5,
+        54
+      ],
+      "mount_world_W": [
+        1700,
+        568
+      ],
+      "playback": "static",
+      "notes": "横杆高度的中点。V 形索两端与横杆相接。",
+      "frames": [
+        {
+          "file": "png/huai_banner_cord.png",
+          "size_px": [
+            27,
+            55
+          ],
+          "visible_bounds_ltrb_exclusive": [
+            2,
+            1,
+            25,
+            55
+          ],
+          "D09_indices": [
+            2,
+            13,
+            14,
+            18,
+            19,
+            20
+          ],
+          "alpha_levels": [
+            0,
+            255
+          ]
+        }
+      ]
+    },
+    "huai_banner_bar": {
+      "name_zh": "铜箍木横杆",
+      "frame_count": 1,
+      "canvas_A": [
+        27,
+        3
+      ],
+      "anchor_A": [
+        13.5,
+        1
+      ],
+      "mount_world_W": [
+        1700,
+        568
+      ],
+      "playback": "static",
+      "notes": "木杆中点，与悬索共用定位。",
+      "frames": [
+        {
+          "file": "png/huai_banner_bar.png",
+          "size_px": [
+            27,
+            3
+          ],
+          "visible_bounds_ltrb_exclusive": [
+            0,
+            0,
+            27,
+            3
+          ],
+          "D09_indices": [
+            17,
+            18,
+            19,
+            25,
+            26,
+            30
+          ],
+          "alpha_levels": [
+            0,
+            255
+          ]
+        }
+      ]
+    },
+    "huai_banner_panel": {
+      "name_zh": "空白幡布",
+      "frame_count": 1,
+      "canvas_A": [
+        21,
+        65
+      ],
+      "anchor_A": [
+        10.5,
+        1
+      ],
+      "mount_world_W": [
+        1700,
+        575
+      ],
+      "playback": "static",
+      "notes": "现有幡布节点的转轴。幡布上端有三个系结，中央留给字面。",
+      "frames": [
+        {
+          "file": "png/huai_banner_panel.png",
+          "size_px": [
+            21,
+            65
+          ],
+          "visible_bounds_ltrb_exclusive": [
+            0,
+            0,
+            21,
+            65
+          ],
+          "D09_indices": [
+            14,
+            18,
+            19,
+            20,
+            21,
+            30
+          ],
+          "alpha_levels": [
+            0,
+            255
+          ]
+        }
+      ]
+    },
+    "huai_banner_streamer_l": {
+      "name_zh": "左飘带",
+      "frame_count": 1,
+      "canvas_A": [
+        7,
+        36
+      ],
+      "anchor_A": [
+        3.5,
+        0
+      ],
+      "mount_world_W": [
+        1653,
+        573
+      ],
+      "playback": "static",
+      "notes": "左侧系结，上边中心。",
+      "frames": [
+        {
+          "file": "png/huai_banner_streamer_l.png",
+          "size_px": [
+            7,
+            36
+          ],
+          "visible_bounds_ltrb_exclusive": [
+            2,
+            0,
+            5,
+            34
+          ],
+          "D09_indices": [
+            18,
+            19,
+            20,
+            21,
+            30
+          ],
+          "alpha_levels": [
+            0,
+            255
+          ]
+        }
+      ]
+    },
+    "huai_banner_streamer_r": {
+      "name_zh": "右飘带",
+      "frame_count": 1,
+      "canvas_A": [
+        7,
+        36
+      ],
+      "anchor_A": [
+        3.5,
+        0
+      ],
+      "mount_world_W": [
+        1747,
+        573
+      ],
+      "playback": "static",
+      "notes": "右侧系结，上边中心。",
+      "frames": [
+        {
+          "file": "png/huai_banner_streamer_r.png",
+          "size_px": [
+            7,
+            36
+          ],
+          "visible_bounds_ltrb_exclusive": [
+            1,
+            0,
+            6,
+            35
+          ],
+          "D09_indices": [
+            18,
+            19,
+            20,
+            21,
+            22,
+            29,
+            30
+          ],
+          "alpha_levels": [
+            0,
+            255
+          ]
+        }
+      ]
+    },
+    "huai_banner_inscription": {
+      "name_zh": "幡面竖字",
+      "frame_count": 1,
+      "canvas_A": [
+        17,
+        50
+      ],
+      "anchor_A": [
+        8.5,
+        0
+      ],
+      "mount_world_W": [
+        1700,
+        603
+      ],
+      "playback": "static",
+      "notes": "竖排『槐下莫摇铃』。随幡布一起旋转。",
+      "frames": [
+        {
+          "file": "png/huai_banner_inscription.png",
+          "size_px": [
+            17,
+            50
+          ],
+          "visible_bounds_ltrb_exclusive": [
+            3,
+            0,
+            13,
+            49
+          ],
+          "D09_indices": [
+            29
+          ],
+          "alpha_levels": [
+            0,
+            255
+          ]
+        }
+      ]
+    },
+    "huai_banner_sway": {
+      "name_zh": "魂幡随风",
+      "frame_count": 4,
+      "canvas_A": [
+        41,
+        128
+      ],
+      "anchor_A": [
+        20.5,
+        55
+      ],
+      "mount_world_W": [
+        1700,
+        568
+      ],
+      "playback": "loop",
+      "loop_ms": 1820,
+      "notes": "横杆中心固定。显现后的循环，摆形依次取程序一周的四个相位。",
+      "sheet": "帧表/huai_banner_sway_sheet.png",
+      "editable": "动作源稿/huai_banner_sway.aseprite",
+      "frames": [
+        {
+          "file": "png/huai_banner_sway_00.png",
+          "index": 0,
+          "duration_ms": 450,
+          "sheet_rect_xywh": [
+            0,
+            0,
+            41,
+            128
+          ],
+          "size_px": [
+            41,
+            128
+          ],
+          "visible_bounds_ltrb_exclusive": [
+            6,
+            2,
+            34,
+            121
+          ],
+          "D09_indices": [
+            2,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            25,
+            26,
+            29,
+            30
+          ],
+          "alpha_levels": [
+            0,
+            255
+          ]
+        },
+        {
+          "file": "png/huai_banner_sway_01.png",
+          "index": 1,
+          "duration_ms": 460,
+          "sheet_rect_xywh": [
+            41,
+            0,
+            41,
+            128
+          ],
+          "size_px": [
+            41,
+            128
+          ],
+          "visible_bounds_ltrb_exclusive": [
+            6,
+            2,
+            34,
+            121
+          ],
+          "D09_indices": [
+            2,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            25,
+            26,
+            29,
+            30
+          ],
+          "alpha_levels": [
+            0,
+            255
+          ]
+        },
+        {
+          "file": "png/huai_banner_sway_02.png",
+          "index": 2,
+          "duration_ms": 450,
+          "sheet_rect_xywh": [
+            82,
+            0,
+            41,
+            128
+          ],
+          "size_px": [
+            41,
+            128
+          ],
+          "visible_bounds_ltrb_exclusive": [
+            7,
+            2,
+            35,
+            121
+          ],
+          "D09_indices": [
+            2,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            25,
+            26,
+            29,
+            30
+          ],
+          "alpha_levels": [
+            0,
+            255
+          ]
+        },
+        {
+          "file": "png/huai_banner_sway_03.png",
+          "index": 3,
+          "duration_ms": 460,
+          "sheet_rect_xywh": [
+            123,
+            0,
+            41,
+            128
+          ],
+          "size_px": [
+            41,
+            128
+          ],
+          "visible_bounds_ltrb_exclusive": [
+            7,
+            2,
+            36,
+            121
+          ],
+          "D09_indices": [
+            2,
+            13,
+            14,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            25,
+            26,
+            29,
+            30
+          ],
+          "alpha_levels": [
+            0,
+            255
+          ]
+        }
+      ]
+    },
+    "flame_cold": {
+      "name_zh": "槐下青焰",
+      "frame_count": 2,
+      "canvas_A": [
+        9,
+        15
+      ],
+      "anchor_A": [
+        4,
+        15
+      ],
+      "mount_world_W": null,
+      "playback": "loop",
+      "loop_ms": 500,
+      "notes": "与首屏两张暖焰共用轮廓，焰根对 Lamp/Body 的局部 (0,5) W。",
+      "sheet": "帧表/flame_cold_sheet.png",
+      "editable": "动作源稿/flame_cold.aseprite",
+      "frames": [
+        {
+          "file": "png/flame_cold_00.png",
+          "index": 0,
+          "duration_ms": 250,
+          "sheet_rect_xywh": [
+            0,
+            0,
+            9,
+            15
+          ],
+          "size_px": [
+            9,
+            15
+          ],
+          "visible_bounds_ltrb_exclusive": [
+            0,
+            0,
+            9,
+            15
+          ],
+          "D09_indices": [
+            7,
+            10,
+            11,
+            12
+          ],
+          "alpha_levels": [
+            0,
+            255
+          ]
+        },
+        {
+          "file": "png/flame_cold_01.png",
+          "index": 1,
+          "duration_ms": 250,
+          "sheet_rect_xywh": [
+            9,
+            0,
+            9,
+            15
+          ],
+          "size_px": [
+            9,
+            15
+          ],
+          "visible_bounds_ltrb_exclusive": [
+            0,
+            0,
+            9,
+            15
+          ],
+          "D09_indices": [
+            7,
+            10,
+            11,
+            12
+          ],
+          "alpha_levels": [
+            0,
+            255
+          ]
+        }
+      ]
+    }
+  },
+  "assembly": {
+    "static_preview_file": "动作源稿/魂幡静止对位-透明.png",
+    "master_canvas_A": [
+      41,
+      128
+    ],
+    "master_origin_world_W": [
+      1618,
+      348
+    ],
+    "bar_anchor_A": [
+      20.5,
+      55.0
+    ],
+    "panel_and_ribbon_pivots_A": {
+      "panel": [
+        20.5,
+        56.75
+      ],
+      "left": [
+        8.75,
+        56.25
+      ],
+      "right": [
+        32.25,
+        56.25
+      ]
+    },
+    "gutter_notes": "0 间距，未裁边，逐帧锚点固定。场景挂点保留亚像素，1× 帧表按像素中心采样。",
+    "extra_lettering": {
+      "file": "动作源稿/huai_banner_inscription_66x200w.png",
+      "frame_count": 1,
+      "text_top_to_bottom": "槐下莫摇铃",
+      "unit": "W",
+      "canvas_W": [
+        66,
+        200
+      ],
+      "anchor_W": [
+        33,
+        0
+      ],
+      "position_W": [
+        1700,
+        603
+      ],
+      "origin_local_to_pivot_W": [
+        -33,
+        28
+      ],
+      "form": "世界尺寸另排字面，截图采用此稿。",
+      "size_px": [
+        66,
+        200
+      ],
+      "visible_bounds_ltrb_exclusive": [
+        20,
+        7,
+        46,
+        193
+      ],
+      "D09_indices": [
+        29
+      ],
+      "alpha_levels": [
+        0,
+        255
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "title": "铃未动",
+      "frame_count": 1,
+      "canvas_A": [
+        480,
+        270
+      ],
+      "canvas_delivery_px": [
+        1920,
+        1080
+      ],
+      "scale": "nearest x4",
+      "shared_origin_top_left_A": [
+        0,
+        0
+      ],
+      "native": "概念原画/铃未动.aseprite",
+      "full": "概念原画/铃未动-480x270.png",
+      "foreground": "概念原画/铃未动-互动前景-透明.png",
+      "background": "概念原画/铃未动-场景底图.png",
+      "native_layers": [
+        "night_road",
+        "ground_light",
+        "traveler_and_soul"
+      ],
+      "file_4x": "墓地-铃未动-v0.0.1.png",
+      "foreground_file_4x": "墓地-铃未动-互动前景-透明-v0.0.1.png",
+      "foreground_content": "提灯人与跟随魂",
+      "full_D09_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        23,
+        24,
+        25,
+        26,
+        27,
+        28,
+        29,
+        31
+      ],
+      "foreground_bounds_A": [
+        235,
+        130,
+        338,
+        223
+      ]
+    },
+    {
+      "title": "槐下见幡",
+      "frame_count": 1,
+      "canvas_A": [
+        480,
+        270
+      ],
+      "canvas_delivery_px": [
+        1920,
+        1080
+      ],
+      "scale": "nearest x4",
+      "shared_origin_top_left_A": [
+        0,
+        0
+      ],
+      "native": "概念原画/槐下见幡.aseprite",
+      "full": "概念原画/槐下见幡-480x270.png",
+      "foreground": "概念原画/槐下见幡-互动前景-透明.png",
+      "background": "概念原画/槐下见幡-场景底图.png",
+      "native_layers": [
+        "night_road",
+        "ground_light",
+        "hanging_banner",
+        "traveler_and_soul"
+      ],
+      "file_4x": "墓地-槐下见幡-v0.0.1.png",
+      "foreground_file_4x": "墓地-槐下见幡-互动前景-透明-v0.0.1.png",
+      "foreground_content": "提灯人、跟随魂与悬幡；悬幡在母稿中另有独立层",
+      "full_D09_indices": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22,
+        23,
+        24,
+        25,
+        26,
+        27,
+        29,
+        30
+      ],
+      "foreground_bounds_A": [
+        183,
+        47,
+        382,
+        229
+      ]
+    }
+  ],
+  "trial": {
+    "engine": "Godot 4.7.2",
+    "entry": "res://scenes/main/main.tscn",
+    "placement": "在第一章槐树暗区定位角色，再以原短摇输入触发。数据与截图来自临时注入的分件。",
+    "results": {
+      "banner_persists_after_warm": true,
+      "bar_rest_world": [
+        1700.0,
+        568.0
+      ],
+      "canvas_px": [
+        960,
+        540
+      ],
+      "cloth_pivot_w": [
+        1700.0,
+        575.0
+      ],
+      "cold_timer_at_release_s": 12.0,
+      "first_full_frame_at_60fps": 34,
+      "first_warm_frame_at_60fps": 720,
+      "maximum_swing_rad": [
+        0.0260000005364418,
+        0.0699999555945396,
+        0.0619998686015606
+      ],
+      "oil_change_at_release_wrt_previous_frame": 8.0,
+      "problems": [],
+      "resentment_after_ring": 20.0,
+      "reveal_mid_alpha": 0.837715983390808,
+      "reveal_mid_progress": 0.454545454545454,
+      "reveal_mid_y_w": -10.386176109314,
+      "reveal_start_alpha": 0.0,
+      "reveal_start_y_w": -64.0,
+      "ribbon_pivots_w": [
+        [
+          1653.0,
+          573.0
+        ],
+        [
+          1747.0,
+          573.0
+        ]
+      ],
+      "warm_again": true,
+      "wick_frame_count": 2
+    }
+  },
+  "production": {
+    "image_tool": "内置 imagegen",
+    "generated_inputs": {
+      "plate_a": {
+        "prompt": "Use case: stylized-concept. Production pixel art for the folklore sidescroller Wogua, northern rural Chinese graveyard at night. Image one is the actual approved style reference: use its low-key ink-blue tonal hierarchy and little shaped clusters, not its composition or characters. Draw for a genuine 480x270 pixel canvas: stepped opaque pixel clusters, jagged tapers, carefully chosen negative space, handmade woodcut planes, no smooth gradients, no outlines around the whole image, no interfaces, lettering or signature. Palette of deep ink #0D1117, deep pool #171E27, tiles #1E2E43, locust shadow #22354C, slate #2D405C, gray blue #3A4E6C, muted edge #475B77, foothill mist #5D728C; maximum highlight of empty scene #798590, almost all night space lies between 02 and 07. Land fog is a few thin medium-dark blue irregular ribbons visible only directly against the FOOT of distant mountain layers, always below their ridge, never white fog, no fog across the walking line or up among branches. No moon disc, stars, lanterns, painted people, spirits, fire, banners or typography in the background plate. EMPTY PLATE A / before the bell. WIDE exact 16:9 landscape. Camera on opposite shoulder of a narrow ancient funeral road; a huge contorted Chinese scholar-tree trunk grows at the far LEFT (x16%) and its long crooked fork hangs like an elbow horizontally from left above the clearing; ornate ink silhouettes of hooked twigs. Long quiet central breathing space framed by two low shrubs and three low battered headstones. The pale sliver of night sky opens right of centre between two pointed mountain silhouettes. Broad side-scrolling walkable packed-earth track at y81%, seen slightly from the side, small slate and grass in foreground bottom 12%. Leave x38–76% of the road and centre clear for traveler. Separate sharply cut ridge shapes and shallow arching canopy, carefully weighted illustrated storybook keyframe. Only ambient night light.",
+        "transparent_background": false,
+        "reference_files": [
+          "docs/assets/art/源文件/墓地拦路鬼追击与灼退-v0.0.1/概念原画/回身照退-480x270.png"
+        ],
+        "generated_master_sha256": "e45150e1b3c099c1d458081bee67ca05c891e68d0d67d6eac083a54acac76887"
+      },
+      "plate_b": {
+        "prompt": "Use case: stylized-concept. Production pixel art for the folklore sidescroller Wogua, northern rural Chinese graveyard at night. Image one is the actual approved style reference: use its low-key ink-blue tonal hierarchy and little shaped clusters, not its composition or characters. Draw for a genuine 480x270 pixel canvas: stepped opaque pixel clusters, jagged tapers, carefully chosen negative space, handmade woodcut planes, no smooth gradients, no outlines around the whole image, no interfaces, lettering or signature. Palette of deep ink #0D1117, deep pool #171E27, tiles #1E2E43, locust shadow #22354C, slate #2D405C, gray blue #3A4E6C, muted edge #475B77, foothill mist #5D728C; maximum highlight of empty scene #798590, almost all night space lies between 02 and 07. Land fog is a few thin medium-dark blue irregular ribbons visible only directly against the FOOT of distant mountain layers, always below their ridge, never white fog, no fog across the walking line or up among branches. No moon disc, stars, lanterns, painted people, spirits, fire, banners or typography in the background plate. EMPTY PLATE B / after the taboo. Wide 16:9 staged closer and more intimate than a panorama. In a windswept graveyard, a giant gnarled Chinese scholar tree growing at the far RIGHT edge, corkscrewing roots in bottom right and its contorted elbow-shaped bough reaching back toward the LEFT near upper edge. A tall vertical gap of clean blue-gray air from x36–60% running y8% to y69%, with nothing in it, reserved for an independently composited hanging object. Small stacked slates and stumps at far left, two dark mountain saddles through the gap. Beneath, quiet level earthen road at exactly y84%, plenty of side view walk space near x60–78%. Top right corner shaped into dark intertwined leaves; left is more open, counterweights at bottom corners. Ominous, beautifully balanced, graphic hand-crafted pixel landscape, no artificial local lighting.",
+        "transparent_background": false,
+        "reference_files": [
+          "docs/assets/art/源文件/墓地拦路鬼追击与灼退-v0.0.1/概念原画/回身照退-480x270.png"
+        ],
+        "generated_master_sha256": "0339dc5ce54415a4060d8383c8df55d213a81509641c72267acdb9e0c7c54817"
+      },
+      "actors_a": {
+        "prompt": "Use case: stylized-concept. Isolated scene foreground art on GENUINE TRANSPARENT alpha. First reference defines face, scale relationship of TWO characters, period costume and pixel rendering; second reference is definitive design of the playable boy's hair and robe and the bell gesture. ONE small full-body Chinese young adult traveler in worn dark russet cross-collar short jacket, stitched tan sash, trousers, cloth boots, gathered dark hair with small TOPKNOT (no hat), and ONE accompanying small passive spirit in a plain pale blue-gray hooded shroud, face hidden in shadow, tiny light eye pin, trailing torn edge and no feet. Spirit only knee-to-waist high next to human, floats off ground, reads as small single hood and fabric. Full side-scroller view at ground level, two silhouettes separated by about half a human body width; no horizon, no ground, no floor shadows, no scenery, no tree, no banners, no checkerboard, no vignette, no surrounding mist. Both characters fully within frame, leave pixel space all sides, horizontal tight two-subject grouping. Historic China folk-horror pixel style, carefully clustered 1px stair edges, convincing folds in low saturated brown #47393C #6D5349 #866C64 clothing, true ink #0D1117, skin highlight #C48461 and tiny #F0B58A, spirit #798590 and #B0BFCA. Hard-edged surfaces, isolated opaque silhouettes, zero soft outer glows. No text. Side view, NOT anime, not modern, no giant faces. Before the bell: traveler at RIGHT of pair walking slowly toward RIGHT but eyes slightly upwards; forward right hand carries one old hanging square paper lantern with folded metal lid and a little warm amber #E4B677 #F8E9BF behind its wooden lattice. Back hand down holding a tiny dark bronze ritual handbell with short stem, at rest. Small shrouded soul follows at LEFT, behind him. The lantern is just above his knee, amber lights just a few hand and hem planes. Quiet, cautious, nearly still. No walking stick, no weapons, no action streaks.",
+        "transparent_background": true,
+        "reference_files": [
+          "docs/assets/art/源文件/墓地拦路鬼追击与灼退-v0.0.1/概念原画/回身照退-480x270.png",
+          "assets/art/chr/player/player_bell_short_sheet.png"
+        ],
+        "generated_master_sha256": "61659acc3a206904997fa4b20e2395f18bf27407fd1aac40a6480af295ccd131"
+      },
+      "actors_b": {
+        "prompt": "Use case: stylized-concept. Isolated scene foreground art on GENUINE TRANSPARENT alpha. First reference defines face, scale relationship of TWO characters, period costume and pixel rendering; second reference is definitive design of the playable boy's hair and robe and the bell gesture. ONE small full-body Chinese young adult traveler in worn dark russet cross-collar short jacket, stitched tan sash, trousers, cloth boots, gathered dark hair with small TOPKNOT (no hat), and ONE accompanying small passive spirit in a plain pale blue-gray hooded shroud, face hidden in shadow, tiny light eye pin, trailing torn edge and no feet. Spirit only knee-to-waist high next to human, floats off ground, reads as small single hood and fabric. Full side-scroller view at ground level, two silhouettes separated by about half a human body width; no horizon, no ground, no floor shadows, no scenery, no tree, no banners, no checkerboard, no vignette, no surrounding mist. Both characters fully within frame, leave pixel space all sides, horizontal tight two-subject grouping. Historic China folk-horror pixel style, carefully clustered 1px stair edges, convincing folds in low saturated brown #47393C #6D5349 #866C64 clothing, true ink #0D1117, skin highlight #C48461 and tiny #F0B58A, spirit #798590 and #B0BFCA. Hard-edged surfaces, isolated opaque silhouettes, zero soft outer glows. No text. Side view, NOT anime, not modern, no giant faces. After hearing the bell: traveler on LEFT of pair with feet braced, turned looking up toward his left. He holds up a SMALL SILENT BRONZE HANDBELL in one hand to shoulder height, other outstretched hand on left holding an old square wooden lantern by handle; show an unmistakable little cold celadon green-blue wick #77A89F #BBD7CC BEHIND its paper panes, cool fingers and coat edge. No warm yellow/orange light in the lantern or on the ground. The small hooded soul hovers at his rear on the RIGHT looking toward him. Intimate, solemn, 3/4 side. No exclamation marks or drawn sound waves.",
+        "transparent_background": true,
+        "reference_files": [
+          "docs/assets/art/源文件/墓地拦路鬼追击与灼退-v0.0.1/概念原画/回身照退-480x270.png",
+          "assets/art/chr/player/player_bell_short_sheet.png"
+        ],
+        "generated_master_sha256": "fdae6a80f59cd36dde5c620a07a1e22ea4437d927a88930d2181e4056fb3a264"
+      },
+      "panel": {
+        "prompt": "Use case: stylized-concept. Art for a SINGLE central fabric panel, isolated front-on on genuine transparent background. Reference as the existing graveyard banner's restrained colours and shabby texture only. Create a master drawing for one long hanging old Chinese funerary banner blank cloth, a straight flush narrow top hem with small binding loops, squared shoulders then hangs almost straight, width:height about 1:3.25. The bottom frays in 3 very clearly separated ragged spear-like uneven long points with transparent notches cut upward; rightmost tusk a little longer. Slightly narrower at hem than shoulders. Two thin dark red-brown woven selvage borders, quiet broad flat tan center to later add five vertical glyphs separately. A few strong graphic lengthwise folds and THREE understated cross-folds leave centre quiet, humble old ramie linen not imperial luxury; authentic Chinese rural funeral. Hard pixel art with stepped edges and very few graphic clusters matching production 21×65px. Palette old paper #C4BBA8, moon grey #798590, ash #AC9487, cloth brown #866C64, dark-brown #47393C, two dull cinnabar thread clusters #763744. NO glyphs, brush markings, writing, seal, symbol, logo, embroidery patterns, rod, pole, loops extending far above it, side ribbons, people, other objects or ground. Single full object with even clear padding; no soft halo, no side perspective.",
+        "transparent_background": true,
+        "reference_files": [
+          "docs/assets/art/源文件/夜路画板校色-v0.0.2/png/墓地/soul_banner.png"
+        ],
+        "generated_master_sha256": "43f76257107023d8f5137c57ce6818e880673b7962462351bade8cd84d7d3443"
+      },
+      "streamers": {
+        "prompt": "Use case: stylized-concept. For a Chinese rural funerary hanging banner, create ONE MATCHED PAIR of separate framing streamers, exactly TWO narrow vertical tapered strips of antique silk on fully transparent alpha. Use reference only as palette/style. At x25% ONE left strip, hanging from a small flush knot, single pale ramie ribbon folding and easing slightly to the left at the lower narrow tip. At x75% ONE right strip, same family but a pronounced angular crease and tip curling slightly toward the right. Keep a very large completely empty clear gap between them, joined nowhere. Equal top line and length, long thin length:width 8:1, tip tapers and twists, only one very small frayed notch per strip. Silhouettes and folds read at 7×36 original pixels. Graphic low-resolution stepped pixel clusters; weathered #C4BBA8 paper flax, #AC9487 mid, #866C64 fold, #47393C deep edge, small #763744 binding near top. No pole, decorative tassels, crossbar, no writing or ornaments, no purple/bright white, no floor, no backdrop, no horizontal cast shadow. Beautiful small pieces from the same object.",
+        "transparent_background": true,
+        "reference_files": [
+          "docs/assets/art/源文件/夜路画板校色-v0.0.2/png/墓地/soul_banner.png"
+        ],
+        "generated_master_sha256": "5c2dbd641c3252dd6dc6891b8ab03640c1d9ecfcc1347fd3c0f1eebaf9514e6b"
+      }
+    },
+    "pixel_export": "Aseprite 在 D09 色表内缩制，保留生成前景的轮廓并导出硬边 alpha。悬索与杆按既有装置坐标补画。",
+    "wick_remap_D09": {
+      "25": 10,
+      "26": 7,
+      "27": 11,
+      "28": 12
+    },
+    "source_warm_frames": [
+      "docs/assets/art/源文件/首屏资源-v0.0.1/flame_warm_00.png",
+      "docs/assets/art/源文件/首屏资源-v0.0.1/flame_warm_01.png"
+    ],
+    "lettering": "宋体逐字栅格化，独立字面按 1× 与世界尺寸分别排印。"
+  }
+}

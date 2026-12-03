@@ -1,0 +1,17 @@
+[gd_resource type="SpriteFrames" load_steps=5 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/huai_banner_sway_00.png" id="tex_huai_banner_sway_00"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/huai_banner_sway_01.png" id="tex_huai_banner_sway_01"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/huai_banner_sway_02.png" id="tex_huai_banner_sway_02"]
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/huai_banner_sway_03.png" id="tex_huai_banner_sway_03"]
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.450, "texture": ExtResource("tex_huai_banner_sway_00")},
+{"duration": 0.460, "texture": ExtResource("tex_huai_banner_sway_01")},
+{"duration": 0.450, "texture": ExtResource("tex_huai_banner_sway_02")},
+{"duration": 0.460, "texture": ExtResource("tex_huai_banner_sway_03")}],
+"loop": true,
+"name": &"huai_banner_sway",
+"speed": 1.0
+}]

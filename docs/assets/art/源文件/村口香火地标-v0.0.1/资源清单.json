@@ -1,0 +1,428 @@
+{
+  "batch": "村口香火地标-v0.0.1",
+  "delivered": "2026-12-03",
+  "status": "已导出候选",
+  "project": "窝瓜",
+  "scene": "图二 · 村口",
+  "reference_commit": "76db8e6",
+  "palette": "D09 夜路32色 v0.0.7",
+  "format": "RGBA PNG 1×，未裁切",
+  "coordinates": "A 坐标自画布左上边界向右、向下。底边 y 等于画布高，奇数宽地标允许半像素中心。W 为 Godot 世界坐标。",
+  "ground_y_w": 940,
+  "assets": [
+    {
+      "id": "shrine",
+      "title": "神龛龛体",
+      "canvas_a": [
+        50,
+        64
+      ],
+      "anchor_a": [
+        25,
+        64
+      ],
+      "files": [
+        "png/shrine.png"
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "origin": "新绘",
+      "placement": "石基底边中心落地。龛体保留神位牌，案、炉、香、红烛分别叠放。"
+    },
+    {
+      "id": "shrine_table",
+      "title": "神龛香案",
+      "canvas_a": [
+        29,
+        13
+      ],
+      "anchor_a": [
+        14,
+        0
+      ],
+      "files": [
+        "png/shrine_table.png"
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "origin": "同款木作适配",
+      "placement": "沿用图一供桌的木作，适配为宽 116 W、高 52 W。锚点在案面上沿。"
+    },
+    {
+      "id": "incense_burner",
+      "title": "香炉",
+      "canvas_a": [
+        9,
+        6
+      ],
+      "anchor_a": [
+        4,
+        6
+      ],
+      "files": [
+        "png/incense_burner.png"
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "origin": "新绘",
+      "placement": "炉足落在案面左侧，炉口收住香脚。"
+    },
+    {
+      "id": "incense_bundle",
+      "title": "香束",
+      "canvas_a": [
+        5,
+        15
+      ],
+      "anchor_a": [
+        2,
+        15
+      ],
+      "files": [
+        "png/incense_bundle.png"
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "origin": "新绘",
+      "placement": "香脚入炉，三支香共用一个锚点。"
+    },
+    {
+      "id": "red_candle_pickup",
+      "title": "可拾取红烛",
+      "canvas_a": [
+        4,
+        15
+      ],
+      "anchor_a": [
+        2,
+        15
+      ],
+      "files": [
+        "png/red_candle_pickup.png"
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "origin": "新绘",
+      "placement": "独立一支，含小焰。拾取后整张隐藏，香案与香炉仍在。"
+    },
+    {
+      "id": "ancestral_hall",
+      "title": "祠堂主体",
+      "canvas_a": [
+        85,
+        75
+      ],
+      "anchor_a": [
+        42.5,
+        75
+      ],
+      "files": [
+        "png/ancestral_hall.png"
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "origin": "新绘",
+      "placement": "台阶底边中心落地。空匾供关卡字面使用，两侧挂灯独立。"
+    },
+    {
+      "id": "hall_lantern",
+      "title": "祠堂挂灯",
+      "canvas_a": [
+        7,
+        13
+      ],
+      "anchor_a": [
+        3,
+        0
+      ],
+      "files": [
+        "png/hall_lantern.png"
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "origin": "新绘",
+      "placement": "顶绳挂点对檐下铁钩，同图挂左右各一次。"
+    },
+    {
+      "id": "candle_altar",
+      "title": "石烛台",
+      "canvas_a": [
+        23,
+        40
+      ],
+      "anchor_a": [
+        11.5,
+        40
+      ],
+      "files": [
+        "png/candle_altar.png"
+      ],
+      "frame_count": 1,
+      "frame_order": [
+        0
+      ],
+      "fps": null,
+      "frame_duration_ms": [],
+      "loop": false,
+      "origin": "新绘",
+      "placement": "底边中心落地，上部留空给火焰。石盘对齐现有关卡。"
+    },
+    {
+      "id": "flame_warm",
+      "title": "烛台暖焰",
+      "canvas_a": [
+        9,
+        15
+      ],
+      "anchor_a": [
+        4,
+        15
+      ],
+      "files": [
+        "png/flame_warm_00.png",
+        "png/flame_warm_01.png"
+      ],
+      "frame_count": 2,
+      "frame_order": [
+        0,
+        1
+      ],
+      "fps": 4,
+      "frame_duration_ms": [
+        250,
+        250
+      ],
+      "loop": true,
+      "origin": "复用首屏原帧",
+      "placement": "00 → 01 循环。点亮后显示，以 2 W/源像素试放，火高 30 W。"
+    }
+  ],
+  "assemblies": [
+    {
+      "id": "shrine",
+      "world_anchor_w": [
+        900,
+        940
+      ],
+      "parts": [
+        {
+          "asset": "shrine",
+          "anchor_at_a": [
+            25,
+            64
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            900,
+            940
+          ]
+        },
+        {
+          "asset": "shrine_table",
+          "anchor_at_a": [
+            25,
+            41
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            900,
+            848
+          ]
+        },
+        {
+          "asset": "incense_bundle",
+          "anchor_at_a": [
+            17,
+            37
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            868,
+            832
+          ]
+        },
+        {
+          "asset": "incense_burner",
+          "anchor_at_a": [
+            17,
+            41
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            868,
+            848
+          ]
+        },
+        {
+          "asset": "red_candle_pickup",
+          "anchor_at_a": [
+            25,
+            41
+          ],
+          "state": "拾取前可见",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            900,
+            848
+          ]
+        }
+      ],
+      "sockets_a": {
+        "桌面中心": [
+          25,
+          41
+        ],
+        "炉口": [
+          17,
+          37
+        ],
+        "红烛底": [
+          25,
+          41
+        ]
+      }
+    },
+    {
+      "id": "ancestral_hall",
+      "world_anchor_w": [
+        1400,
+        940
+      ],
+      "parts": [
+        {
+          "asset": "ancestral_hall",
+          "anchor_at_a": [
+            42.5,
+            75
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            1400.0,
+            940
+          ]
+        },
+        {
+          "asset": "hall_lantern",
+          "anchor_at_a": [
+            17,
+            29
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            1298.0,
+            756
+          ]
+        },
+        {
+          "asset": "hall_lantern",
+          "anchor_at_a": [
+            68,
+            29
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            1502.0,
+            756
+          ]
+        }
+      ],
+      "sockets_a": {
+        "匾心": [
+          42.5,
+          21
+        ],
+        "左灯顶绳": [
+          17,
+          29
+        ],
+        "右灯顶绳": [
+          68,
+          29
+        ]
+      }
+    },
+    {
+      "id": "candle_altar",
+      "world_anchor_w": [
+        1650,
+        940
+      ],
+      "parts": [
+        {
+          "asset": "candle_altar",
+          "anchor_at_a": [
+            11.5,
+            40
+          ],
+          "state": "常驻",
+          "world_px_per_source_px": 4,
+          "world_anchor_w": [
+            1650.0,
+            940
+          ]
+        },
+        {
+          "asset": "flame_warm",
+          "anchor_at_a": [
+            11.5,
+            18
+          ],
+          "state": "点亮后可见",
+          "world_px_per_source_px": 2,
+          "world_anchor_w": [
+            1650.0,
+            852
+          ]
+        }
+      ],
+      "sockets_a": {
+        "焰根": [
+          11.5,
+          18
+        ]
+      }
+    }
+  ]
+}

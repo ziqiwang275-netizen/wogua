@@ -1,5 +1,6 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
+[ext_resource type="Texture2D" path="res://assets/art/village/red_candle_pickup.png" id="art"]
 [ext_resource type="Script" path="res://scripts/props/red_candle.gd" id="1_candle"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_pick"]
@@ -13,10 +14,8 @@ script = ExtResource("1_candle")
 position = Vector2(0, -26)
 shape = SubResource("CircleShape2D_pick")
 
-[node name="Wax" type="Polygon2D" parent="."]
-color = Color(0.78, 0.2, 0.2, 1)
-polygon = PackedVector2Array(-7, 0, 7, 0, 7, -44, -7, -44)
-
-[node name="Flame" type="Polygon2D" parent="."]
-color = Color(0.98, 0.72, 0.32, 1)
-polygon = PackedVector2Array(-6, -45, 0, -59, 6, -45)
+[node name="Visual" type="Sprite2D" parent="."]
+texture = ExtResource("art")
+scale = Vector2(4, 4)
+centered = false
+offset = Vector2(-2, -15)
