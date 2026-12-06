@@ -1,0 +1,19 @@
+{
+  "offering": {
+    "tool": "ImageGen",
+    "raw": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/生成母稿/offering.png",
+    "prompt": "Transparent pixel-art atlas, two full body poses of the EXACT SAME 17th century Chinese lantern keeper boy shown in the reference. Copy precisely the side-profile face, black topknot tied with a pale ribbon, brown wrapped tunic and sash, wrapped puttees, dark cloth shoes. SNES narrative adventure game, low-resolution hand-placed pixel clusters, dim ink blue shadow and russet cloth, no white edge. Each pose fits inside its own equal square with a wide gap, both face LEFT, same scale and baseline. LEFT FRAME: three-quarter stoop, both forearms extend LEFT in front of waist, palms level underneath an INVISIBLE offering saucer at midriff. RIGHT FRAME: bend forward slightly more with knees soft and head respectfully down, hands open and extend further LEFT and DOWN to set the same invisible offering onto a low altar, arms angle down, no kneeling. Empty palms in both frames, the dish and lantern are composited separately later. Unobstructed complete feet and head. No table, dish, lantern, ground, shadow or lettering. Real transparent alpha background.",
+    "references": [
+      "assets/art/chr/player/player_idle_00.png"
+    ]
+  },
+  "bar": {
+    "tool": "ImageGen",
+    "raw": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/生成母稿/bar.png",
+    "prompt": "A transparent equipment sprite atlas with two precisely separated low resolution antique Chinese ferry dock wooden parts, for the Chinese folk ghost-story pixel game in the second reference. Dry walnut timber, weathered rope, small tarnished bronze pin, subdued antique amber catchlight from side, ink-blue night shadows. Match the first reference table's sparse crisp pixel clusters. First item on LEFT THIRD: a single short upright square timber gate post with a bronze circular pivot pin clearly visible high on the FRONT face, simple lashed rope just below joint, base on ground. Second item on RIGHT TWO THIRDS: the LONG, THIN HORIZONTAL swinging wood rail seen perfectly side on. Has a circular pin hole at its LEFT end, taper and small old hemp tie on RIGHT end; modest adze marks, no writing, no decoration, bar about 9 times longer than its thickness. Parts do not touch, true transparent throughout. This is a light folk river crossing barrier which a farmer could lift, no metal modern equipment, no weapons, no spikes, no boats, no ground, no scene or other objects.",
+    "references": [
+      "assets/art/cemetery/offering_table.png",
+      "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#mergedimage.png"
+    ]
+  }
+}

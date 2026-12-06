@@ -1,0 +1,91 @@
+{
+  "temple": {
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png",
+      "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/ch03_sc04_temple_street.png",
+      "docs/assets/art/设计稿/第四章门内侧与鬼门关-v0.0.1/场景/ch04_sc01_inner_gate.png"
+    ],
+    "alpha": false,
+    "p": "Original 2D Chinese supernatural folk-tale SIDE SCROLLING game. Make an ultra-wide panoramic BACKGROUND PLATE ONLY, aspect 3:1, extending as a long perfectly level horizontal band, for the next courtyard of this game. Ref 1 provides the original dark city god temple's mood and iconography. Ref 2 shows the actual flat horizontal elevation and pixel style. Ref 3 shows the other side of the same gate. Replace the old scene with a completely empty, unlit shrine courtyard wall viewed EXACTLY ORTHOGRAPHIC STRAIGHT ON, stage-set elevation for horizontal platformer. A huge ancient Chinese city-god temple central hall concealed in blue night, weathered cinnabar-red timber columns, faded long worn unlettered cloth banners with faint old cloud motifs, heavy traditional tiled roof eaves and brackets, a giant deep shadowed seated Chinese magistrate deity statue in ceremonial robes and square official cap in the exact middle bay at x50%, its subtle outline barely emerging from smoky slate blue recesses with one dark incense burner on either side. To either side are shuttered side halls, Chinese wooden lattice windows in deep shadow, blue-gray moonlit tiles on low plaster walls. A sliver of cloudy midnight sky at the top, framing ancient branches. Have the column bases all sitting ON THE SAME FLAT HORIZONTAL LINE at 88% of canvas height. Ground is only a narrow empty flat band of dark slate. Perfectly parallel lines at bottom, no receding avenue, NO steps entering the foreground. Keep the lower 25% quiet, dark and uncluttered for actors later. THE FLOOR MUST BE EMPTY: no people, no ghosts, no characters, no plaques or writing or type, no seal, no octagonal offering table, no candles, no moving or hanging lanterns, no light pools. NO central objects in front of the large shadowed statue. Very atmospheric cool deep midnight, rich muted slate blue shadows and near-black ink, delicate touches of dark old red on pillars only, restrained 32 color hand-authored pixel art. Match the refined art of these references, jagged deliberate pixel edges, balanced high quality environment sprite background, no warm light sources. No UI, no text.",
+    "file": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/ch03_sc05_city_god_temple.png",
+    "size": [
+      2172,
+      724
+    ],
+    "tool": "ImageGen"
+  },
+  "seal": {
+    "refs": [
+      "docs/assets/art/源文件/全篇共用分件/city_god_seal_dais/v0.0.1/city_god_seal_dais.png",
+      "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/fengdu_seal/fengdu_seal.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png"
+    ],
+    "alpha": true,
+    "p": "One isolated original pixel game object on a truly transparent PNG, not a scene: the unique ancient CITY GOD official seal, a formidable small cast-bronze Chinese square signet with a BI-TIERED SQUARE heavy vermilion-lacquer base, a traditional carved crouching imperial lion-shaped finial on the top striking a bold silhouette, and a SHORT tied dark red seal cord curving out and curling toward its right edge. The base has a thin ochre bronze upper lip, dark red lacquer sides, crisp worn corners with small restrained gold glints from a lantern. Antique, weighty, very strong square base. View front three-quarter from slightly above so the top of the base is visible. No readable writing. Reference one is the old octagonal table where it will sit (do NOT draw a table). Reference two is the DIFFERENT fourth chapter seal for pixel-art technique only. This new seal must be recognizable by the vermilion body and short loop of red cord. Designed to read cleanly at 36 x 32 pixels and also as 4x close-up. Dark ink outlines, simplified intentional clusters in a small restrained palette of muted old brass, lit ochre with amber glints, dry cinnabar red, dark walnut shadows, finest bright pale yellow on top. Real 16-bit pixel art, minimal anti-aliasing, neither 3D nor photorealistic. Center one whole object filling most of the frame; generous transparent padding all around. No text, no lettering, no metal plate, no surround, no glowing light, no cast shadow, no other objects, no duplicates, no paper impressions.",
+    "file": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/城隍印.png",
+    "size": [
+      1330,
+      1182
+    ],
+    "tool": "ImageGen"
+  },
+  "desk": {
+    "refs": [
+      "docs/assets/art/源文件/全篇共用分件/city_god_seal_dais/v0.0.1/city_god_seal_dais.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png"
+    ],
+    "alpha": false,
+    "p": "Extreme closeup in our original retro Chinese game, 16:9 landscape. Only the TOP SURFACE of the bare octagonal antique wooden desk from reference 1 seen from straight above, lit by three nearby oil lanterns OUTSIDE THE FRAME. Perfectly centered octagonal tabletop extends almost to the left and right frame edges and crops a little at top and bottom. Rich subtle worn lacquer, dark walnut with subdued oxblood lip, narrow octagonal carved meander border with discreet tiny muted bronze corner ornaments, a few lit scratches, hand pixelled wood grain. Warm amber pool of lamplight near the EMPTY central area, darker rim. Something important is about to be placed there but nothing yet. The broad inner 70% must be empty unbroken wood. In the deep cool shadow beyond the table edges a few moonlit slate tiles. Dramatic clear warm/cool contrast, restrained, mysterious ancient Chinese folk tale, hand-painted 16-bit pixel art environment like reference 2. No seals, no ink, no lanterns in view, no hands or forearms, no people, no paper, no stamps, no dishes or objects on table, no text or markings of any kind in the middle. Frame filled by the wood, no UI or labels.",
+    "file": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/八角案俯视.png",
+    "size": [
+      1672,
+      941
+    ],
+    "tool": "ImageGen"
+  },
+  "actor": {
+    "refs": [
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_idle/temple_keeper_idle.png",
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_sheet.png",
+      "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/player_fallen_still/player_fallen_still.png",
+      "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/ch03_sc04_temple_street.png"
+    ],
+    "alpha": true,
+    "p": "Create a production sprite atlas of SIX full body poses of ONE original character, the young adult Chinese lantern keeper in references 1 and 2, same short brown crossover tunic with belt, small cloth bag hanging at back hip, tied-up dark hair in a SMALL ROUND KNOT with a cloth ribbon streaming behind him, charcoal trousers, dark cloth boots, peach skin, big head-to-body ratio about 1:4. Keep the very simple blocky 16-bit low-resolution readable chibi game silhouette and blue black outlines of this character. Reference 3 is his final pose on the ground, and 4 is the scale/style guide. ALL poses in strict SIDE PROFILE FACING LEFT, hair knot and pouch to screen RIGHT. Both hands visibly EMPTY, nothing at all in his hand, a lantern will be animated on a separate layer. No ground, no prop, no lamp, no flame, no shadow.\nAtlas of exactly 3 columns x 2 rows of equally sized invisible square cells, landscape 3:2 aspect. 3 individual transparent sprites across top, 3 across bottom, read left to right. Feet at same baseline within each row, generous clear margin between every cell. No cuts. Make the SAME adult in these six distinct successive poses:\nTop left — planted both feet, extending left arm halfway forward with elbow bent, bare hand has curved fingers to hang an invisible lamp from.\nTop center — weight on front knee, arm reaching much farther out straight horizontally toward screen LEFT, wrist with fingers down, giving an invisible lantern away at shoulder height.\nTop right — leans out further, forward foot one step, hand OPEN fingers released, other arm reaching back.\nBottom left — exhausted, knees buckle, losing balance, head bows, back bends forward, outstretched arm beginning to drop.\nBottom center — drops to both knees facing LEFT with one hand catching himself on the floor, torso leaning strongly left.\nBottom right — falls farther forward onto his forearms and knees, head almost on floor on LEFT and bent legs extend RIGHT, transitional pose just before lying fully prone. Non-graphic quiet supernatural scene.\nExtremely consistent head design, proportions, outfit, colors and pixel density between poses. Hard simple pixel clusters, designed as 60px tall neutral RPG side-scroller sprites. 9 colors: muted umber and old fabric, dark charcoal blue, black hair, warm skin. Isolate all six on TRULY TRANSPARENT alpha background, no divider, no numbers, NO lettering, no scenery, absolutely no props or painted light. All sprites fully inside separate cells.",
+    "file": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/提灯人伸手与跪倒六姿.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "tool": "ImageGen"
+  },
+  "hands": {
+    "refs": [
+      "docs/assets/art/源文件/全篇共用分件/young_guide_stand/v0.0.1/young_guide_stand.png",
+      "docs/assets/art/源文件/全篇共用分件/elder_guide_stand/v0.0.1/elder_guide_stand.png",
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_idle/temple_keeper_idle.png"
+    ],
+    "alpha": true,
+    "p": "Create a 2D retro pixel game animation sprite atlas. SIX INDIVIDUAL SLEEVED FOREARMS AND HANDS ONLY, true transparent background. IN A GRID OF TWO COLUMNS and THREE ROWS of equal invisible cells, landscape composition. A single forearm fills most of its half-row, with plenty of clear space and NO touching between columns and rows. No figures or faces. ALL six wrists enter from the LEFT of their cell and point horizontally to the RIGHT. Flat horizontal reach seen FROM OVERHEAD, backs of hands visible, curved fingers. Draw enough loose sleeve to extend far offscreen on the left when animated, the arm stops in a straight flat vertical crop edge at the left. Each sleeve should occupy about 65% of its item length, the bare hand occupies about 35%. Only one bare human hand per sleeve, natural 5 finger anatomy, empty hands reaching to seize a small unseen bronze seal from a table.\nRow 1, the younger guide in reference 1: warm chestnut traditional Chinese robe sleeve with a fine muted gold cuff border, youthful olive skin. Row 2, elder in reference 2: faded slate blue voluminous sleeve, frayed teal-blue cuff, older bony and wrinkled fingers. Row 3, protagonist in reference 3: rough charcoal brown working sleeve, pale linen WRAP tied at the wrist, compact simple hand. Left column is the start of the movement with relaxed reaching fingers. Right column is the SAME arm and wrist but with fingertips forward, fingers spreading into a strong reach about to grab. All fingertips completely visible. Restrained ancient Chinese night art; warm highlights on fingers from yellow lantern, firm ink pixel edges, cool dim shadows, low-resolution late 16-bit sprite, each arm should read at 112 by 46 pixels. True transparency between and around the sprites. No objects, weapons, jewelry, lights, table, grid lines, annotations, text or background.",
+    "file": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/三家袖手争印.png",
+    "size": [
+      1957,
+      804
+    ],
+    "tool": "ImageGen"
+  },
+  "receive": {
+    "refs": [
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_straw/temple_soul_straw_sheet.png",
+      "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/ch03_sc04_temple_street.png"
+    ],
+    "alpha": true,
+    "p": "Make a 3-frame sprite animation sheet of this exact original game soul in a bamboo rain hat, transparent background. Reference 1 is the existing two-frame sprite of the same villager, reference 2 shows placement in the game (do not depict anyone else). Exactly THREE consistent single full-body sprites across ONE horizontal row, one per equally spaced square cell centered at x 16.66%, 50%, 83.33%. Side view turned to face RIGHT in all three poses. The muted blue-gray translucent specter of a farm worker bowed under a large conical straw hat with low rim obscuring the face, straw cape, long ragged robe curling toward left, narrow dark cool gray silhouette. FIRST: the ghost turns toward someone off-frame to the right with weathered sleeve lifted tentatively, one empty hand offered low. SECOND: stretches BOTH HANDS toward screen RIGHT at chest height, arms fully outstretched to touch a small unseen lantern offered by a living person. Fingers and pale hand must be visible against transparency. THIRD: withdraws its cupped hands closer to its chest, blank hands. Important: ABSOLUTELY NOTHING IN THE HANDS, do not draw the lantern or the other person, these are separate game layers. Entirely monochromatic muted slate blue-gray, same precise dark palette as reference, no yellow, no beige, no bright cyan, no glow. Tiny discrete stair-stepped 16-bit pixel clusters and varying tattered hems matching the actual character. No lines, text, symbols, ground, cast shadow, smoke, highlights, lights or scenery. Each silhouette fully visible, separated by clear gaps with good margins, same head size and same height for all three.",
+    "file": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/斗笠魂接灯三姿.png",
+    "size": [
+      2172,
+      724
+    ],
+    "tool": "ImageGen"
+  }
+}

@@ -1,0 +1,2002 @@
+{
+  "scene": "ch03_sc04_temple_street",
+  "title": "3-4 庙前街",
+  "batch": "D",
+  "version": "v0.0.1",
+  "date": "2026-12-06",
+  "status": "横版卷轴动作样板，待人工审图和正式关卡灰盒",
+  "source_refs": [
+    "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/manifest.json",
+    "docs/assets/art/源文件/D批-停尸祠堂认亲与扫灯-v0.0.1/manifest.json",
+    "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/manifest.json"
+  ],
+  "atmosphere_only": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc04_temple_street.png",
+  "spec": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/分件与动作说明.md",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "parts": {
+    "elder_guide_stand": {
+      "id": "elder_guide_stand",
+      "label": "老人停候",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_stand/v0.0.1/elder_guide_stand.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_stand/v0.0.1/elder_guide_stand.png"
+      ],
+      "frame_size": [
+        88,
+        112
+      ],
+      "sheet_size": [
+        88,
+        112
+      ],
+      "frames": 1,
+      "anchor": [
+        44,
+        106
+      ],
+      "facing": "右",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/老人走停.png",
+      "lantern_grip": [
+        [
+          73,
+          44
+        ]
+      ],
+      "bell_grip": [
+        [
+          37,
+          79
+        ]
+      ],
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          112
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "elder_guide_walk": {
+      "id": "elder_guide_walk",
+      "label": "老人迈步",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_00.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_01.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_02.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_03.png"
+      ],
+      "frame_size": [
+        88,
+        112
+      ],
+      "sheet_size": [
+        352,
+        112
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        106
+      ],
+      "facing": "右",
+      "frame_ms": [
+        170,
+        155,
+        170,
+        155
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/老人走停.png",
+      "lantern_grip": [
+        [
+          73,
+          46
+        ],
+        [
+          72,
+          45
+        ],
+        [
+          75,
+          46
+        ],
+        [
+          73,
+          44
+        ]
+      ],
+      "bell_grip": [
+        [
+          34,
+          80
+        ],
+        [
+          40,
+          80
+        ],
+        [
+          39,
+          80
+        ],
+        [
+          37,
+          79
+        ]
+      ],
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          112
+        ],
+        [
+          88,
+          0,
+          88,
+          112
+        ],
+        [
+          176,
+          0,
+          88,
+          112
+        ],
+        [
+          264,
+          0,
+          88,
+          112
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "循环"
+    },
+    "young_guide_stand": {
+      "id": "young_guide_stand",
+      "label": "年轻人停候",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_stand/v0.0.1/young_guide_stand.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_guide_stand/v0.0.1/young_guide_stand.png"
+      ],
+      "frame_size": [
+        88,
+        112
+      ],
+      "sheet_size": [
+        88,
+        112
+      ],
+      "frames": 1,
+      "anchor": [
+        44,
+        106
+      ],
+      "facing": "左",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人走停.png",
+      "lantern_grip": [
+        [
+          24,
+          48
+        ]
+      ],
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          112
+        ]
+      ],
+      "mirrored_here": true,
+      "playback": "静态或状态保持"
+    },
+    "young_guide_walk": {
+      "id": "young_guide_walk",
+      "label": "年轻人迈步",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_00.png",
+        "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_01.png",
+        "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_02.png",
+        "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_03.png"
+      ],
+      "frame_size": [
+        88,
+        112
+      ],
+      "sheet_size": [
+        352,
+        112
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        106
+      ],
+      "facing": "左",
+      "frame_ms": [
+        150,
+        145,
+        150,
+        145
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人走停.png",
+      "lantern_grip": [
+        [
+          22,
+          48
+        ],
+        [
+          24,
+          48
+        ],
+        [
+          24,
+          50
+        ],
+        [
+          24,
+          48
+        ]
+      ],
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          112
+        ],
+        [
+          88,
+          0,
+          88,
+          112
+        ],
+        [
+          176,
+          0,
+          88,
+          112
+        ],
+        [
+          264,
+          0,
+          88,
+          112
+        ]
+      ],
+      "mirrored_here": true,
+      "playback": "循环"
+    },
+    "elder_weathered_lantern": {
+      "id": "elder_weathered_lantern",
+      "label": "老人旧方灯",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_00.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_01.png"
+      ],
+      "frame_size": [
+        24,
+        32
+      ],
+      "sheet_size": [
+        48,
+        32
+      ],
+      "frames": 2,
+      "anchor": [
+        12,
+        3
+      ],
+      "facing": "正侧",
+      "frame_ms": [
+        270,
+        300
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/两灯与竹铃.png",
+      "frame_names": [
+        "点亮",
+        "火芯微动"
+      ],
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          24,
+          32
+        ],
+        [
+          24,
+          0,
+          24,
+          32
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "循环"
+    },
+    "young_paper_lantern": {
+      "id": "young_paper_lantern",
+      "label": "年轻人新六角灯",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_00.png",
+        "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_01.png",
+        "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_02.png"
+      ],
+      "frame_size": [
+        28,
+        36
+      ],
+      "sheet_size": [
+        84,
+        36
+      ],
+      "frames": 3,
+      "anchor": [
+        14,
+        3
+      ],
+      "facing": "正侧",
+      "frame_ms": [
+        270,
+        300,
+        0
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/两灯与竹铃.png",
+      "frame_names": [
+        "点亮",
+        "火芯微动",
+        "熄灯留壳"
+      ],
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          28,
+          36
+        ],
+        [
+          28,
+          0,
+          28,
+          36
+        ],
+        [
+          56,
+          0,
+          28,
+          36
+        ]
+      ],
+      "mirrored_here": true,
+      "playback": "亮灯两格循环，第 02 格熄灯保持，本镜未用"
+    },
+    "elder_bamboo_bell": {
+      "id": "elder_bamboo_bell",
+      "label": "老人的竹铃",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_bamboo_bell/v0.0.1/elder_bamboo_bell_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_bamboo_bell/v0.0.1/elder_bamboo_bell_00.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_bamboo_bell/v0.0.1/elder_bamboo_bell_01.png"
+      ],
+      "frame_size": [
+        16,
+        22
+      ],
+      "sheet_size": [
+        32,
+        22
+      ],
+      "frames": 2,
+      "anchor": [
+        8,
+        2
+      ],
+      "facing": "侧视",
+      "frame_ms": [
+        360,
+        260
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/两灯与竹铃.png",
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          16,
+          22
+        ],
+        [
+          16,
+          0,
+          16,
+          22
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "循环"
+    },
+    "road_soul_hood": {
+      "id": "road_soul_hood",
+      "label": "披衣长魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_hood/v0.0.1/road_soul_hood_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_hood/v0.0.1/road_soul_hood_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_hood/v0.0.1/road_soul_hood_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "右",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "循环"
+    },
+    "road_soul_topknot": {
+      "id": "road_soul_topknot",
+      "label": "束发魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_topknot/v0.0.1/road_soul_topknot_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_topknot/v0.0.1/road_soul_topknot_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_topknot/v0.0.1/road_soul_topknot_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "右",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "循环"
+    },
+    "road_soul_bent": {
+      "id": "road_soul_bent",
+      "label": "佝偻魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_bent/v0.0.1/road_soul_bent_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_bent/v0.0.1/road_soul_bent_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_bent/v0.0.1/road_soul_bent_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "右",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "循环"
+    },
+    "road_soul_shawl": {
+      "id": "road_soul_shawl",
+      "label": "披巾魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_shawl/v0.0.1/road_soul_shawl_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_shawl/v0.0.1/road_soul_shawl_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_shawl/v0.0.1/road_soul_shawl_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "左",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人魂队.png",
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "mirrored_here": true,
+      "playback": "循环"
+    },
+    "road_soul_headwrap": {
+      "id": "road_soul_headwrap",
+      "label": "包头布魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "左",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人魂队.png",
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "mirrored_here": true,
+      "playback": "循环"
+    },
+    "road_soul_child": {
+      "id": "road_soul_child",
+      "label": "双髻幼魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_child/v0.0.1/road_soul_child_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_child/v0.0.1/road_soul_child_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_child/v0.0.1/road_soul_child_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "左",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人魂队.png",
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "mirrored_here": true,
+      "playback": "循环"
+    },
+    "elder_guide_light_pool": {
+      "id": "elder_guide_light_pool",
+      "label": "旧灯地面光池",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_pool/v0.0.1/elder_guide_light_pool.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_light_pool/v0.0.1/elder_guide_light_pool.png"
+      ],
+      "frame_size": [
+        150,
+        22
+      ],
+      "sheet_size": [
+        150,
+        22
+      ],
+      "frames": 1,
+      "anchor": [
+        75,
+        11
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          150,
+          22
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "elder_guide_light_halo": {
+      "id": "elder_guide_light_halo",
+      "label": "旧灯纸罩近光",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_halo/v0.0.1/elder_guide_light_halo.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_light_halo/v0.0.1/elder_guide_light_halo.png"
+      ],
+      "frame_size": [
+        54,
+        58
+      ],
+      "sheet_size": [
+        54,
+        58
+      ],
+      "frames": 1,
+      "anchor": [
+        27,
+        29
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          54,
+          58
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "young_guide_light_pool": {
+      "id": "young_guide_light_pool",
+      "label": "新灯地面光池",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_light_pool/v0.0.1/young_guide_light_pool.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_guide_light_pool/v0.0.1/young_guide_light_pool.png"
+      ],
+      "frame_size": [
+        180,
+        28
+      ],
+      "sheet_size": [
+        180,
+        28
+      ],
+      "frames": 1,
+      "anchor": [
+        90,
+        14
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          180,
+          28
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "young_guide_light_halo": {
+      "id": "young_guide_light_halo",
+      "label": "新灯纸罩近光",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_light_halo/v0.0.1/young_guide_light_halo.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_guide_light_halo/v0.0.1/young_guide_light_halo.png"
+      ],
+      "frame_size": [
+        68,
+        74
+      ],
+      "sheet_size": [
+        68,
+        74
+      ],
+      "frames": 1,
+      "anchor": [
+        34,
+        37
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "origin": "3-1 官道",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          68,
+          74
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "temple_keeper_idle": {
+      "id": "temple_keeper_idle",
+      "frames": 1,
+      "label": "提灯人停步 · D09",
+      "anchor": [
+        48,
+        79
+      ],
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        96,
+        96
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "右",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_idle/temple_keeper_idle.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_idle/temple_keeper_idle.png",
+      "parent": "assets/art/chr/player/player_idle_00.png",
+      "origin": "主角原格按 D09 转色",
+      "lantern_grip": [
+        [
+          53,
+          52
+        ]
+      ],
+      "original_id": "keeper_idle",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "temple_keeper_walk": {
+      "id": "temple_keeper_walk",
+      "frames": 8,
+      "label": "提灯人走路 · D09",
+      "anchor": [
+        48,
+        79
+      ],
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        768,
+        96
+      ],
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "facing": "右",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_00.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_01.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_02.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_03.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_04.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_05.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_06.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_07.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_sheet.png",
+      "parent": "assets/art/chr/player/player_walk_sheet.png",
+      "origin": "主角原格按 D09 转色",
+      "lantern_grip": [
+        [
+          55,
+          50
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          55,
+          53
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          55,
+          50
+        ],
+        [
+          56,
+          46
+        ],
+        [
+          56,
+          44
+        ],
+        [
+          55,
+          48
+        ]
+      ],
+      "original_id": "keeper_walk",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ],
+        [
+          96,
+          0,
+          96,
+          96
+        ],
+        [
+          192,
+          0,
+          96,
+          96
+        ],
+        [
+          288,
+          0,
+          96,
+          96
+        ],
+        [
+          384,
+          0,
+          96,
+          96
+        ],
+        [
+          480,
+          0,
+          96,
+          96
+        ],
+        [
+          576,
+          0,
+          96,
+          96
+        ],
+        [
+          672,
+          0,
+          96,
+          96
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "循环"
+    },
+    "keeper_lamp_lit": {
+      "id": "keeper_lamp_lit",
+      "label": "手灯 · 暖芯",
+      "frame_size": [
+        10,
+        12
+      ],
+      "sheet_size": [
+        20,
+        12
+      ],
+      "frames": 2,
+      "sheet": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+      "anchor": [
+        5,
+        0
+      ],
+      "facing": "正面",
+      "frame_ms": [
+        220,
+        220
+      ],
+      "reuse": true,
+      "origin": "C 批第一章，经 3-2 复用",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          10,
+          12
+        ],
+        [
+          10,
+          0,
+          10,
+          12
+        ]
+      ],
+      "playback": "循环",
+      "cells": [
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_00.png",
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_01.png"
+      ],
+      "mirrored_here": false
+    },
+    "keeper_lamp_halo": {
+      "id": "keeper_lamp_halo",
+      "label": "灯侧暖光",
+      "frame_size": [
+        84,
+        56
+      ],
+      "sheet_size": [
+        84,
+        56
+      ],
+      "frames": 1,
+      "sheet": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+      "anchor": [
+        42,
+        17
+      ],
+      "facing": "正面",
+      "frame_ms": [
+        0
+      ],
+      "reuse": true,
+      "origin": "C 批第一章，经 3-2 复用",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          84,
+          56
+        ]
+      ],
+      "playback": "静态或状态保持",
+      "cells": [
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png"
+      ],
+      "mirrored_here": false
+    },
+    "keeper_lamp_ground": {
+      "id": "keeper_lamp_ground",
+      "label": "脚前地光",
+      "frame_size": [
+        126,
+        22
+      ],
+      "sheet_size": [
+        126,
+        22
+      ],
+      "frames": 1,
+      "sheet": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+      "anchor": [
+        63,
+        11
+      ],
+      "facing": "横向",
+      "frame_ms": [
+        0
+      ],
+      "reuse": true,
+      "origin": "C 批第一章，经 3-2 复用",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          126,
+          22
+        ]
+      ],
+      "playback": "静态或状态保持",
+      "cells": [
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png"
+      ],
+      "mirrored_here": false
+    },
+    "temple_soul_straw": {
+      "id": "temple_soul_straw",
+      "frames": 2,
+      "label": "主角魂列 · 斗笠蓑衣",
+      "anchor": [
+        32,
+        81
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frame_ms": [
+        320,
+        370
+      ],
+      "facing": "右",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_straw/temple_soul_straw_00.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_straw/temple_soul_straw_01.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_straw/temple_soul_straw_sheet.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/主角魂列三种身形两态.png",
+      "source_ltrb": [
+        [
+          113,
+          28,
+          448,
+          480
+        ],
+        [
+          113,
+          540,
+          448,
+          992
+        ]
+      ],
+      "origin": "3-4 新增",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "循环"
+    },
+    "temple_soul_braid": {
+      "id": "temple_soul_braid",
+      "frames": 2,
+      "label": "主角魂列 · 低辫交袖",
+      "anchor": [
+        32,
+        81
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frame_ms": [
+        320,
+        370
+      ],
+      "facing": "右",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_braid/temple_soul_braid_00.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_braid/temple_soul_braid_01.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_braid/temple_soul_braid_sheet.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/主角魂列三种身形两态.png",
+      "source_ltrb": [
+        [
+          597,
+          33,
+          900,
+          485
+        ],
+        [
+          597,
+          545,
+          900,
+          997
+        ]
+      ],
+      "origin": "3-4 新增",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "循环"
+    },
+    "temple_soul_basket": {
+      "id": "temple_soul_basket",
+      "frames": 2,
+      "label": "主角魂列 · 背篓布帽",
+      "anchor": [
+        32,
+        81
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frame_ms": [
+        320,
+        370
+      ],
+      "facing": "右",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_basket/temple_soul_basket_00.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_basket/temple_soul_basket_01.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_basket/temple_soul_basket_sheet.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/主角魂列三种身形两态.png",
+      "source_ltrb": [
+        [
+          1072,
+          46,
+          1392,
+          484
+        ],
+        [
+          1072,
+          558,
+          1392,
+          996
+        ]
+      ],
+      "origin": "3-4 新增",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "循环"
+    },
+    "temple_eave_lamp": {
+      "id": "temple_eave_lamp",
+      "frames": 2,
+      "label": "檐灯 · 暗火与微明",
+      "anchor": [
+        10,
+        3
+      ],
+      "frame_size": [
+        20,
+        36
+      ],
+      "sheet_size": [
+        40,
+        36
+      ],
+      "frame_ms": [
+        800,
+        400
+      ],
+      "facing": "正面",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_eave_lamp/temple_eave_lamp_00.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_eave_lamp/temple_eave_lamp_01.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_eave_lamp/temple_eave_lamp_sheet.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/庙门檐灯明暗两态.png",
+      "source_ltrb": [
+        [
+          308,
+          155,
+          612,
+          748
+        ],
+        [
+          1163,
+          155,
+          1467,
+          748
+        ]
+      ],
+      "origin": "3-4 新增",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          20,
+          36
+        ],
+        [
+          20,
+          0,
+          20,
+          36
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "循环"
+    },
+    "temple_street_shops": {
+      "id": "temple_street_shops",
+      "frames": 1,
+      "label": "布棚街铺 · 四开间",
+      "anchor": [
+        416,
+        191
+      ],
+      "frame_size": [
+        832,
+        198
+      ],
+      "sheet_size": [
+        832,
+        198
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "正侧立面",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_shops/temple_street_shops.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_shops/temple_street_shops.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/横版街屋立面.png",
+      "source_ltrb": [
+        0,
+        122,
+        2172,
+        628
+      ],
+      "origin": "3-4 横卷分层",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          832,
+          198
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "temple_gate_back": {
+      "id": "temple_gate_back",
+      "frames": 1,
+      "label": "庙门 · 门楣与过道",
+      "anchor": [
+        136,
+        202
+      ],
+      "frame_size": [
+        272,
+        212
+      ],
+      "sheet_size": [
+        272,
+        212
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "正侧立面",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_gate_back/temple_gate_back.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_gate_back/temple_gate_back.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/城隍庙门与石狮.png",
+      "source_ltrb": [
+        0,
+        46,
+        1370,
+        1086
+      ],
+      "origin": "3-4 横卷分层",
+      "world_anchor_a": [
+        1376,
+        470
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          272,
+          212
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "temple_gate_post": {
+      "id": "temple_gate_post",
+      "frames": 1,
+      "label": "庙门 · 右柱与石狮",
+      "anchor": [
+        136,
+        202
+      ],
+      "frame_size": [
+        272,
+        212
+      ],
+      "sheet_size": [
+        272,
+        212
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "正侧立面",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_gate_post/temple_gate_post.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_gate_post/temple_gate_post.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/城隍庙门与石狮.png",
+      "source_ltrb": [
+        0,
+        46,
+        1370,
+        1086
+      ],
+      "origin": "3-4 横卷分层",
+      "world_anchor_a": [
+        1376,
+        470
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          272,
+          212
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "temple_street_paving": {
+      "id": "temple_street_paving",
+      "frames": 1,
+      "label": "青石街面 · 水平镜像接续",
+      "anchor": [
+        0,
+        32
+      ],
+      "frame_size": [
+        768,
+        104
+      ],
+      "sheet_size": [
+        768,
+        104
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "正侧立面",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_paving/temple_street_paving.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_paving/temple_street_paving.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/横向青石街面.png",
+      "source_ltrb": [
+        0,
+        219,
+        2172,
+        503
+      ],
+      "origin": "3-4 横卷分层",
+      "repeat_x_a": 768,
+      "mirror_repeat": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          768,
+          104
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "temple_street_bough": {
+      "id": "temple_street_bough",
+      "frames": 1,
+      "label": "槐枝 · 前景",
+      "anchor": [
+        192,
+        0
+      ],
+      "frame_size": [
+        384,
+        124
+      ],
+      "sheet_size": [
+        384,
+        124
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "正侧立面",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_bough/temple_street_bough.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_bough/temple_street_bough.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/前景槐枝.png",
+      "source_ltrb": [
+        0,
+        0,
+        2172,
+        670
+      ],
+      "origin": "3-4 横卷分层",
+      "scroll_scale": 1.18,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          384,
+          124
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "road_grasses": {
+      "id": "road_grasses",
+      "frames": 1,
+      "label": "草丛 · 路沿",
+      "anchor": [
+        104,
+        41
+      ],
+      "frame_size": [
+        207,
+        41
+      ],
+      "sheet_size": [
+        207,
+        41
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "横向",
+      "cells": [
+        "assets/art/env/roadside/road_grasses.png"
+      ],
+      "sheet": "assets/art/env/roadside/road_grasses.png",
+      "origin": "工程路旁",
+      "reuse": true,
+      "scroll_scale": 1.12,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          207,
+          41
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "night_ridge_02_far": {
+      "id": "night_ridge_02_far",
+      "frames": 1,
+      "label": "远山",
+      "anchor": [
+        0,
+        0
+      ],
+      "frame_size": [
+        1280,
+        384
+      ],
+      "sheet_size": [
+        1280,
+        384
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "横向",
+      "cells": [
+        "assets/art/env/parallax/night_ridge_02_far.png"
+      ],
+      "sheet": "assets/art/env/parallax/night_ridge_02_far.png",
+      "origin": "工程群山",
+      "reuse": true,
+      "scroll_scale": 0.15,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          1280,
+          384
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "night_ridge_01_mid": {
+      "id": "night_ridge_01_mid",
+      "frames": 1,
+      "label": "中景山影",
+      "anchor": [
+        0,
+        0
+      ],
+      "frame_size": [
+        1280,
+        384
+      ],
+      "sheet_size": [
+        1280,
+        384
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "横向",
+      "cells": [
+        "assets/art/env/parallax/night_ridge_01_mid.png"
+      ],
+      "sheet": "assets/art/env/parallax/night_ridge_01_mid.png",
+      "origin": "工程群山",
+      "reuse": true,
+      "scroll_scale": 0.3,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          1280,
+          384
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    },
+    "night_ridge_00_woods": {
+      "id": "night_ridge_00_woods",
+      "frames": 1,
+      "label": "近林",
+      "anchor": [
+        0,
+        0
+      ],
+      "frame_size": [
+        1280,
+        384
+      ],
+      "sheet_size": [
+        1280,
+        384
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "横向",
+      "cells": [
+        "assets/art/env/parallax/night_ridge_00_woods.png"
+      ],
+      "sheet": "assets/art/env/parallax/night_ridge_00_woods.png",
+      "origin": "工程群山",
+      "reuse": true,
+      "scroll_scale": 0.46,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          1280,
+          384
+        ]
+      ],
+      "mirrored_here": false,
+      "playback": "静态或状态保持"
+    }
+  },
+  "empty_sky": {
+    "file": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/环境/ch03_sc04_temple_street_sky.png",
+    "size": [
+      960,
+      540
+    ],
+    "frames": 1,
+    "anchor": [
+      0,
+      0
+    ]
+  },
+  "art_sources": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/生成提示.json",
+  "layout": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/环境/ch03_sc04_temple_street_layout.json",
+  "timeline": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/时序/ch03_sc04_temple_street_queue.json",
+  "canvas": [
+    960,
+    540
+  ],
+  "full": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/ch03_sc04_temple_street.png",
+  "full_at_ms": 4960,
+  "scroll": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/ch03_sc04_temple_street_scroll.png",
+  "ora": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分层/ch03_sc04_temple_street.ora",
+  "queue": {
+    "elder": {
+      "label": "老提灯人",
+      "lamp": "elder_weathered_lantern",
+      "souls": [
+        "road_soul_bent",
+        "road_soul_hood",
+        "road_soul_topknot",
+        "road_soul_bent",
+        "road_soul_topknot",
+        "road_soul_hood"
+      ],
+      "arrive_ms": 4000,
+      "step_in_ms": 5520,
+      "wait_windows_ms": [],
+      "under_post_ms": 8400,
+      "clear_ms": 8640
+    },
+    "young": {
+      "label": "年轻人",
+      "lamp": "young_paper_lantern",
+      "souls": [
+        "road_soul_shawl",
+        "road_soul_headwrap",
+        "road_soul_child",
+        "road_soul_shawl",
+        "road_soul_headwrap"
+      ],
+      "arrive_ms": 11680,
+      "step_in_ms": 12640,
+      "wait_windows_ms": [
+        [
+          4320,
+          9040
+        ]
+      ],
+      "under_post_ms": 15280,
+      "clear_ms": 15520
+    },
+    "keeper": {
+      "label": "主角",
+      "lamp": "keeper_lamp_lit",
+      "souls": [
+        "temple_soul_basket",
+        "temple_soul_braid",
+        "temple_soul_straw",
+        "temple_soul_braid",
+        "temple_soul_basket",
+        "temple_soul_straw"
+      ],
+      "arrive_ms": 19040,
+      "step_in_ms": 20000,
+      "wait_windows_ms": [
+        [
+          4640,
+          12640
+        ],
+        [
+          15200,
+          16320
+        ]
+      ],
+      "under_post_ms": 22800,
+      "clear_ms": 23040
+    }
+  },
+  "order": [
+    "elder",
+    "young",
+    "keeper"
+  ],
+  "shots": [
+    {
+      "ora_group": 0,
+      "label": "街口三队同向行走",
+      "tick": 0,
+      "ms": 0,
+      "png": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/关键帧/ch03_sc04_temple_street_00.png"
+    },
+    {
+      "ora_group": 1,
+      "label": "老人先到庙门",
+      "tick": 50,
+      "ms": 4000,
+      "png": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/关键帧/ch03_sc04_temple_street_01.png"
+    },
+    {
+      "ora_group": 2,
+      "label": "前灯止步，后两队候行",
+      "tick": 62,
+      "ms": 4960,
+      "png": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/ch03_sc04_temple_street.png"
+    },
+    {
+      "ora_group": 3,
+      "label": "老人的魂列穿过右柱",
+      "tick": 85,
+      "ms": 6800,
+      "png": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/关键帧/ch03_sc04_temple_street_03.png"
+    },
+    {
+      "ora_group": 4,
+      "label": "老人一队过清，年轻人将起步",
+      "tick": 112,
+      "ms": 8960,
+      "png": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/关键帧/ch03_sc04_temple_street_04.png"
+    },
+    {
+      "ora_group": 5,
+      "label": "年轻人第二个到门",
+      "tick": 146,
+      "ms": 11680,
+      "png": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/关键帧/ch03_sc04_temple_street_05.png"
+    },
+    {
+      "ora_group": 6,
+      "label": "主角等足八秒，开始补位",
+      "tick": 158,
+      "ms": 12640,
+      "png": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/关键帧/ch03_sc04_temple_street_06.png"
+    },
+    {
+      "ora_group": 7,
+      "label": "主角在第二个位置再等",
+      "tick": 195,
+      "ms": 15600,
+      "png": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/关键帧/ch03_sc04_temple_street_07.png"
+    },
+    {
+      "ora_group": 8,
+      "label": "主角第三个到门",
+      "tick": 238,
+      "ms": 19040,
+      "png": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/关键帧/ch03_sc04_temple_street_08.png"
+    },
+    {
+      "ora_group": 9,
+      "label": "最后一列随灯过门",
+      "tick": 272,
+      "ms": 21760,
+      "png": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/关键帧/ch03_sc04_temple_street_09.png"
+    },
+    {
+      "ora_group": 10,
+      "label": "街面清空",
+      "tick": 295,
+      "ms": 23600,
+      "png": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/关键帧/ch03_sc04_temple_street_10.png"
+    }
+  ],
+  "coordinates": "单格坐标左上为原点，x 向右，y 向下。时序中的 foot、grip、bell 和 xy 用样板像素，屏幕 x 减 camera_left。后缀 _w 为世界像素。手部在帧表原格记录，镜像挂点按 (宽 − x, y) 换算。",
+  "motion": "仅沿 x 行走，三队脚底等高，不随位置缩放。沿用 3-3 的停候进度和队尾前漂曲线。队伍进门顺序和演示时长为样板安排。",
+  "technical": "合成时沿街主墙和门柱分别以 0.9、0.82 调光，魂列轮廓暗边 1 px。顶层收回 D09，源分件保留透明底。",
+  "movies": {
+    "clean": {
+      "file": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/ch03_sc04_temple_street.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 300,
+      "frame_ms": 80,
+      "total_ms": 24000,
+      "loop": true
+    },
+    "guide": {
+      "file": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/ch03_sc04_temple_street_queue.gif",
+      "size": [
+        960,
+        628
+      ],
+      "frames": 300,
+      "frame_ms": 80,
+      "total_ms": 24000,
+      "loop": true
+    },
+    "focus": {
+      "file": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/ch03_sc04_temple_street_queue_focus.gif",
+      "size": [
+        960,
+        336
+      ],
+      "frames": 300,
+      "frame_ms": 80,
+      "total_ms": 24000,
+      "loop": true,
+      "crop_from_guide_ltrb": [
+        0,
+        292,
+        960,
+        628
+      ]
+    }
+  },
+  "annotated_still": "docs/assets/art/设计稿/D批-庙前街三队候行-v0.0.1/ch03_sc04_temple_street_queue.png",
+  "next": "3-5 城隍庙",
+  "extra_note": "三队同一行走平面，主角连续停候 8 秒后先补中位，前队队尾过清再到门。角标与跟队线仅见于审图版和局部动图。"
+}

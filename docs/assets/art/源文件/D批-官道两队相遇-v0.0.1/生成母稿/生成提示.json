@@ -1,0 +1,40 @@
+{
+  "road": {
+    "master": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/官道空路.png",
+    "prompt": "Edit this exact 960x540 side-scrolling Chinese pixel-art night road into the matching EMPTY environment plate for cutout animation. Preserve the original composition, dimensions/aspect, enormous pine at left, moon high right, pines hills distant cool village rooflines mountain-foot mist and foreground grasses. Remove ALL human figures, spectral figures and their halos and all carried lanterns from both sides. Remove both pools of warm orange light and amber reflections on the road including centrally; road surface should be cool neutral worn dusty grey blue with a few dim stones and lateral wheel ruts, flat and walkable spanning the width at the identical vertical height around y450. Tiny existing distant village windows may stay dim amber. Preserve road perspective, terrain, lighting, backdrop alignment exactly. Pixelated fine clustered texture, nighttime muted ink navy and grey slate, modest contrast, no smooth painting, no labels. Absolutely no people, lanterns, souls or foreground silhouettes in the empty road.",
+    "references": [
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc01_post_road.png"
+    ]
+  },
+  "elder": {
+    "master": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/老人走停.png",
+    "prompt": "Using this exact game sprite as the identity and style guide, produce one clean animation CHARACTER BODY sheet: FOUR equally spaced complete poses side by side across one wide horizontal row. Each figure is the same elderly Chinese lantern-keeper from reference: blue faded tall soft cap, grey beard and bent neck, worn indigo ragged hem and patched blue-grey coat, ochre worn shoes, facing RIGHT in side three-quarter profile. He holds an INVISIBLE hanging lamp by its top ring in the right hand, extended forward at chest height; his other hand hanging at left hip is ready to hold a separate tiny bamboo bell. The hand grasping the invisible ring must be very clear even when reduced. EMPTY HANDS, no lantern or other accessories. Poses left to right: natural bent waiting with both feet planted; leading right foot forward and left foot trailing; passing phase with knees bent and feet coming close; reverse stride, leading left foot and rear right separated. These must look like sequential side-scrolling RPG pixel art movement, at same character proportions, consistent age/silhouette, identical baseline head size light direction and clear changes of feet and arms; four nonoverlapping uniformly scaled whole bodies with generous transparent padding. Color clusters in the same night-road 1990s Chinese dark folklore game style, sharp edges with restrained cool rim light. Transparent background no ground or shadows, no glow, no objects, no labels. Landscape wide sprite sheet 3:1.",
+    "references": [
+      "docs/assets/art/源文件/全篇共用分件/elder_lantern_keeper_stand/v0.0.1/elder_lantern_keeper_stand.png"
+    ]
+  },
+  "young": {
+    "master": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人走停.png",
+    "prompt": "Make a transparent four-pose sprite animation sheet, in the same refined Chinese folklore nighttime pixel art style as reference. Subject ONLY the YOUNGER lamp guide, the figure on the RIGHT of the road: fit young adult Chinese man, clean shaven, black hair in small high tied topknot, simple dark brown short travel coat, russet crossed lapel, belt, split skirt, dark wrapped legs and intact brown boots. Upright steady head, eyes forward, confident. Self-contained silhouette, cooler night rim and restrained warm lit front planes. Side profile facing LEFT in ALL poses. Same left hand held slightly forward in front at waist/chest level, fingers gripping the invisible handle of a hanging lantern (deliver the body only, hand empty without any light or accessories). FOUR evenly spaced complete side-by-side figures in ONE horizontal line with wide transparent margins between. 1 standing feet planted. 2 leading left foot extended. 3 passing pose foot lifting under body. 4 reverse stride with right foot leading. No mirroring the face, keep left-facing outlines and poses consistent. Upright balanced walk contrasts the stooped figure in second reference; no beard and no cap. No scenery or shadows or text. Restrained warm brown, charcoal and slate pixel clusters. Transparent backdrop, orthographic side scroller sprite strip, aspect ratio 3:1.",
+    "references": [
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc01_post_road.png",
+      "docs/assets/art/源文件/全篇共用分件/elder_lantern_keeper_stand/v0.0.1/elder_lantern_keeper_stand.png"
+    ]
+  },
+  "souls": {
+    "master": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人魂队.png",
+    "prompt": "ONE TRANSPARENT CHARACTER SPRITE SHEET with three fully separated historically Chinese rural human spirits for the younger keeper's procession. Exactly THREE equally sized cell positions on a wide horizontal sheet. LEFT: adult woman with low bun, shawl and long pale grey-blue outer robe. CENTER: adult man in soft cloth head wrap with narrow shoulders, short patched jacket and straight narrow legs. RIGHT: small child in a long little jacket with two small hair knots. All three are facing LEFT, side profile, heads inclined toward an unseen guide on the left, hands held close, quiet and unthreatening. Full profile from head to toes, washed-out moon-cold desaturated silver-blue cloth, subtly tapered hems but two feet indicated. Match the fine-pixel visual language of the existing nighttime Chinese folklore game samples. Same common baseline, woman & man equally tall and child about two thirds that height. DON'T overlap any figures, no scenery or cast shadows or halos; no bloom, warm colors, writing, props, frames, not cute. Transparent alpha backdrop. Crisp carefully grouped pixels and silhouette with negative space, no smooth airbrushed edges.",
+    "references": [
+      "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc01_post_road.png"
+    ]
+  },
+  "props": {
+    "master": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/两灯与竹铃.png",
+    "prompt": "Game prop asset sheet for a Chinese folklore side-view pixel art game. Exactly THREE standalone objects, in a SINGLE long horizontal row, on a real transparent background. Left: the elder guide's battered small rectangular wooden hand lantern as in first reference, visible narrow bent handle loop at top, dark brown timber frame, worn ochre oiled paper, modest golden flame. Center: young keeper's tidier upright new hexagonal lantern, clearly different silhouette, crisp modest roof with overhanging eaves, metal handle loop, ivory-paper facets lit pale warm gold, slender neat dark ribs and little hanging finial, noticeably brighter. Right: one ancient handheld BAMBOO bell, simple hollow honey-brown bamboo tube bell with a short string loop at its upper end, visible darker node rings and thin wooden clapper, no metal. Not a wind chime arrangement. All side view at eye level, almost no perspective, matching the dark 16-bit Chinese game references. All THREE separated generously, no effects or glow outside the masking, no ground shadows, no person, no hand, no lettering or cell borders, no pedestal. Closed pixel clusters; details should survive downscaling to approximately 20x28 pixels. Similar object scale in each cell. At actual size the bamboo bell will be smaller. Wide horizontal composition.",
+    "references": [
+      "docs/assets/art/源文件/全篇共用分件/elder_lantern_keeper_stand/v0.0.1/elder_lantern_keeper_stand.png",
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc01_post_road.png"
+    ]
+  }
+}

@@ -1,0 +1,5047 @@
+{
+  "batch": "C · 第一段",
+  "date": "2026-12-05",
+  "version": "v0.0.1",
+  "scope": "第一章 1-1 至 1-5 动作样板。待人工审图及正式关卡灰盒。",
+  "basis": "D07 v0.8、D06 v0.4.11、D09 夜路32色 v0.0.7",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "coordinate_system": "左上为原点，XY 向右下。尺寸与锚点按原单格，镜像时水平挂点随之翻转；场景和关键帧左上锚均为 (0,0)。0 ms 为按状态保持。时间均为样板播放节奏。",
+  "parts": {
+    "keeper_idle": {
+      "id": "keeper_idle",
+      "description": "提灯人停步",
+      "path": "assets/art/chr/player/player_idle_00.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        79
+      ],
+      "facing": "右",
+      "duration_ms": [
+        0
+      ],
+      "kind": "复用原件"
+    },
+    "keeper_walk": {
+      "id": "keeper_walk",
+      "description": "提灯人走路",
+      "path": "assets/art/chr/player/player_walk_sheet.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        768,
+        96
+      ],
+      "frames": 8,
+      "anchor": [
+        48,
+        79
+      ],
+      "facing": "右",
+      "duration_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "kind": "复用原件"
+    },
+    "keeper_bell": {
+      "id": "keeper_bell",
+      "description": "短摇 · 抬腕与击铃",
+      "path": "assets/art/chr/player/player_bell_short_sheet.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        192,
+        96
+      ],
+      "frames": 2,
+      "anchor": [
+        48,
+        79
+      ],
+      "facing": "右",
+      "duration_ms": [
+        180,
+        140
+      ],
+      "kind": "复用原件"
+    },
+    "sister": {
+      "id": "sister",
+      "description": "妹妹 · 随灯",
+      "path": "assets/art/common/soul_float.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "anchor": [
+        16,
+        28
+      ],
+      "facing": "侧视",
+      "duration_ms": [
+        0
+      ],
+      "kind": "复用原件"
+    },
+    "sister_lag": {
+      "id": "sister_lag",
+      "description": "妹妹 · 掉队",
+      "path": "assets/art/common/soul_straggle_sheet.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        64,
+        32
+      ],
+      "frames": 2,
+      "anchor": [
+        16,
+        28
+      ],
+      "facing": "侧视",
+      "duration_ms": [
+        180,
+        180
+      ],
+      "kind": "复用原件"
+    },
+    "sister_come": {
+      "id": "sister_come",
+      "description": "妹妹 · 应铃",
+      "path": "assets/art/common/soul_recall_sheet.png",
+      "frame_size": [
+        32,
+        32
+      ],
+      "sheet_size": [
+        64,
+        32
+      ],
+      "frames": 2,
+      "anchor": [
+        16,
+        28
+      ],
+      "facing": "朝右回灯",
+      "duration_ms": [
+        125,
+        125
+      ],
+      "kind": "复用原件"
+    },
+    "lamp_shell": {
+      "id": "lamp_shell",
+      "description": "灯壳",
+      "path": "assets/art/common/lantern_body.png",
+      "frame_size": [
+        10,
+        12
+      ],
+      "sheet_size": [
+        10,
+        12
+      ],
+      "frames": 1,
+      "anchor": [
+        5,
+        0
+      ],
+      "facing": "正面",
+      "duration_ms": [
+        0
+      ],
+      "kind": "复用原件"
+    },
+    "bell_raw": {
+      "id": "bell_raw",
+      "description": "原铜铃",
+      "path": "assets/art/common/bell.png",
+      "frame_size": [
+        4,
+        4
+      ],
+      "sheet_size": [
+        4,
+        4
+      ],
+      "frames": 1,
+      "anchor": [
+        2,
+        0
+      ],
+      "facing": "正面",
+      "duration_ms": [
+        0
+      ],
+      "kind": "复用原件"
+    },
+    "offering_dish": {
+      "id": "offering_dish",
+      "description": "素供碟",
+      "path": "assets/art/cemetery/offering_plate.png",
+      "frame_size": [
+        26,
+        10
+      ],
+      "sheet_size": [
+        26,
+        10
+      ],
+      "frames": 1,
+      "anchor": [
+        13,
+        9
+      ],
+      "facing": "侧视",
+      "duration_ms": [
+        0
+      ],
+      "kind": "复用原件"
+    },
+    "keeper_raise": {
+      "id": "keeper_raise",
+      "description": "举灯",
+      "path": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_raise_lamp/player_raise_lamp.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        79
+      ],
+      "facing": "左",
+      "duration_ms": [
+        0
+      ],
+      "kind": "复用原件"
+    },
+    "keeper_present_offering": {
+      "id": "keeper_present_offering",
+      "description": "托碟与俯身上供",
+      "path": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_present_offering/keeper_present_offering_sheet.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        192,
+        96
+      ],
+      "frames": 2,
+      "anchor": [
+        48,
+        79
+      ],
+      "facing": "左",
+      "duration_ms": [
+        700,
+        550
+      ],
+      "files": [
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_present_offering/keeper_present_offering_00.png",
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_present_offering/keeper_present_offering_01.png"
+      ],
+      "kind": "本批采用分件",
+      "hand_contacts": [
+        [
+          33,
+          47
+        ],
+        [
+          32,
+          59
+        ]
+      ],
+      "frame_names": [
+        "托碟",
+        "落碟"
+      ]
+    },
+    "ferry_barrier_post": {
+      "id": "ferry_barrier_post",
+      "description": "渡口木桩",
+      "path": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_post/ferry_barrier_post.png",
+      "frame_size": [
+        24,
+        48
+      ],
+      "sheet_size": [
+        24,
+        48
+      ],
+      "frames": 1,
+      "anchor": [
+        11,
+        45
+      ],
+      "facing": "正面",
+      "duration_ms": [
+        0
+      ],
+      "files": [
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_post/ferry_barrier_post.png"
+      ],
+      "kind": "本批采用分件",
+      "pivot": [
+        10,
+        13
+      ]
+    },
+    "ferry_barrier_lift": {
+      "id": "ferry_barrier_lift",
+      "description": "渡口栏木 · 绕铜销转动",
+      "path": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_lift/ferry_barrier_lift_sheet.png",
+      "frame_size": [
+        92,
+        92
+      ],
+      "sheet_size": [
+        368,
+        92
+      ],
+      "frames": 4,
+      "anchor": [
+        10,
+        79
+      ],
+      "facing": "横杆向右",
+      "duration_ms": [
+        0,
+        110,
+        110,
+        0
+      ],
+      "files": [
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_lift/ferry_barrier_lift_00.png",
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_lift/ferry_barrier_lift_01.png",
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_lift/ferry_barrier_lift_02.png",
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_lift/ferry_barrier_lift_03.png"
+      ],
+      "kind": "本批采用分件",
+      "degrees": [
+        0,
+        24,
+        51,
+        79
+      ],
+      "anchor_type": "栏木销孔"
+    },
+    "bell_short_cord": {
+      "id": "bell_short_cord",
+      "description": "短摇铜铃与系绳",
+      "path": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/bell_short_cord/bell_short_cord_sheet.png",
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        192,
+        96
+      ],
+      "frames": 2,
+      "anchor": [
+        48,
+        79
+      ],
+      "facing": "右",
+      "duration_ms": [
+        180,
+        140
+      ],
+      "files": [
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/bell_short_cord/bell_short_cord_00.png",
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/bell_short_cord/bell_short_cord_01.png"
+      ],
+      "kind": "本批采用分件",
+      "hand_contacts": [
+        [
+          58,
+          43
+        ],
+        [
+          62,
+          45
+        ]
+      ],
+      "lamp_hand": [
+        53,
+        57
+      ],
+      "parent": "assets/art/common/bell.png"
+    },
+    "keeper_lamp_lit": {
+      "id": "keeper_lamp_lit",
+      "description": "手灯 · 暖芯",
+      "path": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+      "frame_size": [
+        10,
+        12
+      ],
+      "sheet_size": [
+        20,
+        12
+      ],
+      "frames": 2,
+      "anchor": [
+        5,
+        0
+      ],
+      "facing": "正面",
+      "duration_ms": [
+        220,
+        220
+      ],
+      "files": [
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_00.png",
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_01.png"
+      ],
+      "kind": "本批采用分件",
+      "parent": "assets/art/common/lantern_body.png"
+    },
+    "keeper_lamp_halo": {
+      "id": "keeper_lamp_halo",
+      "description": "灯侧暖光",
+      "path": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+      "frame_size": [
+        84,
+        56
+      ],
+      "sheet_size": [
+        84,
+        56
+      ],
+      "frames": 1,
+      "anchor": [
+        42,
+        17
+      ],
+      "facing": "正面",
+      "duration_ms": [
+        0
+      ],
+      "files": [
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png"
+      ],
+      "kind": "本批采用分件",
+      "alpha": "连续透明度"
+    },
+    "keeper_lamp_ground": {
+      "id": "keeper_lamp_ground",
+      "description": "脚前地光",
+      "path": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+      "frame_size": [
+        126,
+        22
+      ],
+      "sheet_size": [
+        126,
+        22
+      ],
+      "frames": 1,
+      "anchor": [
+        63,
+        11
+      ],
+      "facing": "横向",
+      "duration_ms": [
+        0
+      ],
+      "files": [
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png"
+      ],
+      "kind": "本批采用分件",
+      "alpha": "连续透明度"
+    },
+    "alley_tiled_wall_passage": {
+      "id": "alley_tiled_wall_passage",
+      "description": "瓦檐院墙与穿门",
+      "path": "docs/assets/art/源文件/全篇共用分件/alley_tiled_wall_passage/v0.0.1/alley_tiled_wall_passage.png",
+      "frame_size": [
+        416,
+        144
+      ],
+      "sheet_size": [
+        416,
+        144
+      ],
+      "frames": 1,
+      "anchor": [
+        288,
+        138
+      ],
+      "facing": "沿用母件侧视",
+      "duration_ms": [
+        0
+      ],
+      "kind": "复用原件"
+    },
+    "cliff_overhang_strata": {
+      "id": "cliff_overhang_strata",
+      "description": "共用崖檐",
+      "path": "docs/assets/art/源文件/全篇共用分件/cliff_overhang_strata/v0.0.1/cliff_overhang_strata.png",
+      "frame_size": [
+        648,
+        432
+      ],
+      "sheet_size": [
+        648,
+        432
+      ],
+      "frames": 1,
+      "anchor": [
+        552,
+        413
+      ],
+      "facing": "沿用母件侧视",
+      "duration_ms": [
+        0
+      ],
+      "kind": "复用原件"
+    },
+    "ferry_skiff_hull": {
+      "id": "ferry_skiff_hull",
+      "description": "木渡舟",
+      "path": "docs/assets/art/源文件/全篇共用分件/ferry_skiff_hull/v0.0.1/ferry_skiff_hull.png",
+      "frame_size": [
+        332,
+        68
+      ],
+      "sheet_size": [
+        332,
+        68
+      ],
+      "frames": 1,
+      "anchor": [
+        166,
+        62
+      ],
+      "facing": "沿用母件侧视",
+      "duration_ms": [
+        0
+      ],
+      "kind": "复用原件"
+    },
+    "faceless_ferryman_pole": {
+      "id": "faceless_ferryman_pole",
+      "description": "无脸船夫",
+      "path": "docs/assets/art/源文件/全篇共用分件/faceless_ferryman_pole/v0.0.1/faceless_ferryman_pole.png",
+      "frame_size": [
+        72,
+        96
+      ],
+      "sheet_size": [
+        72,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        40,
+        92
+      ],
+      "facing": "沿用母件侧视",
+      "duration_ms": [
+        0
+      ],
+      "kind": "复用原件"
+    },
+    "ferry_landing_steps": {
+      "id": "ferry_landing_steps",
+      "description": "入水石阶",
+      "path": "docs/assets/art/源文件/全篇共用分件/ferry_landing_steps/v0.0.1/ferry_landing_steps.png",
+      "frame_size": [
+        176,
+        60
+      ],
+      "sheet_size": [
+        176,
+        60
+      ],
+      "frames": 1,
+      "anchor": [
+        88,
+        56
+      ],
+      "facing": "沿用母件侧视",
+      "duration_ms": [
+        0
+      ],
+      "kind": "复用原件"
+    },
+    "offering_table": {
+      "id": "offering_table",
+      "description": "旧供桌",
+      "path": "assets/art/cemetery/offering_table.png",
+      "frame_size": [
+        110,
+        46
+      ],
+      "sheet_size": [
+        110,
+        46
+      ],
+      "frames": 1,
+      "anchor": [
+        55,
+        45
+      ],
+      "facing": "侧视",
+      "duration_ms": [
+        0
+      ],
+      "kind": "复用原件"
+    }
+  },
+  "scenes": [
+    {
+      "id": "ch01_sc01_village_depart",
+      "level": "1-1",
+      "name": "村口",
+      "frame_size": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frames": 4,
+      "old_ora": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/1-1-开场村口.ora",
+      "ora": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc01_village_depart.ora",
+      "keyframes": [
+        {
+          "phase": 0,
+          "label": "灯垂在身侧",
+          "logical_frame": 0,
+          "time_ms": 0,
+          "hold_ms": 800,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc01_village_depart/ch01_sc01_village_depart_00.png",
+          "layers": [
+            {
+              "name": "夜间底板",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/1-1-开场村口.ora#夜间底板"
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                370,
+                427,
+                20,
+                29
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                380,
+                456
+              ],
+              "scale": 1.95,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                388,
+                461,
+                157,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                466,
+                471
+              ],
+              "scale": 1.2464,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                419,
+                406,
+                95,
+                69
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                466,
+                429
+              ],
+              "scale": 1.3832,
+              "mirror": false
+            },
+            {
+              "name": "提灯人停步",
+              "rect": [
+                438,
+                379,
+                38,
+                91
+              ],
+              "source": "assets/art/chr/player/player_idle_00.png",
+              "id": "keeper_idle",
+              "frame": 0,
+              "world_anchor": [
+                458,
+                470
+              ],
+              "scale": 1.52,
+              "mirror": false
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                458,
+                429,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                466,
+                429
+              ],
+              "scale": 1.4896,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "label": "举灯照出村路",
+          "logical_frame": 2,
+          "time_ms": 940,
+          "hold_ms": 540,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc01_village_depart/ch01_sc01_village_depart_01.png",
+          "layers": [
+            {
+              "name": "夜间底板",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/1-1-开场村口.ora#夜间底板"
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                370,
+                427,
+                20,
+                29
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                380,
+                456
+              ],
+              "scale": 1.95,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                424,
+                461,
+                157,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                502,
+                471
+              ],
+              "scale": 1.2464,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                455,
+                368,
+                95,
+                69
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                502,
+                391
+              ],
+              "scale": 1.3832,
+              "mirror": false
+            },
+            {
+              "name": "举灯",
+              "rect": [
+                443,
+                377,
+                64,
+                93
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_raise_lamp/player_raise_lamp.png",
+              "id": "keeper_raise",
+              "frame": 0,
+              "world_anchor": [
+                458,
+                470
+              ],
+              "scale": 1.52,
+              "mirror": true
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                494,
+                391,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                502,
+                391
+              ],
+              "scale": 1.4896,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "label": "妹妹循光跟上",
+          "logical_frame": 6,
+          "time_ms": 1870,
+          "hold_ms": 580,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc01_village_depart/ch01_sc01_village_depart_02.png",
+          "layers": [
+            {
+              "name": "夜间底板",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/1-1-开场村口.ora#夜间底板"
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                440,
+                423,
+                20,
+                29
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                450,
+                452
+              ],
+              "scale": 1.95,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                454,
+                459,
+                157,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                532,
+                469
+              ],
+              "scale": 1.2464,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                485,
+                398,
+                95,
+                69
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                532,
+                421
+              ],
+              "scale": 1.3832,
+              "mirror": false
+            },
+            {
+              "name": "提灯人走路",
+              "rect": [
+                498,
+                375,
+                37,
+                93
+              ],
+              "source": "assets/art/chr/player/player_walk_sheet.png",
+              "id": "keeper_walk",
+              "frame": 7,
+              "world_anchor": [
+                521,
+                468
+              ],
+              "scale": 1.52,
+              "mirror": false
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                524,
+                421,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                532,
+                421
+              ],
+              "scale": 1.4896,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "label": "一前一后出村",
+          "logical_frame": 11,
+          "time_ms": 2890,
+          "hold_ms": 1250,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc01_village_depart/ch01_sc01_village_depart_03.png",
+          "layers": [
+            {
+              "name": "夜间底板",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/1-1-开场村口.ora#夜间底板"
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                541,
+                425,
+                20,
+                29
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                551,
+                454
+              ],
+              "scale": 1.95,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                552,
+                461,
+                157,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                630,
+                471
+              ],
+              "scale": 1.2464,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                583,
+                406,
+                95,
+                69
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                630,
+                429
+              ],
+              "scale": 1.3832,
+              "mirror": false
+            },
+            {
+              "name": "提灯人停步",
+              "rect": [
+                602,
+                379,
+                38,
+                91
+              ],
+              "source": "assets/art/chr/player/player_idle_00.png",
+              "id": "keeper_idle",
+              "frame": 0,
+              "world_anchor": [
+                622,
+                470
+              ],
+              "scale": 1.52,
+              "mirror": false
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                622,
+                429,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 1,
+              "world_anchor": [
+                630,
+                429
+              ],
+              "scale": 1.4896,
+              "mirror": false
+            }
+          ]
+        }
+      ],
+      "animation": {
+        "path": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/动作预览/ch01_sc01_village_depart.gif",
+        "frames": 12,
+        "duration_ms": [
+          800,
+          140,
+          540,
+          130,
+          130,
+          130,
+          580,
+          110,
+          110,
+          110,
+          110,
+          1250
+        ],
+        "total_ms": 4140
+      },
+      "logical_duration_ms": [
+        800,
+        140,
+        540,
+        130,
+        130,
+        130,
+        580,
+        110,
+        110,
+        110,
+        110,
+        1250
+      ],
+      "placements": [
+        {
+          "sister_xy": [
+            380,
+            456
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            458,
+            470
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": false,
+          "lamp_xy": [
+            466,
+            429
+          ]
+        },
+        {
+          "sister_xy": [
+            380,
+            456
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            458,
+            470
+          ],
+          "player_part": "keeper_raise",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            502,
+            391
+          ]
+        },
+        {
+          "sister_xy": [
+            380,
+            456
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            458,
+            470
+          ],
+          "player_part": "keeper_raise",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            502,
+            391
+          ]
+        },
+        {
+          "sister_xy": [
+            398,
+            455
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            474,
+            470
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 4,
+          "mirror": false,
+          "lamp_xy": [
+            485,
+            426
+          ]
+        },
+        {
+          "sister_xy": [
+            415,
+            454
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            490,
+            469
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 5,
+          "mirror": false,
+          "lamp_xy": [
+            502,
+            419
+          ]
+        },
+        {
+          "sister_xy": [
+            432,
+            453
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            505,
+            468
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 6,
+          "mirror": false,
+          "lamp_xy": [
+            517,
+            415
+          ]
+        },
+        {
+          "sister_xy": [
+            450,
+            452
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            521,
+            468
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 7,
+          "mirror": false,
+          "lamp_xy": [
+            532,
+            421
+          ]
+        },
+        {
+          "sister_xy": [
+            470,
+            452
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            541,
+            468
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 0,
+          "mirror": false,
+          "lamp_xy": [
+            552,
+            424
+          ]
+        },
+        {
+          "sister_xy": [
+            490,
+            453
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            561,
+            469
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 1,
+          "mirror": false,
+          "lamp_xy": [
+            570,
+            431
+          ]
+        },
+        {
+          "sister_xy": [
+            511,
+            453
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            582,
+            469
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 2,
+          "mirror": false,
+          "lamp_xy": [
+            593,
+            429
+          ]
+        },
+        {
+          "sister_xy": [
+            531,
+            454
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            602,
+            470
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 3,
+          "mirror": false,
+          "lamp_xy": [
+            610,
+            430
+          ]
+        },
+        {
+          "sister_xy": [
+            551,
+            454
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            622,
+            470
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": false,
+          "lamp_xy": [
+            630,
+            429
+          ]
+        }
+      ],
+      "overview_crop": [
+        250,
+        253,
+        703,
+        482
+      ]
+    },
+    {
+      "id": "ch01_sc02_alley",
+      "level": "1-2",
+      "name": "小巷",
+      "frame_size": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frames": 4,
+      "old_ora": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora",
+      "ora": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc02_alley.ora",
+      "keyframes": [
+        {
+          "phase": 0,
+          "label": "妹妹贴着灯走",
+          "logical_frame": 0,
+          "time_ms": 0,
+          "hold_ms": 750,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc02_alley/ch01_sc02_alley_00.png",
+          "layers": [
+            {
+              "name": "环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora#环境"
+            },
+            {
+              "name": "墙根压影",
+              "rect": [
+                69,
+                419,
+                405,
+                13
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora#墙根压影"
+            },
+            {
+              "name": "瓦檐院墙与穿门",
+              "rect": [
+                66,
+                305,
+                408,
+                124
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora#瓦檐院墙与穿门"
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                380,
+                402,
+                20,
+                30
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                390,
+                432
+              ],
+              "scale": 2,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                383,
+                443,
+                154,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                460,
+                453
+              ],
+              "scale": 1.2218,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                414,
+                390,
+                93,
+                68
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                460,
+                413
+              ],
+              "scale": 1.3559,
+              "mirror": false
+            },
+            {
+              "name": "提灯人走路",
+              "rect": [
+                427,
+                361,
+                42,
+                91
+              ],
+              "source": "assets/art/chr/player/player_walk_sheet.png",
+              "id": "keeper_walk",
+              "frame": 2,
+              "world_anchor": [
+                450,
+                452
+              ],
+              "scale": 1.49,
+              "mirror": false
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                452,
+                413,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                460,
+                413
+              ],
+              "scale": 1.4602,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "label": "提灯人脚步加快",
+          "logical_frame": 4,
+          "time_ms": 1140,
+          "hold_ms": 600,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc02_alley/ch01_sc02_alley_01.png",
+          "layers": [
+            {
+              "name": "环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora#环境"
+            },
+            {
+              "name": "墙根压影",
+              "rect": [
+                69,
+                419,
+                405,
+                13
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora#墙根压影"
+            },
+            {
+              "name": "瓦檐院墙与穿门",
+              "rect": [
+                66,
+                305,
+                408,
+                124
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora#瓦檐院墙与穿门"
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                432,
+                402,
+                20,
+                30
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                442,
+                432
+              ],
+              "scale": 2,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                465,
+                443,
+                154,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                542,
+                453
+              ],
+              "scale": 1.2218,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                496,
+                377,
+                93,
+                68
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                542,
+                400
+              ],
+              "scale": 1.3559,
+              "mirror": false
+            },
+            {
+              "name": "提灯人走路",
+              "rect": [
+                507,
+                361,
+                37,
+                91
+              ],
+              "source": "assets/art/chr/player/player_walk_sheet.png",
+              "id": "keeper_walk",
+              "frame": 6,
+              "world_anchor": [
+                530,
+                452
+              ],
+              "scale": 1.49,
+              "mirror": false
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                534,
+                400,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                542,
+                400
+              ],
+              "scale": 1.4602,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "label": "妹妹停在墙前",
+          "logical_frame": 8,
+          "time_ms": 2100,
+          "hold_ms": 650,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc02_alley/ch01_sc02_alley_02.png",
+          "layers": [
+            {
+              "name": "环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora#环境"
+            },
+            {
+              "name": "墙根压影",
+              "rect": [
+                69,
+                419,
+                405,
+                13
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora#墙根压影"
+            },
+            {
+              "name": "瓦檐院墙与穿门",
+              "rect": [
+                66,
+                305,
+                408,
+                124
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora#瓦檐院墙与穿门"
+            },
+            {
+              "name": "妹妹 · 掉队",
+              "rect": [
+                432,
+                398,
+                22,
+                34
+              ],
+              "source": "assets/art/common/soul_straggle_sheet.png",
+              "id": "sister_lag",
+              "frame": 0,
+              "world_anchor": [
+                442,
+                432
+              ],
+              "scale": 2,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                583,
+                443,
+                154,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                660,
+                453
+              ],
+              "scale": 1.2218,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                614,
+                390,
+                93,
+                68
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                660,
+                413
+              ],
+              "scale": 1.3559,
+              "mirror": false
+            },
+            {
+              "name": "提灯人走路",
+              "rect": [
+                627,
+                361,
+                42,
+                91
+              ],
+              "source": "assets/art/chr/player/player_walk_sheet.png",
+              "id": "keeper_walk",
+              "frame": 2,
+              "world_anchor": [
+                650,
+                452
+              ],
+              "scale": 1.49,
+              "mirror": false
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                652,
+                413,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                660,
+                413
+              ],
+              "scale": 1.4602,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "label": "人回望，间距留住",
+          "logical_frame": 12,
+          "time_ms": 3110,
+          "hold_ms": 1250,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc02_alley/ch01_sc02_alley_03.png",
+          "layers": [
+            {
+              "name": "环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora#环境"
+            },
+            {
+              "name": "墙根压影",
+              "rect": [
+                69,
+                419,
+                405,
+                13
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora#墙根压影"
+            },
+            {
+              "name": "瓦檐院墙与穿门",
+              "rect": [
+                66,
+                305,
+                408,
+                124
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora#瓦檐院墙与穿门"
+            },
+            {
+              "name": "妹妹 · 掉队",
+              "rect": [
+                426,
+                410,
+                32,
+                22
+              ],
+              "source": "assets/art/common/soul_straggle_sheet.png",
+              "id": "sister_lag",
+              "frame": 1,
+              "world_anchor": [
+                442,
+                432
+              ],
+              "scale": 2,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                607,
+                443,
+                154,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                684,
+                453
+              ],
+              "scale": 1.2218,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                638,
+                389,
+                93,
+                68
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                684,
+                412
+              ],
+              "scale": 1.3559,
+              "mirror": false
+            },
+            {
+              "name": "提灯人停步",
+              "rect": [
+                673,
+                362,
+                37,
+                90
+              ],
+              "source": "assets/art/chr/player/player_idle_00.png",
+              "id": "keeper_idle",
+              "frame": 0,
+              "world_anchor": [
+                691,
+                452
+              ],
+              "scale": 1.49,
+              "mirror": true
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                676,
+                412,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                684,
+                412
+              ],
+              "scale": 1.4602,
+              "mirror": false
+            }
+          ]
+        }
+      ],
+      "animation": {
+        "path": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/动作预览/ch01_sc02_alley.gif",
+        "frames": 13,
+        "duration_ms": [
+          750,
+          130,
+          130,
+          130,
+          600,
+          120,
+          120,
+          120,
+          650,
+          120,
+          120,
+          120,
+          1250
+        ],
+        "total_ms": 4360
+      },
+      "logical_duration_ms": [
+        750,
+        130,
+        130,
+        130,
+        600,
+        120,
+        120,
+        120,
+        650,
+        120,
+        120,
+        120,
+        1250
+      ],
+      "placements": [
+        {
+          "sister_xy": [
+            390,
+            432
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            450,
+            452
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 2,
+          "mirror": false,
+          "lamp_xy": [
+            460,
+            413
+          ]
+        },
+        {
+          "sister_xy": [
+            403,
+            432
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            470,
+            452
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 3,
+          "mirror": false,
+          "lamp_xy": [
+            477,
+            413
+          ]
+        },
+        {
+          "sister_xy": [
+            417,
+            432
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            490,
+            452
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 4,
+          "mirror": false,
+          "lamp_xy": [
+            500,
+            409
+          ]
+        },
+        {
+          "sister_xy": [
+            430,
+            432
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            510,
+            452
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 5,
+          "mirror": false,
+          "lamp_xy": [
+            522,
+            403
+          ]
+        },
+        {
+          "sister_xy": [
+            442,
+            432
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            530,
+            452
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 6,
+          "mirror": false,
+          "lamp_xy": [
+            542,
+            400
+          ]
+        },
+        {
+          "sister_xy": [
+            442,
+            432
+          ],
+          "sister_part": "sister_lag",
+          "sister_frame": 0,
+          "player_xy": [
+            560,
+            452
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 7,
+          "mirror": false,
+          "lamp_xy": [
+            570,
+            406
+          ]
+        },
+        {
+          "sister_xy": [
+            442,
+            432
+          ],
+          "sister_part": "sister_lag",
+          "sister_frame": 0,
+          "player_xy": [
+            590,
+            452
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 0,
+          "mirror": false,
+          "lamp_xy": [
+            600,
+            409
+          ]
+        },
+        {
+          "sister_xy": [
+            442,
+            432
+          ],
+          "sister_part": "sister_lag",
+          "sister_frame": 0,
+          "player_xy": [
+            620,
+            452
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 1,
+          "mirror": false,
+          "lamp_xy": [
+            629,
+            415
+          ]
+        },
+        {
+          "sister_xy": [
+            442,
+            432
+          ],
+          "sister_part": "sister_lag",
+          "sister_frame": 0,
+          "player_xy": [
+            650,
+            452
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 2,
+          "mirror": false,
+          "lamp_xy": [
+            660,
+            413
+          ]
+        },
+        {
+          "sister_xy": [
+            442,
+            432
+          ],
+          "sister_part": "sister_lag",
+          "sister_frame": 0,
+          "player_xy": [
+            660,
+            452
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 3,
+          "mirror": false,
+          "lamp_xy": [
+            667,
+            413
+          ]
+        },
+        {
+          "sister_xy": [
+            442,
+            432
+          ],
+          "sister_part": "sister_lag",
+          "sister_frame": 1,
+          "player_xy": [
+            670,
+            452
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 4,
+          "mirror": false,
+          "lamp_xy": [
+            680,
+            409
+          ]
+        },
+        {
+          "sister_xy": [
+            442,
+            432
+          ],
+          "sister_part": "sister_lag",
+          "sister_frame": 1,
+          "player_xy": [
+            681,
+            452
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 5,
+          "mirror": false,
+          "lamp_xy": [
+            693,
+            403
+          ]
+        },
+        {
+          "sister_xy": [
+            442,
+            432
+          ],
+          "sister_part": "sister_lag",
+          "sister_frame": 1,
+          "player_xy": [
+            691,
+            452
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            684,
+            412
+          ]
+        }
+      ],
+      "overview_crop": [
+        296,
+        254,
+        749,
+        483
+      ]
+    },
+    {
+      "id": "ch01_sc03_mountain_road",
+      "level": "1-3",
+      "name": "山路",
+      "frame_size": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frames": 4,
+      "old_ora": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc03_mountain_road.ora",
+      "ora": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc03_mountain_road.ora",
+      "keyframes": [
+        {
+          "phase": 0,
+          "label": "妹妹落在下坡",
+          "logical_frame": 0,
+          "time_ms": 0,
+          "hold_ms": 800,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc03_mountain_road/ch01_sc03_mountain_road_00.png",
+          "layers": [
+            {
+              "name": "环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc03_mountain_road.ora#环境"
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                382,
+                361,
+                19,
+                29
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                392,
+                390
+              ],
+              "scale": 1.96,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                527,
+                347,
+                155,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                605,
+                357
+              ],
+              "scale": 1.23,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                558,
+                293,
+                94,
+                68
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                605,
+                316
+              ],
+              "scale": 1.365,
+              "mirror": false
+            },
+            {
+              "name": "提灯人停步",
+              "rect": [
+                577,
+                266,
+                38,
+                90
+              ],
+              "source": "assets/art/chr/player/player_idle_00.png",
+              "id": "keeper_idle",
+              "frame": 0,
+              "world_anchor": [
+                597,
+                356
+              ],
+              "scale": 1.5,
+              "mirror": false
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                597,
+                316,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                605,
+                316
+              ],
+              "scale": 1.47,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "label": "回身抬腕",
+          "logical_frame": 2,
+          "time_ms": 960,
+          "hold_ms": 180,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc03_mountain_road/ch01_sc03_mountain_road_01.png",
+          "layers": [
+            {
+              "name": "环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc03_mountain_road.ora#环境"
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                382,
+                361,
+                19,
+                29
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                392,
+                390
+              ],
+              "scale": 1.96,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                511,
+                347,
+                155,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                589,
+                357
+              ],
+              "scale": 1.23,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                542,
+                300,
+                94,
+                68
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                589,
+                323
+              ],
+              "scale": 1.365,
+              "mirror": false
+            },
+            {
+              "name": "短摇 · 抬腕与击铃",
+              "rect": [
+                579,
+                266,
+                38,
+                90
+              ],
+              "source": "assets/art/chr/player/player_bell_short_sheet.png",
+              "id": "keeper_bell",
+              "frame": 0,
+              "world_anchor": [
+                597,
+                356
+              ],
+              "scale": 1.5,
+              "mirror": true
+            },
+            {
+              "name": "短摇铜铃与系绳",
+              "rect": [
+                573,
+                303,
+                9,
+                16
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/bell_short_cord/bell_short_cord_sheet.png",
+              "id": "bell_short_cord",
+              "frame": 0,
+              "world_anchor": [
+                597,
+                356
+              ],
+              "scale": 1.5,
+              "mirror": true
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                581,
+                323,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                589,
+                323
+              ],
+              "scale": 1.47,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "label": "击铃，妹妹应声",
+          "logical_frame": 3,
+          "time_ms": 1140,
+          "hold_ms": 140,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc03_mountain_road/ch01_sc03_mountain_road_02.png",
+          "layers": [
+            {
+              "name": "环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc03_mountain_road.ora#环境"
+            },
+            {
+              "name": "妹妹 · 应铃",
+              "rect": [
+                392,
+                364,
+                37,
+                23
+              ],
+              "source": "assets/art/common/soul_recall_sheet.png",
+              "id": "sister_come",
+              "frame": 0,
+              "world_anchor": [
+                410,
+                387
+              ],
+              "scale": 1.96,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                511,
+                347,
+                155,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                589,
+                357
+              ],
+              "scale": 1.23,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                542,
+                300,
+                94,
+                68
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                589,
+                323
+              ],
+              "scale": 1.365,
+              "mirror": false
+            },
+            {
+              "name": "短摇 · 抬腕与击铃",
+              "rect": [
+                573,
+                266,
+                44,
+                90
+              ],
+              "source": "assets/art/chr/player/player_bell_short_sheet.png",
+              "id": "keeper_bell",
+              "frame": 1,
+              "world_anchor": [
+                597,
+                356
+              ],
+              "scale": 1.5,
+              "mirror": true
+            },
+            {
+              "name": "短摇铜铃与系绳",
+              "rect": [
+                556,
+                306,
+                20,
+                15
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/bell_short_cord/bell_short_cord_sheet.png",
+              "id": "bell_short_cord",
+              "frame": 1,
+              "world_anchor": [
+                597,
+                356
+              ],
+              "scale": 1.5,
+              "mirror": true
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                581,
+                323,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 1,
+              "world_anchor": [
+                589,
+                323
+              ],
+              "scale": 1.47,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "label": "妹妹追上手灯",
+          "logical_frame": 10,
+          "time_ms": 2120,
+          "hold_ms": 1250,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc03_mountain_road/ch01_sc03_mountain_road_03.png",
+          "layers": [
+            {
+              "name": "环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc03_mountain_road.ora#环境"
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                540,
+                325,
+                19,
+                29
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                550,
+                354
+              ],
+              "scale": 1.96,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                511,
+                347,
+                155,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                589,
+                357
+              ],
+              "scale": 1.23,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                542,
+                293,
+                94,
+                68
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                589,
+                316
+              ],
+              "scale": 1.365,
+              "mirror": false
+            },
+            {
+              "name": "提灯人停步",
+              "rect": [
+                579,
+                266,
+                38,
+                90
+              ],
+              "source": "assets/art/chr/player/player_idle_00.png",
+              "id": "keeper_idle",
+              "frame": 0,
+              "world_anchor": [
+                597,
+                356
+              ],
+              "scale": 1.5,
+              "mirror": true
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                581,
+                316,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                589,
+                316
+              ],
+              "scale": 1.47,
+              "mirror": false
+            }
+          ]
+        }
+      ],
+      "animation": {
+        "path": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/动作预览/ch01_sc03_mountain_road.gif",
+        "frames": 11,
+        "duration_ms": [
+          800,
+          160,
+          180,
+          140,
+          120,
+          130,
+          120,
+          130,
+          160,
+          180,
+          1250
+        ],
+        "total_ms": 3370
+      },
+      "logical_duration_ms": [
+        800,
+        160,
+        180,
+        140,
+        120,
+        130,
+        120,
+        130,
+        160,
+        180,
+        1250
+      ],
+      "placements": [
+        {
+          "sister_xy": [
+            392,
+            390
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            597,
+            356
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": false,
+          "lamp_xy": [
+            605,
+            316
+          ]
+        },
+        {
+          "sister_xy": [
+            392,
+            390
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            597,
+            356
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            589,
+            316
+          ]
+        },
+        {
+          "sister_xy": [
+            392,
+            390
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            597,
+            356
+          ],
+          "player_part": "keeper_bell",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            589,
+            323
+          ]
+        },
+        {
+          "sister_xy": [
+            410,
+            387
+          ],
+          "sister_part": "sister_come",
+          "sister_frame": 0,
+          "player_xy": [
+            597,
+            356
+          ],
+          "player_part": "keeper_bell",
+          "player_frame": 1,
+          "mirror": true,
+          "lamp_xy": [
+            589,
+            323
+          ]
+        },
+        {
+          "sister_xy": [
+            436,
+            381
+          ],
+          "sister_part": "sister_come",
+          "sister_frame": 0,
+          "player_xy": [
+            597,
+            356
+          ],
+          "player_part": "keeper_bell",
+          "player_frame": 1,
+          "mirror": true,
+          "lamp_xy": [
+            589,
+            323
+          ]
+        },
+        {
+          "sister_xy": [
+            462,
+            375
+          ],
+          "sister_part": "sister_come",
+          "sister_frame": 0,
+          "player_xy": [
+            597,
+            356
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            589,
+            316
+          ]
+        },
+        {
+          "sister_xy": [
+            487,
+            370
+          ],
+          "sister_part": "sister_come",
+          "sister_frame": 1,
+          "player_xy": [
+            597,
+            356
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            589,
+            316
+          ]
+        },
+        {
+          "sister_xy": [
+            513,
+            364
+          ],
+          "sister_part": "sister_come",
+          "sister_frame": 1,
+          "player_xy": [
+            597,
+            356
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            589,
+            316
+          ]
+        },
+        {
+          "sister_xy": [
+            539,
+            358
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            597,
+            356
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            589,
+            316
+          ]
+        },
+        {
+          "sister_xy": [
+            544,
+            356
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            597,
+            356
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            589,
+            316
+          ]
+        },
+        {
+          "sister_xy": [
+            550,
+            354
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            597,
+            356
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            589,
+            316
+          ]
+        }
+      ],
+      "overview_crop": [
+        270,
+        195,
+        723,
+        424
+      ]
+    },
+    {
+      "id": "ch01_sc04_cliff_night",
+      "level": "1-4",
+      "name": "崖下",
+      "frame_size": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frames": 4,
+      "old_ora": "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch01_sc04_cliff_night.ora",
+      "ora": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc04_cliff_night.ora",
+      "keyframes": [
+        {
+          "phase": 0,
+          "label": "妹妹停在崖脚",
+          "logical_frame": 0,
+          "time_ms": 0,
+          "hold_ms": 800,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc04_cliff_night/ch01_sc04_cliff_night_00.png",
+          "layers": [
+            {
+              "name": "山隘与旧路",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch01_sc04_cliff_night.ora#山隘与旧路"
+            },
+            {
+              "name": "共用崖檐与石脉",
+              "rect": [
+                328,
+                0,
+                632,
+                408
+              ],
+              "source": "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch01_sc04_cliff_night.ora#共用崖檐与石脉"
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                305,
+                368,
+                19,
+                29
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                315,
+                397
+              ],
+              "scale": 1.96,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                450,
+                411,
+                155,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                528,
+                421
+              ],
+              "scale": 1.23,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                481,
+                357,
+                94,
+                68
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                528,
+                380
+              ],
+              "scale": 1.365,
+              "mirror": false
+            },
+            {
+              "name": "提灯人停步",
+              "rect": [
+                500,
+                330,
+                38,
+                90
+              ],
+              "source": "assets/art/chr/player/player_idle_00.png",
+              "id": "keeper_idle",
+              "frame": 0,
+              "world_anchor": [
+                520,
+                420
+              ],
+              "scale": 1.5,
+              "mirror": false
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                520,
+                380,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                528,
+                380
+              ],
+              "scale": 1.47,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "label": "回身抬腕",
+          "logical_frame": 2,
+          "time_ms": 960,
+          "hold_ms": 180,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc04_cliff_night/ch01_sc04_cliff_night_01.png",
+          "layers": [
+            {
+              "name": "山隘与旧路",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch01_sc04_cliff_night.ora#山隘与旧路"
+            },
+            {
+              "name": "共用崖檐与石脉",
+              "rect": [
+                328,
+                0,
+                632,
+                408
+              ],
+              "source": "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch01_sc04_cliff_night.ora#共用崖檐与石脉"
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                305,
+                368,
+                19,
+                29
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                315,
+                397
+              ],
+              "scale": 1.96,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                434,
+                411,
+                155,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                512,
+                421
+              ],
+              "scale": 1.23,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                465,
+                364,
+                94,
+                68
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                512,
+                387
+              ],
+              "scale": 1.365,
+              "mirror": false
+            },
+            {
+              "name": "短摇 · 抬腕与击铃",
+              "rect": [
+                502,
+                330,
+                38,
+                90
+              ],
+              "source": "assets/art/chr/player/player_bell_short_sheet.png",
+              "id": "keeper_bell",
+              "frame": 0,
+              "world_anchor": [
+                520,
+                420
+              ],
+              "scale": 1.5,
+              "mirror": true
+            },
+            {
+              "name": "短摇铜铃与系绳",
+              "rect": [
+                496,
+                367,
+                9,
+                16
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/bell_short_cord/bell_short_cord_sheet.png",
+              "id": "bell_short_cord",
+              "frame": 0,
+              "world_anchor": [
+                520,
+                420
+              ],
+              "scale": 1.5,
+              "mirror": true
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                504,
+                387,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                512,
+                387
+              ],
+              "scale": 1.47,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "label": "击铃，妹妹仍停",
+          "logical_frame": 3,
+          "time_ms": 1140,
+          "hold_ms": 140,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc04_cliff_night/ch01_sc04_cliff_night_02.png",
+          "layers": [
+            {
+              "name": "山隘与旧路",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch01_sc04_cliff_night.ora#山隘与旧路"
+            },
+            {
+              "name": "共用崖檐与石脉",
+              "rect": [
+                328,
+                0,
+                632,
+                408
+              ],
+              "source": "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch01_sc04_cliff_night.ora#共用崖檐与石脉"
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                305,
+                368,
+                19,
+                29
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                315,
+                397
+              ],
+              "scale": 1.96,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                434,
+                411,
+                155,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                512,
+                421
+              ],
+              "scale": 1.23,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                465,
+                364,
+                94,
+                68
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                512,
+                387
+              ],
+              "scale": 1.365,
+              "mirror": false
+            },
+            {
+              "name": "短摇 · 抬腕与击铃",
+              "rect": [
+                496,
+                330,
+                44,
+                90
+              ],
+              "source": "assets/art/chr/player/player_bell_short_sheet.png",
+              "id": "keeper_bell",
+              "frame": 1,
+              "world_anchor": [
+                520,
+                420
+              ],
+              "scale": 1.5,
+              "mirror": true
+            },
+            {
+              "name": "短摇铜铃与系绳",
+              "rect": [
+                479,
+                370,
+                20,
+                15
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/bell_short_cord/bell_short_cord_sheet.png",
+              "id": "bell_short_cord",
+              "frame": 1,
+              "world_anchor": [
+                520,
+                420
+              ],
+              "scale": 1.5,
+              "mirror": true
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                504,
+                387,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 1,
+              "world_anchor": [
+                512,
+                387
+              ],
+              "scale": 1.47,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "label": "灯前仍空着",
+          "logical_frame": 10,
+          "time_ms": 2120,
+          "hold_ms": 1250,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc04_cliff_night/ch01_sc04_cliff_night_03.png",
+          "layers": [
+            {
+              "name": "山隘与旧路",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch01_sc04_cliff_night.ora#山隘与旧路"
+            },
+            {
+              "name": "共用崖檐与石脉",
+              "rect": [
+                328,
+                0,
+                632,
+                408
+              ],
+              "source": "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch01_sc04_cliff_night.ora#共用崖檐与石脉"
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                305,
+                368,
+                19,
+                29
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                315,
+                397
+              ],
+              "scale": 1.96,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                434,
+                411,
+                155,
+                21
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                512,
+                421
+              ],
+              "scale": 1.23,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                465,
+                357,
+                94,
+                68
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                512,
+                380
+              ],
+              "scale": 1.365,
+              "mirror": false
+            },
+            {
+              "name": "提灯人停步",
+              "rect": [
+                502,
+                330,
+                38,
+                90
+              ],
+              "source": "assets/art/chr/player/player_idle_00.png",
+              "id": "keeper_idle",
+              "frame": 0,
+              "world_anchor": [
+                520,
+                420
+              ],
+              "scale": 1.5,
+              "mirror": true
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                504,
+                380,
+                15,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                512,
+                380
+              ],
+              "scale": 1.47,
+              "mirror": false
+            }
+          ]
+        }
+      ],
+      "animation": {
+        "path": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/动作预览/ch01_sc04_cliff_night.gif",
+        "frames": 11,
+        "duration_ms": [
+          800,
+          160,
+          180,
+          140,
+          120,
+          130,
+          120,
+          130,
+          160,
+          180,
+          1250
+        ],
+        "total_ms": 3370
+      },
+      "logical_duration_ms": [
+        800,
+        160,
+        180,
+        140,
+        120,
+        130,
+        120,
+        130,
+        160,
+        180,
+        1250
+      ],
+      "placements": [
+        {
+          "sister_xy": [
+            315,
+            397
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            520,
+            420
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": false,
+          "lamp_xy": [
+            528,
+            380
+          ]
+        },
+        {
+          "sister_xy": [
+            315,
+            397
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            520,
+            420
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            512,
+            380
+          ]
+        },
+        {
+          "sister_xy": [
+            315,
+            397
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            520,
+            420
+          ],
+          "player_part": "keeper_bell",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            512,
+            387
+          ]
+        },
+        {
+          "sister_xy": [
+            315,
+            397
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            520,
+            420
+          ],
+          "player_part": "keeper_bell",
+          "player_frame": 1,
+          "mirror": true,
+          "lamp_xy": [
+            512,
+            387
+          ]
+        },
+        {
+          "sister_xy": [
+            315,
+            397
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            520,
+            420
+          ],
+          "player_part": "keeper_bell",
+          "player_frame": 1,
+          "mirror": true,
+          "lamp_xy": [
+            512,
+            387
+          ]
+        },
+        {
+          "sister_xy": [
+            315,
+            397
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            520,
+            420
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            512,
+            380
+          ]
+        },
+        {
+          "sister_xy": [
+            315,
+            397
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            520,
+            420
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            512,
+            380
+          ]
+        },
+        {
+          "sister_xy": [
+            315,
+            397
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            520,
+            420
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            512,
+            380
+          ]
+        },
+        {
+          "sister_xy": [
+            315,
+            397
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            520,
+            420
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            512,
+            380
+          ]
+        },
+        {
+          "sister_xy": [
+            315,
+            397
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            520,
+            420
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            512,
+            380
+          ]
+        },
+        {
+          "sister_xy": [
+            315,
+            397
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            520,
+            420
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            512,
+            380
+          ]
+        }
+      ],
+      "overview_crop": [
+        193,
+        259,
+        646,
+        488
+      ]
+    },
+    {
+      "id": "ch01_sc05_ferry_night",
+      "level": "1-5",
+      "name": "渡口",
+      "frame_size": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frames": 4,
+      "old_ora": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora",
+      "ora": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc05_ferry_night.ora",
+      "keyframes": [
+        {
+          "phase": 0,
+          "label": "手里有供，栏木横着",
+          "logical_frame": 0,
+          "time_ms": 0,
+          "hold_ms": 900,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc05_ferry_night/ch01_sc05_ferry_night_00.png",
+          "layers": [
+            {
+              "name": "渡岸环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#渡岸环境"
+            },
+            {
+              "name": "舟影与水线",
+              "rect": [
+                523,
+                422,
+                310,
+                30
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#舟影与水线"
+            },
+            {
+              "name": "入水石阶 · 岸线过渡",
+              "rect": [
+                299,
+                380,
+                170,
+                50
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#入水石阶 · 岸线过渡"
+            },
+            {
+              "name": "木渡舟",
+              "rect": [
+                513,
+                375,
+                322,
+                54
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#木渡舟"
+            },
+            {
+              "name": "无脸船夫",
+              "rect": [
+                720,
+                312,
+                48,
+                88
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#无脸船夫"
+            },
+            {
+              "name": "近侧船舷遮挡",
+              "rect": [
+                535,
+                406,
+                288,
+                23
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#近侧船舷遮挡"
+            },
+            {
+              "name": "旧供桌",
+              "rect": [
+                96,
+                348,
+                87,
+                36
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#旧供桌"
+            },
+            {
+              "name": "渡口木桩",
+              "rect": [
+                271,
+                345,
+                17,
+                42
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_post/ferry_barrier_post.png",
+              "id": "ferry_barrier_post",
+              "frame": 0,
+              "world_anchor": [
+                279,
+                386
+              ],
+              "scale": 1,
+              "mirror": false
+            },
+            {
+              "name": "渡口栏木 · 绕铜销转动",
+              "rect": [
+                275,
+                350,
+                75,
+                11
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_lift/ferry_barrier_lift_sheet.png",
+              "id": "ferry_barrier_lift",
+              "frame": 0,
+              "world_anchor": [
+                278,
+                354
+              ],
+              "scale": 1,
+              "mirror": false
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                72,
+                341,
+                19,
+                28
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                81,
+                369
+              ],
+              "scale": 1.9,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                163,
+                380,
+                131,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                229,
+                389
+              ],
+              "scale": 1.0413999999999999,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                190,
+                336,
+                80,
+                58
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                229,
+                356
+              ],
+              "scale": 1.1557,
+              "mirror": false
+            },
+            {
+              "name": "托碟与俯身上供",
+              "rect": [
+                192,
+                305,
+                42,
+                83
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_present_offering/keeper_present_offering_sheet.png",
+              "id": "keeper_present_offering",
+              "frame": 0,
+              "world_anchor": [
+                220,
+                388
+              ],
+              "scale": 1.4,
+              "mirror": false
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                223,
+                356,
+                12,
+                14
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                229,
+                356
+              ],
+              "scale": 1.17,
+              "mirror": false
+            },
+            {
+              "name": "素供碟",
+              "rect": [
+                187,
+                335,
+                27,
+                9
+              ],
+              "source": "assets/art/cemetery/offering_plate.png",
+              "id": "offering_dish",
+              "frame": 0,
+              "world_anchor": [
+                199,
+                343
+              ],
+              "scale": 1.12,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 1,
+          "label": "俯身把供碟放稳",
+          "logical_frame": 2,
+          "time_ms": 1140,
+          "hold_ms": 580,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc05_ferry_night/ch01_sc05_ferry_night_01.png",
+          "layers": [
+            {
+              "name": "渡岸环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#渡岸环境"
+            },
+            {
+              "name": "舟影与水线",
+              "rect": [
+                523,
+                422,
+                310,
+                30
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#舟影与水线"
+            },
+            {
+              "name": "入水石阶 · 岸线过渡",
+              "rect": [
+                299,
+                380,
+                170,
+                50
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#入水石阶 · 岸线过渡"
+            },
+            {
+              "name": "木渡舟",
+              "rect": [
+                513,
+                375,
+                322,
+                54
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#木渡舟"
+            },
+            {
+              "name": "无脸船夫",
+              "rect": [
+                720,
+                312,
+                48,
+                88
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#无脸船夫"
+            },
+            {
+              "name": "近侧船舷遮挡",
+              "rect": [
+                535,
+                406,
+                288,
+                23
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#近侧船舷遮挡"
+            },
+            {
+              "name": "旧供桌",
+              "rect": [
+                96,
+                348,
+                87,
+                36
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#旧供桌"
+            },
+            {
+              "name": "渡口木桩",
+              "rect": [
+                271,
+                345,
+                17,
+                42
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_post/ferry_barrier_post.png",
+              "id": "ferry_barrier_post",
+              "frame": 0,
+              "world_anchor": [
+                279,
+                386
+              ],
+              "scale": 1,
+              "mirror": false
+            },
+            {
+              "name": "渡口栏木 · 绕铜销转动",
+              "rect": [
+                275,
+                350,
+                75,
+                11
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_lift/ferry_barrier_lift_sheet.png",
+              "id": "ferry_barrier_lift",
+              "frame": 0,
+              "world_anchor": [
+                278,
+                354
+              ],
+              "scale": 1,
+              "mirror": false
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                72,
+                341,
+                19,
+                28
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                81,
+                369
+              ],
+              "scale": 1.9,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                131,
+                369,
+                131,
+                18
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                197,
+                378
+              ],
+              "scale": 1.0413999999999999,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                158,
+                325,
+                80,
+                58
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                197,
+                345
+              ],
+              "scale": 1.1557,
+              "mirror": false
+            },
+            {
+              "name": "托碟与俯身上供",
+              "rect": [
+                157,
+                303,
+                48,
+                74
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_present_offering/keeper_present_offering_sheet.png",
+              "id": "keeper_present_offering",
+              "frame": 1,
+              "world_anchor": [
+                188,
+                377
+              ],
+              "scale": 1.4,
+              "mirror": false
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                191,
+                345,
+                12,
+                14
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 0,
+              "world_anchor": [
+                197,
+                345
+              ],
+              "scale": 1.17,
+              "mirror": false
+            },
+            {
+              "name": "素供碟",
+              "rect": [
+                154,
+                341,
+                27,
+                9
+              ],
+              "source": "assets/art/cemetery/offering_plate.png",
+              "id": "offering_dish",
+              "frame": 0,
+              "world_anchor": [
+                166,
+                349
+              ],
+              "scale": 1.12,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 2,
+          "label": "人已松手，栏木抬起",
+          "logical_frame": 5,
+          "time_ms": 2170,
+          "hold_ms": 560,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc05_ferry_night/ch01_sc05_ferry_night_02.png",
+          "layers": [
+            {
+              "name": "渡岸环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#渡岸环境"
+            },
+            {
+              "name": "舟影与水线",
+              "rect": [
+                503,
+                422,
+                310,
+                30
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#舟影与水线"
+            },
+            {
+              "name": "入水石阶 · 岸线过渡",
+              "rect": [
+                299,
+                380,
+                170,
+                50
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#入水石阶 · 岸线过渡"
+            },
+            {
+              "name": "木渡舟",
+              "rect": [
+                493,
+                375,
+                322,
+                54
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#木渡舟"
+            },
+            {
+              "name": "无脸船夫",
+              "rect": [
+                700,
+                312,
+                48,
+                88
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#无脸船夫"
+            },
+            {
+              "name": "近侧船舷遮挡",
+              "rect": [
+                515,
+                406,
+                288,
+                23
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#近侧船舷遮挡"
+            },
+            {
+              "name": "旧供桌",
+              "rect": [
+                96,
+                348,
+                87,
+                36
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#旧供桌"
+            },
+            {
+              "name": "渡口木桩",
+              "rect": [
+                271,
+                345,
+                17,
+                42
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_post/ferry_barrier_post.png",
+              "id": "ferry_barrier_post",
+              "frame": 0,
+              "world_anchor": [
+                279,
+                386
+              ],
+              "scale": 1,
+              "mirror": false
+            },
+            {
+              "name": "渡口栏木 · 绕铜销转动",
+              "rect": [
+                274,
+                297,
+                51,
+                61
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_lift/ferry_barrier_lift_sheet.png",
+              "id": "ferry_barrier_lift",
+              "frame": 2,
+              "world_anchor": [
+                278,
+                354
+              ],
+              "scale": 1,
+              "mirror": false
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                72,
+                341,
+                19,
+                28
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                81,
+                369
+              ],
+              "scale": 1.9,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                128,
+                380,
+                141,
+                20
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                198,
+                389
+              ],
+              "scale": 1.1152,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                156,
+                330,
+                85,
+                62
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                198,
+                351
+              ],
+              "scale": 1.2376,
+              "mirror": false
+            },
+            {
+              "name": "提灯人停步",
+              "rect": [
+                188,
+                306,
+                34,
+                82
+              ],
+              "source": "assets/art/chr/player/player_idle_00.png",
+              "id": "keeper_idle",
+              "frame": 0,
+              "world_anchor": [
+                205,
+                388
+              ],
+              "scale": 1.36,
+              "mirror": true
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                192,
+                351,
+                13,
+                16
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 1,
+              "world_anchor": [
+                198,
+                351
+              ],
+              "scale": 1.3328,
+              "mirror": false
+            },
+            {
+              "name": "素供碟",
+              "rect": [
+                154,
+                341,
+                27,
+                9
+              ],
+              "source": "assets/art/cemetery/offering_plate.png",
+              "id": "offering_dish",
+              "frame": 0,
+              "world_anchor": [
+                166,
+                349
+              ],
+              "scale": 1.12,
+              "mirror": false
+            }
+          ]
+        },
+        {
+          "phase": 3,
+          "label": "过栏下阶，船近岸",
+          "logical_frame": 11,
+          "time_ms": 3500,
+          "hold_ms": 1350,
+          "export": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc05_ferry_night/ch01_sc05_ferry_night_03.png",
+          "layers": [
+            {
+              "name": "渡岸环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#渡岸环境"
+            },
+            {
+              "name": "舟影与水线",
+              "rect": [
+                382,
+                422,
+                310,
+                30
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#舟影与水线"
+            },
+            {
+              "name": "入水石阶 · 岸线过渡",
+              "rect": [
+                299,
+                380,
+                170,
+                50
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#入水石阶 · 岸线过渡"
+            },
+            {
+              "name": "木渡舟",
+              "rect": [
+                372,
+                375,
+                322,
+                54
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#木渡舟"
+            },
+            {
+              "name": "无脸船夫",
+              "rect": [
+                579,
+                312,
+                48,
+                88
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#无脸船夫"
+            },
+            {
+              "name": "近侧船舷遮挡",
+              "rect": [
+                394,
+                406,
+                288,
+                23
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#近侧船舷遮挡"
+            },
+            {
+              "name": "旧供桌",
+              "rect": [
+                96,
+                348,
+                87,
+                36
+              ],
+              "source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora#旧供桌"
+            },
+            {
+              "name": "渡口木桩",
+              "rect": [
+                271,
+                345,
+                17,
+                42
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_post/ferry_barrier_post.png",
+              "id": "ferry_barrier_post",
+              "frame": 0,
+              "world_anchor": [
+                279,
+                386
+              ],
+              "scale": 1,
+              "mirror": false
+            },
+            {
+              "name": "渡口栏木 · 绕铜销转动",
+              "rect": [
+                274,
+                283,
+                23,
+                74
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_lift/ferry_barrier_lift_sheet.png",
+              "id": "ferry_barrier_lift",
+              "frame": 3,
+              "world_anchor": [
+                278,
+                354
+              ],
+              "scale": 1,
+              "mirror": false
+            },
+            {
+              "name": "妹妹 · 随灯",
+              "rect": [
+                280,
+                351,
+                19,
+                28
+              ],
+              "source": "assets/art/common/soul_float.png",
+              "id": "sister",
+              "frame": 0,
+              "world_anchor": [
+                289,
+                379
+              ],
+              "scale": 1.9,
+              "mirror": false
+            },
+            {
+              "name": "脚前地光",
+              "rect": [
+                293,
+                392,
+                141,
+                20
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+              "id": "keeper_lamp_ground",
+              "frame": 0,
+              "world_anchor": [
+                363,
+                401
+              ],
+              "scale": 1.1152,
+              "mirror": false
+            },
+            {
+              "name": "灯侧暖光",
+              "rect": [
+                321,
+                340,
+                85,
+                62
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+              "id": "keeper_lamp_halo",
+              "frame": 0,
+              "world_anchor": [
+                363,
+                361
+              ],
+              "scale": 1.2376,
+              "mirror": false
+            },
+            {
+              "name": "提灯人走路",
+              "rect": [
+                331,
+                317,
+                34,
+                83
+              ],
+              "source": "assets/art/chr/player/player_walk_sheet.png",
+              "id": "keeper_walk",
+              "frame": 4,
+              "world_anchor": [
+                353,
+                400
+              ],
+              "scale": 1.36,
+              "mirror": false
+            },
+            {
+              "name": "手灯 · 暖芯",
+              "rect": [
+                357,
+                361,
+                13,
+                16
+              ],
+              "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+              "id": "keeper_lamp_lit",
+              "frame": 1,
+              "world_anchor": [
+                363,
+                361
+              ],
+              "scale": 1.3328,
+              "mirror": false
+            },
+            {
+              "name": "素供碟",
+              "rect": [
+                154,
+                341,
+                27,
+                9
+              ],
+              "source": "assets/art/cemetery/offering_plate.png",
+              "id": "offering_dish",
+              "frame": 0,
+              "world_anchor": [
+                166,
+                349
+              ],
+              "scale": 1.12,
+              "mirror": false
+            }
+          ]
+        }
+      ],
+      "animation": {
+        "path": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/动作预览/ch01_sc05_ferry_night.gif",
+        "frames": 12,
+        "duration_ms": [
+          900,
+          240,
+          580,
+          260,
+          190,
+          560,
+          170,
+          150,
+          150,
+          150,
+          150,
+          1350
+        ],
+        "total_ms": 4850
+      },
+      "logical_duration_ms": [
+        900,
+        240,
+        580,
+        260,
+        190,
+        560,
+        170,
+        150,
+        150,
+        150,
+        150,
+        1350
+      ],
+      "placements": [
+        {
+          "sister_xy": [
+            81,
+            369
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            220,
+            388
+          ],
+          "player_part": "keeper_present_offering",
+          "player_frame": 0,
+          "mirror": false,
+          "lamp_xy": [
+            229,
+            356
+          ],
+          "dish_xy": [
+            199,
+            343
+          ],
+          "dish_on_table": false,
+          "barrier_frame": 0,
+          "boat_offset": 0,
+          "barrier_pivot": [
+            278,
+            354
+          ]
+        },
+        {
+          "sister_xy": [
+            81,
+            369
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            204,
+            382
+          ],
+          "player_part": "keeper_present_offering",
+          "player_frame": 0,
+          "mirror": false,
+          "lamp_xy": [
+            213,
+            350
+          ],
+          "dish_xy": [
+            183,
+            337
+          ],
+          "dish_on_table": false,
+          "barrier_frame": 0,
+          "boat_offset": 0,
+          "barrier_pivot": [
+            278,
+            354
+          ]
+        },
+        {
+          "sister_xy": [
+            81,
+            369
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            188,
+            377
+          ],
+          "player_part": "keeper_present_offering",
+          "player_frame": 1,
+          "mirror": false,
+          "lamp_xy": [
+            197,
+            345
+          ],
+          "dish_xy": [
+            166,
+            349
+          ],
+          "dish_on_table": true,
+          "barrier_frame": 0,
+          "boat_offset": 0,
+          "barrier_pivot": [
+            278,
+            354
+          ]
+        },
+        {
+          "sister_xy": [
+            81,
+            369
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            201,
+            387
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            194,
+            350
+          ],
+          "dish_xy": [
+            166,
+            349
+          ],
+          "dish_on_table": true,
+          "barrier_frame": 0,
+          "boat_offset": 0,
+          "barrier_pivot": [
+            278,
+            354
+          ]
+        },
+        {
+          "sister_xy": [
+            81,
+            369
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            203,
+            387
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            196,
+            350
+          ],
+          "dish_xy": [
+            166,
+            349
+          ],
+          "dish_on_table": true,
+          "barrier_frame": 1,
+          "boat_offset": 0,
+          "barrier_pivot": [
+            278,
+            354
+          ]
+        },
+        {
+          "sister_xy": [
+            81,
+            369
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            205,
+            388
+          ],
+          "player_part": "keeper_idle",
+          "player_frame": 0,
+          "mirror": true,
+          "lamp_xy": [
+            198,
+            351
+          ],
+          "dish_xy": [
+            166,
+            349
+          ],
+          "dish_on_table": true,
+          "barrier_frame": 2,
+          "boat_offset": -20,
+          "barrier_pivot": [
+            278,
+            354
+          ]
+        },
+        {
+          "sister_xy": [
+            81,
+            369
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            207,
+            388
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 7,
+          "mirror": false,
+          "lamp_xy": [
+            217,
+            346
+          ],
+          "dish_xy": [
+            166,
+            349
+          ],
+          "dish_on_table": true,
+          "barrier_frame": 3,
+          "boat_offset": -40,
+          "barrier_pivot": [
+            278,
+            354
+          ]
+        },
+        {
+          "sister_xy": [
+            123,
+            371
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            236,
+            390
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 0,
+          "mirror": false,
+          "lamp_xy": [
+            246,
+            351
+          ],
+          "dish_xy": [
+            166,
+            349
+          ],
+          "dish_on_table": true,
+          "barrier_frame": 3,
+          "boat_offset": -60,
+          "barrier_pivot": [
+            278,
+            354
+          ]
+        },
+        {
+          "sister_xy": [
+            164,
+            373
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            265,
+            393
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 1,
+          "mirror": false,
+          "lamp_xy": [
+            273,
+            359
+          ],
+          "dish_xy": [
+            166,
+            349
+          ],
+          "dish_on_table": true,
+          "barrier_frame": 3,
+          "boat_offset": -81,
+          "barrier_pivot": [
+            278,
+            354
+          ]
+        },
+        {
+          "sister_xy": [
+            206,
+            375
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            295,
+            395
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 2,
+          "mirror": false,
+          "lamp_xy": [
+            305,
+            360
+          ],
+          "dish_xy": [
+            166,
+            349
+          ],
+          "dish_on_table": true,
+          "barrier_frame": 3,
+          "boat_offset": -101,
+          "barrier_pivot": [
+            278,
+            354
+          ]
+        },
+        {
+          "sister_xy": [
+            247,
+            377
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            324,
+            398
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 3,
+          "mirror": false,
+          "lamp_xy": [
+            331,
+            363
+          ],
+          "dish_xy": [
+            166,
+            349
+          ],
+          "dish_on_table": true,
+          "barrier_frame": 3,
+          "boat_offset": -121,
+          "barrier_pivot": [
+            278,
+            354
+          ]
+        },
+        {
+          "sister_xy": [
+            289,
+            379
+          ],
+          "sister_part": "sister",
+          "sister_frame": 0,
+          "player_xy": [
+            353,
+            400
+          ],
+          "player_part": "keeper_walk",
+          "player_frame": 4,
+          "mirror": false,
+          "lamp_xy": [
+            363,
+            361
+          ],
+          "dish_xy": [
+            166,
+            349
+          ],
+          "dish_on_table": true,
+          "barrier_frame": 3,
+          "boat_offset": -141,
+          "barrier_pivot": [
+            278,
+            354
+          ]
+        }
+      ],
+      "overview_crop": [
+        39,
+        202,
+        492,
+        431
+      ]
+    }
+  ],
+  "synchronised_bells": {
+    "path": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/山路与崖下同铃对照.gif",
+    "frames": 11,
+    "duration_ms": [
+      800,
+      160,
+      180,
+      140,
+      120,
+      130,
+      120,
+      130,
+      160,
+      180,
+      1250
+    ],
+    "total_ms": 3370
+  },
+  "overview": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/第一章前五关动作合览.png",
+  "comparison_still": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/山路与崖下击铃及落点.png",
+  "remaining": [
+    "2-2 巷口",
+    "2-6 乱葬岗",
+    "2-7 野坟与土地印特写"
+  ]
+}

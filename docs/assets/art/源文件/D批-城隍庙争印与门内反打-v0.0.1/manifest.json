@@ -1,0 +1,3083 @@
+{
+  "batch": "D批-城隍庙争印与门内反打-v0.0.1",
+  "status": "横版动作与过场样板，待人工审图及正式关卡接入",
+  "scene_id": "ch03_sc05_city_god_temple",
+  "reverse_id": "ch04_sc01_inner_gate",
+  "scope": "D07 第三章末与第四章开场反打",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "resolution": [
+    960,
+    540
+  ],
+  "animation": {
+    "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/ch03_sc05_city_god_temple.gif",
+    "frames": 306,
+    "frame_ms": 80,
+    "duration_ms": 24480,
+    "review_cut": {
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/ch03_sc05_city_god_temple_handoff.gif",
+      "from_frame": 130,
+      "through_frame": 227,
+      "frames": 98,
+      "crop_ltrb": [
+        260,
+        276,
+        740,
+        522
+      ],
+      "zoom": 2,
+      "top_margin": 48
+    },
+    "reverse_cut": {
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/ch04_sc01_inner_gate.gif",
+      "from_frame": 237,
+      "through_frame": 305,
+      "frames": 69
+    }
+  },
+  "stills": {
+    "full": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/ch03_sc05_city_god_temple.png",
+    "reverse": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/ch04_sc01_inner_gate.png",
+    "seal": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/ch03_sc05_city_god_temple_seal.png",
+    "scroll": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/ch03_sc05_city_god_temple_scroll.png",
+    "review": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/ch03_sc05_city_god_temple_beats.png"
+  },
+  "source": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分层/ch03_sc05_city_god_temple.ora",
+  "part_index": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/parts.json",
+  "parts": {
+    "elder_guide_stand": {
+      "id": "elder_guide_stand",
+      "label": "老人停候",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_stand/v0.0.1/elder_guide_stand.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_stand/v0.0.1/elder_guide_stand.png"
+      ],
+      "frame_size": [
+        88,
+        112
+      ],
+      "sheet_size": [
+        88,
+        112
+      ],
+      "frames": 1,
+      "anchor": [
+        44,
+        106
+      ],
+      "facing": "右",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/老人走停.png",
+      "lantern_grip": [
+        [
+          73,
+          44
+        ]
+      ],
+      "bell_grip": [
+        [
+          37,
+          79
+        ]
+      ],
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          112
+        ]
+      ],
+      "playback": "静态或状态保持"
+    },
+    "elder_guide_walk": {
+      "id": "elder_guide_walk",
+      "label": "老人迈步",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_00.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_01.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_02.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_03.png"
+      ],
+      "frame_size": [
+        88,
+        112
+      ],
+      "sheet_size": [
+        352,
+        112
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        106
+      ],
+      "facing": "右",
+      "frame_ms": [
+        170,
+        155,
+        170,
+        155
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/老人走停.png",
+      "lantern_grip": [
+        [
+          73,
+          46
+        ],
+        [
+          72,
+          45
+        ],
+        [
+          75,
+          46
+        ],
+        [
+          73,
+          44
+        ]
+      ],
+      "bell_grip": [
+        [
+          34,
+          80
+        ],
+        [
+          40,
+          80
+        ],
+        [
+          39,
+          80
+        ],
+        [
+          37,
+          79
+        ]
+      ],
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          112
+        ],
+        [
+          88,
+          0,
+          88,
+          112
+        ],
+        [
+          176,
+          0,
+          88,
+          112
+        ],
+        [
+          264,
+          0,
+          88,
+          112
+        ]
+      ],
+      "playback": "循环"
+    },
+    "young_guide_stand": {
+      "id": "young_guide_stand",
+      "label": "年轻人停候",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_stand/v0.0.1/young_guide_stand.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_guide_stand/v0.0.1/young_guide_stand.png"
+      ],
+      "frame_size": [
+        88,
+        112
+      ],
+      "sheet_size": [
+        88,
+        112
+      ],
+      "frames": 1,
+      "anchor": [
+        44,
+        106
+      ],
+      "facing": "左",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人走停.png",
+      "lantern_grip": [
+        [
+          24,
+          48
+        ]
+      ],
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          112
+        ]
+      ],
+      "playback": "静态或状态保持"
+    },
+    "young_guide_walk": {
+      "id": "young_guide_walk",
+      "label": "年轻人迈步",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_00.png",
+        "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_01.png",
+        "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_02.png",
+        "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_03.png"
+      ],
+      "frame_size": [
+        88,
+        112
+      ],
+      "sheet_size": [
+        352,
+        112
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        106
+      ],
+      "facing": "左",
+      "frame_ms": [
+        150,
+        145,
+        150,
+        145
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人走停.png",
+      "lantern_grip": [
+        [
+          22,
+          48
+        ],
+        [
+          24,
+          48
+        ],
+        [
+          24,
+          50
+        ],
+        [
+          24,
+          48
+        ]
+      ],
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          112
+        ],
+        [
+          88,
+          0,
+          88,
+          112
+        ],
+        [
+          176,
+          0,
+          88,
+          112
+        ],
+        [
+          264,
+          0,
+          88,
+          112
+        ]
+      ],
+      "playback": "循环"
+    },
+    "elder_weathered_lantern": {
+      "id": "elder_weathered_lantern",
+      "label": "老人旧方灯",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_00.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_01.png"
+      ],
+      "frame_size": [
+        24,
+        32
+      ],
+      "sheet_size": [
+        48,
+        32
+      ],
+      "frames": 2,
+      "anchor": [
+        12,
+        3
+      ],
+      "facing": "正侧",
+      "frame_ms": [
+        270,
+        300
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/两灯与竹铃.png",
+      "frame_names": [
+        "点亮",
+        "火芯微动"
+      ],
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          24,
+          32
+        ],
+        [
+          24,
+          0,
+          24,
+          32
+        ]
+      ],
+      "playback": "循环"
+    },
+    "young_paper_lantern": {
+      "id": "young_paper_lantern",
+      "label": "年轻人新六角灯",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_00.png",
+        "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_01.png",
+        "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_02.png"
+      ],
+      "frame_size": [
+        28,
+        36
+      ],
+      "sheet_size": [
+        84,
+        36
+      ],
+      "frames": 3,
+      "anchor": [
+        14,
+        3
+      ],
+      "facing": "正侧",
+      "frame_ms": [
+        270,
+        300,
+        0
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/两灯与竹铃.png",
+      "frame_names": [
+        "点亮",
+        "火芯微动",
+        "熄灯留壳"
+      ],
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          28,
+          36
+        ],
+        [
+          28,
+          0,
+          28,
+          36
+        ],
+        [
+          56,
+          0,
+          28,
+          36
+        ]
+      ],
+      "playback": "亮灯两格循环，第 02 格熄灯保持，本镜未用"
+    },
+    "elder_bamboo_bell": {
+      "id": "elder_bamboo_bell",
+      "label": "老人的竹铃",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_bamboo_bell/v0.0.1/elder_bamboo_bell_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_bamboo_bell/v0.0.1/elder_bamboo_bell_00.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_bamboo_bell/v0.0.1/elder_bamboo_bell_01.png"
+      ],
+      "frame_size": [
+        16,
+        22
+      ],
+      "sheet_size": [
+        32,
+        22
+      ],
+      "frames": 2,
+      "anchor": [
+        8,
+        2
+      ],
+      "facing": "侧视",
+      "frame_ms": [
+        360,
+        260
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/两灯与竹铃.png",
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          16,
+          22
+        ],
+        [
+          16,
+          0,
+          16,
+          22
+        ]
+      ],
+      "playback": "循环"
+    },
+    "road_soul_hood": {
+      "id": "road_soul_hood",
+      "label": "披衣长魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_hood/v0.0.1/road_soul_hood_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_hood/v0.0.1/road_soul_hood_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_hood/v0.0.1/road_soul_hood_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "右",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环"
+    },
+    "road_soul_topknot": {
+      "id": "road_soul_topknot",
+      "label": "束发魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_topknot/v0.0.1/road_soul_topknot_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_topknot/v0.0.1/road_soul_topknot_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_topknot/v0.0.1/road_soul_topknot_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "右",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环"
+    },
+    "road_soul_bent": {
+      "id": "road_soul_bent",
+      "label": "佝偻魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_bent/v0.0.1/road_soul_bent_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_bent/v0.0.1/road_soul_bent_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_bent/v0.0.1/road_soul_bent_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "右",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环"
+    },
+    "road_soul_shawl": {
+      "id": "road_soul_shawl",
+      "label": "披巾魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_shawl/v0.0.1/road_soul_shawl_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_shawl/v0.0.1/road_soul_shawl_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_shawl/v0.0.1/road_soul_shawl_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "左",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人魂队.png",
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环"
+    },
+    "road_soul_headwrap": {
+      "id": "road_soul_headwrap",
+      "label": "包头布魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "左",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人魂队.png",
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环"
+    },
+    "road_soul_child": {
+      "id": "road_soul_child",
+      "label": "双髻幼魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_child/v0.0.1/road_soul_child_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_child/v0.0.1/road_soul_child_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_child/v0.0.1/road_soul_child_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "左",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人魂队.png",
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环"
+    },
+    "elder_guide_light_pool": {
+      "id": "elder_guide_light_pool",
+      "label": "旧灯地面光池",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_pool/v0.0.1/elder_guide_light_pool.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_light_pool/v0.0.1/elder_guide_light_pool.png"
+      ],
+      "frame_size": [
+        150,
+        22
+      ],
+      "sheet_size": [
+        150,
+        22
+      ],
+      "frames": 1,
+      "anchor": [
+        75,
+        11
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          150,
+          22
+        ]
+      ],
+      "playback": "静态或状态保持"
+    },
+    "elder_guide_light_halo": {
+      "id": "elder_guide_light_halo",
+      "label": "旧灯纸罩近光",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_halo/v0.0.1/elder_guide_light_halo.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_light_halo/v0.0.1/elder_guide_light_halo.png"
+      ],
+      "frame_size": [
+        54,
+        58
+      ],
+      "sheet_size": [
+        54,
+        58
+      ],
+      "frames": 1,
+      "anchor": [
+        27,
+        29
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          54,
+          58
+        ]
+      ],
+      "playback": "静态或状态保持"
+    },
+    "young_guide_light_pool": {
+      "id": "young_guide_light_pool",
+      "label": "新灯地面光池",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_light_pool/v0.0.1/young_guide_light_pool.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_guide_light_pool/v0.0.1/young_guide_light_pool.png"
+      ],
+      "frame_size": [
+        180,
+        28
+      ],
+      "sheet_size": [
+        180,
+        28
+      ],
+      "frames": 1,
+      "anchor": [
+        90,
+        14
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          180,
+          28
+        ]
+      ],
+      "playback": "静态或状态保持"
+    },
+    "young_guide_light_halo": {
+      "id": "young_guide_light_halo",
+      "label": "新灯纸罩近光",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_light_halo/v0.0.1/young_guide_light_halo.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_guide_light_halo/v0.0.1/young_guide_light_halo.png"
+      ],
+      "frame_size": [
+        68,
+        74
+      ],
+      "sheet_size": [
+        68,
+        74
+      ],
+      "frames": 1,
+      "anchor": [
+        34,
+        37
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          68,
+          74
+        ]
+      ],
+      "playback": "静态或状态保持"
+    },
+    "temple_keeper_idle": {
+      "id": "temple_keeper_idle",
+      "frames": 1,
+      "label": "提灯人停步 · D09",
+      "anchor": [
+        48,
+        79
+      ],
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        96,
+        96
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "右",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_idle/temple_keeper_idle.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_idle/temple_keeper_idle.png",
+      "parent": "assets/art/chr/player/player_idle_00.png",
+      "origin": "3-4 庙前街",
+      "lantern_grip": [
+        [
+          53,
+          52
+        ]
+      ],
+      "original_id": "keeper_idle",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ]
+      ],
+      "playback": "静态或状态保持",
+      "reuse": true
+    },
+    "temple_keeper_walk": {
+      "id": "temple_keeper_walk",
+      "frames": 8,
+      "label": "提灯人走路 · D09",
+      "anchor": [
+        48,
+        79
+      ],
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        768,
+        96
+      ],
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "facing": "右",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_00.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_01.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_02.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_03.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_04.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_05.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_06.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_07.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_sheet.png",
+      "parent": "assets/art/chr/player/player_walk_sheet.png",
+      "origin": "3-4 庙前街",
+      "lantern_grip": [
+        [
+          55,
+          50
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          55,
+          53
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          55,
+          50
+        ],
+        [
+          56,
+          46
+        ],
+        [
+          56,
+          44
+        ],
+        [
+          55,
+          48
+        ]
+      ],
+      "original_id": "keeper_walk",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ],
+        [
+          96,
+          0,
+          96,
+          96
+        ],
+        [
+          192,
+          0,
+          96,
+          96
+        ],
+        [
+          288,
+          0,
+          96,
+          96
+        ],
+        [
+          384,
+          0,
+          96,
+          96
+        ],
+        [
+          480,
+          0,
+          96,
+          96
+        ],
+        [
+          576,
+          0,
+          96,
+          96
+        ],
+        [
+          672,
+          0,
+          96,
+          96
+        ]
+      ],
+      "playback": "循环",
+      "reuse": true
+    },
+    "keeper_lamp_lit": {
+      "id": "keeper_lamp_lit",
+      "label": "手灯 · 暖芯",
+      "frame_size": [
+        10,
+        12
+      ],
+      "sheet_size": [
+        20,
+        12
+      ],
+      "frames": 2,
+      "sheet": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+      "anchor": [
+        5,
+        0
+      ],
+      "facing": "正面",
+      "frame_ms": [
+        220,
+        220
+      ],
+      "reuse": true,
+      "origin": "3-4 庙前街",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          10,
+          12
+        ],
+        [
+          10,
+          0,
+          10,
+          12
+        ]
+      ],
+      "playback": "循环",
+      "cells": [
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_00.png",
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_01.png"
+      ]
+    },
+    "keeper_lamp_halo": {
+      "id": "keeper_lamp_halo",
+      "label": "灯侧暖光",
+      "frame_size": [
+        84,
+        56
+      ],
+      "sheet_size": [
+        84,
+        56
+      ],
+      "frames": 1,
+      "sheet": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+      "anchor": [
+        42,
+        17
+      ],
+      "facing": "正面",
+      "frame_ms": [
+        0
+      ],
+      "reuse": true,
+      "origin": "3-4 庙前街",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          84,
+          56
+        ]
+      ],
+      "playback": "静态或状态保持",
+      "cells": [
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png"
+      ]
+    },
+    "keeper_lamp_ground": {
+      "id": "keeper_lamp_ground",
+      "label": "脚前地光",
+      "frame_size": [
+        126,
+        22
+      ],
+      "sheet_size": [
+        126,
+        22
+      ],
+      "frames": 1,
+      "sheet": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+      "anchor": [
+        63,
+        11
+      ],
+      "facing": "横向",
+      "frame_ms": [
+        0
+      ],
+      "reuse": true,
+      "origin": "3-4 庙前街",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          126,
+          22
+        ]
+      ],
+      "playback": "静态或状态保持",
+      "cells": [
+        "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png"
+      ]
+    },
+    "temple_soul_straw": {
+      "id": "temple_soul_straw",
+      "frames": 2,
+      "label": "主角魂列 · 斗笠蓑衣",
+      "anchor": [
+        32,
+        81
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frame_ms": [
+        320,
+        370
+      ],
+      "facing": "右",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_straw/temple_soul_straw_00.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_straw/temple_soul_straw_01.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_straw/temple_soul_straw_sheet.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/主角魂列三种身形两态.png",
+      "source_ltrb": [
+        [
+          113,
+          28,
+          448,
+          480
+        ],
+        [
+          113,
+          540,
+          448,
+          992
+        ]
+      ],
+      "origin": "3-4 庙前街",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环",
+      "reuse": true
+    },
+    "temple_soul_braid": {
+      "id": "temple_soul_braid",
+      "frames": 2,
+      "label": "主角魂列 · 低辫交袖",
+      "anchor": [
+        32,
+        81
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frame_ms": [
+        320,
+        370
+      ],
+      "facing": "右",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_braid/temple_soul_braid_00.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_braid/temple_soul_braid_01.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_braid/temple_soul_braid_sheet.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/主角魂列三种身形两态.png",
+      "source_ltrb": [
+        [
+          597,
+          33,
+          900,
+          485
+        ],
+        [
+          597,
+          545,
+          900,
+          997
+        ]
+      ],
+      "origin": "3-4 庙前街",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环",
+      "reuse": true
+    },
+    "temple_soul_basket": {
+      "id": "temple_soul_basket",
+      "frames": 2,
+      "label": "主角魂列 · 背篓布帽",
+      "anchor": [
+        32,
+        81
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frame_ms": [
+        320,
+        370
+      ],
+      "facing": "右",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_basket/temple_soul_basket_00.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_basket/temple_soul_basket_01.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_basket/temple_soul_basket_sheet.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/主角魂列三种身形两态.png",
+      "source_ltrb": [
+        [
+          1072,
+          46,
+          1392,
+          484
+        ],
+        [
+          1072,
+          558,
+          1392,
+          996
+        ]
+      ],
+      "origin": "3-4 庙前街",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环",
+      "reuse": true
+    },
+    "temple_eave_lamp": {
+      "id": "temple_eave_lamp",
+      "frames": 2,
+      "label": "檐灯 · 暗火与微明",
+      "anchor": [
+        10,
+        3
+      ],
+      "frame_size": [
+        20,
+        36
+      ],
+      "sheet_size": [
+        40,
+        36
+      ],
+      "frame_ms": [
+        800,
+        400
+      ],
+      "facing": "正面",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_eave_lamp/temple_eave_lamp_00.png",
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_eave_lamp/temple_eave_lamp_01.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_eave_lamp/temple_eave_lamp_sheet.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/庙门檐灯明暗两态.png",
+      "source_ltrb": [
+        [
+          308,
+          155,
+          612,
+          748
+        ],
+        [
+          1163,
+          155,
+          1467,
+          748
+        ]
+      ],
+      "origin": "3-4 庙前街",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          20,
+          36
+        ],
+        [
+          20,
+          0,
+          20,
+          36
+        ]
+      ],
+      "playback": "循环",
+      "reuse": true
+    },
+    "temple_gate_back": {
+      "id": "temple_gate_back",
+      "frames": 1,
+      "label": "庙门 · 门楣与过道",
+      "anchor": [
+        136,
+        202
+      ],
+      "frame_size": [
+        272,
+        212
+      ],
+      "sheet_size": [
+        272,
+        212
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "正侧立面",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_gate_back/temple_gate_back.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_gate_back/temple_gate_back.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/城隍庙门与石狮.png",
+      "source_ltrb": [
+        0,
+        46,
+        1370,
+        1086
+      ],
+      "origin": "3-4 庙前街",
+      "world_anchor_a": [
+        1376,
+        470
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          272,
+          212
+        ]
+      ],
+      "playback": "静态或状态保持",
+      "reuse": true
+    },
+    "temple_gate_post": {
+      "id": "temple_gate_post",
+      "frames": 1,
+      "label": "庙门 · 右柱与石狮",
+      "anchor": [
+        136,
+        202
+      ],
+      "frame_size": [
+        272,
+        212
+      ],
+      "sheet_size": [
+        272,
+        212
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "正侧立面",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_gate_post/temple_gate_post.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_gate_post/temple_gate_post.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/城隍庙门与石狮.png",
+      "source_ltrb": [
+        0,
+        46,
+        1370,
+        1086
+      ],
+      "origin": "3-4 庙前街",
+      "world_anchor_a": [
+        1376,
+        470
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          272,
+          212
+        ]
+      ],
+      "playback": "静态或状态保持",
+      "reuse": true
+    },
+    "temple_street_paving": {
+      "id": "temple_street_paving",
+      "frames": 1,
+      "label": "青石街面 · 水平镜像接续",
+      "anchor": [
+        0,
+        32
+      ],
+      "frame_size": [
+        768,
+        104
+      ],
+      "sheet_size": [
+        768,
+        104
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "正侧立面",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_paving/temple_street_paving.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_paving/temple_street_paving.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/横向青石街面.png",
+      "source_ltrb": [
+        0,
+        219,
+        2172,
+        503
+      ],
+      "origin": "3-4 庙前街",
+      "repeat_x_a": 768,
+      "mirror_repeat": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          768,
+          104
+        ]
+      ],
+      "playback": "静态或状态保持",
+      "reuse": true
+    },
+    "temple_street_bough": {
+      "id": "temple_street_bough",
+      "frames": 1,
+      "label": "槐枝 · 前景",
+      "anchor": [
+        192,
+        0
+      ],
+      "frame_size": [
+        384,
+        124
+      ],
+      "sheet_size": [
+        384,
+        124
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "正侧立面",
+      "cells": [
+        "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_bough/temple_street_bough.png"
+      ],
+      "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_bough/temple_street_bough.png",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/前景槐枝.png",
+      "source_ltrb": [
+        0,
+        0,
+        2172,
+        670
+      ],
+      "origin": "3-4 庙前街",
+      "scroll_scale": 1.18,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          384,
+          124
+        ]
+      ],
+      "playback": "静态或状态保持",
+      "reuse": true
+    },
+    "city_god_gate_inner_frame": {
+      "id": "city_god_gate_inner_frame",
+      "frames": 1,
+      "frame_size": [
+        960,
+        540
+      ],
+      "sheet_size": [
+        960,
+        540
+      ],
+      "sheet": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/city_god_gate_inner_frame/city_god_gate_inner_frame.png",
+      "cells": [
+        "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/city_god_gate_inner_frame/city_god_gate_inner_frame.png"
+      ],
+      "label": "城隍庙门扉内侧",
+      "frame_ms": [
+        0
+      ],
+      "anchor": [
+        480,
+        423
+      ],
+      "facing": "从内向外",
+      "origin": "4-1 门内侧",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ],
+      "playback": "随状态"
+    },
+    "player_fallen_still": {
+      "id": "player_fallen_still",
+      "frames": 1,
+      "frame_size": [
+        120,
+        40
+      ],
+      "sheet_size": [
+        120,
+        40
+      ],
+      "sheet": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/player_fallen_still/player_fallen_still.png",
+      "cells": [
+        "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/player_fallen_still/player_fallen_still.png"
+      ],
+      "label": "提灯人倒地身形",
+      "frame_ms": [
+        0
+      ],
+      "anchor": [
+        60,
+        36
+      ],
+      "facing": "头朝左，反打镜像朝右",
+      "origin": "4-1 门内侧",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          120,
+          40
+        ]
+      ],
+      "playback": "随状态"
+    },
+    "player_soul_look_back": {
+      "id": "player_soul_look_back",
+      "frames": 2,
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        192,
+        96
+      ],
+      "sheet": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+        "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png"
+      ],
+      "label": "主角魂身 · 受灯牵引与回首",
+      "frame_ms": [
+        0,
+        0
+      ],
+      "anchor": [
+        48,
+        79
+      ],
+      "facing": "身向右，第 1 格望右、第 2 格回望左",
+      "origin": "4-1 门内侧",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ],
+        [
+          96,
+          0,
+          96,
+          96
+        ]
+      ],
+      "playback": "随状态"
+    },
+    "player_raise_lamp": {
+      "id": "player_raise_lamp",
+      "label": "举灯照路",
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "sheet": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_raise_lamp/player_raise_lamp.png",
+      "anchor": [
+        48,
+        79
+      ],
+      "facing": "左",
+      "frame_ms": [
+        1050
+      ],
+      "reuse": true,
+      "origin": "B 批义庄，经 3-2 复用",
+      "lantern_grip": [
+        [
+          19,
+          27
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ]
+      ],
+      "playback": "静态",
+      "cells": [
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_raise_lamp/player_raise_lamp.png"
+      ]
+    },
+    "city_god_seal_dais": {
+      "id": "city_god_seal_dais",
+      "frames": 1,
+      "frame_size": [
+        176,
+        80
+      ],
+      "sheet_size": [
+        176,
+        80
+      ],
+      "sheet": "docs/assets/art/源文件/全篇共用分件/city_god_seal_dais/v0.0.1/city_god_seal_dais.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/city_god_seal_dais/v0.0.1/city_god_seal_dais.png"
+      ],
+      "label": "清空旧印的八角案",
+      "frame_ms": [
+        0
+      ],
+      "anchor": [
+        88,
+        75
+      ],
+      "facing": "正面",
+      "origin": "4-5 判官厅共用案",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          176,
+          80
+        ]
+      ],
+      "playback": "随状态"
+    },
+    "lantern_body": {
+      "id": "lantern_body",
+      "frames": 1,
+      "frame_size": [
+        10,
+        12
+      ],
+      "sheet_size": [
+        10,
+        12
+      ],
+      "sheet": "assets/art/common/lantern_body.png",
+      "cells": [
+        "assets/art/common/lantern_body.png"
+      ],
+      "label": "灯灭后的灯壳",
+      "frame_ms": [
+        0
+      ],
+      "anchor": [
+        5,
+        0
+      ],
+      "facing": "正面",
+      "origin": "工程灯壳",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          10,
+          12
+        ]
+      ],
+      "playback": "随状态"
+    },
+    "city_god_seal": {
+      "id": "city_god_seal",
+      "frames": 1,
+      "frame_size": [
+        52,
+        48
+      ],
+      "sheet_size": [
+        52,
+        48
+      ],
+      "label": "城隍印 · 狮钮朱绶",
+      "anchor": [
+        24,
+        42
+      ],
+      "sheet": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/city_god_seal/city_god_seal.png",
+      "cells": [
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/city_god_seal/city_god_seal.png"
+      ],
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面偏左",
+      "origin": "3-5 新制",
+      "parent": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/城隍印.png",
+      "source_ltrb": [
+        150,
+        100,
+        1226,
+        1085
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          52,
+          48
+        ]
+      ],
+      "playback": "随状态",
+      "use_frame_first_last": [
+        [
+          0,
+          0,
+          128
+        ]
+      ]
+    },
+    "seal_reach_young": {
+      "id": "seal_reach_young",
+      "frames": 2,
+      "frame_size": [
+        144,
+        48
+      ],
+      "sheet_size": [
+        288,
+        48
+      ],
+      "label": "年轻人 · 细金边袖",
+      "anchor": [
+        136,
+        24
+      ],
+      "sheet": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/seal_reach_young/seal_reach_young_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/seal_reach_young/seal_reach_young_00.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/seal_reach_young/seal_reach_young_01.png"
+      ],
+      "frame_ms": [
+        640,
+        2560
+      ],
+      "facing": "右",
+      "origin": "3-5 新制",
+      "parent": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/三家袖手争印.png",
+      "source_ltrb": [
+        [
+          68,
+          56,
+          883,
+          278
+        ],
+        [
+          1031,
+          56,
+          1846,
+          278
+        ]
+      ],
+      "frame_names": [
+        "曲指",
+        "探手"
+      ],
+      "playback": "按镜头探手，含画面外预备时间。实际出现区间见 use_frame_first_last。",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          144,
+          48
+        ],
+        [
+          144,
+          0,
+          144,
+          48
+        ]
+      ],
+      "use_frame_first_last": [
+        [
+          0,
+          40,
+          47
+        ],
+        [
+          1,
+          48,
+          79
+        ]
+      ]
+    },
+    "seal_reach_elder": {
+      "id": "seal_reach_elder",
+      "frames": 2,
+      "frame_size": [
+        144,
+        48
+      ],
+      "sheet_size": [
+        288,
+        48
+      ],
+      "label": "老人 · 蓝布袖",
+      "anchor": [
+        136,
+        24
+      ],
+      "sheet": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/seal_reach_elder/seal_reach_elder_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/seal_reach_elder/seal_reach_elder_00.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/seal_reach_elder/seal_reach_elder_01.png"
+      ],
+      "frame_ms": [
+        880,
+        2320
+      ],
+      "facing": "右",
+      "origin": "3-5 新制",
+      "parent": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/三家袖手争印.png",
+      "source_ltrb": [
+        [
+          68,
+          302,
+          883,
+          524
+        ],
+        [
+          1031,
+          302,
+          1846,
+          524
+        ]
+      ],
+      "frame_names": [
+        "曲指",
+        "探手"
+      ],
+      "playback": "按镜头探手，含画面外预备时间。实际出现区间见 use_frame_first_last。",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          144,
+          48
+        ],
+        [
+          144,
+          0,
+          144,
+          48
+        ]
+      ],
+      "use_frame_first_last": [
+        [
+          0,
+          40,
+          50
+        ],
+        [
+          1,
+          51,
+          79
+        ]
+      ]
+    },
+    "seal_reach_keeper": {
+      "id": "seal_reach_keeper",
+      "frames": 2,
+      "frame_size": [
+        144,
+        48
+      ],
+      "sheet_size": [
+        288,
+        48
+      ],
+      "label": "主角 · 缠布腕",
+      "anchor": [
+        136,
+        24
+      ],
+      "sheet": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/seal_reach_keeper/seal_reach_keeper_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/seal_reach_keeper/seal_reach_keeper_00.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/seal_reach_keeper/seal_reach_keeper_01.png"
+      ],
+      "frame_ms": [
+        1200,
+        1280
+      ],
+      "facing": "右",
+      "origin": "3-5 新制",
+      "parent": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/三家袖手争印.png",
+      "source_ltrb": [
+        [
+          68,
+          548,
+          883,
+          770
+        ],
+        [
+          1031,
+          548,
+          1846,
+          770
+        ]
+      ],
+      "frame_names": [
+        "曲指",
+        "探手"
+      ],
+      "playback": "按镜头探手，含画面外预备时间。实际出现区间见 use_frame_first_last。",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          144,
+          48
+        ],
+        [
+          144,
+          0,
+          144,
+          48
+        ]
+      ],
+      "use_frame_first_last": [
+        [
+          0,
+          40,
+          54
+        ],
+        [
+          1,
+          55,
+          70
+        ],
+        [
+          0,
+          71,
+          79
+        ]
+      ]
+    },
+    "keeper_offer_lamp": {
+      "id": "keeper_offer_lamp",
+      "frames": 3,
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        288,
+        96
+      ],
+      "label": "主角 · 递灯",
+      "anchor": [
+        48,
+        79
+      ],
+      "sheet": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_offer_lamp/keeper_offer_lamp_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_offer_lamp/keeper_offer_lamp_00.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_offer_lamp/keeper_offer_lamp_01.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_offer_lamp/keeper_offer_lamp_02.png"
+      ],
+      "frame_ms": [
+        400,
+        640,
+        1520
+      ],
+      "facing": "左",
+      "origin": "3-5 新制",
+      "parent": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/提灯人伸手与跪倒六姿.png",
+      "source_ltrb": [
+        [
+          47,
+          52,
+          491,
+          472
+        ],
+        [
+          548,
+          52,
+          992,
+          472
+        ],
+        [
+          1056,
+          52,
+          1500,
+          472
+        ]
+      ],
+      "frame_names": [
+        "抬腕",
+        "托灯",
+        "松手"
+      ],
+      "lantern_grip": [
+        [
+          33,
+          46
+        ],
+        [
+          21,
+          46
+        ],
+        null
+      ],
+      "playback": "单次，第三格脱手",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ],
+        [
+          96,
+          0,
+          96,
+          96
+        ],
+        [
+          192,
+          0,
+          96,
+          96
+        ]
+      ],
+      "use_frame_first_last": [
+        [
+          0,
+          134,
+          138
+        ],
+        [
+          1,
+          139,
+          146
+        ],
+        [
+          2,
+          147,
+          165
+        ]
+      ]
+    },
+    "keeper_collapse": {
+      "id": "keeper_collapse",
+      "frames": 3,
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        288,
+        96
+      ],
+      "label": "主角 · 倒下",
+      "anchor": [
+        48,
+        79
+      ],
+      "sheet": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_collapse/keeper_collapse_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_collapse/keeper_collapse_00.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_collapse/keeper_collapse_01.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_collapse/keeper_collapse_02.png"
+      ],
+      "frame_ms": [
+        320,
+        320,
+        240
+      ],
+      "facing": "左",
+      "origin": "3-5 新制",
+      "parent": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/提灯人伸手与跪倒六姿.png",
+      "source_ltrb": [
+        [
+          51,
+          543,
+          495,
+          963
+        ],
+        [
+          559,
+          543,
+          1003,
+          963
+        ],
+        [
+          1047,
+          543,
+          1491,
+          963
+        ]
+      ],
+      "frame_names": [
+        "屈膝",
+        "跪撑",
+        "伏地"
+      ],
+      "playback": "单次，随后换为 4-1 倒地身形",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ],
+        [
+          96,
+          0,
+          96,
+          96
+        ],
+        [
+          192,
+          0,
+          96,
+          96
+        ]
+      ],
+      "use_frame_first_last": [
+        [
+          0,
+          166,
+          169
+        ],
+        [
+          1,
+          170,
+          173
+        ],
+        [
+          2,
+          174,
+          176
+        ]
+      ]
+    },
+    "straw_soul_receive": {
+      "id": "straw_soul_receive",
+      "frames": 3,
+      "frame_size": [
+        88,
+        92
+      ],
+      "sheet_size": [
+        264,
+        92
+      ],
+      "label": "斗笠魂 · 托灯",
+      "anchor": [
+        40,
+        80
+      ],
+      "sheet": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/straw_soul_receive/straw_soul_receive_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/straw_soul_receive/straw_soul_receive_00.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/straw_soul_receive/straw_soul_receive_01.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/straw_soul_receive/straw_soul_receive_02.png"
+      ],
+      "frame_ms": [
+        400,
+        640,
+        2000
+      ],
+      "facing": "右",
+      "origin": "3-5 新制",
+      "parent": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/斗笠魂接灯三姿.png",
+      "source_ltrb": [
+        [
+          83,
+          52,
+          684,
+          660
+        ],
+        [
+          807,
+          52,
+          1408,
+          660
+        ],
+        [
+          1531,
+          52,
+          2132,
+          660
+        ]
+      ],
+      "frame_names": [
+        "迎光",
+        "双手托环",
+        "收至胸前"
+      ],
+      "lantern_grip": [
+        [
+          63,
+          44
+        ],
+        [
+          71,
+          35
+        ],
+        [
+          60,
+          38
+        ]
+      ],
+      "playback": "单次，收至胸前后向门内漂移",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          92
+        ],
+        [
+          88,
+          0,
+          88,
+          92
+        ],
+        [
+          176,
+          0,
+          88,
+          92
+        ]
+      ],
+      "use_frame_first_last": [
+        [
+          0,
+          134,
+          138
+        ],
+        [
+          1,
+          139,
+          146
+        ],
+        [
+          2,
+          147,
+          171
+        ]
+      ]
+    },
+    "keeper_walk_unlit": {
+      "id": "keeper_walk_unlit",
+      "frames": 8,
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        768,
+        96
+      ],
+      "label": "无灯魂身 · 仍向前走",
+      "anchor": [
+        48,
+        79
+      ],
+      "sheet": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_00.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_01.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_02.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_03.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_04.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_05.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_06.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_07.png"
+      ],
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "facing": "右",
+      "origin": "3-5 新制",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_sheet.png",
+      "playback": "步态循环，无灯光池",
+      "origin_note": "主角走路原格按 D09 冷色分阶",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ],
+        [
+          96,
+          0,
+          96,
+          96
+        ],
+        [
+          192,
+          0,
+          96,
+          96
+        ],
+        [
+          288,
+          0,
+          96,
+          96
+        ],
+        [
+          384,
+          0,
+          96,
+          96
+        ],
+        [
+          480,
+          0,
+          96,
+          96
+        ],
+        [
+          576,
+          0,
+          96,
+          96
+        ],
+        [
+          672,
+          0,
+          96,
+          96
+        ]
+      ],
+      "use_frame_first_last": [
+        [
+          0,
+          180,
+          181
+        ],
+        [
+          1,
+          182,
+          182
+        ],
+        [
+          2,
+          183,
+          183
+        ],
+        [
+          3,
+          184,
+          184
+        ],
+        [
+          4,
+          185,
+          186
+        ],
+        [
+          5,
+          187,
+          187
+        ],
+        [
+          6,
+          188,
+          188
+        ],
+        [
+          7,
+          189,
+          189
+        ],
+        [
+          0,
+          190,
+          191
+        ],
+        [
+          1,
+          192,
+          192
+        ],
+        [
+          2,
+          193,
+          193
+        ],
+        [
+          3,
+          194,
+          194
+        ],
+        [
+          4,
+          195,
+          196
+        ],
+        [
+          5,
+          197,
+          197
+        ],
+        [
+          6,
+          198,
+          198
+        ],
+        [
+          7,
+          199,
+          199
+        ],
+        [
+          0,
+          200,
+          201
+        ],
+        [
+          1,
+          202,
+          202
+        ],
+        [
+          2,
+          203,
+          203
+        ],
+        [
+          3,
+          204,
+          204
+        ],
+        [
+          4,
+          205,
+          206
+        ],
+        [
+          5,
+          207,
+          207
+        ],
+        [
+          6,
+          208,
+          208
+        ],
+        [
+          7,
+          209,
+          209
+        ],
+        [
+          0,
+          210,
+          211
+        ],
+        [
+          1,
+          212,
+          212
+        ],
+        [
+          2,
+          213,
+          213
+        ],
+        [
+          3,
+          214,
+          214
+        ],
+        [
+          4,
+          215,
+          216
+        ],
+        [
+          5,
+          217,
+          217
+        ],
+        [
+          6,
+          218,
+          218
+        ],
+        [
+          7,
+          219,
+          219
+        ],
+        [
+          0,
+          220,
+          221
+        ],
+        [
+          1,
+          222,
+          222
+        ],
+        [
+          2,
+          223,
+          223
+        ],
+        [
+          3,
+          224,
+          224
+        ],
+        [
+          4,
+          225,
+          226
+        ],
+        [
+          5,
+          227,
+          227
+        ]
+      ]
+    },
+    "keeper_shadow_release": {
+      "id": "keeper_shadow_release",
+      "frames": 4,
+      "frame_size": [
+        96,
+        24
+      ],
+      "sheet_size": [
+        384,
+        24
+      ],
+      "label": "脚下投影 · 消退",
+      "anchor": [
+        48,
+        12
+      ],
+      "sheet": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_shadow_release/keeper_shadow_release_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_shadow_release/keeper_shadow_release_00.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_shadow_release/keeper_shadow_release_01.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_shadow_release/keeper_shadow_release_02.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_shadow_release/keeper_shadow_release_03.png"
+      ],
+      "frame_ms": [
+        1360,
+        240,
+        240,
+        2000
+      ],
+      "facing": "水平",
+      "origin": "3-5 新制",
+      "parent": "按地线计算的脚影层",
+      "frame_names": [
+        "落脚有影",
+        "影浅",
+        "影尽前",
+        "无影保持"
+      ],
+      "playback": "单次，末格全透明",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          24
+        ],
+        [
+          96,
+          0,
+          96,
+          24
+        ],
+        [
+          192,
+          0,
+          96,
+          24
+        ],
+        [
+          288,
+          0,
+          96,
+          24
+        ]
+      ],
+      "use_frame_first_last": [
+        [
+          0,
+          180,
+          196
+        ],
+        [
+          1,
+          197,
+          199
+        ],
+        [
+          2,
+          200,
+          202
+        ],
+        [
+          3,
+          203,
+          227
+        ]
+      ],
+      "origin_note": "末格 RGB 不参与合成，整格透明表示无影。"
+    }
+  },
+  "provenance": [
+    "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/manifest.json",
+    "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/manifest.json",
+    "docs/assets/art/源文件/第四章判官厅-v0.0.1/manifest.json",
+    "docs/assets/art/源文件/D批-停尸祠堂认亲与扫灯-v0.0.1/manifest.json"
+  ],
+  "masters": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/生成母稿/生成提示.json",
+  "notes": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/分件与动作说明.md",
+  "layout": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/环境/ch03_sc05_city_god_temple_layout.json",
+  "timing": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/时序/ch03_sc05_city_god_temple.json",
+  "timeline_spec": "n 和 frame 从 0 起。xy 为镜头基准下锚点，screen 为可视画面锚点，横卷另给 world_W。坐标不跨切镜直接比较。",
+  "keyframes": [
+    {
+      "frame": 0,
+      "ms": 0,
+      "title": "三队走近",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_000.png"
+    },
+    {
+      "frame": 36,
+      "ms": 2880,
+      "title": "三盏灯与一枚印",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/ch03_sc05_city_god_temple.png"
+    },
+    {
+      "frame": 62,
+      "ms": 4960,
+      "title": "三方争印",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/ch03_sc05_city_god_temple_seal.png"
+    },
+    {
+      "frame": 74,
+      "ms": 5920,
+      "title": "主角撤手",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_074.png"
+    },
+    {
+      "frame": 112,
+      "ms": 8960,
+      "title": "送魂到侧门",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_112.png"
+    },
+    {
+      "frame": 135,
+      "ms": 10800,
+      "title": "主角抬腕",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_135.png"
+    },
+    {
+      "frame": 143,
+      "ms": 11440,
+      "title": "双手共托一灯",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_143.png"
+    },
+    {
+      "frame": 150,
+      "ms": 12000,
+      "title": "主角脱手",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_150.png"
+    },
+    {
+      "frame": 160,
+      "ms": 12800,
+      "title": "最后一魂过门",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_160.png"
+    },
+    {
+      "frame": 166,
+      "ms": 13280,
+      "title": "灯灭屈膝",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_166.png"
+    },
+    {
+      "frame": 171,
+      "ms": 13680,
+      "title": "跪地撑手",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_171.png"
+    },
+    {
+      "frame": 175,
+      "ms": 14000,
+      "title": "伏地",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_175.png"
+    },
+    {
+      "frame": 178,
+      "ms": 14240,
+      "title": "身体留下",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_178.png"
+    },
+    {
+      "frame": 185,
+      "ms": 14800,
+      "title": "无灯起身",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_185.png"
+    },
+    {
+      "frame": 193,
+      "ms": 15440,
+      "title": "脚下有影",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_193.png"
+    },
+    {
+      "frame": 198,
+      "ms": 15840,
+      "title": "影浅",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_198.png"
+    },
+    {
+      "frame": 201,
+      "ms": 16080,
+      "title": "影将尽",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_201.png"
+    },
+    {
+      "frame": 209,
+      "ms": 16720,
+      "title": "失影前行",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_209.png"
+    },
+    {
+      "frame": 222,
+      "ms": 17760,
+      "title": "无影过门",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_222.png"
+    },
+    {
+      "frame": 231,
+      "ms": 18480,
+      "title": "短黑场",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch03_sc05_city_god_temple_231.png"
+    },
+    {
+      "frame": 253,
+      "ms": 20240,
+      "title": "来灯扫到身体",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch04_sc01_inner_gate_253.png"
+    },
+    {
+      "frame": 265,
+      "ms": 21200,
+      "title": "回望门外",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch04_sc01_inner_gate_265.png"
+    },
+    {
+      "frame": 281,
+      "ms": 22480,
+      "title": "随灯转身",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/ch04_sc01_inner_gate.png"
+    },
+    {
+      "frame": 300,
+      "ms": 24000,
+      "title": "受光牵引",
+      "file": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/关键帧/ch04_sc01_inner_gate_300.png"
+    }
+  ],
+  "cues": [
+    {
+      "from": 0,
+      "through": 39,
+      "event": "围案"
+    },
+    {
+      "from": 40,
+      "through": 79,
+      "event": "争印"
+    },
+    {
+      "from": 80,
+      "through": 95,
+      "event": "退手"
+    },
+    {
+      "from": 96,
+      "through": 133,
+      "event": "送到门口"
+    },
+    {
+      "from": 134,
+      "through": 138,
+      "event": "抬腕"
+    },
+    {
+      "from": 139,
+      "through": 146,
+      "event": "同托一灯"
+    },
+    {
+      "from": 147,
+      "through": 152,
+      "event": "松手"
+    },
+    {
+      "from": 153,
+      "through": 165,
+      "event": "送过门槛"
+    },
+    {
+      "from": 166,
+      "through": 176,
+      "event": "灯灭倒地"
+    },
+    {
+      "from": 177,
+      "through": 182,
+      "event": "身体留下"
+    },
+    {
+      "from": 183,
+      "through": 196,
+      "event": "魂身前行"
+    },
+    {
+      "from": 197,
+      "through": 202,
+      "event": "影子淡去"
+    },
+    {
+      "from": 203,
+      "through": 227,
+      "event": "无影过门"
+    },
+    {
+      "from": 228,
+      "through": 236,
+      "event": "黑场"
+    },
+    {
+      "from": 237,
+      "through": 253,
+      "event": "门内回望"
+    },
+    {
+      "from": 254,
+      "through": 285,
+      "event": "来灯经过"
+    },
+    {
+      "from": 286,
+      "through": 305,
+      "event": "随光向前"
+    }
+  ],
+  "casting": "排演让主角队尾的斗笠魂接灯，未指定城隍印归属。",
+  "queue": {
+    "young": {
+      "lamp": "young_paper_lantern",
+      "souls": [
+        "road_soul_shawl",
+        "road_soul_headwrap",
+        "road_soul_child",
+        "road_soul_shawl",
+        "road_soul_headwrap"
+      ]
+    },
+    "keeper": {
+      "lamp": "keeper_lamp_lit",
+      "souls": [
+        "temple_soul_basket",
+        "temple_soul_braid",
+        "temple_soul_straw",
+        "temple_soul_braid",
+        "temple_soul_basket",
+        "temple_soul_straw"
+      ]
+    },
+    "elder": {
+      "lamp": "elder_weathered_lantern",
+      "souls": [
+        "road_soul_bent",
+        "road_soul_hood",
+        "road_soul_topknot",
+        "road_soul_bent",
+        "road_soul_topknot",
+        "road_soul_hood"
+      ]
+    }
+  },
+  "light_handoff": {
+    "owner_before": "keeper",
+    "shared_frames": [
+      139,
+      146
+    ],
+    "shared_grip_px": [
+      617,
+      421
+    ],
+    "owner_after": "keeper_6",
+    "off_at": 166,
+    "shadow_gone_at": 203,
+    "black": [
+      228,
+      236
+    ],
+    "incoming": "elder"
+  }
+}

@@ -1,0 +1,132 @@
+{
+  "hall": {
+    "file": "docs/assets/art/源文件/D批-停尸祠堂认亲与扫灯-v0.0.1/生成母稿/祠堂空景.png",
+    "reference": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc02_mourning_hall.png",
+    "prompt": "Edit this exact original Chinese pixel art game scene as a clean empty background plate. Match camera and lens, moonlight shaft from tiny window in upper RIGHT, far wall, old pillars on left and on right edge, roof, dusty blue black tiles and fine clusters of cool pixel art. Keep the EXACT same layout, scale, architectural details, palette and overall light level. Remove every person and lamp, every covered long bench and all wooden planks from this room. Restore an EMPTY cold stone tiled floor behind them, even in the far end. Make it feel deep. No warm lights, no people, no tables, no props, no visible strips of unnatural tiling; light only through lattice. The entire floor recedes towards centre right, clear to the back of the room. Keep the strong dark foreground silhouette on both sides and the original shadowy timber and backlit Chinese windows, distant atmosphere. 16:9 side view Chinese ghost tale retro game parallax background; no text or UI.",
+    "tool": "ImageGen",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "boards": {
+    "file": "docs/assets/art/源文件/D批-停尸祠堂认亲与扫灯-v0.0.1/生成母稿/木门板与支架.png",
+    "reference": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc02_mourning_hall.png",
+    "prompt": "Use the attached original night scene as a strict style and perspective guide. A game sprite board, two horizontal rows stacked vertically with wide transparent gap. Each row contains a single different BROAD SIDE VIEW of an EMPTY wooden support from this hall. Only the furniture from the front middle of the image, WITHOUT any cloth, no person, no props, no attachments. It is a long flat REPURPOSED dark Chinese wood door slab lying horizontal on two low rough trestles. Aged scratched planks and a small iron door ring near left end, rear edge subtly higher, LEFT END very slightly closer to viewer. Long axis nearly horizontal, long side towards the viewer. Entire wide object in frame. Wide and low proportions around 5 to 1 including legs. First row old chestnut wood door leaf on two trestles, second row similar slightly different nail and slat pattern. Night lighting, muted cool slate blue shadows, very restrained brown near edge. Dense fine clean clusters of textured PIXEL art like 1990s point and click game; nearest pixels, no smooth airbrush. No floor, no buildings, no surface shadows cast onto ground, no lettering; true alpha backdrop. TWO total objects only, aligned to same x range. Landscape format.",
+    "tool": "ImageGen",
+    "size": [
+      1774,
+      887
+    ],
+    "source_rects_ltrb": [
+      [
+        46,
+        131,
+        1727,
+        402
+      ],
+      [
+        47,
+        537,
+        1729,
+        817
+      ]
+    ]
+  },
+  "cloth": {
+    "file": "docs/assets/art/源文件/D批-停尸祠堂认亲与扫灯-v0.0.1/生成母稿/三个布褶轮廓.png",
+    "reference": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc02_mourning_hall.png",
+    "prompt": "From this Chinese ancestral hall make a professional reusable two-dimensional pixel game sprite sheet, ONLY the light draped fabric silhouettes from atop its long horizontal planks. THREE distinct isolated variations in THREE horizontal rows, ONE per row stacked vertically. Each is a low and VERY LONG horizontal muted grey-blue unbleached cotton cover over a quiet reclining form, completely covered from end to end and fully opaque like in the original. See only the material and its creases. No details of anatomy, no skin whatsoever, no visible people, no props, NO WOOD or supporting tables/legs/door boards. Long axis left-right, almost broadside, head bump to LEFT, low foot end to right. Cloth has a long falling front flap with sharply pixelated creases and a few angular corners hanging over the invisible edge; profiles should have a height around 1/5 of length. Match the reference side view and folds, muted moonlit ash blue dark shadows, restrained grey crest, no glow, no outline. First row smooth lop-sided draping, second row crumpled shorter fall, third row long corner hanging on left, otherwise similar. Each full sprite separated by generous EMPTY TRANSPARENT horizontal gutters. Real alpha transparent canvas, each has only the cloth, no ground shadow. Sharp-edged Chinese folklore low-res game pixel art matching the reference, no labels, wide canvas.",
+    "tool": "ImageGen",
+    "size": [
+      2172,
+      724
+    ],
+    "source_rects_ltrb": [
+      [
+        63,
+        20,
+        2116,
+        231
+      ],
+      [
+        72,
+        279,
+        2100,
+        441
+      ],
+      [
+        63,
+        488,
+        2112,
+        717
+      ]
+    ]
+  },
+  "kin": {
+    "file": "docs/assets/art/源文件/D批-停尸祠堂认亲与扫灯-v0.0.1/生成母稿/认亲四姿.png",
+    "reference": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc02_mourning_hall.png",
+    "prompt": "A professional wide horizontal sprite strip for an original Chinese ghost-tale side-scroller. From the given scene isolate and develop the KNEELING FAMILY MEMBER in the centre, alone. EXACTLY FOUR sequential poses of the SAME adult Chinese villager, in four evenly spaced columns from left to right, facing RIGHT in right-facing side profile, on a fully transparent background. He is on BOTH KNEES, shins horizontal on the floor behind him at left, in EVERY pose, cloth slippers behind. Same dark hair high topknot and worn dark chestnut short wrap tunic with cloth belt and black leggings throughout. Pose 1 upright kneeling, looking at a point to his right, hands pulled together to chest; pose 2 kneeling leaning slightly forward, opening one palm hesitantly half way towards that point; pose 3 kneeling leaning farther RIGHT extending bare RIGHT HAND forward to the right, arm almost horizontal, fingers clearly stretching out toward an INVISIBLE surface at below shoulder height; pose 4 hand withdrawn toward chest and upper body bowed low in grief. Expressions restrained, small head, proportions realistic, sharp clean deliberate retro pixel art in a limited palette of moon-blue dark shadows and restrained amber sidelight from left, distinct lit hands. Clear negative space between hands and chest in reach pose. Same size heads and identical knee x position within each cell. The figures fully separated, complete feet to heads, no touching. No furniture no cloth drapes no props, no other people, no shadows on the ground, no labels. Very wide canvas, one single row with four kneeling poses.",
+    "tool": "ImageGen",
+    "size": [
+      2172,
+      724
+    ],
+    "source_rects_ltrb": [
+      [
+        68,
+        75,
+        386,
+        647
+      ],
+      [
+        519,
+        100,
+        944,
+        647
+      ],
+      [
+        1062,
+        120,
+        1658,
+        647
+      ],
+      [
+        1694,
+        163,
+        2098,
+        647
+      ]
+    ]
+  },
+  "family": {
+    "file": "docs/assets/art/源文件/D批-停尸祠堂认亲与扫灯-v0.0.1/生成母稿/三位等候家人.png",
+    "reference": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc02_mourning_hall.png",
+    "prompt": "A small sprite sheet of THREE different, separate Chinese mourners for the original historic folklore game in this picture. Exactly THREE complete figures across ONE horizontal row, equally spaced with clear empty transparent gaps. LEFT CELL: elderly Chinese woman with silver-grey hair tied into a bun, simple faded indigo jacket over a long dark skirt, bent forward slightly facing LEFT, one hand touching the other high on her chest, sad gaze cast down. CENTER CELL: a Chinese adult man wearing a humble grey headwrap, long ragged muted blue tunic, standing very still facing RIGHT with hands folded under his sleeves. RIGHT CELL: a middle aged Chinese woman in dark indigo, bun, in LEFT-facing profile, kneeling low, sleeves held to her eyes in grief. All dignified peasant mourners from a traditional Chinese village. Exact scale appropriate to each posture, common ground at the feet. Narrow moon blue rim light from upper right, low warm light on faces from below left, matte muted cloth. In-game, 2D side view, sharp fine hand-placed pixel-art shapes matching the source, not portraits, realistic human proportions. No furniture or lamps, no accessories, no extra people, no environment or ground shadow. Fully transparent background, no labels.",
+    "tool": "ImageGen",
+    "size": [
+      2172,
+      724
+    ],
+    "source_rects_ltrb": [
+      [
+        317,
+        87,
+        617,
+        716
+      ],
+      [
+        969,
+        8,
+        1175,
+        716
+      ],
+      [
+        1576,
+        186,
+        1959,
+        714
+      ]
+    ]
+  }
+}

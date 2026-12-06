@@ -1,0 +1,110 @@
+{
+  "id": "ch03_sc05_city_god_temple",
+  "canvas_A": [
+    1800,
+    540
+  ],
+  "world_W": [
+    3600,
+    1080
+  ],
+  "frame_px": [
+    960,
+    540
+  ],
+  "ratio_W_A": 2,
+  "camera": {
+    "window_A": [
+      768,
+      432
+    ],
+    "top_A": 94,
+    "magnification": 1.25,
+    "floor_A": 470,
+    "floor_W": 940,
+    "floor_screen": 470,
+    "world_from_horizontal_xy": "W = (x * 1.6, y * 1.6 + 188)",
+    "parallax": {
+      "hall": 0.78,
+      "walkway_gate_party": 1,
+      "bough": 1.14
+    },
+    "hall_crop_x_px": "round(645 + (camera_x - 645) * 0.78)",
+    "hall_crop_top_px": 118
+  },
+  "planes": [
+    {
+      "id": "temple_hall",
+      "file": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/环境/ch03_sc05_city_god_temple_hall.png",
+      "anchor_A": [
+        0,
+        0
+      ],
+      "frame_count": 1,
+      "size_A": [
+        1800,
+        540
+      ]
+    },
+    {
+      "id": "seal_table",
+      "file": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/环境/ch03_sc05_city_god_temple_tabletop.png",
+      "anchor_px": [
+        0,
+        0
+      ],
+      "frame_count": 1,
+      "size_px": [
+        960,
+        540
+      ]
+    },
+    {
+      "id": "outer_street",
+      "file": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/环境/ch04_sc01_inner_gate_street.png",
+      "anchor_px": [
+        0,
+        0
+      ],
+      "frame_count": 1,
+      "size_px": [
+        960,
+        540
+      ]
+    }
+  ],
+  "fixed_anchors_A": {
+    "temple_gate_back": [
+      320,
+      470
+    ],
+    "temple_gate_post": [
+      320,
+      470
+    ],
+    "city_god_seal_dais": [
+      900,
+      470
+    ],
+    "city_god_seal": [
+      900,
+      422.8
+    ]
+  },
+  "street": "原格 768 A，镜像接续，行走地线 y=470 A。",
+  "overview": "docs/assets/art/设计稿/D批-城隍庙争印与门内反打-v0.0.1/ch03_sc05_city_god_temple_scroll.png",
+  "reverse": {
+    "frame": "ch04_sc01_inner_gate",
+    "body_anchor_screen": [
+      339,
+      388
+    ],
+    "threshold_screen": [
+      480,
+      423
+    ],
+    "unlit_y": 478,
+    "body_mirrored": true
+  },
+  "timing": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/时序/ch03_sc05_city_god_temple.json"
+}

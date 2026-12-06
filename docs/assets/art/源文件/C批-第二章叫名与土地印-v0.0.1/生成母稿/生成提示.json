@@ -1,0 +1,43 @@
+{
+  "place": {
+    "file": "place.png",
+    "tool": "ImageGen",
+    "reference": [
+      "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/player_inspect_seal/player_inspect_seal.png"
+    ],
+    "prompt": "Create one transparent full body retro pixel sprite of exactly the same young male Chinese lantern keeper in reference. Narrow brown belted period tunic, dark short tied topknot with white ribbon, wrapped puttees and cloth shoes, focused dark side-profile. View faces LEFT. He is putting a small lamp down on the ground beside his left shoe. Both knees deeply bent, upper body tilted left and down to ground, LEFT hand extends well below knee level, thumb and index pinching at a small invisible lantern handle about a palm above earth and left of his shoe. Other hand braced on bent thigh, feet flat. EMPTY hand, no actual lamp, the lamp is another sprite. Restrained blue shadow, walnut brown, peach skin, amber rim. Large distinct pixel clusters for 48–60 px tall human figure, keep empty transparent margin around the whole silhouette. No soil, no scene, no ground, no caption."
+  },
+  "palm": {
+    "file": "palm.png",
+    "tool": "ImageGen",
+    "reference": [
+      "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/player_inspect_seal/player_inspect_seal.png",
+      "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_seal/earth_seal.png"
+    ],
+    "prompt": "Isolated retro pixel art cutscene sprite on true transparency. First-person near shot looking down at the lantern keeper's ONE hand and forearm in an old brown woven sleeve (clothing as first ref). The EMPTY left palm is open toward the viewer, fingers rising at the upper LEFT edge of the palm, heel of palm near lower RIGHT, wrist and folded indigo-backed brown cuff enter from lower right diagonally. Gentle half-cupped gesture supporting a heavy square token that will be added separately over the open center of the palm. Second reference is the shape of that future token; keep the palm empty. No seal, no writing, no jewelry, no second hand. A Chinese folktale pixel adventure at midnight, warm amber raking from bottom left and muted blue-cold edge on the knuckles. Painterly clusters of honest 16-bit pixels, restrained colour range, not photoreal. Full hand and enough long sleeve for bleed to bottom right of a cinematic frame. Clean contour, side diagonal composition. True transparent alpha, not a background."
+  },
+  "children": {
+    "file": "children.png",
+    "tool": "ImageGen",
+    "reference": [
+      "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc02_alley_children.ora#mergedimage.png / crop(600,310,852,464)"
+    ],
+    "prompt": "Sprite strip, TWO timing poses of the SAME crouching child on the LEFT of the reference. Copy this living child's black topknot tied with ribbon, warm faded reddish-brown folk jacket tied with a sash, dark trousers, shoes on bent knees, age and silhouette. Render from the side facing RIGHT, drawn in the same muted Chinese folktale pixel-art manner as the source, lit by soft lantern at right and cold street shadow at left. TWO equally scaled full-body poses separated by a very wide transparent gutter: first kneeling with one arm raised slightly back to prepare to flick a spinning top string; second kneeling and leaning forward with that hand extended low to the RIGHT flicking at the toy. Never move the knees or underlying stance much. Both hands EMPTY. String and top will be layered separately. No other child, toy, furniture, floor or background. Pure transparent outside both figures, crisp low-res pixel clusters, no text."
+  },
+  "empty": {
+    "file": "empty.png",
+    "tool": "ImageGen",
+    "reference": [
+      "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc02_alley_children.ora#mergedimage.png / crop(600,310,852,464)"
+    ],
+    "prompt": "Edit target exact same composition. Remove ONLY the KNEELING child on LEFT, the earth-coloured string and the little spinning top on the ground. Inpaint where they were with matching unobstructed paving and stone steps in same camera angle. PRESERVE standing child on right, basket on left, door frame and all architectural positions and intact floor contours. Maintain same limited pixel-art lighting from warm threshold. Background clean plate for animation, absolutely no extra people, props or text. Keep image framing exactly."
+  },
+  "portal": {
+    "file": "portal.png",
+    "tool": "ImageGen",
+    "reference": [
+      "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分层/ch02_sc07_lonely_grave.ora#mergedimage.png / crop(662,248,778,390)"
+    ],
+    "prompt": "Open the exact pair of plain wood temple doors in this image inward against both interior jambs. Keep exact camera angle, scale and shape of existing stone and timber frame and stone threshold. Only change the rectangle behind the two door leaves: show a dark receding interior passage, worn timber floor, a sliver of dull warm ochre lamp-light from deep inside and very small recessed shrine silhouette in darkness. Viewed from straight outside. Quiet blue-black ancient rural Chinese earth-god temple at night, hand-clustered pixels, cold moon rim + very subdued focal warm highlight low on floor. No writing, no floating souls, no people, no new objects in foreground, no gold bright door. This will be cropped as a small insert behind the original door panels."
+  }
+}

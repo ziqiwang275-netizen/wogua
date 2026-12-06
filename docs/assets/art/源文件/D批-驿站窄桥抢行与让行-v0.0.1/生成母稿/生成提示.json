@@ -1,0 +1,43 @@
+{
+  "banks": {
+    "refs": [
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc03_post_bridge.png"
+    ],
+    "alpha": false,
+    "p": "Edit the supplied image from our original Chinese ghost tale pixel art game to create the EXACT SAME CAMERA BACKGROUND PLATE with NO CHARACTERS or bridge. It is an empty night valley between two old stone bridgeheads. Keep exact 16:9 composition, building positions at right, old Chinese inn, hanging banner, stacked parcels, unchanging wall lamp on the inn, stone escarpments, mountain-foot mist and dim river reflections, left tree and distant dim windows. Preserve foreground edges of both banks, left x=30% and right x=66%, with flat path surfaces at 64% height. Remove ALL HUMAN AND GHOST FIGURES and the ground glow of both carried lanterns and ALL their shadows. Completely REMOVE THE THIN WOODEN HORIZONTAL WALKWAY across the open water between the two banks, revealing the river underneath. Clear open vertical channel between banks: nothing spanning it, no crossing or crossing remnants. Keep the two path surfaces flat and empty with cool blue dirt and stones right to their edges. No hot spots on ground. Very dark evening, moonlit dim slate grey-blue fine pixel clusters, earthy warm light ONLY from fixed windows; low contrast detail and tasteful pixel art. Preserve scale of all original environment details; exact matching landscape. No text, no people, no souls, no animals, no rails.",
+    "file": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/生成母稿/驿站两岸空景.png",
+    "tool": "ImageGen",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "deck": {
+    "refs": [
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc03_post_bridge.png",
+      "docs/assets/art/源文件/村口断桥与门环-v0.0.1/png/bridge_plank_middle.png"
+    ],
+    "alpha": true,
+    "p": "A SINGLE isolated narrow plank footbridge sprite for a Chinese 2D retro game on transparent alpha. Match the night stone bridgeheads in reference 1 and weathered wood material in reference 2. ONLY the removable timber span from the side as a modular game asset. A very long and very thin straight nearly flat strip. Orthographic game profile like a walking platform, level with no slope from left to right; see a sliver of top planes and the front face. An uninterrupted walkable TOP ROW of about 20 short adjoining crosswise thick-cut timber planks, uneven edges, nail heads and faintly worn cold moonlit charcoal brown wood grain. Immediately underneath one darker long thin support beam, dark side face with a few rope lashings, no dangling bits. Worn cool edges along the top. Mostly charcoal walnut wood, highlights subdued steel blue-grey moonlight. NO POSTS OR HANDRAILS, no vertical supports, no background, no stones, no people, no light effects or cast shadow. Continuous from flat left end to flat right end, whole sprite, extremely wide horizontal platform, width about 18 to 22 times total thickness, centered on the canvas with transparent padding at all edges. Well-defined discrete pixel-art clusters, no blurry airbrushing, no decorative text. One single platform only, not multiple styles. Prefer a very wide 3:1 canvas.",
+    "file": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/生成母稿/绑绳木板桥.png",
+    "tool": "ImageGen",
+    "size": [
+      2172,
+      724
+    ]
+  },
+  "scatter": {
+    "refs": [
+      "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_00.png",
+      "docs/assets/art/源文件/魂魄离散-v0.0.1/fx_soul_dissolve_01.png"
+    ],
+    "alpha": true,
+    "p": "Make a horizontal strip of exactly FOUR individual sequential animation sprites on TRANSPARENT background for a quiet Chinese ghost story pixel art game. The adult, bowed, slight cloth-headwrapped blue-grey spirit from reference 1, seen in strict left-facing profile, breaks apart into wind-tossed *fabric wisps* and disappears. Preserve the reference's headscarf and small low-contrast figure. This is an incorporeal cloth ghost, no skin, no gore. FROM LEFT TO RIGHT: 1. The same slim complete bowed figure recoils with shoulders up, two soft ribbons starting to pull upward behind him from hem. 2. His trailing hem dissolves into pale fraying cold blue cloth specks and wisps while head and torso remain, a small startled backward lean. 3. Headscarf and shoulder fade and drift up, just a loose swirl with a fragmentary outline, no legs, only thin fragments of torn blue light. 4. Three tiny drifting moon grey strips and scattered dim pixels, mostly empty. Real attenuation between frames. These are the SAME entity four successive frames in four evenly spaced cells, not four different characters. Slim side silhouette, powder blue-slate and very restrained hints of cyan edging, no brilliant white burst, no outlines or bloom, no text or floor. Precisely clustered Chinese folklore 16-bit pixel game art matching reference 1, unadorned, sharp edges. Four individually isolated sprite poses with very large clear spacing between each. Canvas wide landscape, one row.",
+    "file": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/生成母稿/包头巾魂惊散四态.png",
+    "tool": "ImageGen",
+    "size": [
+      2172,
+      724
+    ]
+  }
+}

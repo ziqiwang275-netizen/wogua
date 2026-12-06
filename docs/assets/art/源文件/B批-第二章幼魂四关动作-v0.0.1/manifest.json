@@ -1,0 +1,2976 @@
+{
+  "batch": "B",
+  "version": "v0.0.1",
+  "basis": "D07 v0.8 第二章；D06 960×540；D09 夜路32色 v0.0.7",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "coordinates": "像素坐标从各图左上起，X 向右 Y 向下；单格锚点镜像后换算，world_anchor 为全幅坐标。静态道具时长 0 表示按状态保持。",
+  "delivery": "四关动作试样；待人工审图、灰盒实机及离队回纸铺验证。",
+  "native_exports": {
+    "player_rescue_body": {
+      "description": "涉水托抱 · 后身与远臂",
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        288,
+        96
+      ],
+      "frames": 3,
+      "anchor": [
+        48,
+        79
+      ],
+      "duration_ms": [
+        950,
+        110,
+        110
+      ],
+      "sheet": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_body/player_rescue_body_sheet.png",
+      "files": [
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_body/player_rescue_body_00.png",
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_body/player_rescue_body_01.png",
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_body/player_rescue_body_02.png"
+      ],
+      "facing": "右",
+      "palm_contacts": [
+        [
+          66,
+          63
+        ],
+        [
+          58,
+          50
+        ],
+        [
+          58,
+          50
+        ]
+      ],
+      "states": [
+        "屈膝托起",
+        "抱稳迈步",
+        "抱行收步"
+      ],
+      "stack": "后身 → 幼魂骨盆 → 近侧前臂"
+    },
+    "player_rescue_forearm": {
+      "description": "涉水托抱 · 覆在孩子腰腿前的近侧手臂",
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        288,
+        96
+      ],
+      "frames": 3,
+      "anchor": [
+        48,
+        79
+      ],
+      "duration_ms": [
+        950,
+        110,
+        110
+      ],
+      "sheet": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_forearm/player_rescue_forearm_sheet.png",
+      "files": [
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_forearm/player_rescue_forearm_00.png",
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_forearm/player_rescue_forearm_01.png",
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_forearm/player_rescue_forearm_02.png"
+      ],
+      "facing": "右",
+      "palm_contacts": [
+        [
+          66,
+          63
+        ],
+        [
+          58,
+          50
+        ],
+        [
+          58,
+          50
+        ]
+      ],
+      "states": [
+        "屈膝托起",
+        "抱稳迈步",
+        "抱行收步"
+      ],
+      "stack": "后身 → 幼魂骨盆 → 近侧前臂"
+    },
+    "player_call_name": {
+      "description": "拢手张口叫名",
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        79
+      ],
+      "duration_ms": [
+        850
+      ],
+      "sheet": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_call_name/player_call_name.png",
+      "files": [
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_call_name/player_call_name.png"
+      ],
+      "facing": "右",
+      "mouth": [
+        56,
+        36
+      ],
+      "lantern_grip": [
+        49,
+        61
+      ]
+    },
+    "player_raise_lamp": {
+      "description": "举灯照路",
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        79
+      ],
+      "duration_ms": [
+        1050
+      ],
+      "sheet": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_raise_lamp/player_raise_lamp.png",
+      "files": [
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_raise_lamp/player_raise_lamp.png"
+      ],
+      "facing": "左",
+      "lantern_hook": [
+        19,
+        27
+      ]
+    },
+    "apprentice_soul_cradled": {
+      "description": "学徒屈腿侧靠 · 托抱专用姿势",
+      "frame_size": [
+        64,
+        72
+      ],
+      "sheet_size": [
+        64,
+        72
+      ],
+      "frames": 1,
+      "anchor": [
+        31,
+        44
+      ],
+      "duration_ms": [
+        950
+      ],
+      "sheet": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/apprentice_soul_cradled/apprentice_soul_cradled.png",
+      "files": [
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/apprentice_soul_cradled/apprentice_soul_cradled.png"
+      ],
+      "facing": "左",
+      "parent_asset": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+      "attach_to": "player_rescue_body.palm_contacts",
+      "anchor_type": "骨盆承托点"
+    },
+    "mortuary_empty_coffin": {
+      "description": "义庄中央空棺",
+      "frame_size": [
+        224,
+        88
+      ],
+      "sheet_size": [
+        448,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        112,
+        82
+      ],
+      "duration_ms": [
+        0,
+        0
+      ],
+      "sheet": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_empty_coffin/mortuary_empty_coffin_sheet.png",
+      "files": [
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_empty_coffin/mortuary_empty_coffin_00.png",
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_empty_coffin/mortuary_empty_coffin_01.png"
+      ],
+      "states": [
+        "未点灯",
+        "已点灯"
+      ],
+      "timing": "静态择态",
+      "facing": "固定机位",
+      "anchor_type": "棺脚投影"
+    },
+    "mortuary_leaning_lid": {
+      "description": "斜靠棺盖 · 与棺身分层",
+      "frame_size": [
+        120,
+        140
+      ],
+      "sheet_size": [
+        240,
+        140
+      ],
+      "frames": 2,
+      "anchor": [
+        92,
+        133
+      ],
+      "duration_ms": [
+        0,
+        0
+      ],
+      "sheet": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_leaning_lid/mortuary_leaning_lid_sheet.png",
+      "files": [
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_leaning_lid/mortuary_leaning_lid_00.png",
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_leaning_lid/mortuary_leaning_lid_01.png"
+      ],
+      "states": [
+        "未点灯",
+        "已点灯"
+      ],
+      "timing": "静态择态",
+      "facing": "固定机位",
+      "anchor_type": "盖板着地处"
+    },
+    "mortuary_lantern_path": {
+      "description": "举灯后显现的门内光路",
+      "frame_size": [
+        679,
+        276
+      ],
+      "sheet_size": [
+        679,
+        276
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "duration_ms": [
+        0
+      ],
+      "sheet": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_lantern_path/mortuary_lantern_path.png",
+      "files": [
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_lantern_path/mortuary_lantern_path.png"
+      ],
+      "facing": "固定机位",
+      "world_origin": [
+        164,
+        232
+      ],
+      "timing": "点灯状态保持",
+      "anchor_type": "裁切左上"
+    },
+    "river_rescue_waterline": {
+      "description": "没过腿脚的前景水线",
+      "frame_size": [
+        112,
+        24
+      ],
+      "sheet_size": [
+        224,
+        24
+      ],
+      "frames": 2,
+      "anchor": [
+        56,
+        5
+      ],
+      "duration_ms": [
+        700,
+        950
+      ],
+      "sheet": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/river_rescue_waterline/river_rescue_waterline_sheet.png",
+      "files": [
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/river_rescue_waterline/river_rescue_waterline_00.png",
+        "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/river_rescue_waterline/river_rescue_waterline_01.png"
+      ],
+      "facing": "横向",
+      "anchor_type": "水面交点",
+      "states": [
+        "近涟水切",
+        "抱起余波"
+      ]
+    }
+  },
+  "reused": {
+    "apprentice_soul_wait": {
+      "file": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+      "sheet_size": [
+        48,
+        72
+      ],
+      "frame_size": [
+        48,
+        72
+      ],
+      "anchor": [
+        24,
+        68
+      ],
+      "frames": 1,
+      "facing": "右，纸铺镜像朝左",
+      "used_in": [
+        "2-1",
+        "2-3",
+        "2-4",
+        "2-5"
+      ],
+      "source_spec": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/manifest.json"
+    },
+    "apprentice_soul_turn": {
+      "file": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_sheet.png",
+      "sheet_size": [
+        192,
+        72
+      ],
+      "frame_size": [
+        48,
+        72
+      ],
+      "anchor": [
+        24,
+        68
+      ],
+      "frames": 4,
+      "facing": "原序列由右向左回首，本批取第 0、1 格",
+      "used_in": [
+        "2-1",
+        "2-4",
+        "2-5"
+      ]
+    },
+    "player_wade_reach": {
+      "file": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/player_wade_reach/player_wade_reach.png",
+      "sheet_size": [
+        96,
+        112
+      ],
+      "frame_size": [
+        96,
+        112
+      ],
+      "anchor": [
+        27,
+        105
+      ],
+      "frames": 1,
+      "facing": "右",
+      "used_in": [
+        "2-3"
+      ],
+      "source_spec": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/manifest.json"
+    },
+    "lantern_body": {
+      "file": "assets/art/common/lantern_body.png",
+      "sheet_size": [
+        10,
+        12
+      ],
+      "frame_size": [
+        10,
+        12
+      ],
+      "anchor": [
+        5,
+        0
+      ],
+      "frames": 1,
+      "facing": "正视，悬挂点",
+      "used_in": [
+        "2-1",
+        "2-3",
+        "2-4",
+        "2-5"
+      ],
+      "source_spec": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/manifest.json"
+    },
+    "player_idle_00": {
+      "file": "assets/art/chr/player/player_idle_00.png",
+      "sheet_size": [
+        96,
+        96
+      ],
+      "frame_size": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        79
+      ],
+      "frames": 1,
+      "facing": "右，可镜像",
+      "used_in": [
+        "2-1",
+        "2-4",
+        "2-5"
+      ],
+      "source_spec": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/manifest.json"
+    },
+    "player_walk_03": {
+      "file": "assets/art/chr/player/player_walk_03.png",
+      "sheet_size": [
+        96,
+        96
+      ],
+      "frame_size": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        79
+      ],
+      "frames": 1,
+      "facing": "右，可镜像",
+      "used_in": [
+        "2-1",
+        "2-4",
+        "2-5"
+      ]
+    },
+    "player_walk_06": {
+      "file": "assets/art/chr/player/player_walk_06.png",
+      "sheet_size": [
+        96,
+        96
+      ],
+      "frame_size": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        79
+      ],
+      "frames": 1,
+      "facing": "右，可镜像",
+      "used_in": [
+        "2-1",
+        "2-4",
+        "2-5"
+      ]
+    },
+    "paper_house_unfinished": {
+      "file": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分件/paper_house_unfinished/paper_house_unfinished.png",
+      "sheet_size": [
+        96,
+        68
+      ],
+      "frame_size": [
+        96,
+        68
+      ],
+      "anchor": [
+        48,
+        64
+      ],
+      "frames": 1,
+      "facing": "场景固定",
+      "used_in": [
+        "2-1"
+      ],
+      "source_spec": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/manifest.json"
+    },
+    "river_lotus_lantern": {
+      "file": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/river_lotus_lantern/river_lotus_lantern.png",
+      "sheet_size": [
+        40,
+        32
+      ],
+      "frame_size": [
+        40,
+        32
+      ],
+      "anchor": [
+        20,
+        28
+      ],
+      "frames": 1,
+      "facing": "场景固定",
+      "used_in": [
+        "2-3"
+      ],
+      "source_spec": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/manifest.json"
+    },
+    "stone_bridge_arch": {
+      "file": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/stone_bridge_arch/stone_bridge_arch.png",
+      "sheet_size": [
+        496,
+        88
+      ],
+      "frame_size": [
+        496,
+        88
+      ],
+      "anchor": [
+        248,
+        83
+      ],
+      "frames": 1,
+      "facing": "场景固定",
+      "used_in": [
+        "2-4"
+      ],
+      "source_spec": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/manifest.json"
+    }
+  },
+  "child_family": {
+    "base": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+    "turn": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_sheet.png",
+    "carry": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/apprentice_soul_cradled/apprentice_soul_cradled.png"
+  },
+  "room_plate": {
+    "id": "mortuary_unlit",
+    "file": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/场景构件/mortuary_unlit.png",
+    "frame_size": [
+      960,
+      540
+    ],
+    "frames": 1,
+    "anchor": [
+      0,
+      0
+    ],
+    "facing": "原义庄机位，门在左"
+  },
+  "scenes": [
+    {
+      "level": "2-1",
+      "name": "纸扎铺",
+      "id": "ch02_sc01_paper_shop",
+      "size": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frames": 4,
+      "keyframes": [
+        {
+          "index": 0,
+          "label": "低头守着纸房",
+          "duration_ms": 850,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc01_paper_shop/ch02_sc01_paper_shop_00.png",
+          "layers": [
+            {
+              "name": "环境与店内人物",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc01_paper_shop.ora#环境与店内人物"
+            },
+            {
+              "name": "纸房底影",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc01_paper_shop.ora#纸房底影"
+            },
+            {
+              "name": "半糊纸房",
+              "rect": [
+                348,
+                358,
+                104,
+                74
+              ],
+              "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc01_paper_shop.ora#半糊纸房"
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                434,
+                342,
+                65,
+                97
+              ],
+              "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_sheet.png",
+              "asset_id": "apprentice_soul_turn",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                466,
+                434
+              ],
+              "scale": 1.35,
+              "mirror_x": true,
+              "frame": 1,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "提灯人 · 迈步",
+              "rect": [
+                443,
+                284,
+                204,
+                204
+              ],
+              "source": "assets/art/chr/player/player_walk_06.png",
+              "asset_id": "player_walk_06",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                545,
+                452
+              ],
+              "scale": 2.13,
+              "mirror_x": false
+            },
+            {
+              "name": "手灯 · 火芯",
+              "rect": [
+                545,
+                399,
+                18,
+                22
+              ],
+              "source": "assets/art/common/lantern_body.png",
+              "asset_id": "lantern_body",
+              "anchor_px": [
+                5,
+                0
+              ],
+              "world_anchor": [
+                554,
+                399
+              ],
+              "scale": 1.85,
+              "mirror_x": false,
+              "lit": true,
+              "variant": "D09 火芯与暗壳"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "label": "人走，孩子留在原地",
+          "duration_ms": 850,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc01_paper_shop/ch02_sc01_paper_shop_01.png",
+          "layers": [
+            {
+              "name": "环境与店内人物",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc01_paper_shop.ora#环境与店内人物"
+            },
+            {
+              "name": "纸房底影",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc01_paper_shop.ora#纸房底影"
+            },
+            {
+              "name": "半糊纸房",
+              "rect": [
+                348,
+                358,
+                104,
+                74
+              ],
+              "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc01_paper_shop.ora#半糊纸房"
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                434,
+                342,
+                65,
+                97
+              ],
+              "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_sheet.png",
+              "asset_id": "apprentice_soul_turn",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                466,
+                434
+              ],
+              "scale": 1.35,
+              "mirror_x": true,
+              "frame": 1,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "提灯人 · 迈步",
+              "rect": [
+                609,
+                284,
+                204,
+                204
+              ],
+              "source": "assets/art/chr/player/player_walk_03.png",
+              "asset_id": "player_walk_03",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                711,
+                452
+              ],
+              "scale": 2.13,
+              "mirror_x": false
+            },
+            {
+              "name": "手灯 · 火芯",
+              "rect": [
+                711,
+                399,
+                18,
+                22
+              ],
+              "source": "assets/art/common/lantern_body.png",
+              "asset_id": "lantern_body",
+              "anchor_px": [
+                5,
+                0
+              ],
+              "world_anchor": [
+                720,
+                399
+              ],
+              "scale": 1.85,
+              "mirror_x": false,
+              "lit": true,
+              "variant": "D09 火芯与暗壳"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "label": "回身叫名，孩子抬头",
+          "duration_ms": 750,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc01_paper_shop/ch02_sc01_paper_shop_02.png",
+          "layers": [
+            {
+              "name": "环境与店内人物",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc01_paper_shop.ora#环境与店内人物"
+            },
+            {
+              "name": "纸房底影",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc01_paper_shop.ora#纸房底影"
+            },
+            {
+              "name": "半糊纸房",
+              "rect": [
+                348,
+                358,
+                104,
+                74
+              ],
+              "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc01_paper_shop.ora#半糊纸房"
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                434,
+                342,
+                65,
+                97
+              ],
+              "source": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+              "asset_id": "apprentice_soul_wait",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                466,
+                434
+              ],
+              "scale": 1.35,
+              "mirror_x": false,
+              "frame": 0,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "player_call_name",
+              "rect": [
+                609,
+                284,
+                204,
+                204
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_call_name/player_call_name.png",
+              "asset_id": "player_call_name",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                711,
+                452
+              ],
+              "scale": 2.13,
+              "mirror_x": true,
+              "frame": 0
+            },
+            {
+              "name": "手灯 · 火芯",
+              "rect": [
+                700,
+                414,
+                18,
+                22
+              ],
+              "source": "assets/art/common/lantern_body.png",
+              "asset_id": "lantern_body",
+              "anchor_px": [
+                5,
+                0
+              ],
+              "world_anchor": [
+                709,
+                414
+              ],
+              "scale": 1.85,
+              "mirror_x": false,
+              "lit": true,
+              "variant": "D09 火芯与暗壳"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "label": "孩子离开纸房跟上",
+          "duration_ms": 1200,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc01_paper_shop/ch02_sc01_paper_shop_03.png",
+          "layers": [
+            {
+              "name": "环境与店内人物",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc01_paper_shop.ora#环境与店内人物"
+            },
+            {
+              "name": "纸房底影",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc01_paper_shop.ora#纸房底影"
+            },
+            {
+              "name": "半糊纸房",
+              "rect": [
+                348,
+                358,
+                104,
+                74
+              ],
+              "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc01_paper_shop.ora#半糊纸房"
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                614,
+                342,
+                65,
+                97
+              ],
+              "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_sheet.png",
+              "asset_id": "apprentice_soul_turn",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                646,
+                434
+              ],
+              "scale": 1.35,
+              "mirror_x": false,
+              "frame": 0,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "提灯人 · 停步",
+              "rect": [
+                609,
+                284,
+                204,
+                204
+              ],
+              "source": "assets/art/chr/player/player_idle_00.png",
+              "asset_id": "player_idle_00",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                711,
+                452
+              ],
+              "scale": 2.13,
+              "mirror_x": true
+            },
+            {
+              "name": "手灯 · 火芯",
+              "rect": [
+                693,
+                399,
+                18,
+                22
+              ],
+              "source": "assets/art/common/lantern_body.png",
+              "asset_id": "lantern_body",
+              "anchor_px": [
+                5,
+                0
+              ],
+              "world_anchor": [
+                702,
+                399
+              ],
+              "scale": 1.85,
+              "mirror_x": false,
+              "lit": true,
+              "variant": "D09 火芯与暗壳"
+            }
+          ]
+        }
+      ],
+      "layered_file": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc01_paper_shop.ora",
+      "visible_group": 2,
+      "animation": {
+        "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/动作预览/ch02_sc01_paper_shop.gif",
+        "size": [
+          960,
+          540
+        ],
+        "frames": 17,
+        "key_indices": [
+          0,
+          7,
+          8,
+          16
+        ],
+        "duration_ms": [
+          850,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          850,
+          750,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          1200
+        ],
+        "loop": true
+      }
+    },
+    {
+      "level": "2-3",
+      "name": "河滩",
+      "id": "ch02_sc03_river_lights",
+      "size": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frames": 4,
+      "keyframes": [
+        {
+          "index": 0,
+          "label": "岸上叫名，仍追河灯",
+          "duration_ms": 850,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc03_river_lights/ch02_sc03_river_lights_00.png",
+          "layers": [
+            {
+              "name": "无角色环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#无角色环境"
+            },
+            {
+              "name": "远河灯 · 光晕",
+              "rect": [
+                775,
+                344,
+                39,
+                23
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#远河灯 · 光晕"
+            },
+            {
+              "name": "远河灯 · 水中倒影",
+              "rect": [
+                783,
+                361,
+                23,
+                10
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#远河灯 · 水中倒影"
+            },
+            {
+              "name": "远河灯",
+              "rect": [
+                785,
+                348,
+                19,
+                15
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#远河灯"
+            },
+            {
+              "name": "中河灯 · 光晕",
+              "rect": [
+                694,
+                367,
+                51,
+                31
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#中河灯 · 光晕"
+            },
+            {
+              "name": "中河灯 · 水中倒影",
+              "rect": [
+                705,
+                390,
+                29,
+                10
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#中河灯 · 水中倒影"
+            },
+            {
+              "name": "中河灯",
+              "rect": [
+                707,
+                372,
+                25,
+                20
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#中河灯"
+            },
+            {
+              "name": "近河灯 · 光晕",
+              "rect": [
+                576,
+                389,
+                77,
+                47
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#近河灯 · 光晕"
+            },
+            {
+              "name": "近河灯 · 水中倒影",
+              "rect": [
+                593,
+                425,
+                42,
+                15
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#近河灯 · 水中倒影"
+            },
+            {
+              "name": "近河灯",
+              "rect": [
+                595,
+                397,
+                38,
+                30
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#近河灯"
+            },
+            {
+              "name": "player_call_name",
+              "rect": [
+                119,
+                300,
+                142,
+                142
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_call_name/player_call_name.png",
+              "asset_id": "player_call_name",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                190,
+                417
+              ],
+              "scale": 1.48,
+              "mirror_x": false,
+              "frame": 0
+            },
+            {
+              "name": "手灯 · 火芯",
+              "rect": [
+                184,
+                390,
+                15,
+                18
+              ],
+              "source": "assets/art/common/lantern_body.png",
+              "asset_id": "lantern_body",
+              "anchor_px": [
+                5,
+                0
+              ],
+              "world_anchor": [
+                191,
+                390
+              ],
+              "scale": 1.5,
+              "mirror_x": false,
+              "lit": true,
+              "variant": "D09 火芯与暗壳"
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                477,
+                351,
+                48,
+                72
+              ],
+              "source": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+              "asset_id": "apprentice_soul_wait",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                501,
+                419
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 0,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "river_rescue_waterline",
+              "rect": [
+                458,
+                398,
+                85,
+                18
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/river_rescue_waterline/river_rescue_waterline_00.png",
+              "asset_id": "river_rescue_waterline",
+              "anchor_px": [
+                56,
+                5
+              ],
+              "world_anchor": [
+                501,
+                402
+              ],
+              "scale": 0.76,
+              "mirror_x": false,
+              "frame": 0
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "label": "下水，双手伸向孩子",
+          "duration_ms": 700,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc03_river_lights/ch02_sc03_river_lights_01.png",
+          "layers": [
+            {
+              "name": "无角色环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#无角色环境"
+            },
+            {
+              "name": "石上手灯 · 反光",
+              "rect": [
+                309,
+                372,
+                91,
+                51
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#石上手灯 · 反光"
+            },
+            {
+              "name": "石上的手灯",
+              "rect": [
+                346,
+                380,
+                17,
+                21
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#石上的手灯"
+            },
+            {
+              "name": "远河灯 · 光晕",
+              "rect": [
+                775,
+                344,
+                39,
+                23
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#远河灯 · 光晕"
+            },
+            {
+              "name": "远河灯 · 水中倒影",
+              "rect": [
+                783,
+                361,
+                23,
+                10
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#远河灯 · 水中倒影"
+            },
+            {
+              "name": "远河灯",
+              "rect": [
+                785,
+                348,
+                19,
+                15
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#远河灯"
+            },
+            {
+              "name": "中河灯 · 光晕",
+              "rect": [
+                694,
+                367,
+                51,
+                31
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#中河灯 · 光晕"
+            },
+            {
+              "name": "中河灯 · 水中倒影",
+              "rect": [
+                705,
+                390,
+                29,
+                10
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#中河灯 · 水中倒影"
+            },
+            {
+              "name": "中河灯",
+              "rect": [
+                707,
+                372,
+                25,
+                20
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#中河灯"
+            },
+            {
+              "name": "近河灯 · 光晕",
+              "rect": [
+                576,
+                389,
+                77,
+                47
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#近河灯 · 光晕"
+            },
+            {
+              "name": "近河灯 · 水中倒影",
+              "rect": [
+                593,
+                425,
+                42,
+                15
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#近河灯 · 水中倒影"
+            },
+            {
+              "name": "近河灯",
+              "rect": [
+                595,
+                397,
+                38,
+                30
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#近河灯"
+            },
+            {
+              "name": "涉水 · 伸手",
+              "rect": [
+                436,
+                330,
+                80,
+                93
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/player_wade_reach/player_wade_reach.png",
+              "asset_id": "player_wade_reach",
+              "anchor_px": [
+                27,
+                105
+              ],
+              "world_anchor": [
+                458,
+                417
+              ],
+              "scale": 0.83,
+              "mirror_x": false
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                497,
+                350,
+                48,
+                72
+              ],
+              "source": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+              "asset_id": "apprentice_soul_wait",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                521,
+                418
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 0,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "river_rescue_waterline",
+              "rect": [
+                419,
+                399,
+                100,
+                21
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/river_rescue_waterline/river_rescue_waterline_00.png",
+              "asset_id": "river_rescue_waterline",
+              "anchor_px": [
+                56,
+                5
+              ],
+              "world_anchor": [
+                469,
+                403
+              ],
+              "scale": 0.89,
+              "mirror_x": false,
+              "frame": 0
+            },
+            {
+              "name": "river_rescue_waterline",
+              "rect": [
+                483,
+                401,
+                76,
+                16
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/river_rescue_waterline/river_rescue_waterline_00.png",
+              "asset_id": "river_rescue_waterline",
+              "anchor_px": [
+                56,
+                5
+              ],
+              "world_anchor": [
+                521,
+                404
+              ],
+              "scale": 0.68,
+              "mirror_x": false,
+              "frame": 0
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "label": "托起，脚离水面",
+          "duration_ms": 950,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc03_river_lights/ch02_sc03_river_lights_02.png",
+          "layers": [
+            {
+              "name": "无角色环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#无角色环境"
+            },
+            {
+              "name": "石上手灯 · 反光",
+              "rect": [
+                309,
+                372,
+                91,
+                51
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#石上手灯 · 反光"
+            },
+            {
+              "name": "石上的手灯",
+              "rect": [
+                346,
+                380,
+                17,
+                21
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#石上的手灯"
+            },
+            {
+              "name": "远河灯 · 光晕",
+              "rect": [
+                775,
+                344,
+                39,
+                23
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#远河灯 · 光晕"
+            },
+            {
+              "name": "远河灯 · 水中倒影",
+              "rect": [
+                783,
+                361,
+                23,
+                10
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#远河灯 · 水中倒影"
+            },
+            {
+              "name": "远河灯",
+              "rect": [
+                785,
+                348,
+                19,
+                15
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#远河灯"
+            },
+            {
+              "name": "中河灯 · 光晕",
+              "rect": [
+                694,
+                367,
+                51,
+                31
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#中河灯 · 光晕"
+            },
+            {
+              "name": "中河灯 · 水中倒影",
+              "rect": [
+                705,
+                390,
+                29,
+                10
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#中河灯 · 水中倒影"
+            },
+            {
+              "name": "中河灯",
+              "rect": [
+                707,
+                372,
+                25,
+                20
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#中河灯"
+            },
+            {
+              "name": "近河灯 · 光晕",
+              "rect": [
+                576,
+                389,
+                77,
+                47
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#近河灯 · 光晕"
+            },
+            {
+              "name": "近河灯 · 水中倒影",
+              "rect": [
+                593,
+                425,
+                42,
+                15
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#近河灯 · 水中倒影"
+            },
+            {
+              "name": "近河灯",
+              "rect": [
+                595,
+                397,
+                38,
+                30
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#近河灯"
+            },
+            {
+              "name": "后身 · 远臂托背",
+              "rect": [
+                412,
+                287,
+                149,
+                149
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_body/player_rescue_body_00.png",
+              "asset_id": "player_rescue_body",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                486,
+                409
+              ],
+              "scale": 1.55,
+              "mirror_x": false,
+              "frame": 0
+            },
+            {
+              "name": "幼魂 · 骨盆落在掌上",
+              "rect": [
+                483,
+                340,
+                64,
+                72
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/apprentice_soul_cradled/apprentice_soul_cradled.png",
+              "asset_id": "apprentice_soul_cradled",
+              "anchor_px": [
+                31,
+                44
+              ],
+              "world_anchor": [
+                514,
+                384
+              ],
+              "scale": 1.0,
+              "mirror_x": false,
+              "frame": 0
+            },
+            {
+              "name": "前臂 · 遮住孩子衣摆",
+              "rect": [
+                412,
+                287,
+                149,
+                149
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_forearm/player_rescue_forearm_00.png",
+              "asset_id": "player_rescue_forearm",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                486,
+                409
+              ],
+              "scale": 1.55,
+              "mirror_x": false,
+              "frame": 0
+            },
+            {
+              "name": "river_rescue_waterline",
+              "rect": [
+                433,
+                398,
+                100,
+                21
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/river_rescue_waterline/river_rescue_waterline_01.png",
+              "asset_id": "river_rescue_waterline",
+              "anchor_px": [
+                56,
+                5
+              ],
+              "world_anchor": [
+                483,
+                402
+              ],
+              "scale": 0.89,
+              "mirror_x": false,
+              "frame": 1
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "label": "抱回岸上，双脚落稳",
+          "duration_ms": 1350,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc03_river_lights/ch02_sc03_river_lights_03.png",
+          "layers": [
+            {
+              "name": "无角色环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#无角色环境"
+            },
+            {
+              "name": "石上手灯 · 反光",
+              "rect": [
+                309,
+                372,
+                91,
+                51
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#石上手灯 · 反光"
+            },
+            {
+              "name": "石上的手灯",
+              "rect": [
+                346,
+                380,
+                17,
+                21
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#石上的手灯"
+            },
+            {
+              "name": "远河灯 · 光晕",
+              "rect": [
+                775,
+                344,
+                39,
+                23
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#远河灯 · 光晕"
+            },
+            {
+              "name": "远河灯 · 水中倒影",
+              "rect": [
+                783,
+                361,
+                23,
+                10
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#远河灯 · 水中倒影"
+            },
+            {
+              "name": "远河灯",
+              "rect": [
+                785,
+                348,
+                19,
+                15
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#远河灯"
+            },
+            {
+              "name": "中河灯 · 光晕",
+              "rect": [
+                694,
+                367,
+                51,
+                31
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#中河灯 · 光晕"
+            },
+            {
+              "name": "中河灯 · 水中倒影",
+              "rect": [
+                705,
+                390,
+                29,
+                10
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#中河灯 · 水中倒影"
+            },
+            {
+              "name": "中河灯",
+              "rect": [
+                707,
+                372,
+                25,
+                20
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#中河灯"
+            },
+            {
+              "name": "近河灯 · 光晕",
+              "rect": [
+                576,
+                389,
+                77,
+                47
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#近河灯 · 光晕"
+            },
+            {
+              "name": "近河灯 · 水中倒影",
+              "rect": [
+                593,
+                425,
+                42,
+                15
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#近河灯 · 水中倒影"
+            },
+            {
+              "name": "近河灯",
+              "rect": [
+                595,
+                397,
+                38,
+                30
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora#近河灯"
+            },
+            {
+              "name": "后身 · 远臂托背",
+              "rect": [
+                94,
+                296,
+                149,
+                149
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_body/player_rescue_body_01.png",
+              "asset_id": "player_rescue_body",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                168,
+                418
+              ],
+              "scale": 1.55,
+              "mirror_x": true,
+              "frame": 1
+            },
+            {
+              "name": "幼魂 · 骨盆落在掌上",
+              "rect": [
+                119,
+                329,
+                64,
+                72
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/apprentice_soul_cradled/apprentice_soul_cradled.png",
+              "asset_id": "apprentice_soul_cradled",
+              "anchor_px": [
+                31,
+                44
+              ],
+              "world_anchor": [
+                152,
+                373
+              ],
+              "scale": 1.0,
+              "mirror_x": true,
+              "frame": 0
+            },
+            {
+              "name": "前臂 · 遮住孩子衣摆",
+              "rect": [
+                94,
+                296,
+                149,
+                149
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_forearm/player_rescue_forearm_01.png",
+              "asset_id": "player_rescue_forearm",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                168,
+                418
+              ],
+              "scale": 1.55,
+              "mirror_x": true,
+              "frame": 1
+            }
+          ]
+        }
+      ],
+      "layered_file": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc03_river_lights.ora",
+      "visible_group": 2,
+      "animation": {
+        "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/动作预览/ch02_sc03_river_lights.gif",
+        "size": [
+          960,
+          540
+        ],
+        "frames": 19,
+        "key_indices": [
+          0,
+          1,
+          2,
+          18
+        ],
+        "duration_ms": [
+          850,
+          700,
+          950,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          1350
+        ],
+        "loop": true
+      }
+    },
+    {
+      "level": "2-4",
+      "name": "石桥",
+      "id": "ch02_sc04_stone_bridge",
+      "size": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frames": 4,
+      "keyframes": [
+        {
+          "index": 0,
+          "label": "孩子停在这头",
+          "duration_ms": 900,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc04_stone_bridge/ch02_sc04_stone_bridge_00.png",
+          "layers": [
+            {
+              "name": "无角色环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc04_stone_bridge.ora#无角色环境"
+            },
+            {
+              "name": "旧石拱桥",
+              "rect": [
+                231,
+                298,
+                496,
+                88
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc04_stone_bridge.ora#旧石拱桥"
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                186,
+                269,
+                48,
+                72
+              ],
+              "source": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+              "asset_id": "apprentice_soul_wait",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                210,
+                337
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 0,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "提灯人 · 迈步",
+              "rect": [
+                514,
+                200,
+                144,
+                144
+              ],
+              "source": "assets/art/chr/player/player_walk_03.png",
+              "asset_id": "player_walk_03",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                586,
+                319
+              ],
+              "scale": 1.5,
+              "mirror_x": false
+            },
+            {
+              "name": "手灯 · 火芯",
+              "rect": [
+                584,
+                282,
+                15,
+                18
+              ],
+              "source": "assets/art/common/lantern_body.png",
+              "asset_id": "lantern_body",
+              "anchor_px": [
+                5,
+                0
+              ],
+              "world_anchor": [
+                592,
+                282
+              ],
+              "scale": 1.5,
+              "mirror_x": false,
+              "lit": true,
+              "variant": "D09 火芯与暗壳"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "label": "人在对岸回身叫名",
+          "duration_ms": 850,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc04_stone_bridge/ch02_sc04_stone_bridge_01.png",
+          "layers": [
+            {
+              "name": "无角色环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc04_stone_bridge.ora#无角色环境"
+            },
+            {
+              "name": "旧石拱桥",
+              "rect": [
+                231,
+                298,
+                496,
+                88
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc04_stone_bridge.ora#旧石拱桥"
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                186,
+                269,
+                48,
+                72
+              ],
+              "source": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+              "asset_id": "apprentice_soul_wait",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                210,
+                337
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 0,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "player_call_name",
+              "rect": [
+                703,
+                218,
+                144,
+                144
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_call_name/player_call_name.png",
+              "asset_id": "player_call_name",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                775,
+                337
+              ],
+              "scale": 1.5,
+              "mirror_x": true,
+              "frame": 0
+            },
+            {
+              "name": "手灯 · 火芯",
+              "rect": [
+                766,
+                310,
+                15,
+                18
+              ],
+              "source": "assets/art/common/lantern_body.png",
+              "asset_id": "lantern_body",
+              "anchor_px": [
+                5,
+                0
+              ],
+              "world_anchor": [
+                774,
+                310
+              ],
+              "scale": 1.5,
+              "mirror_x": false,
+              "lit": true,
+              "variant": "D09 火芯与暗壳"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "label": "孩子独自走上桥背",
+          "duration_ms": 800,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc04_stone_bridge/ch02_sc04_stone_bridge_02.png",
+          "layers": [
+            {
+              "name": "无角色环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc04_stone_bridge.ora#无角色环境"
+            },
+            {
+              "name": "旧石拱桥",
+              "rect": [
+                231,
+                298,
+                496,
+                88
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc04_stone_bridge.ora#旧石拱桥"
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                452,
+                247,
+                48,
+                72
+              ],
+              "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_sheet.png",
+              "asset_id": "apprentice_soul_turn",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                476,
+                315
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 0,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "提灯人 · 停步",
+              "rect": [
+                703,
+                218,
+                144,
+                144
+              ],
+              "source": "assets/art/chr/player/player_idle_00.png",
+              "asset_id": "player_idle_00",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                775,
+                337
+              ],
+              "scale": 1.5,
+              "mirror_x": true
+            },
+            {
+              "name": "手灯 · 火芯",
+              "rect": [
+                762,
+                300,
+                15,
+                18
+              ],
+              "source": "assets/art/common/lantern_body.png",
+              "asset_id": "lantern_body",
+              "anchor_px": [
+                5,
+                0
+              ],
+              "world_anchor": [
+                769,
+                300
+              ],
+              "scale": 1.5,
+              "mirror_x": false,
+              "lit": true,
+              "variant": "D09 火芯与暗壳"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "label": "走到人身边",
+          "duration_ms": 1300,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc04_stone_bridge/ch02_sc04_stone_bridge_03.png",
+          "layers": [
+            {
+              "name": "无角色环境",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc04_stone_bridge.ora#无角色环境"
+            },
+            {
+              "name": "旧石拱桥",
+              "rect": [
+                231,
+                298,
+                496,
+                88
+              ],
+              "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc04_stone_bridge.ora#旧石拱桥"
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                697,
+                265,
+                48,
+                72
+              ],
+              "source": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+              "asset_id": "apprentice_soul_wait",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                721,
+                333
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 0,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "提灯人 · 停步",
+              "rect": [
+                703,
+                218,
+                144,
+                144
+              ],
+              "source": "assets/art/chr/player/player_idle_00.png",
+              "asset_id": "player_idle_00",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                775,
+                337
+              ],
+              "scale": 1.5,
+              "mirror_x": true
+            },
+            {
+              "name": "手灯 · 火芯",
+              "rect": [
+                762,
+                300,
+                15,
+                18
+              ],
+              "source": "assets/art/common/lantern_body.png",
+              "asset_id": "lantern_body",
+              "anchor_px": [
+                5,
+                0
+              ],
+              "world_anchor": [
+                769,
+                300
+              ],
+              "scale": 1.5,
+              "mirror_x": false,
+              "lit": true,
+              "variant": "D09 火芯与暗壳"
+            }
+          ]
+        }
+      ],
+      "layered_file": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc04_stone_bridge.ora",
+      "visible_group": 2,
+      "animation": {
+        "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/动作预览/ch02_sc04_stone_bridge.gif",
+        "size": [
+          960,
+          540
+        ],
+        "frames": 28,
+        "key_indices": [
+          0,
+          7,
+          17,
+          27
+        ],
+        "duration_ms": [
+          900,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          850,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          800,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          90,
+          1300
+        ],
+        "loop": true
+      }
+    },
+    {
+      "level": "2-5",
+      "name": "义庄",
+      "id": "ch02_sc05_mortuary",
+      "size": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frames": 4,
+      "keyframes": [
+        {
+          "index": 0,
+          "label": "孩子止在暗门外",
+          "duration_ms": 900,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc05_mortuary/ch02_sc05_mortuary_00.png",
+          "layers": [
+            {
+              "name": "无人物暗室 · 门柱与两旁闭棺",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/场景构件/mortuary_unlit.png"
+            },
+            {
+              "name": "mortuary_empty_coffin",
+              "rect": [
+                580,
+                365,
+                224,
+                88
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_empty_coffin/mortuary_empty_coffin_00.png",
+              "asset_id": "mortuary_empty_coffin",
+              "anchor_px": [
+                112,
+                82
+              ],
+              "world_anchor": [
+                692,
+                447
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 0
+            },
+            {
+              "name": "mortuary_leaning_lid",
+              "rect": [
+                732,
+                317,
+                120,
+                140
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_leaning_lid/mortuary_leaning_lid_00.png",
+              "asset_id": "mortuary_leaning_lid",
+              "anchor_px": [
+                92,
+                133
+              ],
+              "world_anchor": [
+                824,
+                450
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 0
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                194,
+                401,
+                47,
+                70
+              ],
+              "source": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+              "asset_id": "apprentice_soul_wait",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                217,
+                467
+              ],
+              "scale": 0.97,
+              "mirror_x": false,
+              "frame": 0,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "提灯人 · 迈步",
+              "rect": [
+                226,
+                328,
+                154,
+                154
+              ],
+              "source": "assets/art/chr/player/player_walk_06.png",
+              "asset_id": "player_walk_06",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                303,
+                454
+              ],
+              "scale": 1.6,
+              "mirror_x": false
+            },
+            {
+              "name": "手灯 · 未点",
+              "rect": [
+                302,
+                414,
+                15,
+                18
+              ],
+              "source": "assets/art/common/lantern_body.png",
+              "asset_id": "lantern_body",
+              "anchor_px": [
+                5,
+                0
+              ],
+              "world_anchor": [
+                309,
+                414
+              ],
+              "scale": 1.5,
+              "mirror_x": false,
+              "lit": false,
+              "variant": "D09 火芯与暗壳"
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "label": "人先进，孩子仍等",
+          "duration_ms": 850,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc05_mortuary/ch02_sc05_mortuary_01.png",
+          "layers": [
+            {
+              "name": "无人物暗室 · 门柱与两旁闭棺",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/场景构件/mortuary_unlit.png"
+            },
+            {
+              "name": "mortuary_empty_coffin",
+              "rect": [
+                580,
+                365,
+                224,
+                88
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_empty_coffin/mortuary_empty_coffin_00.png",
+              "asset_id": "mortuary_empty_coffin",
+              "anchor_px": [
+                112,
+                82
+              ],
+              "world_anchor": [
+                692,
+                447
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 0
+            },
+            {
+              "name": "mortuary_leaning_lid",
+              "rect": [
+                732,
+                317,
+                120,
+                140
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_leaning_lid/mortuary_leaning_lid_00.png",
+              "asset_id": "mortuary_leaning_lid",
+              "anchor_px": [
+                92,
+                133
+              ],
+              "world_anchor": [
+                824,
+                450
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 0
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                194,
+                401,
+                47,
+                70
+              ],
+              "source": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+              "asset_id": "apprentice_soul_wait",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                217,
+                467
+              ],
+              "scale": 0.97,
+              "mirror_x": false,
+              "frame": 0,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "提灯人 · 停步",
+              "rect": [
+                414,
+                328,
+                154,
+                154
+              ],
+              "source": "assets/art/chr/player/player_idle_00.png",
+              "asset_id": "player_idle_00",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                491,
+                454
+              ],
+              "scale": 1.6,
+              "mirror_x": true
+            },
+            {
+              "name": "手灯 · 未点",
+              "rect": [
+                478,
+                414,
+                15,
+                18
+              ],
+              "source": "assets/art/common/lantern_body.png",
+              "asset_id": "lantern_body",
+              "anchor_px": [
+                5,
+                0
+              ],
+              "world_anchor": [
+                485,
+                414
+              ],
+              "scale": 1.5,
+              "mirror_x": false,
+              "lit": false,
+              "variant": "D09 火芯与暗壳"
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "label": "举灯照路，孩子探步",
+          "duration_ms": 1050,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc05_mortuary/ch02_sc05_mortuary_02.png",
+          "layers": [
+            {
+              "name": "无人物暗室 · 门柱与两旁闭棺",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/场景构件/mortuary_unlit.png"
+            },
+            {
+              "name": "mortuary_lantern_path",
+              "rect": [
+                164,
+                232,
+                679,
+                276
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_lantern_path/mortuary_lantern_path.png",
+              "asset_id": "mortuary_lantern_path",
+              "anchor_px": [
+                0,
+                0
+              ],
+              "world_anchor": [
+                164,
+                232
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 0
+            },
+            {
+              "name": "mortuary_empty_coffin",
+              "rect": [
+                580,
+                365,
+                224,
+                88
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_empty_coffin/mortuary_empty_coffin_01.png",
+              "asset_id": "mortuary_empty_coffin",
+              "anchor_px": [
+                112,
+                82
+              ],
+              "world_anchor": [
+                692,
+                447
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 1
+            },
+            {
+              "name": "mortuary_leaning_lid",
+              "rect": [
+                732,
+                317,
+                120,
+                140
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_leaning_lid/mortuary_leaning_lid_01.png",
+              "asset_id": "mortuary_leaning_lid",
+              "anchor_px": [
+                92,
+                133
+              ],
+              "world_anchor": [
+                824,
+                450
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 1
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                206,
+                400,
+                47,
+                70
+              ],
+              "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_sheet.png",
+              "asset_id": "apprentice_soul_turn",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                229,
+                466
+              ],
+              "scale": 0.97,
+              "mirror_x": false,
+              "frame": 0,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "player_raise_lamp",
+              "rect": [
+                414,
+                328,
+                154,
+                154
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_raise_lamp/player_raise_lamp.png",
+              "asset_id": "player_raise_lamp",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                491,
+                454
+              ],
+              "scale": 1.6,
+              "mirror_x": false,
+              "frame": 0
+            },
+            {
+              "name": "手灯 · 火芯",
+              "rect": [
+                438,
+                371,
+                15,
+                18
+              ],
+              "source": "assets/art/common/lantern_body.png",
+              "asset_id": "lantern_body",
+              "anchor_px": [
+                5,
+                0
+              ],
+              "world_anchor": [
+                445,
+                371
+              ],
+              "scale": 1.5,
+              "mirror_x": false,
+              "lit": true,
+              "variant": "D09 火芯与暗壳"
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "label": "孩子跨槛，人留在前面",
+          "duration_ms": 1500,
+          "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/关键帧/ch02_sc05_mortuary/ch02_sc05_mortuary_03.png",
+          "layers": [
+            {
+              "name": "无人物暗室 · 门柱与两旁闭棺",
+              "rect": [
+                0,
+                0,
+                960,
+                540
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/场景构件/mortuary_unlit.png"
+            },
+            {
+              "name": "mortuary_lantern_path",
+              "rect": [
+                164,
+                232,
+                679,
+                276
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_lantern_path/mortuary_lantern_path.png",
+              "asset_id": "mortuary_lantern_path",
+              "anchor_px": [
+                0,
+                0
+              ],
+              "world_anchor": [
+                164,
+                232
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 0
+            },
+            {
+              "name": "mortuary_empty_coffin",
+              "rect": [
+                580,
+                365,
+                224,
+                88
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_empty_coffin/mortuary_empty_coffin_01.png",
+              "asset_id": "mortuary_empty_coffin",
+              "anchor_px": [
+                112,
+                82
+              ],
+              "world_anchor": [
+                692,
+                447
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 1
+            },
+            {
+              "name": "mortuary_leaning_lid",
+              "rect": [
+                732,
+                317,
+                120,
+                140
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_leaning_lid/mortuary_leaning_lid_01.png",
+              "asset_id": "mortuary_leaning_lid",
+              "anchor_px": [
+                92,
+                133
+              ],
+              "world_anchor": [
+                824,
+                450
+              ],
+              "scale": 1,
+              "mirror_x": false,
+              "frame": 1
+            },
+            {
+              "name": "幼魂 · 原款学徒",
+              "rect": [
+                382,
+                386,
+                47,
+                70
+              ],
+              "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_sheet.png",
+              "asset_id": "apprentice_soul_turn",
+              "anchor_px": [
+                24,
+                68
+              ],
+              "world_anchor": [
+                405,
+                452
+              ],
+              "scale": 0.97,
+              "mirror_x": false,
+              "frame": 0,
+              "family": "apprentice_soul"
+            },
+            {
+              "name": "player_raise_lamp",
+              "rect": [
+                414,
+                328,
+                154,
+                154
+              ],
+              "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_raise_lamp/player_raise_lamp.png",
+              "asset_id": "player_raise_lamp",
+              "anchor_px": [
+                48,
+                79
+              ],
+              "world_anchor": [
+                491,
+                454
+              ],
+              "scale": 1.6,
+              "mirror_x": false,
+              "frame": 0
+            },
+            {
+              "name": "手灯 · 火芯",
+              "rect": [
+                438,
+                371,
+                15,
+                18
+              ],
+              "source": "assets/art/common/lantern_body.png",
+              "asset_id": "lantern_body",
+              "anchor_px": [
+                5,
+                0
+              ],
+              "world_anchor": [
+                445,
+                371
+              ],
+              "scale": 1.5,
+              "mirror_x": false,
+              "lit": true,
+              "variant": "D09 火芯与暗壳"
+            }
+          ]
+        }
+      ],
+      "layered_file": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc05_mortuary.ora",
+      "visible_group": 3,
+      "animation": {
+        "file": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/动作预览/ch02_sc05_mortuary.gif",
+        "size": [
+          960,
+          540
+        ],
+        "frames": 20,
+        "key_indices": [
+          0,
+          8,
+          9,
+          19
+        ],
+        "duration_ms": [
+          900,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          850,
+          1050,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          110,
+          1500
+        ],
+        "loop": true
+      }
+    }
+  ],
+  "overview": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/四关动作合览.png",
+  "detail": "docs/assets/art/设计稿/B批-第二章幼魂四关动作-v0.0.1/河滩托抱局部.png"
+}

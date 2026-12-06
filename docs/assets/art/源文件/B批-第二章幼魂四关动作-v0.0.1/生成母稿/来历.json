@@ -1,0 +1,42 @@
+{
+  "generation": {
+    "pose": {
+      "file": "pose.png",
+      "prompt": "Transparent sprite atlas of exactly THREE isolated single full body pixel art poses, side by side in three equal square cells in a wide horizontal canvas. Chinese narrative pixel game, traditional human male teenage lantern keeper. Copy reference boy's tiny black topknot with cloth ties, indigo black hair, muted brown cloth tunic and sash, short trousers, ankle wraps, dark cloth shoes, peach skin. Authentic deliberately chunky cluster-shaded 48-80-pixel-tall 1990s game sprite. Side view, strong silhouette, no light aura, all bodies face RIGHT and are separated by very wide clear margins. LEFT: strongly bent knees, body stooped, both arms cupped out to his RIGHT at thigh level to carefully scoop up a small invisible child from water. CENTER: standing taking a step, arms cradled at close waist/chest level to his RIGHT to carry a small invisible child, upper back of palm visible in strong contrast against right of torso. All three figures have EMPTY hands and clear negative space for us to actually composite a child later. RIGHT: standing upright, one hand cupped next to his OPEN mouth calling across a distance, other arm relaxed low. No lantern, no bell, no child, no water, no ground, no sheets/grids/text. Clean editable transparent background.",
+      "size": [
+        2172,
+        724
+      ]
+    },
+    "raise": {
+      "file": "raise.png",
+      "prompt": "One isolated full body side-view sprite for a Chinese folk ghost story game. Copy this same young adult Chinese lantern keeper, exact dark brown period cloth wrap tunic and short trousers, dark tied hair bun and ribbons, peach face, cloth boots, retro low-resolution tightly clustered pixel art, facing LEFT. He has stepped into a dark hall and extends ONE arm diagonally UP and LEFT, at forehead height far enough away from his face, fingers pinching an INVISIBLE wire, ready to hang a lantern from this hand. His second hand stays low, feet planted, steady reassuring posture. EMPTY raised hand, absolutely no actual lamp, it will be a separate prop attached later. A readable sideways arm silhouette with space between the fingers and head. Full figure separate on true transparent background. No pedestal, no ground, no text or symbols. Exact reference palette, 60–80 pixel tall game sprite style large hard-edged pixels.",
+      "size": [
+        1233,
+        1275
+      ]
+    },
+    "coffin": {
+      "file": "coffin.png",
+      "prompt": "Environment prop sprite sheet on genuine transparent background for THIS side-on Chinese funeral hall pixel game. EXACTLY TWO isolated separate objects, wide horizontal canvas, with a wide clear gutter between objects. LEFT HALF: horizontal open empty antique Chinese timber coffin BODY on short wooden trestle feet, same profile and lighting as reference, viewing front long side and tiny bit down into DARK clear empty interior. Old walnut wood, modest carved cloud medallion, a few subdued amber accents at upper lip. NO LID attached. RIGHT HALF: a single separate Chinese coffin cover lid alone already resting upright at the SAME backwards diagonal as the reference (its upper end at top LEFT, foot bottom RIGHT), slender thick long plank, roughly 29 degrees from vertical; artist would lean it beside the coffin on separate PNG layer. Show the complete objects with generous transparent margin on all sides, no clipping or overlap. No additional props, no lantern, no floor, no drop shadow, no labels, no characters. Authentic retro game pixel-art, crisp stair steps and limited indigo, wine-brown and aged dusty wood palette, hand-clustered shading, controlled sharp warm edge from left. Match original coffin style.",
+      "size": [
+        2172,
+        724
+      ]
+    },
+    "hall": {
+      "file": "hall.png",
+      "prompt": "Edit THIS specific reference, maintain same exact side-on 16:9 composition, gatepost near x=28%, threshold stone at bottom left, floor line y=84%, chambers, palette and roof silhouette. Produce pixel art clean BACKGROUND PLATE for dark unlit mortuary in Chinese supernatural side scrolling game. Remove the boy, child spirit, hand lantern, ALL yellow candlelight, orange pools, central open coffin AND its leaning lid from the foreground. Patch these removed pixels invisibly with matching dark wooden interior paneling and threshold flagstones. Leave one closed background coffin at left interior and one in deep right shadows (both modest and dark). Leave empty central foreground floor from x58% to 90% for a separate upcoming foreground coffin sprite. All light cold muted indigo midnight, blue-grey exterior moon barely grazes the eaves. Interior dark but still readable. Preserve screen-space scale and old timber anatomy. Large hand-placed pixel clusters for Chinese retrospective adventure game, painterly blue pixel art texture faithful to reference. No people or other ghostly figures, no words, no borders.",
+      "size": [
+        1672,
+        941
+      ]
+    }
+  },
+  "references": [
+    "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/player_wade_reach/player_wade_reach.png",
+    "assets/art/chr/player/player_idle_00.png",
+    "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/2-5-义庄.png"
+  ],
+  "usage": "高分辨率母稿供再编辑。采用分件经过裁切、统一足锚与 D09 映射。"
+}

@@ -1,0 +1,98 @@
+{
+  "souls": {
+    "refs": [
+      "docs/assets/art/源文件/全篇共用分件/road_soul_hood/v0.0.1/road_soul_hood_sheet.png",
+      "docs/assets/art/源文件/全篇共用分件/road_soul_bent/v0.0.1/road_soul_bent_sheet.png",
+      "docs/assets/art/源文件/全篇共用分件/road_soul_topknot/v0.0.1/road_soul_topknot_sheet.png"
+    ],
+    "alpha": true,
+    "p": "Original transparent pixel-art sprite atlas for the player's six river-town souls, in the style and scale of these three reference sheets of other villagers from this same original game. Transparent background. Exactly SIX isolated whole-body sprites arranged in a REGULAR 3 columns × 2 rows sheet. Top row pose A, bottom row pose B of the same three characters in exactly the same column order. Center at x=1/6, 1/2 and 5/6 width. Top and bottom rows occupy separate equal-height cells with ample transparent gap on all sides. Uniform character head and body scale. All in strict side profile facing RIGHT, inclined forward, hovering, robes trailing to LEFT, quiet posture, simplified indistinct shadowed face, indistinct hands, no cute features. Early traditional Chinese farming village. COLUMN ONE a slim stooping adult field worker in a prominent conical woven bamboo rain hat and short straw rain cape, ragged trailing long robe. COLUMN TWO a young adult woman with a single low braided plait, long folded sleeves, unadorned crossed hanfu and sash with two streamers, bowed head. COLUMN THREE an older bent man with cloth cap, rectangular wicker gathering basket strapped to his back, baggy sleeves, no carried items. All three have NO LAMPS. Row two is the next hovering animation frame, same clothing, silhouette and identity as above with a gently lifted trailing hem, sleeve, head or braid change. Compact authentic late 16-bit sprite clusters and stair steps at the edges, minimal detail. Each sprite reads at 40x68 pixels, like the references. Entirely restricted muted cool blue-grey shading with only five opaque shades #1e2e43 #2d405c #3a4e6c #475b77 #5d728c, faint desaturated edge light. Keep these low contrast, dark spectral villagers. No skeletal elements, no modern clothes. No actual cast shadows or scenery, no text, no labels, no grid, no divider lines, no backdrop, no white glow, no aura or particles. All sprites fully inside the page and visually separated, neither cut off nor touching.",
+    "file": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/主角魂列三种身形两态.png",
+    "tool": "ImageGen",
+    "size": [
+      1536,
+      1024
+    ]
+  },
+  "gate": {
+    "refs": [
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc04_temple_street.png",
+      "assets/art/village/hall_lantern.png"
+    ],
+    "alpha": true,
+    "p": "One original retro pixel game prop, transparent sprite sheet. Use the tiny temple lantern and the Chinese street as visual references only. Paint the SAME small stationary eave lantern twice in a single horizontal row, two equal cells on transparent background, one complete lantern at 25% across the image, a second at 75%, exactly the same size, same form, same height and orientation. Strict frontal view, tall narrow hanging six-sided traditional Chinese lamp at the entrance to a City God temple. Very short dark hook at top, charcoal carved roof cap and small bottom finial, aged dark red wood frame with thin crossbars, paper panes with muted copper-gold glow, modest short faded red tassel at its foot. Left dim, right candle slightly brighter with tassel slightly bent to the right in a breeze, both silhouettes otherwise identical. Silhouette reads when reduced to 14x26 pixels. Traditional Chinese night in winter, low-key color. No pure white. No chains past the hook, no cast light, no halo, no stand, no text, no markings, no lettering, no shadows, no divider, no ground and no background or other objects. Genuine low resolution hand-placed pixel art, hard staircase edges, clear sparse pixel clusters, limited 10 colors in near-black ink outlines, blue slate, wood brown and ochre. Consistent spacing between isolated objects. Transparent PNG.",
+    "file": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/庙门檐灯明暗两态.png",
+    "tool": "ImageGen",
+    "size": [
+      1774,
+      887
+    ]
+  },
+  "shops": {
+    "refs": [
+      "docs/assets/art/设计稿/第四章门内侧与鬼门关-v0.0.1/场景/ch04_sc01_inner_gate.png",
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc04_temple_street.png"
+    ],
+    "alpha": true,
+    "p": "Make ONE long standalone transparent pixel game background layer for a Chinese SIDE-SCROLLING platform game. ULTRA WIDE panoramic image ratio 3:1. STRICTLY FLAT ORTHOGRAPHIC FRONT ELEVATION of the shuttered SHOPS ONLY, like the absolutely horizontal row seen behind the old man in reference 1. Reference 2 only supplies the design of the weathered wooden stalls, cloth awnings and basket shop. Camera perpendicular to facades, same scale from left to right. Roof lines parallel to bottom edge. Pavement base of ALL houses DEAD LEVEL, one identical horizontal baseline. No street receding, no perspective road, no diagonal path, no isometric, NO TEMPLE GATE. Draw a complete horizontal connected row of FOUR ancient Chinese shuttered shops with attractive varied old blue tile roofs with gently upturned eaves, small tied bamboo blinds, latticed wood doors, faded indigo awning over a closed shop and a few stacked baskets and round jars, a stretch of mottled wattle-and-plaster courtyard wall between stalls. Low silhouettes, small gaps between rooflines, restrained pixel clusters. Do not cut off roof tips or side walls. Straight-on like a 2D side-scrolling theatre set. No lettering or lighted lanterns. Traditional Chinese supernatural folk tale, after midnight and utterly deserted. Low contrast, very dark desaturated navy and slate with worn umber beams, subtle cool light on roof edges, hand-pixelled 16-bit environment art. The building strip is a cutout. No people, NO silhouettes, no lights, NO roads, NO floors, ground, sky, mountains, scenery, UI, text or border. Leave the area above, below and around the row transparent, full RGBA.",
+    "file": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/横版街屋立面.png",
+    "tool": "ImageGen",
+    "size": [
+      2172,
+      724
+    ]
+  },
+  "arch": {
+    "refs": [
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc04_temple_street.png",
+      "docs/assets/art/设计稿/第四章门内侧与鬼门关-v0.0.1/场景/ch04_sc01_inner_gate.png"
+    ],
+    "alpha": true,
+    "p": "Isolated Chinese CITY GOD TEMPLE GATE, ONE transparent foreground sprite in an original gothic Chinese SIDE-SCROLLING pixel-art game. Perfectly flat front elevation, symmetrical and straight on with NO vanishing point. First reference shows the little gate in the far upper right to adapt at full size. Second shows the heavy carved dark wooden posts seen from the other side. Draw a complete and beautiful compact Chinese temple gateway on a single straight horizontal line. Gray-blue curved tiled roof and high distinctive curled dragon-fish end finials, small traditional wooden bracketing, worn dark cinnabar posts, heavy lintel, small plain unlettered dark plaque in the middle. A pair of carved gray guardian stone lion statues crouched at far left and right OUTSIDE the pillars. CENTRAL door passage must be very WIDE, open, tall, dark inside. A barely discernible dark blue interior fades to black inside the rectangular opening. No closed doors, no stairs or steps, level walk-through ground line at bottom, no landscape and NO paving in front. The two posts and two side sections of the entrance are opaque. There are no lamps or flames anywhere on the building; lamps will be separate sprites. Same subdued blue gray, dark walnut and ancient muted red palette as the game, moonlit, dark shadowed sides. Pixel art hand-painted at approx 280x235 logical pixels, bold legible shapes, accented roof ridges catching blue light, no excessive ornament or gradients. Show the complete upright building with roof tips, lion bases and feet all perfectly in view and aligned. Genuine transparent cutout all around. No sky, buildings, slope, road, tree, people, lettering, calligraphy, lanterns, text, UI, outline or glow.",
+    "file": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/城隍庙门与石狮.png",
+    "tool": "ImageGen",
+    "size": [
+      1370,
+      1148
+    ]
+  },
+  "pave": {
+    "refs": [
+      "docs/assets/art/设计稿/第四章门内侧与鬼门关-v0.0.1/场景/ch04_sc01_inner_gate.png"
+    ],
+    "alpha": true,
+    "p": "Design a long wide horizontal modular floor asset for the side-scrolling pixel game in the reference. Only the stone PAVEMENT on which the old man walks. A single clean strip of a very wide street of long rustic rectangular slate paving flagstones, dull dark navy blue-gray in cool midnight moonlight. Very wide 3:1 canvas and no text. Exactly level from left edge to right edge. The strip runs all the way out of BOTH left and right sides, horizontally tileable and seamless, no visible end caps on the left or right edges. Front orthographic 2D game side view, with only a subtle hint of looking down at the top of the street. Exactly 4 staggered horizontal courses of broad worn long flagstones seen from above at a shallow angle, with very little variation in value, a few chipped corners, cracks and sparse moss, then a thin front curb with two darker rows of rectangular stone blocks under its lip. No vanishing point or depth recession. Horizontal upper AND lower edges, same top and bottom Y across the frame. Continuous flat traversable surface, wider than it is tall, no obstructions. No stairs, no earth, no buildings, no torches, no people, no orange light, no characters, no isometric block or platform, no sky. Match the subtle low-contrast atmospheric hand-pixelled look in the reference, desaturated Night Road indigo blue, near black crevices, slate edge highlights. An isolated continuous sprite, transparent outside its upper and lower edge.",
+    "file": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/横向青石街面.png",
+    "tool": "ImageGen",
+    "size": [
+      2172,
+      724
+    ]
+  },
+  "sky": {
+    "refs": [
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc04_temple_street.png"
+    ],
+    "alpha": false,
+    "p": "Make a wide 16:9 seamless full bleed SKY BACKPLATE alone for an original Chinese retro side-scroller. Use only the small moon and sky colours from upper part of the reference. Entire image is NIGHT SKY, absolutely NO ground or skyline or mountains, no buildings, no branches, no characters. Restrained traditional Chinese winter midnight. Put a single clear small round cream and gray moon, diameter 5 percent of the image width, center at x=42% and y=18%, subtle pixelated lunar markings. A few elongated uneven windblown strips of desaturated deep blue Chinese cloud-lace, framing but not occluding the moon, thin sparse cloud edges lit from behind, 5 or 6 barely visible pinprick stars, no bright halo. Deep blue ink (#131f2f) above changing towards gray slate (#475b77) below. Delicate 16-bit pixel clusters, blues of the reference, restrained contrast, calm negative space, dusk, melancholy mysterious folklore. The mountains and buildings are separate moving layers placed later. Only sky and moon all the way to the bottom border, no text, no UI or framing.",
+    "file": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/冬夜月色.png",
+    "tool": "ImageGen",
+    "size": [
+      1672,
+      941
+    ]
+  },
+  "leaf": {
+    "refs": [
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc04_temple_street.png"
+    ],
+    "alpha": true,
+    "p": "Using the dark hanging leaves in the top left corner of this original game scene, paint a single isolated overhead silhouette of a gnarled Chinese scholar tree bough on a fully transparent PNG. A wide 3:1 horizontal FOREGROUND sprite for a 2D horizontal side scrolling night game. One dark crooked branching limb reaching in from the UPPER LEFT TOP EDGE with a slim knotted trunk passing out through the top edge, horizontal branching, thin curved tips, broken sparse clusters of small drooping pinna leaves, with sky holes BETWEEN individual leaf clusters. Silhouette spans wide, droops lower on left and has light sparse trailing tips on right. Big transparent negative spaces under it, air between twigs. Low-key near-black blue ink #0d1117, deep blue #171e27, edge light #1e2e43, a tiny bit of cool rim light on some leaves, absolutely no bright colors. Crisp intentional low-res retro pixel art with actual pixel clusters like the reference, not vector. Tree canopy ONLY. No background, no scenery, no sky, no moon, no buildings or floor, no lower trunk or roots, no people, text, shadow, outlines or glow. Keep twigs and hanging tips complete, no clipping either side or bottom.",
+    "file": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/前景槐枝.png",
+    "tool": "ImageGen",
+    "size": [
+      2172,
+      724
+    ]
+  }
+}

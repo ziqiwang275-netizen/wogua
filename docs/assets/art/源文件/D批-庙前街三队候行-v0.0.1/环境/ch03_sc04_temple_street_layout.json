@@ -1,0 +1,630 @@
+{
+  "scene": "ch03_sc04_temple_street",
+  "world_w": [
+    3600,
+    1080
+  ],
+  "plate_a": [
+    1800,
+    540
+  ],
+  "ground_y_a": 470,
+  "ground_y_w": 940,
+  "door_a": [
+    1376,
+    470
+  ],
+  "occlusion_x_a": 1431,
+  "view_a": [
+    768,
+    432
+  ],
+  "view_top_a": 94,
+  "output": [
+    960,
+    540
+  ],
+  "camera_zoom": 1.25,
+  "layer_units": "A 为环境原画像素，1 A = 2 W。相机向右移动 dx 时，各层向左移动 dx × parallax。天空固定在屏幕，街屋、青石路、人物、庙门均为 1。",
+  "order": "背景月色 → 三层山景 → 院墙与街屋 → 青石街面及门后层 → 移动灯影、魂与人物 → 右门柱和檐灯 → 槐枝与沿路草。",
+  "sprite_insertion": "在 temple_gate_post 前插入队伍。右柱和门楣使用同一个锚点。",
+  "camera_notes": "镜头横移。站位展示段为容纳十七魂，取景左缘依时序文件。三处停点是样板排演参数。",
+  "sky": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/环境/ch03_sc04_temple_street_sky.png",
+  "instances": [
+    {
+      "id": "night_ridge_02_far",
+      "layer": "远景 · 三层视差",
+      "anchor_a": [
+        0.0,
+        86.0
+      ],
+      "anchor_w": [
+        0.0,
+        172.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 0.15,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "night_ridge_02_far",
+      "layer": "远景 · 三层视差",
+      "anchor_a": [
+        1280.0,
+        86.0
+      ],
+      "anchor_w": [
+        2560.0,
+        172.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 0.15,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "night_ridge_01_mid",
+      "layer": "远景 · 三层视差",
+      "anchor_a": [
+        0.0,
+        86.0
+      ],
+      "anchor_w": [
+        0.0,
+        172.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 0.3,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "night_ridge_01_mid",
+      "layer": "远景 · 三层视差",
+      "anchor_a": [
+        1280.0,
+        86.0
+      ],
+      "anchor_w": [
+        2560.0,
+        172.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 0.3,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "night_ridge_00_woods",
+      "layer": "远景 · 三层视差",
+      "anchor_a": [
+        0.0,
+        86.0
+      ],
+      "anchor_w": [
+        0.0,
+        172.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 0.46,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "night_ridge_00_woods",
+      "layer": "远景 · 三层视差",
+      "anchor_a": [
+        1280.0,
+        86.0
+      ],
+      "anchor_w": [
+        2560.0,
+        172.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 0.46,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "院后 · 低瓦巷",
+      "anchor_a": [
+        248.0,
+        450.0
+      ],
+      "anchor_w": [
+        496.0,
+        900.0
+      ],
+      "scale_native": 0.684,
+      "parallax": 0.84,
+      "mirror": false,
+      "opacity": 0.88,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "院后 · 低瓦巷",
+      "anchor_a": [
+        796.0,
+        450.0
+      ],
+      "anchor_w": [
+        1592.0,
+        900.0
+      ],
+      "scale_native": 0.684,
+      "parallax": 0.84,
+      "mirror": false,
+      "opacity": 0.88,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "院后 · 低瓦巷",
+      "anchor_a": [
+        1340.0,
+        450.0
+      ],
+      "anchor_w": [
+        2680.0,
+        900.0
+      ],
+      "scale_native": 0.684,
+      "parallax": 0.84,
+      "mirror": false,
+      "opacity": 0.88,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "院后 · 低瓦巷",
+      "anchor_a": [
+        1892.0,
+        450.0
+      ],
+      "anchor_w": [
+        3784.0,
+        900.0
+      ],
+      "scale_native": 0.684,
+      "parallax": 0.84,
+      "mirror": false,
+      "opacity": 0.88,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "街屋 · 水平立面",
+      "anchor_a": [
+        24.0,
+        442.8
+      ],
+      "anchor_w": [
+        48.0,
+        885.6
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "街屋 · 水平立面",
+      "anchor_a": [
+        843.2,
+        442.8
+      ],
+      "anchor_w": [
+        1686.4,
+        885.6
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "街屋 · 水平立面",
+      "anchor_a": [
+        1902.4,
+        442.8
+      ],
+      "anchor_w": [
+        3804.8,
+        885.6
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_paving",
+      "layer": "沿街 · 青石板",
+      "anchor_a": [
+        0.0,
+        470.0
+      ],
+      "anchor_w": [
+        0.0,
+        940.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_paving",
+      "layer": "沿街 · 青石板",
+      "anchor_a": [
+        1536.0,
+        470.0
+      ],
+      "anchor_w": [
+        3072.0,
+        940.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_paving",
+      "layer": "沿街 · 青石板",
+      "anchor_a": [
+        1536.0,
+        470.0
+      ],
+      "anchor_w": [
+        3072.0,
+        940.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_gate_back",
+      "layer": "城隍庙 · 后层",
+      "anchor_a": [
+        1376.0,
+        470.0
+      ],
+      "anchor_w": [
+        2752.0,
+        940.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "elder_guide_light_halo",
+      "layer": "街屋 · 固定檐灯",
+      "anchor_a": [
+        614.4,
+        333.2
+      ],
+      "anchor_w": [
+        1228.8,
+        666.4
+      ],
+      "scale_native": 0.64,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.54,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_eave_lamp",
+      "layer": "街屋 · 固定檐灯",
+      "anchor_a": [
+        614.4,
+        324.4
+      ],
+      "anchor_w": [
+        1228.8,
+        648.8
+      ],
+      "scale_native": 0.656,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.82,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "elder_guide_light_halo",
+      "layer": "街屋 · 固定檐灯",
+      "anchor_a": [
+        1113.6,
+        333.2
+      ],
+      "anchor_w": [
+        2227.2,
+        666.4
+      ],
+      "scale_native": 0.64,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.54,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_eave_lamp",
+      "layer": "街屋 · 固定檐灯",
+      "anchor_a": [
+        1113.6,
+        324.4
+      ],
+      "anchor_w": [
+        2227.2,
+        648.8
+      ],
+      "scale_native": 0.656,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.82,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "elder_guide_light_pool",
+      "layer": "城隍庙 · 后层",
+      "anchor_a": [
+        1376.0,
+        470.0
+      ],
+      "anchor_w": [
+        2752.0,
+        940.0
+      ],
+      "scale_native": 0.936,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.31,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_gate_post",
+      "layer": "城隍庙 · 遮挡",
+      "anchor_a": [
+        1376.0,
+        470.0
+      ],
+      "anchor_w": [
+        2752.0,
+        940.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "elder_guide_light_halo",
+      "layer": "城隍庙 · 固定檐灯",
+      "anchor_a": [
+        1309.6,
+        363.6
+      ],
+      "anchor_w": [
+        2619.2,
+        727.2
+      ],
+      "scale_native": 0.832,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.67,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_eave_lamp",
+      "layer": "城隍庙 · 固定檐灯",
+      "anchor_a": [
+        1309.6,
+        351.6
+      ],
+      "anchor_w": [
+        2619.2,
+        703.2
+      ],
+      "scale_native": 0.776,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.91,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "elder_guide_light_halo",
+      "layer": "城隍庙 · 固定檐灯",
+      "anchor_a": [
+        1442.4,
+        363.6
+      ],
+      "anchor_w": [
+        2884.8,
+        727.2
+      ],
+      "scale_native": 0.832,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.77,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_eave_lamp",
+      "layer": "城隍庙 · 固定檐灯",
+      "anchor_a": [
+        1442.4,
+        351.6
+      ],
+      "anchor_w": [
+        2884.8,
+        703.2
+      ],
+      "scale_native": 0.776,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.91,
+      "frame_at_reference": 1
+    },
+    {
+      "id": "temple_street_bough",
+      "layer": "近景 · 槐枝",
+      "anchor_a": [
+        456.8,
+        60.4
+      ],
+      "anchor_w": [
+        913.6,
+        120.8
+      ],
+      "scale_native": 1.184,
+      "parallax": 1.18,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_bough",
+      "layer": "近景 · 槐枝",
+      "anchor_a": [
+        953.6,
+        86.8
+      ],
+      "anchor_w": [
+        1907.2,
+        173.6
+      ],
+      "scale_native": 1.024,
+      "parallax": 1.18,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_bough",
+      "layer": "近景 · 槐枝",
+      "anchor_a": [
+        1631.2,
+        67.6
+      ],
+      "anchor_w": [
+        3262.4,
+        135.2
+      ],
+      "scale_native": 1.176,
+      "parallax": 1.18,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "road_grasses",
+      "layer": "近景 · 石缝草",
+      "anchor_a": [
+        425.6,
+        539.6
+      ],
+      "anchor_w": [
+        851.2,
+        1079.2
+      ],
+      "scale_native": 1.016,
+      "parallax": 1.12,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "road_grasses",
+      "layer": "近景 · 石缝草",
+      "anchor_a": [
+        801.6,
+        542.0
+      ],
+      "anchor_w": [
+        1603.2,
+        1084.0
+      ],
+      "scale_native": 1.184,
+      "parallax": 1.12,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "road_grasses",
+      "layer": "近景 · 石缝草",
+      "anchor_a": [
+        902.4,
+        546.8
+      ],
+      "anchor_w": [
+        1804.8,
+        1093.6
+      ],
+      "scale_native": 0.824,
+      "parallax": 1.12,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "road_grasses",
+      "layer": "近景 · 石缝草",
+      "anchor_a": [
+        1558.4,
+        538.0
+      ],
+      "anchor_w": [
+        3116.8,
+        1076.0
+      ],
+      "scale_native": 1.144,
+      "parallax": 1.12,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "road_grasses",
+      "layer": "近景 · 石缝草",
+      "anchor_a": [
+        1688.8,
+        540.4
+      ],
+      "anchor_w": [
+        3377.6,
+        1080.8
+      ],
+      "scale_native": 0.912,
+      "parallax": 1.12,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    }
+  ]
+}

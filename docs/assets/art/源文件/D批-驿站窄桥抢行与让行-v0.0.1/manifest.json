@@ -1,0 +1,1954 @@
+{
+  "scene": "ch03_sc03_post_bridge",
+  "title": "3-3 驿站窄桥",
+  "batch": "D",
+  "version": "v0.0.1",
+  "date": "2026-12-06",
+  "status": "动作样板 · 待人工审图及正式灰盒",
+  "spec": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/分件与动作说明.md",
+  "framesize": [
+    960,
+    540
+  ],
+  "reference": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc03_post_bridge.png",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "sampling": "nearest · 整像素放置，透明色与可见色分开处理，氛围光按层混合后回收 D09",
+  "coordinates": "画布与单帧左上为原点，x 向右，y 向下。矩形为 x/y/w/h，帧号从 0 起。",
+  "sample_ms": 80,
+  "samples": 200,
+  "teams": {
+    "elder": [
+      "road_soul_bent",
+      "road_soul_hood",
+      "road_soul_topknot",
+      "road_soul_bent",
+      "road_soul_topknot",
+      "road_soul_hood"
+    ],
+    "young": [
+      "road_soul_shawl",
+      "road_soul_headwrap",
+      "road_soul_child",
+      "road_soul_shawl",
+      "road_soul_headwrap"
+    ]
+  },
+  "source_cast": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/manifest.json",
+  "parts": {
+    "elder_guide_stand": {
+      "id": "elder_guide_stand",
+      "label": "老人停候",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_stand/v0.0.1/elder_guide_stand.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_stand/v0.0.1/elder_guide_stand.png"
+      ],
+      "frame_size": [
+        88,
+        112
+      ],
+      "sheet_size": [
+        88,
+        112
+      ],
+      "frames": 1,
+      "anchor": [
+        44,
+        106
+      ],
+      "facing": "右",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/老人走停.png",
+      "lantern_grip": [
+        [
+          73,
+          44
+        ]
+      ],
+      "bell_grip": [
+        [
+          37,
+          79
+        ]
+      ],
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          112
+        ]
+      ],
+      "playback": "静态",
+      "mirrored_here": true
+    },
+    "elder_guide_walk": {
+      "id": "elder_guide_walk",
+      "label": "老人迈步",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_00.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_01.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_02.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_03.png"
+      ],
+      "frame_size": [
+        88,
+        112
+      ],
+      "sheet_size": [
+        352,
+        112
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        106
+      ],
+      "facing": "右",
+      "frame_ms": [
+        170,
+        155,
+        170,
+        155
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/老人走停.png",
+      "lantern_grip": [
+        [
+          73,
+          46
+        ],
+        [
+          72,
+          45
+        ],
+        [
+          75,
+          46
+        ],
+        [
+          73,
+          44
+        ]
+      ],
+      "bell_grip": [
+        [
+          34,
+          80
+        ],
+        [
+          40,
+          80
+        ],
+        [
+          39,
+          80
+        ],
+        [
+          37,
+          79
+        ]
+      ],
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          112
+        ],
+        [
+          88,
+          0,
+          88,
+          112
+        ],
+        [
+          176,
+          0,
+          88,
+          112
+        ],
+        [
+          264,
+          0,
+          88,
+          112
+        ]
+      ],
+      "playback": "循环",
+      "mirrored_here": true
+    },
+    "young_guide_stand": {
+      "id": "young_guide_stand",
+      "label": "年轻人停候",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_stand/v0.0.1/young_guide_stand.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_guide_stand/v0.0.1/young_guide_stand.png"
+      ],
+      "frame_size": [
+        88,
+        112
+      ],
+      "sheet_size": [
+        88,
+        112
+      ],
+      "frames": 1,
+      "anchor": [
+        44,
+        106
+      ],
+      "facing": "左",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人走停.png",
+      "lantern_grip": [
+        [
+          24,
+          48
+        ]
+      ],
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          112
+        ]
+      ],
+      "playback": "静态",
+      "mirrored_here": true
+    },
+    "young_guide_walk": {
+      "id": "young_guide_walk",
+      "label": "年轻人迈步",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_00.png",
+        "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_01.png",
+        "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_02.png",
+        "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_03.png"
+      ],
+      "frame_size": [
+        88,
+        112
+      ],
+      "sheet_size": [
+        352,
+        112
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        106
+      ],
+      "facing": "左",
+      "frame_ms": [
+        150,
+        145,
+        150,
+        145
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人走停.png",
+      "lantern_grip": [
+        [
+          22,
+          48
+        ],
+        [
+          24,
+          48
+        ],
+        [
+          24,
+          50
+        ],
+        [
+          24,
+          48
+        ]
+      ],
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          112
+        ],
+        [
+          88,
+          0,
+          88,
+          112
+        ],
+        [
+          176,
+          0,
+          88,
+          112
+        ],
+        [
+          264,
+          0,
+          88,
+          112
+        ]
+      ],
+      "playback": "循环",
+      "mirrored_here": true
+    },
+    "elder_weathered_lantern": {
+      "id": "elder_weathered_lantern",
+      "label": "老人旧方灯",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_00.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_01.png"
+      ],
+      "frame_size": [
+        24,
+        32
+      ],
+      "sheet_size": [
+        48,
+        32
+      ],
+      "frames": 2,
+      "anchor": [
+        12,
+        3
+      ],
+      "facing": "正侧",
+      "frame_ms": [
+        270,
+        300
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/两灯与竹铃.png",
+      "frame_names": [
+        "点亮",
+        "火芯微动"
+      ],
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          24,
+          32
+        ],
+        [
+          24,
+          0,
+          24,
+          32
+        ]
+      ],
+      "playback": "循环",
+      "mirrored_here": true
+    },
+    "young_paper_lantern": {
+      "id": "young_paper_lantern",
+      "label": "年轻人新六角灯",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_00.png",
+        "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_01.png",
+        "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_02.png"
+      ],
+      "frame_size": [
+        28,
+        36
+      ],
+      "sheet_size": [
+        84,
+        36
+      ],
+      "frames": 3,
+      "anchor": [
+        14,
+        3
+      ],
+      "facing": "正侧",
+      "frame_ms": [
+        270,
+        300,
+        0
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/两灯与竹铃.png",
+      "frame_names": [
+        "点亮",
+        "火芯微动",
+        "熄灯留壳"
+      ],
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          28,
+          36
+        ],
+        [
+          28,
+          0,
+          28,
+          36
+        ],
+        [
+          56,
+          0,
+          28,
+          36
+        ]
+      ],
+      "playback": "点亮两格循环，熄灯格保持",
+      "mirrored_here": true
+    },
+    "elder_bamboo_bell": {
+      "id": "elder_bamboo_bell",
+      "label": "老人的竹铃",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_bamboo_bell/v0.0.1/elder_bamboo_bell_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_bamboo_bell/v0.0.1/elder_bamboo_bell_00.png",
+        "docs/assets/art/源文件/全篇共用分件/elder_bamboo_bell/v0.0.1/elder_bamboo_bell_01.png"
+      ],
+      "frame_size": [
+        16,
+        22
+      ],
+      "sheet_size": [
+        32,
+        22
+      ],
+      "frames": 2,
+      "anchor": [
+        8,
+        2
+      ],
+      "facing": "侧视",
+      "frame_ms": [
+        360,
+        260
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/两灯与竹铃.png",
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          16,
+          22
+        ],
+        [
+          16,
+          0,
+          16,
+          22
+        ]
+      ],
+      "playback": "循环",
+      "mirrored_here": true
+    },
+    "road_soul_hood": {
+      "id": "road_soul_hood",
+      "label": "披衣长魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_hood/v0.0.1/road_soul_hood_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_hood/v0.0.1/road_soul_hood_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_hood/v0.0.1/road_soul_hood_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "右",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环",
+      "mirrored_here": true
+    },
+    "road_soul_topknot": {
+      "id": "road_soul_topknot",
+      "label": "束发魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_topknot/v0.0.1/road_soul_topknot_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_topknot/v0.0.1/road_soul_topknot_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_topknot/v0.0.1/road_soul_topknot_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "右",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环",
+      "mirrored_here": true
+    },
+    "road_soul_bent": {
+      "id": "road_soul_bent",
+      "label": "佝偻魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_bent/v0.0.1/road_soul_bent_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_bent/v0.0.1/road_soul_bent_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_bent/v0.0.1/road_soul_bent_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "右",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环",
+      "mirrored_here": true
+    },
+    "road_soul_shawl": {
+      "id": "road_soul_shawl",
+      "label": "披巾魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_shawl/v0.0.1/road_soul_shawl_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_shawl/v0.0.1/road_soul_shawl_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_shawl/v0.0.1/road_soul_shawl_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "左",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人魂队.png",
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环",
+      "mirrored_here": true
+    },
+    "road_soul_headwrap": {
+      "id": "road_soul_headwrap",
+      "label": "包头布魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "左",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人魂队.png",
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环",
+      "mirrored_here": true
+    },
+    "road_soul_child": {
+      "id": "road_soul_child",
+      "label": "双髻幼魂",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_child/v0.0.1/road_soul_child_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/road_soul_child/v0.0.1/road_soul_child_00.png",
+        "docs/assets/art/源文件/全篇共用分件/road_soul_child/v0.0.1/road_soul_child_01.png"
+      ],
+      "frame_size": [
+        64,
+        88
+      ],
+      "sheet_size": [
+        128,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "facing": "左",
+      "frame_ms": [
+        320,
+        370
+      ],
+      "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人魂队.png",
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          64,
+          88
+        ],
+        [
+          64,
+          0,
+          64,
+          88
+        ]
+      ],
+      "playback": "循环",
+      "mirrored_here": true
+    },
+    "elder_guide_light_pool": {
+      "id": "elder_guide_light_pool",
+      "label": "旧灯地面光池",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_pool/v0.0.1/elder_guide_light_pool.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_light_pool/v0.0.1/elder_guide_light_pool.png"
+      ],
+      "frame_size": [
+        150,
+        22
+      ],
+      "sheet_size": [
+        150,
+        22
+      ],
+      "frames": 1,
+      "anchor": [
+        75,
+        11
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          150,
+          22
+        ]
+      ],
+      "playback": "静态",
+      "mirrored_here": false
+    },
+    "elder_guide_light_halo": {
+      "id": "elder_guide_light_halo",
+      "label": "旧灯纸罩近光",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_halo/v0.0.1/elder_guide_light_halo.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_light_halo/v0.0.1/elder_guide_light_halo.png"
+      ],
+      "frame_size": [
+        54,
+        58
+      ],
+      "sheet_size": [
+        54,
+        58
+      ],
+      "frames": 1,
+      "anchor": [
+        27,
+        29
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          54,
+          58
+        ]
+      ],
+      "playback": "静态",
+      "mirrored_here": false
+    },
+    "young_guide_light_pool": {
+      "id": "young_guide_light_pool",
+      "label": "新灯地面光池",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_light_pool/v0.0.1/young_guide_light_pool.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_guide_light_pool/v0.0.1/young_guide_light_pool.png"
+      ],
+      "frame_size": [
+        180,
+        28
+      ],
+      "sheet_size": [
+        180,
+        28
+      ],
+      "frames": 1,
+      "anchor": [
+        90,
+        14
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          180,
+          28
+        ]
+      ],
+      "playback": "静态",
+      "mirrored_here": false
+    },
+    "young_guide_light_halo": {
+      "id": "young_guide_light_halo",
+      "label": "新灯纸罩近光",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_light_halo/v0.0.1/young_guide_light_halo.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/young_guide_light_halo/v0.0.1/young_guide_light_halo.png"
+      ],
+      "frame_size": [
+        68,
+        74
+      ],
+      "sheet_size": [
+        68,
+        74
+      ],
+      "frames": 1,
+      "anchor": [
+        34,
+        37
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "reuse": "3-1 官道",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          68,
+          74
+        ]
+      ],
+      "playback": "静态",
+      "mirrored_here": false
+    },
+    "lamp_reflection": {
+      "id": "lamp_reflection",
+      "label": "水面灯影",
+      "sheet": "assets/art/village/lamp_reflection.png",
+      "cells": [
+        "assets/art/village/lamp_reflection.png"
+      ],
+      "frame_size": [
+        48,
+        24
+      ],
+      "sheet_size": [
+        48,
+        24
+      ],
+      "frames": 1,
+      "anchor": [
+        24,
+        12
+      ],
+      "facing": "横向",
+      "frame_ms": [
+        0
+      ],
+      "reuse": "村口浅溪",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          48,
+          24
+        ]
+      ],
+      "playback": "静态",
+      "mirrored_here": false
+    },
+    "post_bridge_deck": {
+      "id": "post_bridge_deck",
+      "label": "窄桥 · 可走木面",
+      "sheet": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分件/post_bridge_deck/post_bridge_deck.png",
+      "cells": [
+        "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分件/post_bridge_deck/post_bridge_deck.png"
+      ],
+      "frame_size": [
+        352,
+        32
+      ],
+      "sheet_size": [
+        352,
+        32
+      ],
+      "frames": 1,
+      "anchor": [
+        176,
+        12
+      ],
+      "facing": "左岸至右岸",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/生成母稿/绑绳木板桥.png",
+      "source_ltrb": [
+        29,
+        331,
+        2145,
+        406
+      ],
+      "placement": [
+        450,
+        340
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          352,
+          32
+        ]
+      ],
+      "playback": "静态",
+      "mirrored_here": false
+    },
+    "post_bridge_fascia": {
+      "id": "post_bridge_fascia",
+      "label": "窄桥 · 近侧板沿与绑绳",
+      "sheet": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分件/post_bridge_fascia/post_bridge_fascia.png",
+      "cells": [
+        "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分件/post_bridge_fascia/post_bridge_fascia.png"
+      ],
+      "frame_size": [
+        352,
+        32
+      ],
+      "sheet_size": [
+        352,
+        32
+      ],
+      "frames": 1,
+      "anchor": [
+        176,
+        12
+      ],
+      "facing": "左岸至右岸",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/生成母稿/绑绳木板桥.png",
+      "source_ltrb": [
+        29,
+        331,
+        2145,
+        406
+      ],
+      "placement": [
+        450,
+        340
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          352,
+          32
+        ]
+      ],
+      "playback": "静态",
+      "mirrored_here": false
+    },
+    "post_bridge_soul_startle": {
+      "id": "post_bridge_soul_startle",
+      "label": "包头巾魂 · 惊起至散尽",
+      "sheet": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分件/post_bridge_soul_startle/post_bridge_soul_startle_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分件/post_bridge_soul_startle/post_bridge_soul_startle_00.png",
+        "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分件/post_bridge_soul_startle/post_bridge_soul_startle_01.png",
+        "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分件/post_bridge_soul_startle/post_bridge_soul_startle_02.png",
+        "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分件/post_bridge_soul_startle/post_bridge_soul_startle_03.png"
+      ],
+      "frame_size": [
+        88,
+        104
+      ],
+      "sheet_size": [
+        352,
+        104
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        92
+      ],
+      "facing": "左",
+      "frame_ms": [
+        160,
+        240,
+        240,
+        320
+      ],
+      "parent": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/生成母稿/包头巾魂惊散四态.png",
+      "source_ltrb": [
+        [
+          46,
+          50,
+          486,
+          610
+        ],
+        [
+          557,
+          48,
+          997,
+          608
+        ],
+        [
+          1105,
+          48,
+          1545,
+          608
+        ],
+        [
+          1660,
+          48,
+          2100,
+          608
+        ]
+      ],
+      "event_frame": 0,
+      "terminal": "末格后隐藏此魂",
+      "frame_names": [
+        "惊起",
+        "衣摆散开",
+        "头巾飘散",
+        "余絮"
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          88,
+          104
+        ],
+        [
+          88,
+          0,
+          88,
+          104
+        ],
+        [
+          176,
+          0,
+          88,
+          104
+        ],
+        [
+          264,
+          0,
+          88,
+          104
+        ]
+      ],
+      "playback": "单次，末格后隐藏",
+      "mirrored_here": true
+    }
+  },
+  "empty_background": {
+    "file": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/环境/ch03_sc03_post_bridge_banks.png",
+    "frame_size": [
+      960,
+      540
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "frames": 1,
+    "parent": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/生成母稿/驿站两岸空景.png"
+  },
+  "bridge": {
+    "anchor_world": [
+      450,
+      340
+    ],
+    "deck_xy": [
+      274,
+      328
+    ],
+    "walk_y": 340,
+    "walk_x_inclusive": [
+      280,
+      619
+    ],
+    "fascia_y_min": 342,
+    "anchor_span_boundaries": [
+      280,
+      620
+    ],
+    "note": "桥身有色像素 x=280…619。左右岸接缝锚点 x=280 与 620 都算进入桥面。"
+  },
+  "art_sources": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/生成母稿/生成提示.json",
+  "routes": {
+    "rush": {
+      "name": "抢行",
+      "full": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/ch03_sc03_post_bridge_rush.png",
+      "gif": {
+        "file": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/ch03_sc03_post_bridge_rush.gif",
+        "size": [
+          960,
+          540
+        ],
+        "frames": 199,
+        "duration_ms": 16000,
+        "frame_ms": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          160,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+        ]
+      },
+      "ora": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分层/ch03_sc03_post_bridge_rush.ora",
+      "timeline": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/时序/ch03_sc03_post_bridge_rush.json",
+      "keyframes": [
+        {
+          "event": "两端到齐",
+          "ms": 960,
+          "tick": 12,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_rush_00.png",
+          "ora_group": 0
+        },
+        {
+          "event": "年轻人先上桥",
+          "ms": 2560,
+          "tick": 32,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/ch03_sc03_post_bridge_rush.png",
+          "ora_group": 1
+        },
+        {
+          "event": "包头巾的队尾魂惊散",
+          "ms": 3440,
+          "tick": 43,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_rush_02.png",
+          "ora_group": 2
+        },
+        {
+          "event": "年轻人只剩四魂",
+          "ms": 4160,
+          "tick": 52,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_rush_03.png",
+          "ora_group": 3
+        },
+        {
+          "event": "四魂上岸，老人准备起步",
+          "ms": 6240,
+          "tick": 78,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_rush_04.png",
+          "ora_group": 4
+        },
+        {
+          "event": "老人携六魂上桥",
+          "ms": 8960,
+          "tick": 112,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_rush_05.png",
+          "ora_group": 5
+        },
+        {
+          "event": "老人走到左岸",
+          "ms": 10880,
+          "tick": 136,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_rush_06.png",
+          "ora_group": 6
+        },
+        {
+          "event": "两队过桥，留四魂与六魂",
+          "ms": 15200,
+          "tick": 190,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_rush_07.png",
+          "ora_group": 7
+        }
+      ],
+      "lead": "young",
+      "first_bridge_ms": {
+        "young": 1280,
+        "elder": 6720
+      },
+      "choice_ms": 960,
+      "tail_entity": "young_5",
+      "event": {
+        "start_ms": 3120,
+        "hide_ms": 4080,
+        "young_count_after": 4
+      }
+    },
+    "yield": {
+      "name": "让行",
+      "full": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/ch03_sc03_post_bridge_yield.png",
+      "gif": {
+        "file": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/ch03_sc03_post_bridge_yield.gif",
+        "size": [
+          960,
+          540
+        ],
+        "frames": 199,
+        "duration_ms": 16000,
+        "frame_ms": [
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          160,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80,
+          80
+        ]
+      },
+      "ora": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分层/ch03_sc03_post_bridge_yield.ora",
+      "timeline": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/时序/ch03_sc03_post_bridge_yield.json",
+      "keyframes": [
+        {
+          "event": "两端到齐",
+          "ms": 960,
+          "tick": 12,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_yield_00.png",
+          "ora_group": 0
+        },
+        {
+          "event": "老人先上桥",
+          "ms": 2560,
+          "tick": 32,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/ch03_sc03_post_bridge_yield.png",
+          "ora_group": 1
+        },
+        {
+          "event": "年轻人留步，五魂向前漂",
+          "ms": 3440,
+          "tick": 43,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_yield_02.png",
+          "ora_group": 2
+        },
+        {
+          "event": "队尾越过原位",
+          "ms": 4160,
+          "tick": 52,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_yield_03.png",
+          "ora_group": 3
+        },
+        {
+          "event": "老人已到左岸，队尾仍在漂",
+          "ms": 6240,
+          "tick": 78,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_yield_04.png",
+          "ora_group": 4
+        },
+        {
+          "event": "等满八秒，队尾前漂七十六像素",
+          "ms": 8960,
+          "tick": 112,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_yield_05.png",
+          "ora_group": 5
+        },
+        {
+          "event": "年轻人提灯，五魂归队",
+          "ms": 10880,
+          "tick": 136,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_yield_06.png",
+          "ora_group": 6
+        },
+        {
+          "event": "两队过桥，五魂与六魂都在",
+          "ms": 15200,
+          "tick": 190,
+          "image": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/关键帧/ch03_sc03_post_bridge_yield_07.png",
+          "ora_group": 7
+        }
+      ],
+      "lead": "elder",
+      "first_bridge_ms": {
+        "young": 9280,
+        "elder": 1360
+      },
+      "choice_ms": 960,
+      "tail_entity": "young_5",
+      "event": {
+        "wait_end_ms": 8960,
+        "wait_ms": 8000,
+        "tail_dx": 76,
+        "young_count_after": 5
+      }
+    }
+  },
+  "review": {
+    "frame": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/ch03_sc03_post_bridge_compare.png",
+    "gif": {
+      "file": "docs/assets/art/设计稿/D批-驿站窄桥抢行与让行-v0.0.1/ch03_sc03_post_bridge_compare.gif",
+      "size": [
+        960,
+        596
+      ],
+      "frames": 200,
+      "duration_ms": 16000,
+      "frame_ms": [
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80,
+        80
+      ]
+    },
+    "crop_ltrb": [
+      0,
+      150,
+      960,
+      402
+    ],
+    "说明": "上抢行，下让行。三角标跟随 young_5，短尺记录停候期间的水平位移。字标、指示与标尺仅用于审图。"
+  },
+  "layer_order_back_to_front": [
+    "空景",
+    "桥面",
+    "灯影与近光",
+    "老人的魂",
+    "年轻人的魂",
+    "两位同行及随手道具，按脚底 y 从小到大",
+    "近侧板沿与绑绳"
+  ],
+  "tail_staging": "D07 规定抢行惊散一魂，未指定个体。两版都以年轻人第五位包头巾魂作为观察对象。",
+  "mirror_note": "mirrored_here 为 true 时，原格挂点 (x, y) 映至 (单格宽 - x, y)。角色根锚及原手点见 parts，实际手点见时序 guides.grip 与 guides.bell。",
+  "extra_scale": {
+    "elder_bamboo_bell": 0.89,
+    "guide_light_pool": 0.84,
+    "guide_light_halo": 0.96,
+    "lamp_reflection": [
+      1.3,
+      0.76
+    ]
+  }
+}
