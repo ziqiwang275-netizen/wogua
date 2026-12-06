@@ -1,8 +1,10 @@
-[gd_scene load_steps=4 format=3]
+[gd_scene load_steps=5 format=3]
 
 [ext_resource type="Script" path="res://scripts/props/paper_man.gd" id="script"]
 [ext_resource type="SpriteFrames" path="res://assets/art/cemetery/paper_actions.tres" id="poses"]
 [ext_resource type="SpriteFrames" path="res://assets/art/cemetery/paper_scraps.tres" id="scraps"]
+
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/paper_grip_forearm.png" id="front"]
 
 [node name="PaperMan" type="Node2D"]
 z_index = 2
@@ -11,9 +13,9 @@ script = ExtResource("script")
 [node name="Facing" type="Node2D" parent="."]
 
 [node name="Body" type="AnimatedSprite2D" parent="Facing"]
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 centered = false
-offset = Vector2(-16, -52)
+offset = Vector2(-32, -104)
 sprite_frames = ExtResource("poses")
 animation = &"idle"
 
@@ -25,5 +27,17 @@ centered = false
 offset = Vector2(-6, -6)
 sprite_frames = ExtResource("scraps")
 animation = &"fx_paper_wake"
+
+[node name="Grip" type="Marker2D" parent="Facing"]
+position = Vector2(52, -62)
+
+[node name="Forearm" type="Sprite2D" parent="Facing"]
+visible = false
+z_as_relative = false
+z_index = 7
+scale = Vector2(2, 2)
+centered = false
+offset = Vector2(-32, -104)
+texture = ExtResource("front")
 
 [connection signal="animation_finished" from="Facing/Scraps" to="Facing/Scraps" method="hide"]

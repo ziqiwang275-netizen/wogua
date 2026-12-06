@@ -1,0 +1,1326 @@
+{
+  "batch": "墓地抱魂与拖魂-v0.0.2",
+  "spec": "D06 v0.4.9",
+  "palette": "D09 夜路32色 v0.0.7",
+  "units": "单帧未裁切透明画布，坐标从左上向右、向下，单位 A px。角色原画面朝右。",
+  "hold_pose_limit_ms": 2000,
+  "paper_soul_offset_world": [
+    0,
+    20
+  ],
+  "ghost_soul_offset_world": [
+    27,
+    24
+  ],
+  "clips": {
+    "idle": {
+      "id": "idle",
+      "label": "站定",
+      "frames": [
+        "paper_doll_idle"
+      ],
+      "ms": [
+        1000
+      ],
+      "loop": false
+    },
+    "paper_doll_awaken": {
+      "id": "paper_doll_awaken",
+      "label": "起身",
+      "frames": [
+        "paper_doll_awaken_00",
+        "paper_doll_awaken_01",
+        "paper_doll_awaken_02"
+      ],
+      "ms": [
+        300,
+        340,
+        360
+      ],
+      "loop": false
+    },
+    "paper_doll_chase": {
+      "id": "paper_doll_chase",
+      "label": "僵步追逐",
+      "frames": [
+        "paper_doll_chase_00",
+        "paper_doll_chase_01",
+        "paper_doll_chase_02",
+        "paper_doll_chase_03"
+      ],
+      "ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "held": {
+      "id": "held",
+      "label": "抱魂",
+      "frames": [
+        "paper_doll_grab"
+      ],
+      "ms": [
+        1000
+      ],
+      "loop": false
+    },
+    "still": {
+      "id": "still",
+      "label": "悬立",
+      "frames": [
+        "road_ghost"
+      ],
+      "ms": [
+        1000
+      ],
+      "loop": false
+    },
+    "ghost_drift": {
+      "id": "ghost_drift",
+      "label": "尾随",
+      "frames": [
+        "ghost_drift_00",
+        "ghost_drift_01",
+        "ghost_drift_02",
+        "ghost_drift_03"
+      ],
+      "ms": [
+        150,
+        150,
+        150,
+        150
+      ],
+      "loop": true
+    },
+    "ghost_drag": {
+      "id": "ghost_drag",
+      "label": "拖魂",
+      "frames": [
+        "ghost_drag_00",
+        "ghost_drag_01",
+        "ghost_drag_02"
+      ],
+      "ms": [
+        90,
+        110,
+        160
+      ],
+      "loop": false
+    },
+    "ghost_recoil": {
+      "id": "ghost_recoil",
+      "label": "灼退",
+      "frames": [
+        "ghost_recoil_00",
+        "ghost_recoil_01",
+        "ghost_recoil_02"
+      ],
+      "ms": [
+        100,
+        140,
+        240
+      ],
+      "loop": false
+    }
+  },
+  "assets": [
+    {
+      "id": "paper_doll_idle",
+      "runtime": "assets/art/cemetery/paper_doll_idle.png",
+      "size": [
+        64,
+        112
+      ],
+      "anchor": [
+        32,
+        104
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        19,
+        27,
+        44,
+        104
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "idle",
+      "sequence_frames": 1,
+      "sequence_index": 0,
+      "ms": null,
+      "timing": "静态 1 帧",
+      "reference": "assets/art/cemetery/paper_actions.tres",
+      "master": "原画/paper_doll_actions_master.png",
+      "source_crop_xywh": [
+        145,
+        22,
+        125,
+        392
+      ],
+      "placement_xywh": [
+        19,
+        27,
+        25,
+        77
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 20,
+      "sha256": "7b6383c97bfbcb9bd816beeb28b02f735b53f2dae8d11e42e18fd4eca8dff361"
+    },
+    {
+      "id": "paper_doll_awaken_00",
+      "runtime": "assets/art/cemetery/paper_doll_awaken_00.png",
+      "size": [
+        64,
+        112
+      ],
+      "anchor": [
+        32,
+        104
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        21,
+        35,
+        55,
+        104
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "paper_doll_awaken",
+      "sequence_frames": 3,
+      "sequence_index": 0,
+      "ms": 300,
+      "timing": "3 帧 · 本帧 300 ms，单次",
+      "reference": "assets/art/cemetery/paper_actions.tres",
+      "master": "原画/paper_doll_actions_master.png",
+      "source_crop_xywh": [
+        513,
+        43,
+        182,
+        370
+      ],
+      "placement_xywh": [
+        21,
+        35,
+        34,
+        69
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 20,
+      "sha256": "5572fcfa7dd63664f64151f80634722254625a99317b8fd678be734c807392d6"
+    },
+    {
+      "id": "paper_doll_awaken_01",
+      "runtime": "assets/art/cemetery/paper_doll_awaken_01.png",
+      "size": [
+        64,
+        112
+      ],
+      "anchor": [
+        32,
+        104
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        20,
+        31,
+        52,
+        104
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "paper_doll_awaken",
+      "sequence_frames": 3,
+      "sequence_index": 1,
+      "ms": 340,
+      "timing": "3 帧 · 本帧 340 ms，单次",
+      "reference": "assets/art/cemetery/paper_actions.tres",
+      "master": "原画/paper_doll_actions_master.png",
+      "source_crop_xywh": [
+        914,
+        35,
+        163,
+        376
+      ],
+      "placement_xywh": [
+        20,
+        31,
+        32,
+        73
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 20,
+      "sha256": "684cdee17026cda5e5089d97ded84c370240d9cb6148319a82c145bbee1601be"
+    },
+    {
+      "id": "paper_doll_awaken_02",
+      "runtime": "assets/art/cemetery/paper_doll_awaken_02.png",
+      "size": [
+        64,
+        112
+      ],
+      "anchor": [
+        32,
+        104
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        18,
+        28,
+        55,
+        104
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "paper_doll_awaken",
+      "sequence_frames": 3,
+      "sequence_index": 2,
+      "ms": 360,
+      "timing": "3 帧 · 本帧 360 ms，单次",
+      "reference": "assets/art/cemetery/paper_actions.tres",
+      "master": "原画/paper_doll_actions_master.png",
+      "source_crop_xywh": [
+        136,
+        458,
+        178,
+        361
+      ],
+      "placement_xywh": [
+        18,
+        28,
+        37,
+        76
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 20,
+      "sha256": "a2428240dee9400e026b3cba4932730df63388991fb75ab0550b5599ee0e25fd"
+    },
+    {
+      "id": "paper_doll_chase_00",
+      "runtime": "assets/art/cemetery/paper_doll_chase_00.png",
+      "size": [
+        64,
+        112
+      ],
+      "anchor": [
+        32,
+        104
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        13,
+        28,
+        58,
+        104
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "paper_doll_chase",
+      "sequence_frames": 4,
+      "sequence_index": 0,
+      "ms": 150,
+      "timing": "4 帧 · 本帧 150 ms，循环",
+      "reference": "assets/art/cemetery/paper_actions.tres",
+      "master": "原画/paper_doll_actions_master.png",
+      "source_crop_xywh": [
+        490,
+        460,
+        211,
+        359
+      ],
+      "placement_xywh": [
+        13,
+        28,
+        45,
+        76
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 20,
+      "sha256": "16ab94f64eccec25bb47c209dce897a07b2b710abd2de29d7039ede10bb7dfa2"
+    },
+    {
+      "id": "paper_doll_chase_01",
+      "runtime": "assets/art/cemetery/paper_doll_chase_01.png",
+      "size": [
+        64,
+        112
+      ],
+      "anchor": [
+        32,
+        104
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        14,
+        27,
+        58,
+        104
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "paper_doll_chase",
+      "sequence_frames": 4,
+      "sequence_index": 1,
+      "ms": 150,
+      "timing": "4 帧 · 本帧 150 ms，循环",
+      "reference": "assets/art/cemetery/paper_actions.tres",
+      "master": "原画/paper_doll_actions_master.png",
+      "source_crop_xywh": [
+        898,
+        461,
+        202,
+        354
+      ],
+      "placement_xywh": [
+        14,
+        27,
+        44,
+        77
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 20,
+      "sha256": "3f0400d8f38d59d34dfc01a9cc3ceab77e968574bb72efe2e3a45f72a0d0c9d7"
+    },
+    {
+      "id": "paper_doll_chase_02",
+      "runtime": "assets/art/cemetery/paper_doll_chase_02.png",
+      "size": [
+        64,
+        112
+      ],
+      "anchor": [
+        32,
+        104
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        17,
+        29,
+        63,
+        104
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "paper_doll_chase",
+      "sequence_frames": 4,
+      "sequence_index": 2,
+      "ms": 150,
+      "timing": "4 帧 · 本帧 150 ms，循环",
+      "reference": "assets/art/cemetery/paper_actions.tres",
+      "master": "原画/paper_doll_actions_master.png",
+      "source_crop_xywh": [
+        93,
+        868,
+        223,
+        366
+      ],
+      "placement_xywh": [
+        17,
+        29,
+        46,
+        75
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 20,
+      "sha256": "bc4ad547e03cbec90aef5a08bc7de0ee06508dcfb069a2857004b0d2ce51886b"
+    },
+    {
+      "id": "paper_doll_chase_03",
+      "runtime": "assets/art/cemetery/paper_doll_chase_03.png",
+      "size": [
+        64,
+        112
+      ],
+      "anchor": [
+        32,
+        104
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        20,
+        28,
+        59,
+        104
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "paper_doll_chase",
+      "sequence_frames": 4,
+      "sequence_index": 3,
+      "ms": 150,
+      "timing": "4 帧 · 本帧 150 ms，循环",
+      "reference": "assets/art/cemetery/paper_actions.tres",
+      "master": "原画/paper_doll_actions_master.png",
+      "source_crop_xywh": [
+        496,
+        868,
+        189,
+        367
+      ],
+      "placement_xywh": [
+        20,
+        28,
+        39,
+        76
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 20,
+      "sha256": "4875a7384f91ff3d564843988f0f9f099ad4442f6cd0e010888db26cdb8acea7"
+    },
+    {
+      "id": "paper_doll_grab",
+      "runtime": "assets/art/cemetery/paper_doll_grab.png",
+      "size": [
+        64,
+        112
+      ],
+      "anchor": [
+        32,
+        104
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        10,
+        38,
+        63,
+        104
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "held",
+      "sequence_frames": 1,
+      "sequence_index": 0,
+      "ms": null,
+      "timing": "1 帧，抱持最长 2 s",
+      "reference": "assets/art/cemetery/paper_actions.tres",
+      "master": "原画/paper_doll_actions_master.png",
+      "source_crop_xywh": [
+        868,
+        918,
+        254,
+        318
+      ],
+      "placement_xywh": [
+        10,
+        38,
+        53,
+        66
+      ],
+      "grip": [
+        58,
+        73
+      ],
+      "mask_polygon": null,
+      "colours": 20,
+      "sha256": "5fa858578cf22006c5c87c4c500e906ca0a09ab888dc84353af3f7fdb83dc86f"
+    },
+    {
+      "id": "road_ghost",
+      "runtime": "assets/art/cemetery/road_ghost.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        15,
+        34,
+        52,
+        120
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "still",
+      "sequence_frames": 1,
+      "sequence_index": 0,
+      "ms": null,
+      "timing": "静态 1 帧",
+      "reference": "assets/art/cemetery/ghost_actions.tres",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        143,
+        24,
+        138,
+        325
+      ],
+      "placement_xywh": [
+        15,
+        34,
+        37,
+        86
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 14,
+      "sha256": "e272484277ac047d17257fbcde71ec901412619b896b4579bf319e149c7e90ea"
+    },
+    {
+      "id": "ghost_drift_00",
+      "runtime": "assets/art/cemetery/ghost_drift_00.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        12,
+        35,
+        56,
+        120
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "ghost_drift",
+      "sequence_frames": 4,
+      "sequence_index": 0,
+      "ms": 150,
+      "timing": "4 帧 · 本帧 150 ms，循环",
+      "reference": "assets/art/cemetery/ghost_actions.tres",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        457,
+        24,
+        168,
+        316
+      ],
+      "placement_xywh": [
+        11,
+        35,
+        45,
+        85
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 14,
+      "sha256": "03a0dccc8df6d6e54bef382c2d5b9ccd442b44cbfc3fda8b576fd7ce709a8048"
+    },
+    {
+      "id": "ghost_drift_01",
+      "runtime": "assets/art/cemetery/ghost_drift_01.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        2,
+        33,
+        63,
+        120
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "ghost_drift",
+      "sequence_frames": 4,
+      "sequence_index": 1,
+      "ms": 150,
+      "timing": "4 帧 · 本帧 150 ms，循环",
+      "reference": "assets/art/cemetery/ghost_actions.tres",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        784,
+        29,
+        213,
+        306
+      ],
+      "placement_xywh": [
+        2,
+        33,
+        61,
+        87
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 15,
+      "sha256": "701c27e79c12a9ccaed1091a5afd09f91d96420f81b4fd0434e1dacff0538a58"
+    },
+    {
+      "id": "ghost_drift_02",
+      "runtime": "assets/art/cemetery/ghost_drift_02.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        1,
+        34,
+        63,
+        120
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "ghost_drift",
+      "sequence_frames": 4,
+      "sequence_index": 2,
+      "ms": 150,
+      "timing": "4 帧 · 本帧 150 ms，循环",
+      "reference": "assets/art/cemetery/ghost_actions.tres",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        1119,
+        35,
+        251,
+        305
+      ],
+      "placement_xywh": [
+        1,
+        34,
+        62,
+        86
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 15,
+      "sha256": "54f7886d3974822978625e053e3be925aa732d1a7b3f5f66b365cf44e2755696"
+    },
+    {
+      "id": "ghost_drift_03",
+      "runtime": "assets/art/cemetery/ghost_drift_03.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        12,
+        36,
+        63,
+        120
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "ghost_drift",
+      "sequence_frames": 4,
+      "sequence_index": 3,
+      "ms": 150,
+      "timing": "4 帧 · 本帧 150 ms，循环",
+      "reference": "assets/art/cemetery/ghost_actions.tres",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        93,
+        388,
+        192,
+        314
+      ],
+      "placement_xywh": [
+        12,
+        36,
+        51,
+        84
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 15,
+      "sha256": "0cb70718dc64f54b5e1ee9c0433e9721236c80ffc2c533300fdc0cf9dafc558f"
+    },
+    {
+      "id": "ghost_drag_00",
+      "runtime": "assets/art/cemetery/ghost_drag_00.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        1,
+        36,
+        63,
+        120
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "ghost_drag",
+      "sequence_frames": 3,
+      "sequence_index": 0,
+      "ms": 90,
+      "timing": "3 帧 · 本帧 90 ms，单次",
+      "reference": "assets/art/cemetery/ghost_actions.tres",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        412,
+        388,
+        277,
+        313
+      ],
+      "placement_xywh": [
+        1,
+        36,
+        62,
+        84
+      ],
+      "grip": [
+        59,
+        64
+      ],
+      "mask_polygon": null,
+      "colours": 14,
+      "sha256": "0f4eb59d3056bd2c402153218c331d174b8f85fca40d91427b1a1acf3bea8d4a"
+    },
+    {
+      "id": "ghost_drag_01",
+      "runtime": "assets/art/cemetery/ghost_drag_01.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        6,
+        36,
+        63,
+        120
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "ghost_drag",
+      "sequence_frames": 3,
+      "sequence_index": 1,
+      "ms": 110,
+      "timing": "3 帧 · 本帧 110 ms，单次",
+      "reference": "assets/art/cemetery/ghost_actions.tres",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        784,
+        392,
+        211,
+        309
+      ],
+      "placement_xywh": [
+        6,
+        36,
+        57,
+        84
+      ],
+      "grip": [
+        55,
+        73
+      ],
+      "mask_polygon": null,
+      "colours": 14,
+      "sha256": "ab7c2a11bfa5ab5ad891e6562e13d7811b1d8a219050c195d73a0ad105ff2fe3"
+    },
+    {
+      "id": "ghost_drag_02",
+      "runtime": "assets/art/cemetery/ghost_drag_02.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        1,
+        39,
+        55,
+        120
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "ghost_drag",
+      "sequence_frames": 3,
+      "sequence_index": 2,
+      "ms": 160,
+      "timing": "3 帧 · 本帧 160 ms，单次",
+      "reference": "assets/art/cemetery/ghost_actions.tres",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        1144,
+        388,
+        206,
+        308
+      ],
+      "placement_xywh": [
+        1,
+        39,
+        54,
+        81
+      ],
+      "grip": [
+        28,
+        78
+      ],
+      "mask_polygon": null,
+      "colours": 14,
+      "sha256": "b79b0c2827f5938f570d0ed511ebf88661562853faeefa0bc170a1e235b42baa"
+    },
+    {
+      "id": "ghost_recoil_00",
+      "runtime": "assets/art/cemetery/ghost_recoil_00.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        7,
+        37,
+        54,
+        120
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "ghost_recoil",
+      "sequence_frames": 3,
+      "sequence_index": 0,
+      "ms": 100,
+      "timing": "3 帧 · 本帧 100 ms，单次",
+      "reference": "assets/art/cemetery/ghost_actions.tres",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        113,
+        756,
+        177,
+        310
+      ],
+      "placement_xywh": [
+        7,
+        37,
+        47,
+        83
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 14,
+      "sha256": "228b53c11fd6041b9da1e731603d35b937ff3d6347b2d870293c38bdc2b51ce0"
+    },
+    {
+      "id": "ghost_recoil_01",
+      "runtime": "assets/art/cemetery/ghost_recoil_01.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        2,
+        38,
+        51,
+        120
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "ghost_recoil",
+      "sequence_frames": 3,
+      "sequence_index": 1,
+      "ms": 140,
+      "timing": "3 帧 · 本帧 140 ms，单次",
+      "reference": "assets/art/cemetery/ghost_actions.tres",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        443,
+        753,
+        187,
+        313
+      ],
+      "placement_xywh": [
+        2,
+        38,
+        49,
+        82
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 14,
+      "sha256": "227c191fe45de76d2277c6bc52f6e105f05ec2ddcdf547c3956ac8253b0f3448"
+    },
+    {
+      "id": "ghost_recoil_02",
+      "runtime": "assets/art/cemetery/ghost_recoil_02.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        6,
+        46,
+        58,
+        120
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "ghost_recoil",
+      "sequence_frames": 3,
+      "sequence_index": 2,
+      "ms": 240,
+      "timing": "3 帧 · 本帧 240 ms，单次",
+      "reference": "assets/art/cemetery/ghost_actions.tres",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        801,
+        787,
+        192,
+        275
+      ],
+      "placement_xywh": [
+        6,
+        46,
+        52,
+        74
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 14,
+      "sha256": "6c3845b12442b8084a5c24cb525c901937c57a4c3cd4ed2fe0c03eff3fba55ad"
+    },
+    {
+      "id": "soul_drag_contact",
+      "runtime": "assets/art/cemetery/soul_drag_contact.png",
+      "size": [
+        64,
+        64
+      ],
+      "anchor": [
+        32,
+        56
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        6,
+        26,
+        50,
+        56
+      ],
+      "world_px_per_art_px": 1.6,
+      "png_frames": 1,
+      "clip": "ghost_drag",
+      "sequence_frames": 3,
+      "sequence_index": null,
+      "ms": 360,
+      "timing": "拖魂全段共用 1 帧，360 ms",
+      "reference": "scripts/soul/soul.gd",
+      "master": "原画/soul_drag_contact_master.png",
+      "source_crop_xywh": [
+        228,
+        415,
+        681,
+        454
+      ],
+      "placement_xywh": [
+        6,
+        26,
+        44,
+        30
+      ],
+      "grip": null,
+      "mask_polygon": null,
+      "colours": 7,
+      "sha256": "84955fc6d47570356fa1679701c8f9e022bb90c22df95a54edd6cc2f7607f3ce"
+    },
+    {
+      "id": "paper_grip_forearm",
+      "runtime": "assets/art/cemetery/paper_grip_forearm.png",
+      "size": [
+        64,
+        112
+      ],
+      "anchor": [
+        32,
+        104
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        44,
+        74,
+        63,
+        82
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "held",
+      "sequence_frames": 1,
+      "sequence_index": 0,
+      "ms": null,
+      "timing": "1 帧，抱持最长 2 s",
+      "reference": "scenes/props/paper_man.tscn",
+      "master": "原画/paper_doll_actions_master.png",
+      "source_crop_xywh": [
+        868,
+        918,
+        254,
+        318
+      ],
+      "placement_xywh": [
+        10,
+        38,
+        53,
+        66
+      ],
+      "grip": [
+        58,
+        73
+      ],
+      "mask_polygon": [
+        [
+          49,
+          74
+        ],
+        [
+          62,
+          74
+        ],
+        [
+          63,
+          80
+        ],
+        [
+          55,
+          83
+        ],
+        [
+          46,
+          81
+        ],
+        [
+          44,
+          78
+        ]
+      ],
+      "colours": 14,
+      "sha256": "2066d34df511ba4af4a5ae20af1596f50a5e325d21722e6f80c36b0e4860817f"
+    },
+    {
+      "id": "ghost_grip_forearm_00",
+      "runtime": "assets/art/cemetery/ghost_grip_forearm_00.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        49,
+        59,
+        63,
+        67
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "ghost_drag",
+      "sequence_frames": 3,
+      "sequence_index": 0,
+      "ms": 90,
+      "timing": "3 帧 · 本帧 90 ms，单次",
+      "reference": "scripts/props/road_ghost.gd",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        412,
+        388,
+        277,
+        313
+      ],
+      "placement_xywh": [
+        1,
+        36,
+        62,
+        84
+      ],
+      "grip": [
+        59,
+        64
+      ],
+      "mask_polygon": [
+        [
+          48,
+          61
+        ],
+        [
+          62,
+          58
+        ],
+        [
+          64,
+          67
+        ],
+        [
+          58,
+          68
+        ],
+        [
+          50,
+          66
+        ]
+      ],
+      "colours": 9,
+      "sha256": "19ffd36ef07139ac001081ba3707e78fd429329c7325505c4c252e4b5d279754"
+    },
+    {
+      "id": "ghost_grip_forearm_01",
+      "runtime": "assets/art/cemetery/ghost_grip_forearm_01.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        36,
+        70,
+        57,
+        82
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "ghost_drag",
+      "sequence_frames": 3,
+      "sequence_index": 1,
+      "ms": 110,
+      "timing": "3 帧 · 本帧 110 ms，单次",
+      "reference": "scripts/props/road_ghost.gd",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        784,
+        392,
+        211,
+        309
+      ],
+      "placement_xywh": [
+        6,
+        36,
+        57,
+        84
+      ],
+      "grip": [
+        55,
+        73
+      ],
+      "mask_polygon": [
+        [
+          36,
+          70
+        ],
+        [
+          48,
+          73
+        ],
+        [
+          59,
+          69
+        ],
+        [
+          60,
+          81
+        ],
+        [
+          46,
+          82
+        ],
+        [
+          37,
+          77
+        ]
+      ],
+      "colours": 12,
+      "sha256": "cda7d76eb6eee47af5ba3301e3611072c15591fbf47044bca9109b46599d68ff"
+    },
+    {
+      "id": "ghost_grip_forearm_02",
+      "runtime": "assets/art/cemetery/ghost_grip_forearm_02.png",
+      "size": [
+        64,
+        128
+      ],
+      "anchor": [
+        32,
+        120
+      ],
+      "visible_bounds_xyxy_exclusive": [
+        19,
+        71,
+        35,
+        84
+      ],
+      "world_px_per_art_px": 2,
+      "png_frames": 1,
+      "clip": "ghost_drag",
+      "sequence_frames": 3,
+      "sequence_index": 2,
+      "ms": 160,
+      "timing": "3 帧 · 本帧 160 ms，单次",
+      "reference": "scripts/props/road_ghost.gd",
+      "master": "原画/road_ghost_actions_master.png",
+      "source_crop_xywh": [
+        1144,
+        388,
+        206,
+        308
+      ],
+      "placement_xywh": [
+        1,
+        39,
+        54,
+        81
+      ],
+      "grip": [
+        28,
+        78
+      ],
+      "mask_polygon": [
+        [
+          19,
+          72
+        ],
+        [
+          28,
+          74
+        ],
+        [
+          34,
+          71
+        ],
+        [
+          35,
+          78
+        ],
+        [
+          28,
+          84
+        ],
+        [
+          21,
+          82
+        ]
+      ],
+      "colours": 13,
+      "sha256": "8d9c4eb4f43338428cc3f7034c612b1a99923fb909309cfee908abea195f20b1"
+    }
+  ]
+}

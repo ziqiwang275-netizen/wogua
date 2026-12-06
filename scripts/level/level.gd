@@ -175,6 +175,7 @@ var _kappa: Node2D = null  ## 河童节点（挂在 _landmarks 下，随章清�
 var _water_splash: AnimatedSprite2D
 var _water_reflection: Sprite2D
 var _kappa_art: AnimatedSprite2D
+var _kappa_palm: Marker2D
 var _kappa_state := 0      ## 0 潜伏 / 1 冒头 / 2 抱魂 / 3 沉回
 var _kappa_t := 0.0
 var _kappa_cd := 0.0       ## 两次现身之间的冷却
@@ -248,6 +249,7 @@ func _load_chapter(idx: int) -> void:
 	_water_splash = null
 	_water_reflection = null
 	_kappa_art = null
+	_kappa_palm = null
 	_kappa = null
 	_kappa_state = 0
 	_kappa_t = 0.0
@@ -375,6 +377,7 @@ func _switch_chapter() -> void:
 
 
 func _ready() -> void:
+	RenderingServer.frame_pre_draw.connect(_align_water_reflection)
 	_build_sky()          # 屏幕空间背景层：只建一次，跨章保留（同一夜的时辰连续流逝）
 	_load_chapter(0)
 
@@ -605,6 +608,7 @@ func _finish(result: String) -> void:
 		await get_tree().create_timer(GameConfig.FINISH_DELAY).timeout
 		if not is_instance_valid(result_panel):
 			return  # 窗口期内玩家按 R 重开，面板已随场景释放
+	hud.hide()
 	result_panel.show_result(result, reason)
 
 
@@ -750,11 +754,11 @@ func _place_animation(parent: Node2D, frames: SpriteFrames, clip: StringName, po
 	return sprite
 
 
-func _tile_strip(texture: Texture2D, origin: Vector2, extent: Vector2, tint: Color, depth: int) -> void:
-	var strip := _place_sprite(texture, origin, Vector2.ZERO, 4.0, depth)
+func _tile_strip(texture: Texture2D, origin: Vector2, extent: Vector2, tint: Color, depth: int, density: float = 4.0) -> void:
+	var strip := _place_sprite(texture, origin, Vector2.ZERO, density, depth)
 	strip.texture_repeat = CanvasItem.TEXTURE_REPEAT_ENABLED
 	strip.region_enabled = true
-	strip.region_rect = Rect2(Vector2.ZERO, extent / 4.0)
+	strip.region_rect = Rect2(Vector2.ZERO, extent / density)
 	strip.self_modulate = tint
 
 
@@ -811,7 +815,8 @@ func _build_landmarks() -> void:
 		_build_landmark(kind, item[1], item[2], item[3], plaque_text)
 		# 名称为空 = 不画浮动标签（路牌自己的牌面上已经有字）
 		if kind in ["offering_table", "tombstone"] and str(item[0]) != "":
-			_add_label(item[0], item[1], GROUND_Y - item[3] - 36.0)
+			var label_clearance := 60.0 if kind == "offering_table" else 36.0
+			_add_label(item[0], item[1], GROUND_Y - item[3] - label_clearance)
 
 	if float(_data.get("huai_x", 0.0)) > 0.0:
 		_add_huai_tree()
@@ -911,17 +916,17 @@ func _in_river(x: float) -> bool:
 func _build_river() -> void:
 	var width := _river_to - _river_from
 	var start := Vector2(_river_from, GROUND_Y)
-	_place_sprite(preload("res://assets/art/village/stream_bed.png"), start, Vector2.ZERO, 4, 3)
-	_tile_strip(preload("res://assets/art/village/stream_surface.png"), start, Vector2(width, 48), Color.WHITE, 4)
-	_place_sprite(preload("res://assets/art/village/stream_bank_left.png"), start, Vector2.ZERO, 4, 4)
-	_place_sprite(preload("res://assets/art/village/stream_bank_right.png"), start + Vector2(width, 0), Vector2(24, 0), 4, 4)
+	_place_sprite(preload("res://assets/art/village/stream_bed.png"), start, Vector2.ZERO, 2, 3)
+	_tile_strip(preload("res://assets/art/village/stream_surface.png"), start, Vector2(width, 48), Color.WHITE, 4, 2.0)
+	_place_sprite(preload("res://assets/art/village/stream_bank_left.png"), start, Vector2.ZERO, 2, 4)
+	_place_sprite(preload("res://assets/art/village/stream_bank_right.png"), start + Vector2(width, 0), Vector2(48, 0), 2, 4)
 	var fx := preload("res://assets/art/village/water_effects.tres")
-	_place_animation(_landmarks, fx, &"ripple", start + Vector2(width * 0.52, 24), Vector2(12, 6), 4, 4)
-	_place_sprite(preload("res://assets/art/village/step_stone_low.png"), start + Vector2(width * 0.32, 7), Vector2(8, 4), 4, 4)
-	_place_sprite(preload("res://assets/art/village/step_stone_high.png"), start + Vector2(width * 0.69, 4), Vector2(8, 4), 4, 4)
-	_water_reflection = _place_sprite(preload("res://assets/art/village/lamp_reflection.png"), start, Vector2(12, 6), 4, 4)
+	_place_animation(_landmarks, fx, &"ripple", start + Vector2(width * 0.52, 24), Vector2(24, 12), 2, 4)
+	_place_sprite(preload("res://assets/art/village/step_stone_low.png"), start + Vector2(width * 0.32, 7), Vector2(16, 8), 2, 4)
+	_place_sprite(preload("res://assets/art/village/step_stone_high.png"), start + Vector2(width * 0.69, 4), Vector2(16, 8), 2, 4)
+	_water_reflection = _place_sprite(preload("res://assets/art/village/lamp_reflection.png"), start, Vector2(24, 12), 2, 4)
 	_water_reflection.hide()
-	_water_splash = _place_animation(_landmarks, fx, &"splash", start, Vector2(15, 8), 4, 6)
+	_water_splash = _place_animation(_landmarks, fx, &"splash", start, Vector2(30, 16), 2, 6)
 	_water_splash.stop()
 	_water_splash.hide()
 	_water_splash.animation_finished.connect(_water_splash.hide)
@@ -933,7 +938,9 @@ func _build_kappa() -> void:
 	_kappa.z_index = 6
 	_kappa.hide()
 	_landmarks.add_child(_kappa)
-	_kappa_art = _place_animation(_kappa, preload("res://assets/art/village/kappa_poses.tres"), &"peek", Vector2(0, -KAPPA_BASE_Y), Vector2(20, 30), 4, 0)
+	_kappa_art = _place_animation(_kappa, preload("res://assets/art/village/kappa_poses.tres"), &"peek", Vector2(0, -KAPPA_BASE_Y), Vector2(40, 60), 2, 0)
+	_kappa_palm = Marker2D.new()
+	_kappa_art.add_child(_kappa_palm)
 
 
 func _splash_at(x: float) -> void:
@@ -948,9 +955,6 @@ func _update_water() -> void:
 	if _river_to <= _river_from:
 		return
 	var wading := _in_river(player.global_position.x)
-	_water_reflection.visible = wading
-	if wading:
-		_water_reflection.position = Vector2(clampf(player.lamp.global_position.x, _river_from + 26, _river_to - 26), GROUND_Y + 25)
 	if wading != player.in_water:
 		_splash_at(player.global_position.x)
 		_log_event("river_enter" if wading else "river_exit", "x=%.0f" % player.global_position.x)
@@ -958,6 +962,17 @@ func _update_water() -> void:
 	for ghost in _ghosts:
 		if is_instance_valid(ghost):
 			ghost.set("water", _in_river(ghost.global_position.x))
+
+
+## 等当前显示帧的握点更新完再投到水面。两岸各收 26 W，熄灯时不留暖斑。
+func _align_water_reflection() -> void:
+	if not is_instance_valid(_water_reflection):
+		return
+	var light := player.lamp.get_node("Light") as PointLight2D
+	_water_reflection.visible = player.in_water and light.visible
+	if _water_reflection.visible:
+		var x := clampf(light.global_position.x, _river_from + 26, _river_to - 26)
+		_water_reflection.position = Vector2(x, GROUND_Y + 25)
 
 
 ## 河童状态机：0 潜伏 → 1 冒头（0.45 s）→ 2 抱魂（2 s）→ 3 沉回（0.6 s）
@@ -1002,6 +1017,8 @@ func _update_kappa(delta: float) -> void:
 				_log_event("kappa_release", "d=%.0f" % soul.distance_to_lamp())
 				_kappa_state = 3
 				_kappa_t = 0.0
+			if _kappa_state == 3:
+				soul.end_grip(_kappa_palm)
 		3:
 			_kappa_t += delta
 			var sink := clampf(_kappa_t / GameConfig.KAPPA_SINK_TIME, 0.0, 1.0)
@@ -1030,7 +1047,23 @@ func _trigger_kappa() -> bool:
 	var x := clampf(soul.global_position.x - 52.0, _river_from + 20.0, _river_to - 20.0)
 	_kappa.position = Vector2(x, GROUND_Y + KAPPA_BASE_Y + KAPPA_DEPTH)
 	_kappa.modulate.a = 1.0
-	_kappa_art.flip_h = soul.global_position.x > x
+	# 以玩家和岸线之间的空位安排头盘、下掌和魂。只挪贴图，判定根、灯距和水线不动。
+	var keeper_x := player.global_position.x
+	if x > player.lamp.global_position.x:
+		# 靠左岸反身时，灯在左，河童从身后向右伸手。
+		_kappa_art.flip_h = true
+		_kappa_art.position.x = maxf(0.0, keeper_x + 44.0 - x)
+	elif x - _river_from < 44.0:
+		# 岸太窄，向外托魂，背甲仍搭在水沿。
+		_kappa_art.flip_h = false
+		_kappa_art.position.x = clampf(keeper_x - 46.0 - x, -34.0, 0.0)
+	else:
+		_kappa_art.flip_h = true
+		_kappa_art.position.x = -12.0
+	# 刚踏入第一块石时没有足够的横向空隙，让头盘从衣摆前露出。
+	_kappa_art.z_index = 1 if absf(_kappa_art.global_position.x - keeper_x) < 38.0 else 0
+	# 下掌相对水线锚点 (40,60) 的原图偏移。flip_h 只翻贴图，手点同步翻转。
+	_kappa_palm.position = Vector2(21 if _kappa_art.flip_h else -21, -17)
 	_kappa_art.animation = &"peek"
 	_splash_at(x)
 	_kappa.visible = true
@@ -1044,6 +1077,7 @@ func _trigger_kappa() -> bool:
 func _grip_soul() -> void:
 	soul.set_held(true)
 	_kappa_art.animation = &"hold"
+	soul.show_kappa_contact(_kappa_palm)
 	_kappa_state = 2
 	_kappa_t = 0.0
 	hud.flash_bell_notice("水　里　有　东　西")
@@ -1207,6 +1241,25 @@ func _build_sky() -> void:
 	_moon_disc.material = moonlight
 	_moon.add_child(_moon_disc)
 
+	var weather := FastNoiseLite.new()
+	weather.seed = 5639
+	weather.frequency = 0.012
+	weather.fractal_octaves = 4
+	var field := NoiseTexture2D.new()
+	field.width = 512
+	field.height = 256
+	field.seamless = true
+	field.noise = weather
+	var clouds := ColorRect.new()
+	clouds.name = "NightClouds"
+	clouds.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	clouds.size = Vector2(1920,1080)
+	var cloud_material := ShaderMaterial.new()
+	cloud_material.shader = preload("res://assets/art/env/parallax/night_clouds.gdshader")
+	cloud_material.set_shader_parameter("weather", field)
+	clouds.material = cloud_material
+	_sky_layer.add_child(clouds)
+
 
 ## 每帧按剩余时间推进时辰：月亮由右上向西沉到左下，天色渐亮、星渐隐、月转暖白。
 func _update_sky() -> void:
@@ -1290,9 +1343,9 @@ func _build_landmark(kind: String, cx: float, w: float, h: float, plaque_text: S
 			else:
 				_place_scene(preload("res://scenes/art/village_sign.tscn"), foot)
 		"offering_table":
-			_place_sprite(preload("res://assets/art/cemetery/offering_table.png"), foot, Vector2(27.5, 23))
+			_place_sprite(preload("res://assets/art/cemetery/offering_table.png"), foot, Vector2(55, 46), 2.0)
 		"tombstone":
-			_place_sprite(preload("res://assets/art/cemetery/tombstone_gate.png"), foot, Vector2(19, 50))
+			_place_sprite(preload("res://assets/art/cemetery/tombstone_gate.png"), foot, Vector2(38, 100), 2.0)
 		"ancestral_hall":
 			_place_scene(preload("res://scenes/art/ancestral_hall.tscn"), foot)
 		"archway":
@@ -1377,7 +1430,7 @@ func _on_red_candle_picked(candle: Node2D) -> void:
 
 func _add_altar() -> void:
 	var x := float(_data["altar_x"])
-	_place_sprite(preload("res://assets/art/village/candle_altar.png"), Vector2(x, GROUND_Y), Vector2(11.5, 40))
+	_place_sprite(preload("res://assets/art/village/candle_altar.png"), Vector2(x, GROUND_Y), Vector2(23, 80), 2.0)
 	var wick := Vector2(x, GROUND_Y - 88.0)
 	_altar_glow = Polygon2D.new()
 	_altar_glow.color = Color(0.95, 0.71, 0.37)

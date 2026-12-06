@@ -152,10 +152,10 @@ func _refresh() -> void:
 ## 用内建 GradientTexture2D 生成径向光斑，不依赖任何外部贴图
 func _make_radial_texture() -> GradientTexture2D:
 	var gradient := Gradient.new()
-	gradient.offsets = PackedFloat32Array([0.0, 0.6, 1.0])
+	gradient.offsets = PackedFloat32Array([0.0, 0.34, 1.0])
 	gradient.colors = PackedColorArray([
 		Color(1, 1, 1, 1.0),
-		Color(1, 1, 1, 0.45),
+		Color(1, 0.89, 0.74, 0.54),
 		Color(1, 1, 1, 0.0),
 	])
 	var tex := GradientTexture2D.new()

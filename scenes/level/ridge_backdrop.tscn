@@ -25,9 +25,9 @@ shader_parameter/ridge = ExtResource("tex_02")
 shader_parameter/fog_noise = SubResource("MistTexture")
 shader_parameter/front_ridge = ExtResource("tex_01")
 shader_parameter/has_front_ridge = true
-shader_parameter/bank_height = 32.0
-shader_parameter/mist_color = Color(0.27843, 0.35686, 0.46667, 1)
-shader_parameter/density = 0.57
+shader_parameter/bank_height = 53.0
+shader_parameter/mist_color = Color(0.365, 0.447, 0.549, 1)
+shader_parameter/density = 0.80
 shader_parameter/wind = 0.005
 shader_parameter/phase = 0
 
@@ -38,9 +38,9 @@ shader_parameter/ridge = ExtResource("tex_01")
 shader_parameter/fog_noise = SubResource("MistTexture")
 shader_parameter/front_ridge = ExtResource("tex_00")
 shader_parameter/has_front_ridge = true
-shader_parameter/bank_height = 39.0
-shader_parameter/mist_color = Color(0.22745, 0.30588, 0.42353, 1)
-shader_parameter/density = 0.58
+shader_parameter/bank_height = 60.0
+shader_parameter/mist_color = Color(0.278, 0.357, 0.467, 1)
+shader_parameter/density = 0.78
 shader_parameter/wind = -0.004
 shader_parameter/phase = 0.37
 

@@ -1,0 +1,512 @@
+{
+  "version": "v0.0.2",
+  "spec": "D06 v0.4.8",
+  "palette": "D09 夜路32色 v0.0.7",
+  "units": "锚点从未裁画布左上角计，以 A px 标注。frame_ms 为独立动画帧的播放时长。各文件路径相对工程根目录，ZIP 中的 PNG 直接按资源 ID 命名。",
+  "images": [
+    {
+      "id": "kappa_peek",
+      "file": "assets/art/village/kappa_peek.png",
+      "size_A": [
+        80,
+        80
+      ],
+      "anchor_A": [
+        40,
+        60
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        160,
+        160
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 1,
+      "frame_ms": null,
+      "loop": false,
+      "sequence": "河童四态分别由状态机切换",
+      "visible_colors": 13,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/kappa_poses_master.png",
+      "source_crop": [
+        209,
+        394,
+        255,
+        136
+      ],
+      "sha256": "486d1a4c6be5a637e0da8ea7f498f57fd3921afdce4120d55e76bfe270cb6106"
+    },
+    {
+      "id": "kappa_rise",
+      "file": "assets/art/village/kappa_rise.png",
+      "size_A": [
+        80,
+        80
+      ],
+      "anchor_A": [
+        40,
+        60
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        160,
+        160
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 1,
+      "frame_ms": null,
+      "loop": false,
+      "sequence": "河童四态分别由状态机切换",
+      "visible_colors": 13,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/kappa_poses_master.png",
+      "source_crop": [
+        809,
+        214,
+        316,
+        316
+      ],
+      "sha256": "ff52cb0e20509d794dd62206ee5ce698f2ccda0e44917072868c99157d8d2ed0"
+    },
+    {
+      "id": "kappa_reach",
+      "file": "assets/art/village/kappa_reach.png",
+      "size_A": [
+        80,
+        80
+      ],
+      "anchor_A": [
+        40,
+        60
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        160,
+        160
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 1,
+      "frame_ms": null,
+      "loop": false,
+      "sequence": "河童四态分别由状态机切换",
+      "visible_colors": 12,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/kappa_poses_master.png",
+      "source_crop": [
+        38,
+        794,
+        534,
+        309
+      ],
+      "sha256": "8a16ea40b50deb8be96f32ce339f6150b8dac19777518bdfd76a601a013bca47"
+    },
+    {
+      "id": "kappa_hold",
+      "file": "assets/art/village/kappa_hold.png",
+      "size_A": [
+        80,
+        80
+      ],
+      "anchor_A": [
+        40,
+        60
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        160,
+        160
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 1,
+      "frame_ms": null,
+      "loop": false,
+      "sequence": "河童四态分别由状态机切换",
+      "visible_colors": 12,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/kappa_poses_master.png",
+      "source_crop": [
+        741,
+        778,
+        451,
+        318
+      ],
+      "sha256": "634e0f31277fee6007e75e53f6cfa4e3ca70875ff049c156c9dfcc4619fa0bd6"
+    },
+    {
+      "id": "stream_bank_left",
+      "file": "assets/art/village/stream_bank_left.png",
+      "size_A": [
+        48,
+        24
+      ],
+      "anchor_A": [
+        0,
+        0
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        96,
+        48
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 1,
+      "frame_ms": null,
+      "loop": false,
+      "sequence": "静态",
+      "visible_colors": 10,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/stream_stones_master.png",
+      "source_crop": [
+        26,
+        94,
+        1018,
+        223
+      ],
+      "sha256": "91003005b176aeba7e7d5d849ea7dfa3556c6dc14d184ddd89b352b78f873b27"
+    },
+    {
+      "id": "stream_bank_right",
+      "file": "assets/art/village/stream_bank_right.png",
+      "size_A": [
+        48,
+        24
+      ],
+      "anchor_A": [
+        48,
+        0
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        96,
+        48
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 1,
+      "frame_ms": null,
+      "loop": false,
+      "sequence": "静态",
+      "visible_colors": 10,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/stream_stones_master.png",
+      "source_crop": [
+        1158,
+        72,
+        989,
+        245
+      ],
+      "sha256": "92905d0405bcee50ff87c1eb99ad24fa76b1393dbedc137f921b5ea4ceb0a47b"
+    },
+    {
+      "id": "step_stone_low",
+      "file": "assets/art/village/step_stone_low.png",
+      "size_A": [
+        32,
+        16
+      ],
+      "anchor_A": [
+        16,
+        8
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        64,
+        32
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 1,
+      "frame_ms": null,
+      "loop": false,
+      "sequence": "静态",
+      "visible_colors": 11,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/stream_stones_master.png",
+      "source_crop": [
+        206,
+        492,
+        675,
+        145
+      ],
+      "sha256": "aec610ad0876d1e05b4315e3a293fcbb3b6a1db9e9493ccbb5d851fccc14cd10"
+    },
+    {
+      "id": "step_stone_high",
+      "file": "assets/art/village/step_stone_high.png",
+      "size_A": [
+        32,
+        16
+      ],
+      "anchor_A": [
+        16,
+        8
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        64,
+        32
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 1,
+      "frame_ms": null,
+      "loop": false,
+      "sequence": "静态",
+      "visible_colors": 11,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/stream_stones_master.png",
+      "source_crop": [
+        1290,
+        458,
+        674,
+        178
+      ],
+      "sha256": "f4eab168d23845bcb9f1d81e1a08d5ca6f4cfb862cb9c45baa25cffc03deaf67"
+    },
+    {
+      "id": "stream_surface",
+      "file": "assets/art/village/stream_surface.png",
+      "size_A": [
+        48,
+        24
+      ],
+      "anchor_A": [
+        0,
+        0
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        96,
+        48
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 1,
+      "frame_ms": null,
+      "loop": false,
+      "sequence": "静态",
+      "visible_colors": 8,
+      "source": "docs/assets/art/源文件/场景原图/15-村口浅溪试色原图-v0.0.6.png",
+      "source_crop": [
+        740,
+        787,
+        120,
+        32
+      ],
+      "sha256": "f013b071c08a4a5a37f4b27ff0a395168b096c598dd001492cb869bee013318c"
+    },
+    {
+      "id": "stream_bed",
+      "file": "assets/art/village/stream_bed.png",
+      "size_A": [
+        90,
+        24
+      ],
+      "anchor_A": [
+        0,
+        0
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        180,
+        48
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 1,
+      "frame_ms": null,
+      "loop": false,
+      "sequence": "静态",
+      "visible_colors": 9,
+      "source": "docs/assets/art/源文件/场景原图/15-村口浅溪试色原图-v0.0.6.png",
+      "source_crop": [
+        1126,
+        811,
+        161,
+        65
+      ],
+      "sha256": "70d3c300d95e51471f2ab18325636e6dcd05b37d096c78b981d95daa8fcfa749"
+    },
+    {
+      "id": "ripple_00",
+      "file": "assets/art/village/ripple_00.png",
+      "size_A": [
+        48,
+        24
+      ],
+      "anchor_A": [
+        24,
+        12
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        96,
+        48
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 2,
+      "frame_ms": 290,
+      "loop": true,
+      "sequence": "涟漪",
+      "visible_colors": 4,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/water_effects_master.png",
+      "source_crop": [
+        233,
+        169,
+        260,
+        47
+      ],
+      "sha256": "778c84e7f938b54bd4d0371a20ebeb6cbc8d5b07c73f20a0d4392c29e804f689"
+    },
+    {
+      "id": "ripple_01",
+      "file": "assets/art/village/ripple_01.png",
+      "size_A": [
+        48,
+        24
+      ],
+      "anchor_A": [
+        24,
+        12
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        96,
+        48
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 2,
+      "frame_ms": 310,
+      "loop": true,
+      "sequence": "涟漪",
+      "visible_colors": 3,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/water_effects_master.png",
+      "source_crop": [
+        839,
+        159,
+        613,
+        73
+      ],
+      "sha256": "80092ffc2ebb4e47b0853c8d332b8d6e92b8e7eb41b5c9491efb2441430c8421"
+    },
+    {
+      "id": "splash_00",
+      "file": "assets/art/village/splash_00.png",
+      "size_A": [
+        60,
+        16
+      ],
+      "anchor_A": [
+        30,
+        16
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        120,
+        32
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 3,
+      "frame_ms": 80,
+      "loop": false,
+      "sequence": "水花",
+      "visible_colors": 7,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/water_effects_master.png",
+      "source_crop": [
+        247,
+        505,
+        272,
+        86
+      ],
+      "sha256": "e14669dc5fc9fca2f28ae89586e5f9f858ec247723179387549e0babe0515307"
+    },
+    {
+      "id": "splash_01",
+      "file": "assets/art/village/splash_01.png",
+      "size_A": [
+        60,
+        16
+      ],
+      "anchor_A": [
+        30,
+        16
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        120,
+        32
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 3,
+      "frame_ms": 110,
+      "loop": false,
+      "sequence": "水花",
+      "visible_colors": 5,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/water_effects_master.png",
+      "source_crop": [
+        899,
+        395,
+        458,
+        201
+      ],
+      "sha256": "fa39619d135c133c20ee0cb64f395f5d3a378c2a8ffba6b5c7588d39b1fd5497"
+    },
+    {
+      "id": "splash_02",
+      "file": "assets/art/village/splash_02.png",
+      "size_A": [
+        60,
+        16
+      ],
+      "anchor_A": [
+        30,
+        16
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        120,
+        32
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 3,
+      "frame_ms": 130,
+      "loop": false,
+      "sequence": "水花",
+      "visible_colors": 5,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/water_effects_master.png",
+      "source_crop": [
+        174,
+        789,
+        435,
+        115
+      ],
+      "sha256": "e20e9238884edbdcc380bc922e84db7758b42aaafb84d427f03ac2b9c4204ad5"
+    },
+    {
+      "id": "lamp_reflection",
+      "file": "assets/art/village/lamp_reflection.png",
+      "size_A": [
+        48,
+        24
+      ],
+      "anchor_A": [
+        24,
+        12
+      ],
+      "world_per_art_pixel": 2,
+      "world_size": [
+        96,
+        48
+      ],
+      "frames_in_png": 1,
+      "clip_frames": 1,
+      "frame_ms": null,
+      "loop": false,
+      "sequence": "静态",
+      "visible_colors": 2,
+      "source": "docs/assets/art/源文件/村口浅溪与河童-v0.0.2/原画/water_effects_master.png",
+      "source_crop": [
+        965,
+        804,
+        328,
+        84
+      ],
+      "sha256": "463434d9e4c9c4e9feb1b94c7aceb96e3d29efba91f58f2aa6c0645d9c6dd3d1"
+    }
+  ],
+  "master_generation": {
+    "tool": "imagegen",
+    "prompts": {
+      "k": "One production character animation atlas, uniform 2 by 2 grid with FOUR completely isolated side-scrolling spectral kappa upper-body poses. True transparent background. Match village night pixel painting reference for this small furtive creature. Kappa water imp with distinctive shallow saucer depression on a round head, wet ragged dark bob, blunt short turtle beak, hunched turtle back, small expressive eyes, long webbed hands. All FOUR face LEFT, body centered near cell center. Same scale each, single horizontal cut across belly where it submerges. Top LEFT peeking (only eyes, forehead, head plate), top RIGHT rising waist-up, bottom LEFT stretching both arms far to LEFT, bottom RIGHT HOLDING an invisible wisp a little above and well LEFT of the chest, with two long curved arms and open fingers separated vertically around an EMPTY transparent space. Never draw the wisp/soul or water. No scenery, no strokes outside each figure, no labels. Blue slate ink silhouette, cold muted teal-grey face/knuckles and dull wet shell, two little gray eye glints. Elegant controlled hand-pixel clusters, clear silhouette and crisp outer contour, designed to still read at 60 pixels tall, no black cartoon lines. Four equal spacious padded square cells; all separated. No letters.",
+      "t": "One pixel art environment asset atlas for the side-on moonlit rural creek in the reference, under deep blue night lighting. Transparent sprite sheet, EXACTLY four isolated modules well separated in 2 columns x 2 rows. Top left: long left bank shelf, low stacked wet shale, slight droop at RIGHT toward open water, a few tiny tufts of sedge. Top right: different right bank rocky shelf with sloping edge at LEFT toward water. Lower left: one FLAT LOW wide smooth oval bluish stepping stone with wet plain top face and highlight on rim. Lower right: one slightly raised, uneven angular stepping stone with chiseled planes and wet dark base. All four have long horizontal silhouettes (about 3:1). Side view seen slightly from above as in reference. Stylized handcrafted pixel-painting, wet mineral, slate blue-grey #2d405c #3a4e6c #475b77 shadows #171e27, restrained edge lighting. Clear chunky contour and flat large pixel clusters, compact low shapes. No puddles under any piece, no humans, no ornamental frames, true alpha throughout gaps, no text/grid.",
+      "f": "A single transparent 2D game water VFX sprite atlas, EXACT 2 columns × 3 rows of SIX SEPARATE graphics on clear alpha. All orthographic side-on compressed perspective. Chinese moonlit creek, handplaced pixel clusters, subtle slate blue-grey (#3a4e6c,#475b77,#5d728c), no white, no glow background. FIRST ROW left: small tight horizontal elliptical water ripple around an invisible pebble, 2 broken slim arcs; right: same ripple expanded laterally, thinner fragmented arcs fading. SECOND ROW left: initial small low central two-lobed outward splash with short water crest; right: highest crown splash with several separated droplets, droplets fan from a central horizontal base. THIRD ROW left: landing splash with wide low scattered droplets and settling arc; right: subdued AMBER reflected light on water, 4 thin broken horizontal ochre/copper streaks grouped as an oblique tapered dash pattern, no source lantern. Every piece centered in its own cell and separated by generous padding with nothing touching cell borders. No underlying water tile, no stones or props, no letters or frame. Preserve dramatic negative space. Pixel details should hold when graphics reach a width of 24 to 50 pixels in a game."
+    }
+  }
+}

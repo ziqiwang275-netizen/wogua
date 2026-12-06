@@ -15,6 +15,6 @@ shape = SubResource("CircleShape2D_pick")
 
 [node name="Visual" type="Sprite2D" parent="."]
 texture = ExtResource("art")
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 centered = false
-offset = Vector2(-6.5, -5)
+offset = Vector2(-13, -10)

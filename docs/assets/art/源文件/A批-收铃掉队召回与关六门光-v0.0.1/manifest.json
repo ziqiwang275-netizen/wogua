@@ -1,0 +1,397 @@
+{
+  "batch": "A批-收铃掉队召回与关六门光-v0.0.1",
+  "date": "2026-12-05",
+  "art_spec": "D06 v0.4.11",
+  "palette": "D09 夜路 32 色 v0.0.7",
+  "coordinates": "原画左上原点，向右、向下为正。场景分件坐标是该裁片左上角在全幅中的落点。",
+  "maps": [
+    "墓地",
+    "村口"
+  ],
+  "sprites": [
+    {
+      "id": "player_bell_hold",
+      "frame_px": [
+        96,
+        96
+      ],
+      "frames": 2,
+      "sheet_px": [
+        192,
+        96
+      ],
+      "layout": "水平 2×1，外边距与间距均为 0",
+      "anchor_xy": [
+        48,
+        79
+      ],
+      "frame_ms": [
+        150,
+        150
+      ],
+      "loop": false,
+      "phase": "抬腕、绷紧后保持到松手",
+      "facing": "向右，反向镜像",
+      "runtime": "assets/art/chr/player/player_bell_hold_sheet.png",
+      "editable": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分件/player_bell_hold/player_bell_hold.aseprite",
+      "sheet": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分件/player_bell_hold/player_bell_hold_sheet.png",
+      "parts": [
+        "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分件/player_bell_hold/player_bell_hold_00.png",
+        "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分件/player_bell_hold/player_bell_hold_01.png"
+      ],
+      "bell_grip_xy": [
+        [
+          60,
+          41
+        ],
+        [
+          53,
+          44
+        ]
+      ],
+      "lamp_grip_xy": [
+        [
+          57,
+          53
+        ],
+        [
+          59,
+          53
+        ]
+      ],
+      "moving_cut_y": 62
+    },
+    {
+      "id": "soul_straggle",
+      "frame_px": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "sheet_px": [
+        64,
+        32
+      ],
+      "layout": "水平 2×1，外边距与间距均为 0",
+      "anchor_xy": [
+        16,
+        28
+      ],
+      "frame_ms": [
+        180,
+        180
+      ],
+      "loop": true,
+      "phase": "悬停、下垂",
+      "facing": "向右，反向镜像",
+      "runtime": "assets/art/common/soul_straggle_sheet.png",
+      "editable": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分件/soul_straggle/soul_straggle.aseprite",
+      "sheet": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分件/soul_straggle/soul_straggle_sheet.png",
+      "parts": [
+        "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分件/soul_straggle/soul_straggle_00.png",
+        "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分件/soul_straggle/soul_straggle_01.png"
+      ]
+    },
+    {
+      "id": "soul_recall",
+      "frame_px": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "sheet_px": [
+        64,
+        32
+      ],
+      "layout": "水平 2×1，外边距与间距均为 0",
+      "anchor_xy": [
+        16,
+        28
+      ],
+      "frame_ms": [
+        125,
+        125
+      ],
+      "loop": false,
+      "phase": "向灯收拢、回稳",
+      "facing": "向右，反向镜像",
+      "runtime": "assets/art/common/soul_recall_sheet.png",
+      "editable": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分件/soul_recall/soul_recall.aseprite",
+      "sheet": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分件/soul_recall/soul_recall_sheet.png",
+      "parts": [
+        "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分件/soul_recall/soul_recall_00.png",
+        "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分件/soul_recall/soul_recall_01.png"
+      ]
+    }
+  ],
+  "concepts": [
+    {
+      "id": "ch01_sc06_yin_yang_fork_far",
+      "size_px": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor_xy": [
+        0,
+        0
+      ],
+      "editable": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分层/ch01_sc06_yin_yang_fork_far.ora",
+      "proof": "docs/assets/art/设计稿/A批-收铃掉队召回与关六门光-v0.0.1/场景/ch01_sc06_yin_yang_fork_far.png",
+      "layers": [
+        {
+          "layer": "远路树拱与远山",
+          "position_xy": [
+            0,
+            0
+          ],
+          "size_px": [
+            960,
+            540
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1
+        },
+        {
+          "layer": "手灯落在路面的暖光",
+          "position_xy": [
+            288,
+            338
+          ],
+          "size_px": [
+            299,
+            165
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1,
+          "transparent_png": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/关六分件/far/手灯落在路面的暖光.png"
+        },
+        {
+          "layer": "路肩界碑",
+          "position_xy": [
+            293,
+            394
+          ],
+          "size_px": [
+            28,
+            52
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1,
+          "transparent_png": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/关六分件/far/路肩界碑.png"
+        },
+        {
+          "layer": "妹妹的魂",
+          "position_xy": [
+            365,
+            420
+          ],
+          "size_px": [
+            13,
+            19
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1,
+          "transparent_png": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/关六分件/far/妹妹的魂.png"
+        },
+        {
+          "layer": "提灯人",
+          "position_xy": [
+            350,
+            340
+          ],
+          "size_px": [
+            137,
+            137
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1,
+          "transparent_png": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/关六分件/far/提灯人.png"
+        },
+        {
+          "layer": "手灯灯壳",
+          "position_xy": [
+            420,
+            414
+          ],
+          "size_px": [
+            13,
+            16
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1,
+          "transparent_png": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/关六分件/far/手灯灯壳.png"
+        },
+        {
+          "layer": "灯芯",
+          "position_xy": [
+            424,
+            419
+          ],
+          "size_px": [
+            4,
+            7
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1,
+          "transparent_png": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/关六分件/far/灯芯.png"
+        }
+      ]
+    },
+    {
+      "id": "ch01_sc06_yin_yang_fork_threshold",
+      "size_px": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor_xy": [
+        0,
+        0
+      ],
+      "editable": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分层/ch01_sc06_yin_yang_fork_threshold.ora",
+      "proof": "docs/assets/art/设计稿/A批-收铃掉队召回与关六门光-v0.0.1/场景/ch01_sc06_yin_yang_fork_threshold.png",
+      "layers": [
+        {
+          "layer": "门内侧与冷色路面",
+          "position_xy": [
+            0,
+            0
+          ],
+          "size_px": [
+            960,
+            540
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1
+        },
+        {
+          "layer": "白门",
+          "position_xy": [
+            573,
+            82
+          ],
+          "size_px": [
+            237,
+            302
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1,
+          "transparent_png": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/关六分件/threshold/白门.png"
+        },
+        {
+          "layer": "门光投地",
+          "position_xy": [
+            224,
+            382
+          ],
+          "size_px": [
+            530,
+            122
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1,
+          "transparent_png": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/关六分件/threshold/门光投地.png"
+        },
+        {
+          "layer": "门柱止步投影",
+          "position_xy": [
+            454,
+            380
+          ],
+          "size_px": [
+            185,
+            111
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1,
+          "transparent_png": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/关六分件/threshold/门柱止步投影.png"
+        },
+        {
+          "layer": "提灯人",
+          "position_xy": [
+            370,
+            337
+          ],
+          "size_px": [
+            173,
+            173
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1,
+          "transparent_png": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/关六分件/threshold/提灯人.png"
+        },
+        {
+          "layer": "手灯灯壳",
+          "position_xy": [
+            457,
+            430
+          ],
+          "size_px": [
+            16,
+            20
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1,
+          "transparent_png": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/关六分件/threshold/手灯灯壳.png"
+        },
+        {
+          "layer": "妹妹在门沿回望",
+          "position_xy": [
+            642,
+            352
+          ],
+          "size_px": [
+            24,
+            35
+          ],
+          "anchor_xy": [
+            0,
+            0
+          ],
+          "frames": 1,
+          "transparent_png": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/关六分件/threshold/妹妹在门沿回望.png"
+        }
+      ]
+    }
+  ]
+}

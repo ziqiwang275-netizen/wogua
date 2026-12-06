@@ -5,28 +5,42 @@
 [node name="HUD" type="CanvasLayer"]
 script = ExtResource("1_hud")
 
+[node name="Supplies" type="Panel" parent="."]
+offset_left = 26.0
+offset_top = 20.0
+offset_right = 442.0
+offset_bottom = 151.0
+mouse_filter = 2
+
+[node name="ClockPlate" type="Panel" parent="."]
+offset_left = 1710.0
+offset_top = 20.0
+offset_right = 1894.0
+offset_bottom = 103.0
+mouse_filter = 2
+
 [node name="OilBar" type="ProgressBar" parent="."]
 offset_left = 48.0
-offset_top = 40.0
-offset_right = 468.0
-offset_bottom = 76.0
+offset_top = 76.0
+offset_right = 419.0
+offset_bottom = 84.0
 max_value = 120.0
 value = 120.0
 show_percentage = false
 
 [node name="OilText" type="Label" parent="."]
 offset_left = 48.0
-offset_top = 82.0
+offset_top = 30.0
 offset_right = 700.0
-offset_bottom = 116.0
+offset_bottom = 70.0
 theme_override_colors/font_color = Color(0.93, 0.88, 0.76, 1)
 theme_override_font_sizes/font_size = 26
 text = "灯油 120 / 120　·　灯焰 4 档"
 
 [node name="Timer" type="Label" parent="."]
 offset_left = 1560.0
-offset_top = 36.0
-offset_right = 1876.0
+offset_top = 28.0
+offset_right = 1870.0
 offset_bottom = 92.0
 theme_override_colors/font_color = Color(0.93, 0.88, 0.76, 1)
 theme_override_font_sizes/font_size = 44
@@ -46,9 +60,9 @@ horizontal_alignment = 1
 
 [node name="OfferingText" type="Label" parent="."]
 offset_left = 48.0
-offset_top = 118.0
+offset_top = 94.0
 offset_right = 560.0
-offset_bottom = 150.0
+offset_bottom = 137.0
 theme_override_colors/font_color = Color(0.9, 0.84, 0.62, 1)
 theme_override_font_sizes/font_size = 24
 text = "素供 × 0　红烛 × 0"
@@ -69,7 +83,7 @@ offset_left = 48.0
 offset_top = 186.0
 offset_right = 460.0
 offset_bottom = 218.0
-theme_override_colors/font_color = Color(0.86, 0.62, 0.88, 1)
+theme_override_colors/font_color = Color(0.90, 0.58, 0.53, 1)
 theme_override_font_sizes/font_size = 24
 text = "怨念 0 / 60"
 

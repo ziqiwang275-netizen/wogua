@@ -1,7 +1,9 @@
-[gd_scene load_steps=3 format=3]
+[gd_scene load_steps=4 format=3]
 
 [ext_resource type="Texture2D" path="res://assets/art/common/soul_float.png" id="soul"]
 [ext_resource type="Script" path="res://scripts/soul/soul.gd" id="1_soul"]
+
+[ext_resource type="SpriteFrames" path="res://assets/art/common/fx_soul_dissolve.tres" id="disperse"]
 
 [node name="Soul" type="Node2D"]
 z_index = 6
@@ -20,3 +22,13 @@ texture = ExtResource("soul")
 scale = Vector2(3.2, 3.2)
 centered = false
 offset = Vector2(-16, -28)
+
+[node name="Dissolve" type="AnimatedSprite2D" parent="Visual"]
+visible = false
+scale = Vector2(3.2, 3.2)
+centered = false
+offset = Vector2(-9, -22)
+sprite_frames = ExtResource("disperse")
+animation = &"disperse"
+
+[connection signal="animation_finished" from="Visual/Dissolve" to="Visual" method="hide"]

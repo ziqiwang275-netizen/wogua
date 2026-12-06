@@ -43,7 +43,8 @@ void fragment() {
 				* (1.0 - smoothstep(road_y, road_y + height * 0.30, y));
 		}
 		float below_crest = texture(ridge, sample_uv - vec2(0.0, 5.0 / size_px.y)).a;
+		float ribbon = 0.5 + 0.5 * sin(y * 0.19 + broad * 9.0 + wisp * 4.0 + TIME * wind * 19.0);
 		float clouds = smoothstep(0.23, 0.76, 0.45 * broad + 0.55 * wisp);
-		COLOR = vec4(mix(rock.rgb, mist_color.rgb, foot * below_crest * density * mix(0.25, 1.0, clouds)), rock.a);
+		COLOR = vec4(mix(rock.rgb, mist_color.rgb, foot * below_crest * density * mix(0.36, 1.0, clouds) * mix(0.72,1.0,ribbon)), rock.a);
 	}
 }

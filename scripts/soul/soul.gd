@@ -45,6 +45,17 @@ var _last_x := 0.0
 @onready var _halo: Polygon2D = $Visual/Halo
 const DRAG_SKIN := preload("res://assets/art/cemetery/soul_drag_contact.png")
 const FLOAT_SKIN := preload("res://assets/art/common/soul_float.png")
+const STRAGGLE_SKIN := preload("res://assets/art/common/soul_straggle_sheet.png")
+const RECALL_SKIN := preload("res://assets/art/common/soul_recall_sheet.png")
+const STRAGGLE_FRAME_TIME := 0.18
+const RECALL_FRAME_TIME := 0.125
+var _recall_visual_left := 0.0
+var _recall_facing := 1.0
+var _grip_socket: Marker2D
+var _grip_offset := Vector2.ZERO
+var _grip_start := Vector2.ZERO
+var _grip_in := 0.0
+var _grip_out := 0.0
 var _drag_pose_left := 0.0
 @onready var _core: Sprite2D = $Visual/Core
 
@@ -143,18 +154,63 @@ func _physics_process(delta: float) -> void:
 
 ## 漂浮表现 + 离散后的观察窗口。
 ## 所有形变只写在 Visual 子节点上，判定用的 global_position 一律不动。
-func show_drag_contact(direction: float) -> void:
+## 夹持只驱动 Visual。魂的根节点继续负责拖距、离灯和掉队判定。
+func _begin_grip(socket: Marker2D, offset: Vector2) -> void:
+	_recall_visual_left = 0.0
+	_grip_socket = socket
+	_grip_offset = offset
+	_grip_start = _visual.global_position
+	_grip_in = 0.0
+	_grip_out = 0.0
+
+
+func show_paper_contact(socket: Marker2D) -> void:
+	_cancel_contact()
+	_begin_grip(socket, Vector2(0, 20))
+
+
+func show_kappa_contact(palm: Marker2D) -> void:
+	_cancel_contact()
+	_begin_grip(palm, Vector2.ZERO)
+
+
+func end_grip(socket: Marker2D) -> void:
+	if socket != _grip_socket:
+		return
+	_grip_start = _visual.global_position
+	_grip_socket = null
+	_grip_out = 1.0
+
+
+func show_drag_contact(direction: float, socket: Marker2D = null) -> void:
 	_drag_pose_left = 0.36
+	_recall_visual_left = 0.0
+	_core.hframes = 1
 	_core.texture = DRAG_SKIN
+	_core.offset = Vector2(-32, -56)
+	_core.scale = Vector2(1.6, 1.6)
 	_core.flip_h = direction < 0.0
+	if socket != null:
+		_begin_grip(socket, Vector2(27, 24))
+		# 拖距在这一物理帧一次结算，受牵衣角也在这一帧扣住鬼手。
+		_grip_in = 1.0
+		_visual.global_position = socket.to_global(_grip_offset)
+
+
+func _restore_float_skin() -> void:
+	_core.hframes = 1
+	_core.texture = FLOAT_SKIN
+	_core.offset = Vector2(-16, -28)
+	_core.scale = Vector2(3.2, 3.2)
+	_core.flip_h = false
 
 
 func _process(delta: float) -> void:
 	if _drag_pose_left > 0.0:
 		_drag_pose_left -= delta
 		if _drag_pose_left <= 0.0:
-			_core.texture = FLOAT_SKIN
-			_core.flip_h = false
+			_restore_float_skin()
+	_update_feedback_skin(delta)
 	_animate(delta)
 	if state == State.DISPERSE:
 		modulate.a = maxf(0.0, modulate.a - delta * 0.9)
@@ -162,6 +218,30 @@ func _process(delta: float) -> void:
 
 
 ## 上下浮动 + 轻微左右摆 + 拖行时魂火后倾 + 光晕呼吸；掉队时加速、转暖、微涨
+func _update_feedback_skin(delta: float) -> void:
+	if state == State.DISPERSE or _drag_pose_left > 0.0:
+		return
+	if held or captured or is_instance_valid(_grip_socket):
+		_recall_visual_left = 0.0
+		if _core.texture != FLOAT_SKIN:
+			_restore_float_skin()
+	elif state == State.STRAGGLE:
+		_recall_visual_left = 0.0
+		_core.texture = STRAGGLE_SKIN
+		_core.hframes = 2
+		_core.frame = int(t_lost / STRAGGLE_FRAME_TIME) % 2
+		_core.flip_h = _lamp != null and _lamp.global_position.x < global_position.x
+	elif _recall_visual_left > 0.0:
+		# 归位判定只占一物理帧，衣摆的收势单独计时。
+		_core.texture = RECALL_SKIN
+		_core.hframes = 2
+		_core.frame = 0 if _recall_visual_left > RECALL_FRAME_TIME else 1
+		_core.flip_h = _recall_facing < 0.0
+		_recall_visual_left = maxf(0.0, _recall_visual_left - delta)
+	elif _core.texture != FLOAT_SKIN:
+		_restore_float_skin()
+
+
 func _animate(delta: float) -> void:
 	var straggling := state == State.STRAGGLE
 	var rate := 1.7 if straggling else 1.0
@@ -175,6 +255,12 @@ func _animate(delta: float) -> void:
 	if is_zero_approx(side):
 		side = -1.0
 	_visual.position = Vector2(side * FLOAT_BACK + sway, FLOAT_BASE_Y + bob - _rise)
+	if is_instance_valid(_grip_socket):
+		_grip_in = minf(_grip_in + delta / 0.10, 1.0)
+		_visual.global_position = _grip_start.lerp(_grip_socket.to_global(_grip_offset), smoothstep(0.0, 1.0, _grip_in))
+	elif _grip_out > 0.0:
+		_grip_out = maxf(_grip_out - delta / 0.12, 0.0)
+		_visual.global_position = _visual.global_position.lerp(_grip_start, smoothstep(0.0, 1.0, _grip_out))
 
 	# 拖行后倾：向右移动时火焰尖向后倒，停下自然回正
 	var dx := global_position.x - _last_x
@@ -202,6 +288,7 @@ func recall(facing: float) -> void:
 		return
 	if lure_x >= 0.0 and absf(global_position.x - lure_x) <= lure_radius:
 		lure_x = -1.0
+	_cancel_contact()
 	send_x = -1.0
 	# 落点必须在牵引半径「里面」：低油时 lead 可能小于 D_RECALL(48)，
 	# 那样摇铃反而把魂放到圈外、当场判掉队（实测油 < 26 时铃彻底失效）。留 12 px 余量。
@@ -209,11 +296,14 @@ func recall(facing: float) -> void:
 	global_position.x = _lamp.global_position.x - facing * back
 	t_lost = 0.0
 	held = false
+	_recall_facing = facing
+	_recall_visual_left = 2.0 * RECALL_FRAME_TIME
 	_set_state(State.RECALL)
 
 
 ## 敲门：魂穿门消失（离场、不可见），位置落在门内，等待摇铃
 func capture_into_house(house_x: float) -> void:
+	_cancel_contact()
 	captured = true
 	visible = false
 	global_position.x = house_x
@@ -232,4 +322,17 @@ func _set_state(next: State) -> void:
 		return
 	var prev := state
 	state = next
+	if next == State.DISPERSE:
+		_core.hide()
+		_halo.hide()
+		var dissolve := $Visual/Dissolve as AnimatedSprite2D
+		dissolve.show()
+		dissolve.play(&"disperse")
 	state_changed.emit(prev, next)
+
+func _cancel_contact() -> void:
+	_grip_socket = null
+	_grip_out = 0.0
+	if _drag_pose_left > 0.0:
+		_drag_pose_left = 0.0
+		_restore_float_skin()

@@ -1,0 +1,1234 @@
+{
+  "engine": "Godot 4.7.2",
+  "chapter_entry": "res://scenes/main/main.tscn",
+  "checks": [
+    "three dishes collected",
+    "cemetery barrier and one offering",
+    "village loaded",
+    "shrine candle picked up",
+    "red candle offered at hall",
+    "altar flame lit",
+    "house light released soul",
+    "bridge ring and planks",
+    "temple victory",
+    "R restarts chapter one"
+  ],
+  "events": [
+    {
+      "t": 2.57,
+      "event": "offering",
+      "detail": "count=1 x=840"
+    },
+    {
+      "t": 2.87,
+      "event": "offering",
+      "detail": "count=2 x=900"
+    },
+    {
+      "t": 3.17,
+      "event": "offering",
+      "detail": "count=3 x=960"
+    },
+    {
+      "t": 13.92,
+      "event": "gate",
+      "detail": "墓碑 need=1 from_offering=1 from_candle=0 left=2/0"
+    },
+    {
+      "t": 41.87,
+      "event": "red_candle",
+      "detail": "count=1 x=900"
+    },
+    {
+      "t": 46.82,
+      "event": "offered_candles",
+      "detail": "n=1 oil_gain=20.0 oil=47.7"
+    },
+    {
+      "t": 51.47,
+      "event": "altar",
+      "detail": "resentment_cleared=50 ward=1 oil=43.1"
+    },
+    {
+      "t": 54.93,
+      "event": "lure_patient",
+      "detail": "x=1877"
+    },
+    {
+      "t": 61.02,
+      "event": "gate",
+      "detail": "牌坊 need=2 from_offering=2 from_candle=0 left=0/0"
+    },
+    {
+      "t": 65.9,
+      "event": "bridge",
+      "detail": "x=2806"
+    },
+    {
+      "t": 70.05,
+      "event": "result",
+      "detail": "WIN"
+    }
+  ],
+  "world_viewport": [
+    1920,
+    1080
+  ],
+  "zoom": 1.25,
+  "shot_clock_seconds": 62,
+  "display_modes": [
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ]
+  ],
+  "changed_runtime_png": 18,
+  "other_runtime_png": 103,
+  "instances_checked": 26,
+  "max_measured_world_shift": 0.0,
+  "stage_before": {
+    "cemetery": [
+      {
+        "anchor": [
+          900.0,
+          940.0
+        ],
+        "bounds": [
+          790.0,
+          848.0,
+          220.0,
+          92.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "offering_table",
+        "px": [
+          55,
+          23
+        ]
+      },
+      {
+        "anchor": [
+          2040.0,
+          940.0
+        ],
+        "bounds": [
+          1964.0,
+          740.0,
+          152.0,
+          200.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "tombstone_gate",
+        "px": [
+          38,
+          50
+        ]
+      },
+      {
+        "anchor": [
+          0.0,
+          0.0
+        ],
+        "bounds": [
+          -26.0,
+          -20.0,
+          52.0,
+          20.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "offering_plate",
+        "px": [
+          13,
+          5
+        ]
+      },
+      {
+        "anchor": [
+          0.0,
+          0.0
+        ],
+        "bounds": [
+          -26.0,
+          -20.0,
+          52.0,
+          20.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "offering_plate",
+        "px": [
+          13,
+          5
+        ]
+      },
+      {
+        "anchor": [
+          0.0,
+          0.0
+        ],
+        "bounds": [
+          -26.0,
+          -20.0,
+          52.0,
+          20.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "offering_plate",
+        "px": [
+          13,
+          5
+        ]
+      }
+    ],
+    "village": [
+      {
+        "anchor": [
+          1400.0,
+          940.0
+        ],
+        "bounds": [
+          1230.0,
+          640.0,
+          340.0,
+          300.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "ancestral_hall",
+        "px": [
+          85,
+          75
+        ]
+      },
+      {
+        "anchor": [
+          1298.0,
+          756.0
+        ],
+        "bounds": [
+          1286.0,
+          756.0,
+          28.0,
+          52.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "hall_lantern",
+        "px": [
+          7,
+          13
+        ]
+      },
+      {
+        "anchor": [
+          1502.0,
+          756.0
+        ],
+        "bounds": [
+          1490.0,
+          756.0,
+          28.0,
+          52.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "hall_lantern",
+        "px": [
+          7,
+          13
+        ]
+      },
+      {
+        "anchor": [
+          3352.80004882813,
+          732.0
+        ],
+        "bounds": [
+          3340.80004882813,
+          732.0,
+          28.0,
+          52.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "hall_lantern",
+        "px": [
+          7,
+          13
+        ]
+      },
+      {
+        "anchor": [
+          3647.19995117188,
+          732.0
+        ],
+        "bounds": [
+          3635.19995117188,
+          732.0,
+          28.0,
+          52.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "hall_lantern",
+        "px": [
+          7,
+          13
+        ]
+      },
+      {
+        "anchor": [
+          3500.0,
+          936.0
+        ],
+        "bounds": [
+          3484.0,
+          912.0,
+          36.0,
+          24.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "incense_burner",
+        "px": [
+          9,
+          6
+        ]
+      },
+      {
+        "anchor": [
+          900.0,
+          940.0
+        ],
+        "bounds": [
+          800.0,
+          684.0,
+          200.0,
+          256.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "shrine",
+        "px": [
+          50,
+          64
+        ]
+      },
+      {
+        "anchor": [
+          900.0,
+          848.0
+        ],
+        "bounds": [
+          844.0,
+          848.0,
+          116.0,
+          52.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "shrine_table",
+        "px": [
+          29,
+          13
+        ]
+      },
+      {
+        "anchor": [
+          868.0,
+          832.0
+        ],
+        "bounds": [
+          860.0,
+          772.0,
+          20.0,
+          60.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "incense_bundle",
+        "px": [
+          5,
+          15
+        ]
+      },
+      {
+        "anchor": [
+          868.0,
+          848.0
+        ],
+        "bounds": [
+          852.0,
+          824.0,
+          36.0,
+          24.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "incense_burner",
+        "px": [
+          9,
+          6
+        ]
+      },
+      {
+        "anchor": [
+          0.0,
+          0.0
+        ],
+        "bounds": [
+          -8.0,
+          -60.0,
+          16.0,
+          60.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "red_candle_pickup",
+        "px": [
+          4,
+          15
+        ]
+      },
+      {
+        "anchor": [
+          1980.0,
+          940.0
+        ],
+        "bounds": [
+          1755.0,
+          580.0,
+          450.0,
+          360.0
+        ],
+        "density": [
+          3.0,
+          3.0
+        ],
+        "id": "lit_house",
+        "px": [
+          150,
+          120
+        ]
+      },
+      {
+        "anchor": [
+          1980.0,
+          940.0
+        ],
+        "bounds": [
+          1701.0,
+          910.0,
+          288.0,
+          36.0
+        ],
+        "density": [
+          6.0,
+          6.0
+        ],
+        "id": "lit_house_light_spill",
+        "px": [
+          48,
+          6
+        ]
+      },
+      {
+        "anchor": [
+          1842.0,
+          727.0
+        ],
+        "bounds": [
+          1809.0,
+          694.0,
+          66.0,
+          72.0
+        ],
+        "density": [
+          6.0,
+          6.0
+        ],
+        "id": "lit_house_window_glow",
+        "px": [
+          11,
+          12
+        ]
+      },
+      {
+        "anchor": [
+          1842.0,
+          727.0
+        ],
+        "bounds": [
+          1809.0,
+          694.0,
+          66.0,
+          72.0
+        ],
+        "density": [
+          6.0,
+          6.0
+        ],
+        "id": "lit_house_window",
+        "px": [
+          11,
+          12
+        ]
+      },
+      {
+        "anchor": [
+          2118.0,
+          727.0
+        ],
+        "bounds": [
+          2085.0,
+          694.0,
+          66.0,
+          72.0
+        ],
+        "density": [
+          6.0,
+          6.0
+        ],
+        "id": "lit_house_window_glow",
+        "px": [
+          11,
+          12
+        ]
+      },
+      {
+        "anchor": [
+          2118.0,
+          727.0
+        ],
+        "bounds": [
+          2085.0,
+          694.0,
+          66.0,
+          72.0
+        ],
+        "density": [
+          6.0,
+          6.0
+        ],
+        "id": "lit_house_window",
+        "px": [
+          11,
+          12
+        ]
+      },
+      {
+        "anchor": [
+          1923.0,
+          916.0
+        ],
+        "bounds": [
+          1923.0,
+          754.0,
+          54.0,
+          162.0
+        ],
+        "density": [
+          6.0,
+          6.0
+        ],
+        "id": "lit_house_door_left",
+        "px": [
+          9,
+          27
+        ]
+      },
+      {
+        "anchor": [
+          2037.0,
+          916.0
+        ],
+        "bounds": [
+          1983.0,
+          754.0,
+          54.0,
+          162.0
+        ],
+        "density": [
+          6.0,
+          6.0
+        ],
+        "id": "lit_house_door_right",
+        "px": [
+          9,
+          27
+        ]
+      },
+      {
+        "anchor": [
+          1980.0,
+          913.0
+        ],
+        "bounds": [
+          1971.0,
+          754.0,
+          18.0,
+          162.0
+        ],
+        "density": [
+          6.0,
+          6.0
+        ],
+        "id": "lit_house_door_glow",
+        "px": [
+          3,
+          27
+        ]
+      },
+      {
+        "anchor": [
+          1650.0,
+          940.0
+        ],
+        "bounds": [
+          1604.0,
+          780.0,
+          92.0,
+          160.0
+        ],
+        "density": [
+          4.0,
+          4.0
+        ],
+        "id": "candle_altar",
+        "px": [
+          23,
+          40
+        ]
+      }
+    ]
+  },
+  "stage_after": {
+    "cemetery": [
+      {
+        "anchor": [
+          900.0,
+          940.0
+        ],
+        "bounds": [
+          790.0,
+          848.0,
+          220.0,
+          92.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "offering_table",
+        "px": [
+          110,
+          46
+        ]
+      },
+      {
+        "anchor": [
+          2040.0,
+          940.0
+        ],
+        "bounds": [
+          1964.0,
+          740.0,
+          152.0,
+          200.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "tombstone_gate",
+        "px": [
+          76,
+          100
+        ]
+      },
+      {
+        "anchor": [
+          0.0,
+          0.0
+        ],
+        "bounds": [
+          -26.0,
+          -20.0,
+          52.0,
+          20.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "offering_plate",
+        "px": [
+          26,
+          10
+        ]
+      },
+      {
+        "anchor": [
+          0.0,
+          0.0
+        ],
+        "bounds": [
+          -26.0,
+          -20.0,
+          52.0,
+          20.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "offering_plate",
+        "px": [
+          26,
+          10
+        ]
+      },
+      {
+        "anchor": [
+          0.0,
+          0.0
+        ],
+        "bounds": [
+          -26.0,
+          -20.0,
+          52.0,
+          20.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "offering_plate",
+        "px": [
+          26,
+          10
+        ]
+      }
+    ],
+    "village": [
+      {
+        "anchor": [
+          1400.0,
+          940.0
+        ],
+        "bounds": [
+          1230.0,
+          640.0,
+          340.0,
+          300.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "ancestral_hall",
+        "px": [
+          170,
+          150
+        ]
+      },
+      {
+        "anchor": [
+          1298.0,
+          756.0
+        ],
+        "bounds": [
+          1286.0,
+          756.0,
+          28.0,
+          52.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "hall_lantern",
+        "px": [
+          14,
+          26
+        ]
+      },
+      {
+        "anchor": [
+          1502.0,
+          756.0
+        ],
+        "bounds": [
+          1490.0,
+          756.0,
+          28.0,
+          52.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "hall_lantern",
+        "px": [
+          14,
+          26
+        ]
+      },
+      {
+        "anchor": [
+          3352.80004882813,
+          732.0
+        ],
+        "bounds": [
+          3340.80004882813,
+          732.0,
+          28.0,
+          52.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "hall_lantern",
+        "px": [
+          14,
+          26
+        ]
+      },
+      {
+        "anchor": [
+          3647.19995117188,
+          732.0
+        ],
+        "bounds": [
+          3635.19995117188,
+          732.0,
+          28.0,
+          52.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "hall_lantern",
+        "px": [
+          14,
+          26
+        ]
+      },
+      {
+        "anchor": [
+          3500.0,
+          936.0
+        ],
+        "bounds": [
+          3484.0,
+          912.0,
+          36.0,
+          24.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "incense_burner",
+        "px": [
+          18,
+          12
+        ]
+      },
+      {
+        "anchor": [
+          900.0,
+          940.0
+        ],
+        "bounds": [
+          800.0,
+          684.0,
+          200.0,
+          256.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "shrine",
+        "px": [
+          100,
+          128
+        ]
+      },
+      {
+        "anchor": [
+          900.0,
+          848.0
+        ],
+        "bounds": [
+          844.0,
+          848.0,
+          116.0,
+          52.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "shrine_table",
+        "px": [
+          58,
+          26
+        ]
+      },
+      {
+        "anchor": [
+          868.0,
+          832.0
+        ],
+        "bounds": [
+          860.0,
+          772.0,
+          20.0,
+          60.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "incense_bundle",
+        "px": [
+          10,
+          30
+        ]
+      },
+      {
+        "anchor": [
+          868.0,
+          848.0
+        ],
+        "bounds": [
+          852.0,
+          824.0,
+          36.0,
+          24.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "incense_burner",
+        "px": [
+          18,
+          12
+        ]
+      },
+      {
+        "anchor": [
+          0.0,
+          0.0
+        ],
+        "bounds": [
+          -8.0,
+          -60.0,
+          16.0,
+          60.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "red_candle_pickup",
+        "px": [
+          8,
+          30
+        ]
+      },
+      {
+        "anchor": [
+          1980.0,
+          940.0
+        ],
+        "bounds": [
+          1755.0,
+          580.0,
+          450.0,
+          360.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "lit_house",
+        "px": [
+          225,
+          180
+        ]
+      },
+      {
+        "anchor": [
+          1980.0,
+          940.0
+        ],
+        "bounds": [
+          1701.0,
+          910.0,
+          288.0,
+          36.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "lit_house_light_spill",
+        "px": [
+          144,
+          18
+        ]
+      },
+      {
+        "anchor": [
+          1842.0,
+          727.0
+        ],
+        "bounds": [
+          1809.0,
+          694.0,
+          66.0,
+          72.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "lit_house_window_glow",
+        "px": [
+          33,
+          36
+        ]
+      },
+      {
+        "anchor": [
+          1842.0,
+          727.0
+        ],
+        "bounds": [
+          1809.0,
+          694.0,
+          66.0,
+          72.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "lit_house_window",
+        "px": [
+          33,
+          36
+        ]
+      },
+      {
+        "anchor": [
+          2118.0,
+          727.0
+        ],
+        "bounds": [
+          2085.0,
+          694.0,
+          66.0,
+          72.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "lit_house_window_glow",
+        "px": [
+          33,
+          36
+        ]
+      },
+      {
+        "anchor": [
+          2118.0,
+          727.0
+        ],
+        "bounds": [
+          2085.0,
+          694.0,
+          66.0,
+          72.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "lit_house_window",
+        "px": [
+          33,
+          36
+        ]
+      },
+      {
+        "anchor": [
+          1923.0,
+          916.0
+        ],
+        "bounds": [
+          1923.0,
+          754.0,
+          54.0,
+          162.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "lit_house_door_left",
+        "px": [
+          27,
+          81
+        ]
+      },
+      {
+        "anchor": [
+          2037.0,
+          916.0
+        ],
+        "bounds": [
+          1983.0,
+          754.0,
+          54.0,
+          162.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "lit_house_door_right",
+        "px": [
+          27,
+          81
+        ]
+      },
+      {
+        "anchor": [
+          1980.0,
+          913.0
+        ],
+        "bounds": [
+          1971.0,
+          754.0,
+          18.0,
+          162.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "lit_house_door_glow",
+        "px": [
+          9,
+          81
+        ]
+      },
+      {
+        "anchor": [
+          1650.0,
+          940.0
+        ],
+        "bounds": [
+          1604.0,
+          780.0,
+          92.0,
+          160.0
+        ],
+        "density": [
+          2.0,
+          2.0
+        ],
+        "id": "candle_altar",
+        "px": [
+          46,
+          80
+        ]
+      }
+    ]
+  },
+  "working_tree_verification": {
+    "branch": "art/asset-integration",
+    "engine": "Godot 4.7.2",
+    "renderer": "OpenGL Compatibility",
+    "geometry_rendered_at": [
+      [
+        1280,
+        720
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "geometry_instances_per_resolution": 26,
+    "world_rect_max_delta": 0,
+    "normal_input_run": [
+      1920,
+      1080
+    ],
+    "checks": [
+      "three dishes collected",
+      "cemetery barrier and one offering",
+      "village loaded",
+      "shrine candle picked up",
+      "red candle offered at hall",
+      "altar flame lit",
+      "house light released soul",
+      "bridge ring and planks",
+      "temple victory",
+      "R restarts chapter one"
+    ],
+    "result": "WIN",
+    "restarted_chapter": 1,
+    "restarted_player_x": 300,
+    "截图": "游玩/土地庙交付-1080p.png"
+  }
+}

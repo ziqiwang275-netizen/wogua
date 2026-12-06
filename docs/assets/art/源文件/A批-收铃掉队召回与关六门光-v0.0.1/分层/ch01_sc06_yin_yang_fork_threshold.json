@@ -1,0 +1,114 @@
+[
+  {
+    "layer": "门内侧与冷色路面",
+    "position_xy": [
+      0,
+      0
+    ],
+    "size_px": [
+      960,
+      540
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  },
+  {
+    "layer": "白门",
+    "position_xy": [
+      573,
+      82
+    ],
+    "size_px": [
+      237,
+      302
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  },
+  {
+    "layer": "门光投地",
+    "position_xy": [
+      224,
+      382
+    ],
+    "size_px": [
+      530,
+      122
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  },
+  {
+    "layer": "门柱止步投影",
+    "position_xy": [
+      454,
+      380
+    ],
+    "size_px": [
+      185,
+      111
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  },
+  {
+    "layer": "提灯人",
+    "position_xy": [
+      370,
+      337
+    ],
+    "size_px": [
+      173,
+      173
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  },
+  {
+    "layer": "手灯灯壳",
+    "position_xy": [
+      457,
+      430
+    ],
+    "size_px": [
+      16,
+      20
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  },
+  {
+    "layer": "妹妹在门沿回望",
+    "position_xy": [
+      642,
+      352
+    ],
+    "size_px": [
+      24,
+      35
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  }
+]

@@ -10,10 +10,22 @@ script = ExtResource("script")
 [node name="Facing" type="Node2D" parent="."]
 
 [node name="Body" type="AnimatedSprite2D" parent="Facing"]
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 centered = false
-offset = Vector2(-16, -60)
+offset = Vector2(-32, -120)
 sprite_frames = ExtResource("poses")
 animation = &"still"
 
+[node name="Grip" type="Marker2D" parent="Facing"]
+
+[node name="Forearm" type="Sprite2D" parent="Facing"]
+visible = false
+z_as_relative = false
+z_index = 7
+scale = Vector2(2, 2)
+centered = false
+offset = Vector2(-32, -120)
+
 [connection signal="animation_finished" from="Facing/Body" to="." method="_on_pose_finished"]
+[connection signal="animation_changed" from="Facing/Body" to="." method="_sync_drag_frame"]
+[connection signal="frame_changed" from="Facing/Body" to="." method="_sync_drag_frame"]

@@ -1,0 +1,410 @@
+{
+  "engine": "Godot 4.7.2",
+  "zoom": 1.25,
+  "fixed_fps": 60,
+  "remaining_seconds": 62,
+  "captures": [
+    {
+      "screen": "720p",
+      "version": "替换前",
+      "shots": {
+        "drag0": {
+          "actor_anim": "ghost_drag",
+          "enemy_x": 3455.5,
+          "facing": 1.0,
+          "frame": 0,
+          "held": false,
+          "player_x": 3503.0,
+          "screen_player": [
+            1199.16650390625,
+            626.666585286458
+          ],
+          "soul_visual": [
+            3357.87084960938,
+            904.9541015625
+          ],
+          "soul_x": 3399.66552734375
+        },
+        "drag1": {
+          "actor_anim": "ghost_drag",
+          "enemy_x": 3448.0,
+          "facing": 1.0,
+          "frame": 1,
+          "held": false,
+          "player_x": 3503.0,
+          "screen_player": [
+            1199.16650390625,
+            626.666585286458
+          ],
+          "soul_visual": [
+            3372.1015625,
+            902.684509277344
+          ],
+          "soul_x": 3413.83178710938
+        },
+        "drag2": {
+          "actor_anim": "ghost_drag",
+          "enemy_x": 3436.0,
+          "facing": 1.0,
+          "frame": 2,
+          "held": false,
+          "player_x": 3503.0,
+          "screen_player": [
+            1199.16650390625,
+            626.666585286458
+          ],
+          "soul_visual": [
+            3395.31079101563,
+            900.19580078125
+          ],
+          "soul_x": 3436.49780273438
+        },
+        "paper": {
+          "actor_anim": "held",
+          "enemy_x": 2521.9970703125,
+          "facing": -1.0,
+          "frame": 0,
+          "held": true,
+          "player_x": 2470.0,
+          "screen_player": [
+            523.333333333333,
+            626.666585286458
+          ],
+          "soul_visual": [
+            2436.97875976563,
+            900.51513671875
+          ],
+          "soul_x": 2476.83227539063
+        }
+      }
+    },
+    {
+      "screen": "720p",
+      "version": "替换后",
+      "shots": {
+        "drag0": {
+          "actor_anim": "ghost_drag",
+          "enemy_x": 3455.5,
+          "facing": 1.0,
+          "frame": 0,
+          "held": false,
+          "player_x": 3503.0,
+          "screen_player": [
+            1199.16650390625,
+            626.666585286458
+          ],
+          "soul_visual": [
+            3437.83325195313,
+            852.0
+          ],
+          "soul_x": 3399.66552734375
+        },
+        "drag1": {
+          "actor_anim": "ghost_drag",
+          "enemy_x": 3448.0,
+          "facing": 1.0,
+          "frame": 1,
+          "held": false,
+          "player_x": 3503.0,
+          "screen_player": [
+            1199.16650390625,
+            626.666585286458
+          ],
+          "soul_visual": [
+            3422.33325195313,
+            870.0
+          ],
+          "soul_x": 3413.83178710938
+        },
+        "drag2": {
+          "actor_anim": "ghost_drag",
+          "enemy_x": 3436.0,
+          "facing": 1.0,
+          "frame": 2,
+          "held": false,
+          "player_x": 3503.0,
+          "screen_player": [
+            1199.16650390625,
+            626.666585286458
+          ],
+          "soul_visual": [
+            3356.33325195313,
+            880.0
+          ],
+          "soul_x": 3436.49780273438
+        },
+        "paper": {
+          "actor_anim": "held",
+          "enemy_x": 2521.9970703125,
+          "facing": -1.0,
+          "frame": 0,
+          "held": true,
+          "player_x": 2470.0,
+          "screen_player": [
+            523.333333333333,
+            626.666585286458
+          ],
+          "soul_visual": [
+            2532.0,
+            898.0
+          ],
+          "soul_x": 2476.83227539063
+        }
+      }
+    },
+    {
+      "screen": "1080p",
+      "version": "替换前",
+      "shots": {
+        "drag0": {
+          "actor_anim": "ghost_drag",
+          "enemy_x": 3455.5,
+          "facing": 1.0,
+          "frame": 0,
+          "held": false,
+          "player_x": 3503.0,
+          "screen_player": [
+            1798.74975585938,
+            939.999877929688
+          ],
+          "soul_visual": [
+            3357.87084960938,
+            904.9541015625
+          ],
+          "soul_x": 3399.66552734375
+        },
+        "drag1": {
+          "actor_anim": "ghost_drag",
+          "enemy_x": 3448.0,
+          "facing": 1.0,
+          "frame": 1,
+          "held": false,
+          "player_x": 3503.0,
+          "screen_player": [
+            1798.74975585938,
+            939.999877929688
+          ],
+          "soul_visual": [
+            3372.1015625,
+            902.684509277344
+          ],
+          "soul_x": 3413.83178710938
+        },
+        "drag2": {
+          "actor_anim": "ghost_drag",
+          "enemy_x": 3436.0,
+          "facing": 1.0,
+          "frame": 2,
+          "held": false,
+          "player_x": 3503.0,
+          "screen_player": [
+            1798.74975585938,
+            939.999877929688
+          ],
+          "soul_visual": [
+            3395.31079101563,
+            900.19580078125
+          ],
+          "soul_x": 3436.49780273438
+        },
+        "paper": {
+          "actor_anim": "held",
+          "enemy_x": 2521.9970703125,
+          "facing": -1.0,
+          "frame": 0,
+          "held": true,
+          "player_x": 2470.0,
+          "screen_player": [
+            785.0,
+            939.999877929688
+          ],
+          "soul_visual": [
+            2436.97875976563,
+            900.51513671875
+          ],
+          "soul_x": 2476.83227539063
+        }
+      }
+    },
+    {
+      "screen": "1080p",
+      "version": "替换后",
+      "shots": {
+        "drag0": {
+          "actor_anim": "ghost_drag",
+          "enemy_x": 3455.5,
+          "facing": 1.0,
+          "frame": 0,
+          "held": false,
+          "player_x": 3503.0,
+          "screen_player": [
+            1798.74975585938,
+            939.999877929688
+          ],
+          "soul_visual": [
+            3437.83325195313,
+            852.0
+          ],
+          "soul_x": 3399.66552734375
+        },
+        "drag1": {
+          "actor_anim": "ghost_drag",
+          "enemy_x": 3448.0,
+          "facing": 1.0,
+          "frame": 1,
+          "held": false,
+          "player_x": 3503.0,
+          "screen_player": [
+            1798.74975585938,
+            939.999877929688
+          ],
+          "soul_visual": [
+            3422.33325195313,
+            870.0
+          ],
+          "soul_x": 3413.83178710938
+        },
+        "drag2": {
+          "actor_anim": "ghost_drag",
+          "enemy_x": 3436.0,
+          "facing": 1.0,
+          "frame": 2,
+          "held": false,
+          "player_x": 3503.0,
+          "screen_player": [
+            1798.74975585938,
+            939.999877929688
+          ],
+          "soul_visual": [
+            3356.33325195313,
+            880.0
+          ],
+          "soul_x": 3436.49780273438
+        },
+        "paper": {
+          "actor_anim": "held",
+          "enemy_x": 2521.9970703125,
+          "facing": -1.0,
+          "frame": 0,
+          "held": true,
+          "player_x": 2470.0,
+          "screen_player": [
+            785.0,
+            939.999877929688
+          ],
+          "soul_visual": [
+            2532.0,
+            898.0
+          ],
+          "soul_x": 2476.83227539063
+        }
+      }
+    }
+  ],
+  "prototype": {
+    "drag0": {
+      "actor_anim": "ghost_drag",
+      "enemy_x": 3455.5,
+      "facing": 1.0,
+      "frame": 0,
+      "held": false,
+      "player_x": 3503.0,
+      "screen_player": [
+        1199.16650390625,
+        626.666585286458
+      ],
+      "soul_visual": [
+        3437.83325195313,
+        852.0
+      ],
+      "soul_x": 3399.66552734375
+    },
+    "drag1": {
+      "actor_anim": "ghost_drag",
+      "enemy_x": 3448.0,
+      "facing": 1.0,
+      "frame": 1,
+      "held": false,
+      "player_x": 3503.0,
+      "screen_player": [
+        1199.16650390625,
+        626.666585286458
+      ],
+      "soul_visual": [
+        3422.33325195313,
+        870.0
+      ],
+      "soul_x": 3413.83178710938
+    },
+    "drag2": {
+      "actor_anim": "ghost_drag",
+      "enemy_x": 3436.0,
+      "facing": 1.0,
+      "frame": 2,
+      "held": false,
+      "player_x": 3503.0,
+      "screen_player": [
+        1199.16650390625,
+        626.666585286458
+      ],
+      "soul_visual": [
+        3356.33325195313,
+        880.0
+      ],
+      "soul_x": 3436.49780273438
+    },
+    "paper": {
+      "actor_anim": "held",
+      "enemy_x": 2521.9970703125,
+      "facing": -1.0,
+      "frame": 0,
+      "held": true,
+      "player_x": 2470.0,
+      "screen_player": [
+        523.333333333333,
+        626.666585286458
+      ],
+      "soul_visual": [
+        2532.0,
+        898.0
+      ],
+      "soul_x": 2476.83227539063
+    }
+  },
+  "reverse": {
+    "drag1": {
+      "actor_anim": "ghost_drag",
+      "enemy_x": 3245.5,
+      "facing": -1.0,
+      "frame": 1,
+      "held": false,
+      "player_x": 3195.0,
+      "screen_player": [
+        942.499837239583,
+        626.666585286458
+      ],
+      "soul_visual": [
+        3258.83325195313,
+        870.0
+      ],
+      "soul_x": 3121.99926757813
+    },
+    "paper": {
+      "actor_anim": "held",
+      "enemy_x": 2645.50170898438,
+      "facing": 1.0,
+      "frame": 0,
+      "held": true,
+      "player_x": 2696.33349609375,
+      "screen_player": [
+        526.944498697917,
+        626.666585286458
+      ],
+      "soul_visual": [
+        2634.33349609375,
+        898.0
+      ],
+      "soul_x": 2691.66748046875
+    }
+  }
+}

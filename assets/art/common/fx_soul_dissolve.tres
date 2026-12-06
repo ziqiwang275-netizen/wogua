@@ -1,0 +1,30 @@
+[gd_resource type="SpriteFrames" load_steps=6 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/common/fx_soul_dissolve_sheet.png" id="sheet"]
+
+[sub_resource type="AtlasTexture" id="frame_0"]
+atlas = ExtResource("sheet")
+region = Rect2(0, 0, 18, 24)
+
+[sub_resource type="AtlasTexture" id="frame_1"]
+atlas = ExtResource("sheet")
+region = Rect2(18, 0, 18, 24)
+
+[sub_resource type="AtlasTexture" id="frame_2"]
+atlas = ExtResource("sheet")
+region = Rect2(36, 0, 18, 24)
+
+[sub_resource type="AtlasTexture" id="frame_3"]
+atlas = ExtResource("sheet")
+region = Rect2(54, 0, 18, 24)
+
+[resource]
+animations = [{
+"frames": [{"duration": 0.15, "texture": SubResource("frame_0")},
+{"duration": 0.15, "texture": SubResource("frame_1")},
+{"duration": 0.15, "texture": SubResource("frame_2")},
+{"duration": 0.15, "texture": SubResource("frame_3")}],
+"loop": false,
+"name": &"disperse",
+"speed": 1.0
+}]

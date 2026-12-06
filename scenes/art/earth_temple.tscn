@@ -39,24 +39,24 @@ offset = Vector2(-34, -9)
 
 [node name="hall_lantern_left" type="Sprite2D" parent="."]
 position = Vector2(-147.2, -208)
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 texture = ExtResource("tex_4")
 centered = false
-offset = Vector2(-3, 0)
+offset = Vector2(-6, 0)
 
 [node name="hall_lantern_right" type="Sprite2D" parent="."]
 position = Vector2(147.2, -208)
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 texture = ExtResource("tex_4")
 centered = false
-offset = Vector2(-3, 0)
+offset = Vector2(-6, 0)
 
 [node name="incense_burner" type="Sprite2D" parent="."]
 position = Vector2(0, -4)
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 texture = ExtResource("tex_5")
 centered = false
-offset = Vector2(-4, -6)
+offset = Vector2(-8, -12)
 
 [node name="Inscription" type="Label" parent="."]
 offset_left = -57.5

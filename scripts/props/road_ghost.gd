@@ -16,6 +16,14 @@ const LOSE_DIST := 800.0      ## 与灯拉开到此距离即停止追击
 var _lamp: Lamp = null
 var _player: Player = null
 var _soul: Soul = null
+const DRAG_HANDS := [
+	preload("res://assets/art/cemetery/ghost_grip_forearm_00.png"),
+	preload("res://assets/art/cemetery/ghost_grip_forearm_01.png"),
+	preload("res://assets/art/cemetery/ghost_grip_forearm_02.png"),
+]
+## 各帧接触点相对足锚的世界坐标，随 Facing 镜像。
+const DRAG_POINTS := [Vector2(54, -112), Vector2(46, -94), Vector2(-8, -84)]
+var _stance_tween: Tween
 var _retreat_timer := 0.0
 ## 暗区内没有光（2026-11-21）：由 Level 每帧按自身位置写入，写入后灯照不到它
 var in_dark := false
@@ -49,10 +57,11 @@ func _physics_process(delta: float) -> void:
 
 	var direction := signf(_player.global_position.x - global_position.x)
 	if direction != 0.0:
-		$Facing.transform = Transform2D(Vector2(direction, 0), Vector2.DOWN, Vector2.ZERO)
+		$Facing.transform = Transform2D(Vector2(direction, 0), Vector2.DOWN, $Facing.position)
 
 	# 被灯照到 → 灼退（FR-04：只在灯照到的方向有效）
 	if _is_lit():
+		_shift_stance(0.0, 0.18)
 		_retreat_timer = RETREAT_TIME
 		_body.play(&"ghost_recoil")
 		return
@@ -60,6 +69,7 @@ func _physics_process(delta: float) -> void:
 	# 与灯拉开太远就不再追（避免全场堆积）
 	if absf(global_position.x - _lamp.global_position.x) > LOSE_DIST:
 		_body.play(&"still")
+		$Facing.position.x = 0.0
 		return
 	_body.play(&"ghost_drift")
 
@@ -71,8 +81,18 @@ func _physics_process(delta: float) -> void:
 		global_position.x += signf(_player.global_position.x - global_position.x) * chase * delta
 
 	# 魂就在玩家身后，鬼会先碰到它——抓的是魂，不是玩家
-	if _soul_distance() <= CATCH_DIST:
+	var soul_distance := _soul_distance()
+	var approach := 1.0 - smoothstep(CATCH_DIST, CATCH_DIST + 144.0, soul_distance)
+	var facing: float = $Facing.transform.x.x
+	$Facing.position.x = _grip_stance(facing) * approach
+	if soul_distance <= CATCH_DIST:
 		_catch()
+
+
+## 接近时逐渐让出魂衣的位置，使抓到的第一帧能延续上一帧的身位。
+func _grip_stance(direction: float) -> float:
+	var clearance := (_player.global_position.x - global_position.x) * direction - DRAG_POINTS[0].x
+	return -direction * clampf(92.0 - clearance, 0.0, 116.0)
 
 
 func _soul_distance() -> float:
@@ -94,15 +114,36 @@ func _is_lit() -> bool:
 func _catch() -> void:
 	if _soul.captured:
 		return
-	_soul.global_position.x -= CATCH_DRAG
 	_retreat_timer = RETREAT_TIME
 	_body.play(&"ghost_drag")
-	_soul.show_drag_contact($Facing.transform.x.x)
+	_sync_drag_frame()
+	var direction: float = $Facing.transform.x.x
+	_soul.global_position.x -= CATCH_DRAG
+	_soul.show_drag_contact(direction, $Facing/Grip)
 	caught.emit()
 
 
 func _on_pose_finished() -> void:
 	if _body.animation == &"ghost_drag" and _retreat_timer > 0.0:
+		_soul.end_grip($Facing/Grip)
+		_shift_stance(0.0, 0.20)
 		_body.animation = &"ghost_recoil"
 		_body.set_frame_and_progress(2, 0.0)
 		_body.pause()
+
+func _sync_drag_frame() -> void:
+	var body := $Facing/Body as AnimatedSprite2D
+	var arm := $Facing/Forearm as Sprite2D
+	arm.visible = body.animation == &"ghost_drag"
+	body.z_index = -1 if arm.visible else 0
+	if arm.visible:
+		arm.texture = DRAG_HANDS[body.frame]
+		$Facing/Grip.position = DRAG_POINTS[body.frame]
+
+
+## 交手时错开提灯人和魂影，只移动绘制节点。
+func _shift_stance(x_offset: float, seconds: float) -> void:
+	if _stance_tween:
+		_stance_tween.kill()
+	_stance_tween = create_tween()
+	_stance_tween.tween_property($Facing, "position:x", x_offset, seconds).set_trans(Tween.TRANS_SINE)

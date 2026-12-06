@@ -1,4 +1,6 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=7 format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/cemetery/scholar_tree.png" id="bank_tree"]
 
 [ext_resource type="Texture2D" path="res://assets/art/env/roadside/village_boundary.png" id="extra_tex_0"]
 [ext_resource type="Texture2D" path="res://assets/art/env/roadside/road_pine.png" id="extra_tex_1"]
@@ -188,3 +190,39 @@ centered = false
 offset = Vector2(-170.5, -209)
 z_index = -2
 modulate = Color(0.67, 0.72, 0.80, 1)
+
+[node name="FarBankTree1" type="Sprite2D" parent="."]
+position = Vector2(685, -70)
+scale = Vector2(1.499, 1.499)
+texture = ExtResource("bank_tree")
+centered = false
+offset = Vector2(-47.5, -115)
+z_index = -6
+modulate = Color(0.67, 0.76, 0.87, 0.62)
+
+[node name="FarBankTree2" type="Sprite2D" parent="."]
+position = Vector2(1150, -70)
+scale = Vector2(-1.906, 1.906)
+texture = ExtResource("bank_tree")
+centered = false
+offset = Vector2(-47.5, -115)
+z_index = -6
+modulate = Color(0.67, 0.76, 0.87, 0.62)
+
+[node name="FarBankTree3" type="Sprite2D" parent="."]
+position = Vector2(2460, -70)
+scale = Vector2(1.517, 1.517)
+texture = ExtResource("bank_tree")
+centered = false
+offset = Vector2(-47.5, -115)
+z_index = -6
+modulate = Color(0.67, 0.76, 0.87, 0.62)
+
+[node name="FarBankTree4" type="Sprite2D" parent="."]
+position = Vector2(3070, -70)
+scale = Vector2(-2.072, 2.072)
+texture = ExtResource("bank_tree")
+centered = false
+offset = Vector2(-47.5, -115)
+z_index = -6
+modulate = Color(0.67, 0.76, 0.87, 0.62)

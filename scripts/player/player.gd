@@ -31,6 +31,12 @@ const IDLE_GRIPS := [Vector2(53,52), Vector2(53,52), Vector2(53,51), Vector2(53,
 const SHORT_LAMP_GRIP := Vector2(53, 57)
 const SHORT_BELL_GRIPS := [Vector2(58, 43), Vector2(62, 45)]
 const SHORT_BELL_ANGLES := [-0.28, -0.72]
+const HOLD_SHEET := preload("res://assets/art/chr/player/player_bell_hold_sheet.png")
+const HOLD_RAISE_TIME := 0.15
+const HOLD_BELL_GRIPS := [Vector2(60, 41), Vector2(53, 44)]
+const HOLD_LAMP_GRIPS := [Vector2(57, 53), Vector2(59, 53)]
+@onready var _hold_upper: Sprite2D = $Visual/HoldUpper
+@onready var _hold_legs: Sprite2D = $Visual/HoldLegs
 
 ## 平时：随步伐的轻微晃动。幅度小、频率低，只传达「铃在随人动」，不抢注意力
 const BELL_SHAKE_IDLE := 0.75
@@ -51,10 +57,10 @@ var threat := false
 
 const LEAN_RAD := 0.10    ## 被追时的前倾角度（rad）
 
-## 三档步态 [躯干起伏px, 前倾rad]。肢体摆动已由 8 帧贴图承担，此处只管躯干
-const GAIT_SLOW := [1.6, 0.01]
-const GAIT_WALK := [3.6, 0.03]
-const GAIT_SPRINT := [6.4, 0.12]
+## 三档前倾角（弧度）。八格鞋底已经齐线，原画步态绕脚锚转动。
+const GAIT_SLOW := 0.01
+const GAIT_WALK := 0.03
+const GAIT_SPRINT := 0.12
 
 var _gait_blend := 0.0   ## 0=停 / 1=全速，平滑过渡避免起步跳帧
 
@@ -71,8 +77,10 @@ var _bell_held_time := 0.0
 
 
 func _ready() -> void:
+	_hold_upper.texture = HOLD_SHEET
 	_lamp_body.scale = _visual.scale * LAMP_SCALE_PER_ART_PIXEL
 	_bell.scale = _visual.scale * 0.25
+	_visual.frame_changed.connect(_sync_display_frame)
 	_apply_side(facing_dir)
 	_update_lamp_visual()
 
@@ -140,22 +148,26 @@ func _unhandled_input(event: InputEvent) -> void:
 
 ## 按住判定：超过 BELL_HOLD_TIME 由「准备摇铃」转为「收铃」
 func _process(delta: float) -> void:
-	if not _bell_down or holding_bell:
+	if not _bell_down:
 		return
 	_bell_held_time += delta
-	if _bell_held_time >= GameConfig.BELL_HOLD_TIME:
+	if not holding_bell and _bell_held_time >= GameConfig.BELL_HOLD_TIME:
 		holding_bell = true
 		bell_hold_started.emit()
 
 
-## 身体表现（2026-11-29 改为贴图驱动）：肢体在贴图里，脚本只做播放速率、躯干起伏、
-## 被追前倾与镜像。播放速率按世界步程换算，速度变化时脚不打滑：
+## 身体表现（2026-11-29 改为贴图驱动）：肢体在贴图里，脚本只做播放速率、步态前倾、
+## 受迫姿态与镜像。播放速率按世界步程换算，速度变化时脚不打滑：
 ##   fps = 速度 ÷ 循环步程 × 循环帧数
 ## 2.4 倍显示时：110 → 16.67 fps／70 → 10.61／200 → 30.30。
 func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> void:
-	var tier: Array = GAIT_SPRINT if sprinting else (GAIT_SLOW if slow else GAIT_WALK)
-	var bob_amp: float = tier[0] * _visual.scale.y / 3.0
-	var lean_amp: float = tier[1]
+	var lean_amp := GAIT_SPRINT if sprinting else (GAIT_SLOW if slow else GAIT_WALK)
+
+	# 入水后提灯与光锥同层，避免近岸河童的背甲盖掉灯芯。
+	_lamp_body.z_index = 1 if in_water else 0
+	_hold_upper.visible = holding_bell
+	_hold_legs.visible = holding_bell and moving
+	_visual.self_modulate.a = 0.0 if holding_bell else 1.0
 
 	# 混合权重：停下时不出戏地淡回站姿
 	_gait_blend = lerpf(_gait_blend, 1.0 if moving else 0.0, clampf(delta * 9.0, 0.0, 1.0))
@@ -176,22 +188,18 @@ func _animate_body(slow: bool, sprinting: bool, moving: bool, delta: float) -> v
 			_visual.play(ANIM_IDLE)
 		_visual.speed_scale = 1.0
 
-	# 待机呼吸已画在四帧内，停步后脚底稳定在原点。
-	var bob_phase := TAU * float(_visual.frame) / float(WALK_FRAMES)
-	var body_bob := (1.0 - absf(sin(bob_phase))) * bob_amp * gait * 0.75
-	var body_sway := sin(bob_phase) * 0.45 * _visual.scale.x * gait
-
-	var tilt := (LEAN_RAD if threat else 0.0) + lean_amp * gait
-	var body_rot := tilt * facing_dir
-
-	_visual.position = Vector2(body_sway, body_bob)
+	# 不给整张角色贴图叠加起伏，否则冲刺时鞋底会下沉到路面内。
+	var body_rot := ((LEAN_RAD if threat else 0.0) + lean_amp * gait) * facing_dir
+	_visual.position = Vector2.ZERO
 	_visual.rotation = body_rot
 	_visual.flip_h = facing_dir < 0.0
+	if holding_bell:
+		_pose_hold(moving)
+		return
 	_update_lamp_visual()
 
-	# 铃与铃舌是 Player 的直接子节点，不随 Visual 变换；这里把躯干位移与倾角映射过去，
-	# 腰带才不会脱开。_shake_bell 每帧从 BELL_REST 重算基准位置。
-	_bell.position = Vector2(body_sway, body_bob) + _bell.position.rotated(body_rot)
+	# 铃是 Player 的直接子节点，按腰带倾角同步。晃动由 _shake_bell 从静止点重算。
+	_bell.position = _bell.position.rotated(body_rot)
 	_bell.rotation += body_rot
 
 
@@ -200,11 +208,37 @@ func _pose_short_bell() -> void:
 	_visual.rotation = 0.0
 	_visual.flip_h = facing_dir < 0.0
 	_update_lamp_visual()
-	var grip: Vector2 = SHORT_BELL_GRIPS[_visual.frame] + _visual.offset
+	_place_bell(SHORT_BELL_GRIPS[_visual.frame], SHORT_BELL_ANGLES[_visual.frame])
+
+
+func _pose_hold(moving: bool) -> void:
+	var pose := 0 if _bell_held_time < GameConfig.BELL_HOLD_TIME + HOLD_RAISE_TIME else 1
+	# 行进时保留原步态的腿，停步时用整幅收铃帧。
+	_hold_upper.region_rect = Rect2(pose * 96, 0, 96, 62 if moving else 96)
+	_hold_upper.flip_h = _visual.flip_h
+	if moving:
+		_hold_legs.texture = _visual.sprite_frames.get_frame_texture(ANIM_WALK, _visual.frame)
+		_hold_legs.flip_h = _visual.flip_h
+	_place_lamp(HOLD_LAMP_GRIPS[pose])
+	_place_bell(HOLD_BELL_GRIPS[pose], -0.22 if pose == 0 else 0.10)
+
+
+func _place_bell(point: Vector2, angle: float) -> void:
+	var grip := point + _visual.offset
 	grip.x *= facing_dir
-	_bell.rotation = SHORT_BELL_ANGLES[_visual.frame] * facing_dir
+	_bell.rotation = angle * facing_dir
 	# 铃绳顶点在铃局部 y=-27，铃舌基点在 y=4。
 	_bell.position = _visual.transform * grip - _bell.transform.basis_xform(Vector2(0, -27))
+
+
+# AnimatedSprite2D 可能在物理步之后换帧。只重绑当前画面的握点或拼接腿，
+# 不再推进步态、摇铃计时和判定灯位。
+func _sync_display_frame() -> void:
+	if _hold_upper.visible:
+		if _hold_legs.visible and _visual.animation == ANIM_WALK:
+			_hold_legs.texture = _visual.sprite_frames.get_frame_texture(ANIM_WALK, _visual.frame)
+	elif _visual.animation != ANIM_BELL_SHORT:
+		_update_lamp_visual()
 
 
 func _update_lamp_visual() -> void:
@@ -212,7 +246,11 @@ func _update_lamp_visual() -> void:
 	if _visual.animation != ANIM_BELL_SHORT:
 		var grips := WALK_GRIPS if _visual.animation == ANIM_WALK else IDLE_GRIPS
 		grip = grips[_visual.frame]
-	grip += _visual.offset
+	_place_lamp(grip)
+
+
+func _place_lamp(point: Vector2) -> void:
+	var grip := point + _visual.offset
 	grip.x *= facing_dir
 	var hand := _visual.transform * grip
 	var center := hand - Vector2(0, HANDLE_GRIP_Y * _lamp_body.scale.y)

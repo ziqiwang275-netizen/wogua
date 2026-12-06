@@ -1,0 +1,114 @@
+[
+  {
+    "layer": "远路树拱与远山",
+    "position_xy": [
+      0,
+      0
+    ],
+    "size_px": [
+      960,
+      540
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  },
+  {
+    "layer": "手灯落在路面的暖光",
+    "position_xy": [
+      288,
+      338
+    ],
+    "size_px": [
+      299,
+      165
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  },
+  {
+    "layer": "路肩界碑",
+    "position_xy": [
+      293,
+      394
+    ],
+    "size_px": [
+      28,
+      52
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  },
+  {
+    "layer": "妹妹的魂",
+    "position_xy": [
+      365,
+      420
+    ],
+    "size_px": [
+      13,
+      19
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  },
+  {
+    "layer": "提灯人",
+    "position_xy": [
+      350,
+      340
+    ],
+    "size_px": [
+      137,
+      137
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  },
+  {
+    "layer": "手灯灯壳",
+    "position_xy": [
+      420,
+      414
+    ],
+    "size_px": [
+      13,
+      16
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  },
+  {
+    "layer": "灯芯",
+    "position_xy": [
+      424,
+      419
+    ],
+    "size_px": [
+      4,
+      7
+    ],
+    "anchor_xy": [
+      0,
+      0
+    ],
+    "frames": 1
+  }
+]

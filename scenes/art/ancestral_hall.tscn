@@ -7,30 +7,30 @@
 
 [node name="ancestral_hall" type="Sprite2D" parent="."]
 position = Vector2(0, 0)
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 texture = ExtResource("tex_0")
 centered = false
-offset = Vector2(-42.5, -75)
+offset = Vector2(-85, -150)
 
 [node name="LanternLeft" type="Sprite2D" parent="."]
 position = Vector2(-102, -184)
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 texture = ExtResource("tex_1")
 centered = false
-offset = Vector2(-3, 0)
+offset = Vector2(-6, 0)
 
 [node name="LanternRight" type="Sprite2D" parent="."]
 position = Vector2(102, -184)
-scale = Vector2(4, 4)
+scale = Vector2(2, 2)
 texture = ExtResource("tex_1")
 centered = false
-offset = Vector2(-3, 0)
+offset = Vector2(-6, 0)
 
 [node name="Inscription" type="Label" parent="."]
 offset_left = -57.5
-offset_top = -231.0
+offset_top = -215.0
 offset_right = 57.5
-offset_bottom = -201.0
+offset_bottom = -185.0
 mouse_filter = 2
 theme_override_colors/font_color = Color(0.84,0.72,0.55,1)
 theme_override_font_sizes/font_size = 19

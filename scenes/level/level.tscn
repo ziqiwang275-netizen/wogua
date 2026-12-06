@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3]
+[gd_scene load_steps=9 format=3]
 
 [ext_resource type="Script" path="res://scripts/level/level.gd" id="1_level"]
 [ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="2_player"]
@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" path="res://scenes/ui/result_panel.tscn" id="5_result"]
 
 [ext_resource type="PackedScene" path="res://scenes/level/ridge_backdrop.tscn" id="6_ridges"]
+
+[ext_resource type="Script" path="res://scripts/level/night_air.gd" id="air"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ground"]
 size = Vector2(5400, 60)
@@ -34,6 +36,10 @@ position = Vector2(300, 940)
 
 [node name="Soul" parent="." instance=ExtResource("3_soul")]
 position = Vector2(220, 940)
+
+[node name="NightAir" type="Node2D" parent="."]
+z_index = 3
+script = ExtResource("air")
 
 [node name="HUD" parent="." instance=ExtResource("4_hud")]
 
