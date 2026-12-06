@@ -1,0 +1,829 @@
+{
+  "batch": "G1批-山路与崖下同铃实机-v0.0.1",
+  "date": "2026-12-06",
+  "branch": "art/asset-integration",
+  "base": "e2f24b7",
+  "engine": "4.7.2-stable (steam)",
+  "purpose": "G1 横版试装，仅独立场景，待人工复审。Demo 主入口保持原样。",
+  "scope": "可控的同铃动作段，未做整关流程。D07 §13 尚未确认六关与两图的映射。1-4 耗油暂与 1-3 同扣 8 点。等待和崖下停留期间冻结妹妹离散计时，山路松键帧即时召回，Visual 追近。",
+  "units": {
+    "A": "960×540 原画，向右下为正",
+    "W": "1920×1080 世界，1 A = 2 W",
+    "zoom": 1.25,
+    "visible_W": [
+      1536,
+      864
+    ],
+    "palette": "D09 夜路32色 v0.0.7，统计覆盖复用原图非透明像素，实机有动态光雾合成。"
+  },
+  "scenes": [
+    {
+      "id": "ch01_sc03_mountain_road",
+      "level": "1-3_山路",
+      "entry": "res://scenes/level/g1/ch01_sc03_mountain_road.tscn",
+      "player_A": [
+        597,
+        356
+      ],
+      "sister_before_A": [
+        392,
+        390
+      ],
+      "sister_after_A": [
+        550,
+        354
+      ],
+      "visible_horizontal_gap_A": [
+        205,
+        47
+      ],
+      "recalls": 1
+    },
+    {
+      "id": "ch01_sc04_cliff_night",
+      "level": "1-4_崖下",
+      "entry": "res://scenes/level/g1/ch01_sc04_cliff_night.tscn",
+      "player_A": [
+        520,
+        420
+      ],
+      "sister_before_A": [
+        315,
+        397
+      ],
+      "sister_after_A": [
+        315,
+        397
+      ],
+      "visible_horizontal_gap_A": [
+        205,
+        205
+      ],
+      "recalls": 0
+    }
+  ],
+  "timing": {
+    "fps": 60,
+    "ticks_per_scene": 360,
+    "start": 0,
+    "press": 120,
+    "release": 131,
+    "arrival": 189,
+    "after": 240,
+    "walk": 288,
+    "stop": 330,
+    "still_frames": {
+      "0": "enter",
+      "42": "walk",
+      "90": "before",
+      "125": "raise",
+      "133": "strike",
+      "143": "answer",
+      "160": "cross",
+      "191": "arrive",
+      "240": "after",
+      "318": "depart",
+      "359": "last"
+    },
+    "full_export": "20 fps，F000–357 每 3 帧取一次，6 秒。",
+    "sync_gif": "上 1-3、下 1-4。720p 同步取 F063–264 步长 3，各取 x242 y384 宽736 高300，中缝4像素。",
+    "board": "F090 双全幅。F133、F240 对 720p 原帧作同坐标裁切，x250 y400 宽704 高276。"
+  },
+  "controls": "A/D 横移，Shift 冲刺，空格短按松键摇铃，R 重开，1/2 切图。",
+  "checks": {
+    "controls": 19,
+    "telemetry": 1440,
+    "inputs": "Godot InputMap 键事件，主角和结局不注入。空油负例单独耗尽灯油。",
+    "resolutions": [
+      [
+        1280,
+        720
+      ],
+      [
+        1920,
+        1080
+      ]
+    ],
+    "verification": "两档轨迹、屏幕比例、铃绳和灯芯、召回事件、留停与继续跟随，对照画面锚点偏差 <0.01 px。"
+  },
+  "parts": {
+    "mountain_pass": {
+      "asset": "assets/art/g1/mountain_pass.png",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc03_mountain_road.ora",
+      "member": "data/layer_005.png",
+      "size": [
+        960,
+        540
+      ],
+      "sha256": "be1640cf650f9b11c49cb16f58a59c8fd8cfb1c1e154e7c5a4463388433329da",
+      "palette_count": 18,
+      "visible_alpha_range": [
+        255,
+        255
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "anchor_type": "图层左上角",
+      "origin_A": [
+        0,
+        0
+      ],
+      "scale": 2
+    },
+    "cliff_pass": {
+      "asset": "assets/art/g1/cliff_pass.png",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc04_cliff_night.ora",
+      "member": "data/layer_006.png",
+      "size": [
+        960,
+        540
+      ],
+      "sha256": "8bea8daed272c9bd126b24241e4c9c3fcaed1eeeaa31acde498539b85f6905b0",
+      "palette_count": 14,
+      "visible_alpha_range": [
+        255,
+        255
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "anchor_type": "图层左上角",
+      "origin_A": [
+        0,
+        0
+      ],
+      "scale": 2
+    },
+    "cliff_ledge": {
+      "asset": "assets/art/g1/cliff_ledge.png",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc04_cliff_night.ora",
+      "member": "data/layer_005.png",
+      "size": [
+        632,
+        408
+      ],
+      "sha256": "692dba7c899415b0b43c1346409b6a598a1acc8a127f1a4882899db58f656a2f",
+      "palette_count": 13,
+      "visible_alpha_range": [
+        0,
+        255
+      ],
+      "cell": [
+        632,
+        408
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "anchor_type": "图层左上角",
+      "origin_A": [
+        328,
+        0
+      ],
+      "scale": 2
+    },
+    "bell_short_cord": {
+      "asset": "assets/art/g1/bell_short_cord.png",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/bell_short_cord/bell_short_cord_sheet.png",
+      "member": "",
+      "size": [
+        192,
+        96
+      ],
+      "sha256": "e0627b0b3b4a7a75857d4fd72924d6abd89f881a67cea81e540a56ae6bee408e",
+      "palette_count": 6,
+      "visible_alpha_range": [
+        0,
+        255
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 2,
+      "anchor": [
+        48,
+        79
+      ],
+      "anchor_type": "脚底",
+      "origin_A": "随主角翻转、换格",
+      "scale": 2.4
+    },
+    "player_bell_short": {
+      "asset": "assets/art/chr/player/player_bell_short_sheet.png",
+      "size": [
+        192,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 2,
+      "anchor": [
+        48,
+        79
+      ],
+      "scale": 2.4,
+      "sha256": "1134ae964548b77ac90602447c042cf034e2e81c22ae7fe37e53600959ed5831",
+      "reuse": "G0"
+    },
+    "soul_float": {
+      "asset": "assets/art/common/soul_float.png",
+      "size": [
+        32,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "anchor": [
+        16,
+        28
+      ],
+      "scale": 3.2,
+      "sha256": "f14edd0a48a53bad1843b41fea6c45da9f9e13bb437a651ea862b640796a957b",
+      "reuse": "G0"
+    },
+    "soul_recall": {
+      "asset": "assets/art/common/soul_recall_sheet.png",
+      "size": [
+        64,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "anchor": [
+        16,
+        28
+      ],
+      "scale": 3.2,
+      "sha256": "df9bb43dfbb69e3ed909b004faae47408581102bee28f0030cfca37af82b3da5",
+      "reuse": "G0"
+    }
+  },
+  "files": {
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/G1_山路与崖下_实机同铃对照.png": {
+      "sha256": "4322a81935d4759dccbe66941a4dd52cc0c889618848795de4fefdaa2dc642aa",
+      "bytes": 1205445,
+      "size": [
+        1512,
+        1350
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/动图/1-3_山路_实机全幅_跟回.gif": {
+      "sha256": "5a08ffea1efb11d9164a861c591c5c303ab8f7b48530ea2433b1688308cc56bc",
+      "bytes": 13314207,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 120,
+      "seconds": 6.0,
+      "fps": 20,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/动图/1-4_崖下_实机全幅_留在原地.gif": {
+      "sha256": "2a39fb753fc184cc3d159b1fa232495a187212d73bf71b9402a4b45abffeefe6",
+      "bytes": 10234806,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 120,
+      "seconds": 6.0,
+      "fps": 20,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/动图/G1_山路与崖下_实机同步_上山路下崖下.gif": {
+      "sha256": "a44e7ad9cb991651ab38778cbeeaa9ebfdb2dba3260c276c0d818fabe6e501de",
+      "bytes": 963725,
+      "size": [
+        736,
+        604
+      ],
+      "frames": 68,
+      "seconds": 3.4,
+      "fps": 20,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-3_山路_F000_入镜_1080p.png": {
+      "sha256": "c67e77a7982e45582cbe02cf97e495ca3ad98f1b54042f69010d55caa2afe434",
+      "bytes": 406041,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-3_山路_F042_横移_1080p.png": {
+      "sha256": "2e21641819b4cb95e42889547770b0b1431adb6233e73ea1a3e87494aff560de",
+      "bytes": 418996,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-3_山路_F090_回身_1080p.png": {
+      "sha256": "5a5bc2fb41891142b54a033b46bdc9274a8e22827e597ff85c0692f1d066986b",
+      "bytes": 422589,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-3_山路_F125_抬手_1080p.png": {
+      "sha256": "6500d8f5e2eb6c72687819fad0a28f3890e34913d68ce29e186770161d1cc32d",
+      "bytes": 420708,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-3_山路_F133_铃光_1080p.png": {
+      "sha256": "08da771d4295067b292f0c28b7f74c74358b294e38011223c25d7f97707eafd4",
+      "bytes": 421657,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-3_山路_F143_铃后_1080p.png": {
+      "sha256": "a8c8d9ec463303e8ca29f76d8f6cd2a978a55cc9c5a0584f045bac3ec0edc9af",
+      "bytes": 423430,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-3_山路_F160_追近对照_1080p.png": {
+      "sha256": "3be0bf2469d7303b0ce5be2e7be95f7c69e3058569309e6cca5ad2a3432ebdf4",
+      "bytes": 422533,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-3_山路_F191_抵达对照_1080p.png": {
+      "sha256": "2af3b0f09973c52291b468604f508a9a982b62101e61e57d4bbdf18f4e342a6d",
+      "bytes": 422052,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-3_山路_F240_停留_1080p.png": {
+      "sha256": "1677b9c210759bdeff1c34f4af9a1f4ebebfd20c948fed2f1ee6a62e6058a7c0",
+      "bytes": 422305,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-3_山路_F318_继续走_1080p.png": {
+      "sha256": "f5282d4a15cfaef99f46ce352f0d1fdb91be849f83b4855b125167a9cd7c240f",
+      "bytes": 428618,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-3_山路_F359_收尾_1080p.png": {
+      "sha256": "af63fa1df8c216d8567b0f8636b261869bcf86e3a9db9f1cbaeff924ea7cb79c",
+      "bytes": 429154,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-4_崖下_F000_入镜_1080p.png": {
+      "sha256": "675a079fb18b8cce3d855370e211f105f5cd48f335f6078c098bd37fbb1ea754",
+      "bytes": 298096,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-4_崖下_F042_横移_1080p.png": {
+      "sha256": "d186dcb31eb2aee68eed17943f2c09ed9a958ea692d9e4dc3f1a99450528b1a0",
+      "bytes": 297988,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-4_崖下_F090_回身_1080p.png": {
+      "sha256": "8801a7ac57a08da788b5025395bc0ce5efff77f8bf8af51e6a35a4f98a617221",
+      "bytes": 298747,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-4_崖下_F125_抬手_1080p.png": {
+      "sha256": "848b515bddbccef751a0a20ebaf5a320a43d5a540efa34918eca52aa4b80a555",
+      "bytes": 296913,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-4_崖下_F133_铃光_1080p.png": {
+      "sha256": "7926ebe97bd4ffa6aa28cc818f757484bc58e0e5b6e741fd08a265253ab4b3a0",
+      "bytes": 297374,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-4_崖下_F143_铃后_1080p.png": {
+      "sha256": "c491b7c39d068a240154200112172a076fa606f2e070642bc8f87c097e1771aa",
+      "bytes": 298486,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-4_崖下_F160_追近对照_1080p.png": {
+      "sha256": "14bcfb95589339c04744e41dae2385baedd3b4e575824c267f68b11979c31a93",
+      "bytes": 298444,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-4_崖下_F191_抵达对照_1080p.png": {
+      "sha256": "9fc9d48fd9602d583f37b5b2861629c7930c74dd12d3407c47218a3276206930",
+      "bytes": 298621,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-4_崖下_F240_停留_1080p.png": {
+      "sha256": "9c111e8b341bea7bc7500ed8b91f038c198b8ab7fbb13db6c6553b73450633fa",
+      "bytes": 298559,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-4_崖下_F318_继续走_1080p.png": {
+      "sha256": "d8ed7d3ceed655649ca4c2af2ca770ec86bf3b22ca108f7fc7060162fc631c37",
+      "bytes": 298312,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-1080p/1-4_崖下_F359_收尾_1080p.png": {
+      "sha256": "207ac71b39c10df7e194c2cce6585fd60f13dd59f136ea5e37d622ce607cbebd",
+      "bytes": 294536,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-3_山路_F000_入镜_720p.png": {
+      "sha256": "a8da39877cb4a0c3bf4cee5ed56e0af742d8c2a0b5b157d4cd899f1ef716b8a0",
+      "bytes": 322947,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-3_山路_F042_横移_720p.png": {
+      "sha256": "6cdb763f7743d1994d78728599d7b976984d1605325ee7ac635487f76c362ba5",
+      "bytes": 334607,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-3_山路_F090_回身_720p.png": {
+      "sha256": "744a82f603d8b4e79652a8d8c7464c2e5bfe50cbf58ae8039a74c78ef7e81857",
+      "bytes": 336221,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-3_山路_F125_抬手_720p.png": {
+      "sha256": "8e76e55d99a00431497b530d5ad4efd1b45d18d8038dcf9aac1b3b3f71eae4ad",
+      "bytes": 335793,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-3_山路_F133_铃光_720p.png": {
+      "sha256": "0336600106341149bb2e60314ffeb0113d9db460e3b316e2c8d857622d3340c4",
+      "bytes": 336232,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-3_山路_F143_铃后_720p.png": {
+      "sha256": "42a4683288deee813415084a2506d56620c9b047ad433bae553dd0aa386718eb",
+      "bytes": 336570,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-3_山路_F160_追近对照_720p.png": {
+      "sha256": "f13415d61501e4c95941c89dc80277bf2f4a7cbeb3ba5736913f9d6601ba0417",
+      "bytes": 335852,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-3_山路_F191_抵达对照_720p.png": {
+      "sha256": "de8cbf53d0a94caa4c8a09bc38381fcb64ee8fb7454bb968d5fe7bb3baf66f44",
+      "bytes": 336475,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-3_山路_F240_停留_720p.png": {
+      "sha256": "c3ffff5a654cd55d050409d15486e62acc0245f0529851c0fd9c1b7f778f77da",
+      "bytes": 336137,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-3_山路_F318_继续走_720p.png": {
+      "sha256": "c8e6adc2d68e5e2860a2e0e41a012bd8e21a04468ce93a6cadde60e8fd377e70",
+      "bytes": 341978,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-3_山路_F359_收尾_720p.png": {
+      "sha256": "616fc8c19ef91191b15d869774e7e3ff54393a8b4a91568d39b84b2605769956",
+      "bytes": 342361,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-4_崖下_F000_入镜_720p.png": {
+      "sha256": "5b6eb6ef12b2dcfbb85dc38ef22a154a832b1b4356b432f7a4f2f74475df4277",
+      "bytes": 232188,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-4_崖下_F042_横移_720p.png": {
+      "sha256": "d0a8efa0ec9cb9cfa05a1714ace71bb1acfa53e249526513e52776c463d2f14b",
+      "bytes": 232764,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-4_崖下_F090_回身_720p.png": {
+      "sha256": "80bbee12c8a67647e5000c22578d1119aed9c294d4137fb0dd67bbb77bf4048a",
+      "bytes": 232654,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-4_崖下_F125_抬手_720p.png": {
+      "sha256": "1cecb4a26ece7fcc7df8a83b469827a0f60dfdcb1d13eeb99c8bb7e6ca301c7f",
+      "bytes": 232578,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-4_崖下_F133_铃光_720p.png": {
+      "sha256": "03281b1f5382045c678ee588780f445f570d1c6f12bb12a5e28df7c8a69fb9c1",
+      "bytes": 233136,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-4_崖下_F143_铃后_720p.png": {
+      "sha256": "1df864caba64a6921c095abbf325071671785f060e947d542783e37c81b7360a",
+      "bytes": 232757,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-4_崖下_F160_追近对照_720p.png": {
+      "sha256": "a7cdb938cc5bdc64146583c3887f2641af1c50e85256eecf8ef0a953ad1d3ea6",
+      "bytes": 232789,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-4_崖下_F191_抵达对照_720p.png": {
+      "sha256": "8b49b15f4a649815455c8b1d34b593843c8686cf2bbcb0813052b6a65456a531",
+      "bytes": 233238,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-4_崖下_F240_停留_720p.png": {
+      "sha256": "e32b70a160d0e8372e87b2c97329d8dbe0af7813b66ae9ff67bf3950641f73cb",
+      "bytes": 232445,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-4_崖下_F318_继续走_720p.png": {
+      "sha256": "ea2d2228c8695a52835f83cbf0969d90e4b607d003b611ede2dda7ceccb356da",
+      "bytes": 233723,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/实机-720p/1-4_崖下_F359_收尾_720p.png": {
+      "sha256": "be1b92437dd9a9f1d3993b3e3629ad0114eb5bafde26b1ac9241ef18268103ca",
+      "bytes": 231795,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/录屏/1-3_山路_实机全幅_1080p.mp4": {
+      "sha256": "49c34f7ec5a3d6f8866c6846a5e8f4be4d573157a0e52e84603ed015e42bf791",
+      "bytes": 11069588,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 120,
+      "seconds": 6.0,
+      "fps": 20,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/录屏/1-3_山路_实机全幅_720p.mp4": {
+      "sha256": "0272af1097b79ec329878f31cbf3aac34c48a8025245716cc875c13a540f3f77",
+      "bytes": 7213988,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 120,
+      "seconds": 6.0,
+      "fps": 20,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/录屏/1-4_崖下_实机全幅_1080p.mp4": {
+      "sha256": "abcbd9a9fb1b48fe028a970c5b98020393a8da0c253fcadc4637ae97781096ec",
+      "bytes": 5593419,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 120,
+      "seconds": 6.0,
+      "fps": 20,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/录屏/1-4_崖下_实机全幅_720p.mp4": {
+      "sha256": "34843a7111932dad98ed8cba289fb02026a09d462601279a5a715b3a4598ea73",
+      "bytes": 3965594,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 120,
+      "seconds": 6.0,
+      "fps": 20,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/横卷边界-720p/1-3_山路_实机右端_720p.png": {
+      "sha256": "faa0a85742c0e72c3b4992827ce999120ffece286083ee5354541bb0c0a69c65",
+      "bytes": 343966,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/横卷边界-720p/1-3_山路_实机左端_720p.png": {
+      "sha256": "06e5702c986e9ed9290378e12331bef0cf53deda62968892532b00ffea6d8bb5",
+      "bytes": 311576,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/横卷边界-720p/1-4_崖下_实机右端_720p.png": {
+      "sha256": "26214c280105a65a4b437a75239efb12038d9c6d72c3f96f79f5bba8311da79b",
+      "bytes": 230403,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-山路与崖下同铃实机-v0.0.1/横卷边界-720p/1-4_崖下_实机左端_720p.png": {
+      "sha256": "5a3d4767db7a1b860d2de0dbcfe2eecb492e78c6291743d7f591dfc95a2e86b8",
+      "bytes": 238745,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    }
+  },
+  "runtime": {
+    "assets/art/g1/bell_short_cord.png": "e0627b0b3b4a7a75857d4fd72924d6abd89f881a67cea81e540a56ae6bee408e",
+    "assets/art/g1/bell_short_cord.png.import": "a1fddee605252d3be3430f23cfbaf888245763378eae218e94f1f8d6e12b628c",
+    "assets/art/g1/cliff_ledge.png": "692dba7c899415b0b43c1346409b6a598a1acc8a127f1a4882899db58f656a2f",
+    "assets/art/g1/cliff_ledge.png.import": "56807d98f1b668ad631157a1ce770e146f423705862c0fce10bad5d6be934e4e",
+    "assets/art/g1/cliff_pass.png": "8bea8daed272c9bd126b24241e4c9c3fcaed1eeeaa31acde498539b85f6905b0",
+    "assets/art/g1/cliff_pass.png.import": "9b61488157e3f607980c4bbc7f80f1c3a2fb032d7c7b81e54967ac5769a22dc2",
+    "assets/art/g1/mountain_pass.png": "be1640cf650f9b11c49cb16f58a59c8fd8cfb1c1e154e7c5a4463388433329da",
+    "assets/art/g1/mountain_pass.png.import": "ad8559fbe8bc8973835854d4363ec7714d2819dbb4f2fec6ea1ea2187ef4f9cb",
+    "assets/art/g1/valley_air.gdshader": "04fc8c1c1dd583d22455282ff624f5aaf5c8dd17f937f4f04db1648e2b8d401f",
+    "assets/art/g1/valley_air.gdshader.uid": "556b1c818f37c2c64389bd11d83439360d04e0076459cfa0ccf3322a2b3bb741",
+    "scenes/level/g1/bell_pass.tscn": "67969c9ae1839feb8baeed61f2c40a9e9abf51c57a2632f8e29cb4f952b15aff",
+    "scenes/level/g1/ch01_sc03_mountain_road.tscn": "d0c5c82c9b72e061abecd52f47355254bd95b861c842a87886878cfc3800f902",
+    "scenes/level/g1/ch01_sc04_cliff_night.tscn": "0cd908eed022d88589fabfea2f947c1741908da86d280feb68c0ba7cc7ca6a95",
+    "scripts/level/g1/bell_pass.gd": "d8ff3b9ba33e243a817ff014714d70faec8b9650ba775820943d2e73f4ba957c",
+    "scripts/level/g1/bell_pass.gd.uid": "5713ce60f29b3f50636320ab1f3ae524ab67bae2e0e132a22dc9a211b2e701e8"
+  }
+}

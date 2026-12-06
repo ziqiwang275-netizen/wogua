@@ -1,0 +1,2151 @@
+{
+  "batch": "G1批-首尾村口挂铃与还灯实机-v0.0.1",
+  "branch": "art/asset-integration",
+  "base": "e2f24b7",
+  "date": "2026-12-06",
+  "engine": "4.7.2-stable (steam)",
+  "purpose": "首尾村口 G1 独立动作试装。按本次要求将挂铃放在 1-1，D07 §5、§13 的正式剧情和 Demo 入口未改。",
+  "controls": "F6 启动。E 开始演出，1 / 2 切换首尾，R 复位。A/D 横移，Shift 冲刺。开场落铃后按 D 提灯出村。",
+  "entries": [
+    "res://scenes/level/g1/gate/ch01_sc01_village_depart.tscn",
+    "res://scenes/level/g1/gate/ch05_sc06_village_return.tscn"
+  ],
+  "space": {
+    "world": [
+      1920,
+      1080
+    ],
+    "field_cell": [
+      960,
+      540
+    ],
+    "field_scale": 2,
+    "wide_zoom": 1.25,
+    "wide_center": [
+      768,
+      648
+    ],
+    "wide_view": [
+      1536,
+      864
+    ],
+    "hand_center": [
+      621.6,
+      803.2
+    ],
+    "hand_zoom": 3.3333333333333335,
+    "gate": "F 批局部原点在左上。局部点 × 1.2 + (153.6,373.6) = 世界坐标。主角在门组内 2×，实际世界倍率 2.4×。近镜仅镜头变化。",
+    "origin": [
+      153.6,
+      373.6
+    ],
+    "gate_scale": 1.2,
+    "left_foot_sample": [
+      150,
+      458
+    ],
+    "right_foot": [
+      324,
+      458
+    ],
+    "gate_top_left": [
+      0,
+      112
+    ],
+    "bell": [
+      371,
+      279
+    ],
+    "cord": [
+      371,
+      260
+    ],
+    "hook": [
+      386,
+      279
+    ],
+    "keeper_open": [
+      403,
+      467
+    ],
+    "keeper_end": [
+      418,
+      467
+    ],
+    "box": [
+      254,
+      458
+    ],
+    "wide_hook_screen": {
+      "720p": [
+        514,
+        410.3333
+      ],
+      "1080p": [
+        771,
+        615.5
+      ]
+    }
+  },
+  "art": "D06 v0.4.13 与 D09 夜路 32 色 v0.0.7。25 组复用贴图，22 组透明，3 组环境底板。夜瓦由夜底与原门的透明轮廓采样。木叉用场景内 4 条可编辑 Line2D 绘制，叉头以 (-4,-65) 为托点。",
+  "timing": {
+    "unit": "10 格/秒，F 为共用动作曝光号，从 0 起。实录另有 0.6 秒等候，1-1 从 F076 起，5-6 从 F000 起。",
+    "hang": [
+      [
+        88,
+        [
+          379,
+          363
+        ],
+        [
+          384,
+          409
+        ]
+      ],
+      [
+        93,
+        [
+          378,
+          359
+        ],
+        [
+          382,
+          405
+        ]
+      ],
+      [
+        96,
+        [
+          378,
+          350
+        ],
+        [
+          382,
+          397
+        ]
+      ],
+      [
+        99,
+        [
+          377,
+          338
+        ],
+        [
+          382,
+          385
+        ]
+      ],
+      [
+        102,
+        [
+          377,
+          323
+        ],
+        [
+          382,
+          369
+        ]
+      ],
+      [
+        105,
+        [
+          378,
+          310
+        ],
+        [
+          382,
+          357
+        ]
+      ],
+      [
+        108,
+        [
+          380,
+          297
+        ],
+        [
+          384,
+          343
+        ]
+      ],
+      [
+        111,
+        [
+          387,
+          285
+        ],
+        [
+          392,
+          331
+        ]
+      ],
+      [
+        114,
+        [
+          387,
+          275
+        ],
+        [
+          392,
+          321
+        ]
+      ],
+      [
+        117,
+        [
+          386,
+          277
+        ],
+        [
+          390,
+          323
+        ]
+      ],
+      [
+        119,
+        [
+          386,
+          279
+        ],
+        [
+          390,
+          325
+        ]
+      ],
+      [
+        125,
+        [
+          386,
+          279
+        ],
+        [
+          392,
+          329
+        ]
+      ],
+      [
+        128,
+        [
+          386,
+          279
+        ],
+        [
+          390,
+          337
+        ]
+      ],
+      [
+        131,
+        [
+          386,
+          279
+        ],
+        [
+          386,
+          351
+        ]
+      ],
+      [
+        134,
+        [
+          386,
+          279
+        ],
+        [
+          384,
+          369
+        ]
+      ],
+      [
+        137,
+        [
+          386,
+          279
+        ],
+        [
+          388,
+          389
+        ]
+      ],
+      [
+        140,
+        [
+          386,
+          279
+        ],
+        [
+          398,
+          405
+        ]
+      ],
+      [
+        143,
+        [
+          386,
+          279
+        ],
+        [
+          402,
+          417
+        ]
+      ],
+      [
+        147,
+        [
+          386,
+          279
+        ],
+        [
+          406,
+          421
+        ]
+      ]
+    ],
+    "columns": [
+      "首格",
+      "终章灯提梁局部坐标",
+      "终章掌心局部坐标"
+    ],
+    "bell_motion": "落定前以提梁轨迹向左平移 15，落定后铜铃保持 (371,279)。",
+    "pin": 119,
+    "loosen": 125,
+    "clear": 128,
+    "leave": 156,
+    "empty": 211,
+    "wide": 255,
+    "end": 287,
+    "hold_seconds": 3.3,
+    "events": "1-1 手灯在地面，挂铃后改由 G0 玩家实控。5-6 从旧盒特写回切后双手托灯，主角向左离场，末镜无自动重播。"
+  },
+  "checks": {
+    "controls": 23,
+    "telemetry": 5304,
+    "registration": {
+      "720": {
+        "檐线": {
+          "roi": [
+            196,
+            248,
+            343,
+            126
+          ],
+          "peak_px": [
+            0,
+            0
+          ],
+          "correlation": 0.89062,
+          "runner_up": 0.84825
+        },
+        "左门柱": {
+          "roi": [
+            249,
+            385,
+            50,
+            204
+          ],
+          "peak_px": [
+            0,
+            0
+          ],
+          "correlation": 0.87991,
+          "runner_up": 0.77724
+        },
+        "右门柱": {
+          "roi": [
+            424,
+            406,
+            50,
+            180
+          ],
+          "peak_px": [
+            0,
+            0
+          ],
+          "correlation": 0.84684,
+          "runner_up": 0.74588
+        },
+        "铁钩": {
+          "roi": [
+            507,
+            384,
+            17,
+            28
+          ],
+          "peak_px": [
+            0,
+            0
+          ],
+          "correlation": 0.64746,
+          "runner_up": 0.45973
+        }
+      },
+      "1080": {
+        "檐线": {
+          "roi": [
+            294,
+            372,
+            514,
+            189
+          ],
+          "peak_px": [
+            0,
+            0
+          ],
+          "correlation": 0.89328,
+          "runner_up": 0.86528
+        },
+        "左门柱": {
+          "roi": [
+            374,
+            578,
+            75,
+            306
+          ],
+          "peak_px": [
+            0,
+            0
+          ],
+          "correlation": 0.87266,
+          "runner_up": 0.80509
+        },
+        "右门柱": {
+          "roi": [
+            636,
+            609,
+            75,
+            270
+          ],
+          "peak_px": [
+            0,
+            0
+          ],
+          "correlation": 0.84284,
+          "runner_up": 0.77576
+        },
+        "铁钩": {
+          "roi": [
+            760,
+            576,
+            26,
+            42
+          ],
+          "peak_px": [
+            0,
+            0
+          ],
+          "correlation": 0.65638,
+          "runner_up": 0.54292
+        }
+      }
+    },
+    "registration_rule": "720p/1080p 开场入镜与终章 F276 原帧。ROI 为 x,y,w,h，灰度相关在 ±5 像素内找峰。另逐帧测量门柱、钩、绳与提梁投影。"
+  },
+  "exports": {
+    "gif_pair": "720p 各取 (428,40,458,624)，F088–144，左挂铃、右还灯，中间留 4 px。",
+    "exit_gif": "5-6 F156–287 实机全幅。",
+    "board": "入镜对 F276，F119、F134 取 720p 区域 (280,40,704,436)。",
+    "full": "10 fps，每 6 次渲染取帧。两条各附 0.6 秒按 E 前等候。MP4 均无声。"
+  },
+  "parts": {
+    "keeper_cliff_walk_left": {
+      "asset": "assets/art/g1/gate/keeper_cliff_walk_left.png",
+      "source": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_sheet.png",
+      "member": "",
+      "label": "归人 · 无灯左行",
+      "size": [
+        768,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 8,
+      "anchor": [
+        48,
+        79
+      ],
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "038fd755802a48f784015ed8e2dcac1ef6a71a6da96ad921ba3b823617d87060",
+      "colors": 10
+    },
+    "keeper_hall_idle_left": {
+      "asset": "assets/art/g1/gate/keeper_hall_idle_left.png",
+      "source": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_sheet.png",
+      "member": "",
+      "label": "归人 · 空手朝左待机",
+      "size": [
+        384,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "anchor": [
+        48,
+        79
+      ],
+      "frame_ms": [
+        333,
+        334,
+        333,
+        333
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "1db5071249b39ee19419d3b411a9391522cc27575ee505e2c3e5fff34a63f103",
+      "colors": 10
+    },
+    "keeper_offering_gaze": {
+      "asset": "assets/art/g1/gate/keeper_offering_gaze.png",
+      "source": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_sheet.png",
+      "member": "",
+      "label": "归人 · 停步后垂目",
+      "size": [
+        768,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 8,
+      "anchor": [
+        48,
+        79
+      ],
+      "frame_ms": [
+        400,
+        200,
+        300,
+        400,
+        400,
+        1600,
+        500,
+        200
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "c6f81d6fab77417e6aeb28fed498f4e67488fcfdb2c309e2c850f0e71a3ff007",
+      "colors": 10
+    },
+    "offering_return_contact": {
+      "asset": "assets/art/g1/gate/offering_return_contact.png",
+      "source": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_return_contact/offering_return_contact.png",
+      "member": "",
+      "label": "归人 · 脚影",
+      "size": [
+        60,
+        11
+      ],
+      "cell": [
+        60,
+        11
+      ],
+      "frames": 1,
+      "anchor": [
+        29,
+        5
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        153
+      ],
+      "sha256": "1b70b1071cf2b77abaea63a9453112aba2f7dbf2133bb30da3fb6fbbf9f32117",
+      "colors": 1
+    },
+    "terrace_valley_mist": {
+      "asset": "assets/art/g1/gate/terrace_valley_mist.png",
+      "source": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png",
+      "member": "",
+      "label": "山脚薄雾",
+      "size": [
+        720,
+        88
+      ],
+      "cell": [
+        720,
+        88
+      ],
+      "frames": 1,
+      "anchor": [
+        360,
+        44
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        246
+      ],
+      "sha256": "c61d342b5807741b36e28a83a28897f35baa7dc8fe79fb8f353933539a3185ec",
+      "colors": 4
+    },
+    "home_old_seal_case": {
+      "asset": "assets/art/g1/gate/home_old_seal_case.png",
+      "source": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/旧印盒-16x11.png",
+      "member": "",
+      "label": "门下 · 旧印盒",
+      "size": [
+        16,
+        11
+      ],
+      "cell": [
+        16,
+        11
+      ],
+      "frames": 1,
+      "anchor": [
+        8,
+        11
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "b7fa3545f69ce840898719ba15957723b717855907cf37862c1bdb78eb55fb72",
+      "colors": 6
+    },
+    "keeper_lamp_halo": {
+      "asset": "assets/art/g1/gate/keeper_lamp_halo.png",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+      "member": "",
+      "label": "灯侧 · 暖光",
+      "size": [
+        84,
+        56
+      ],
+      "cell": [
+        84,
+        56
+      ],
+      "frames": 1,
+      "anchor": [
+        42,
+        17
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        56
+      ],
+      "sha256": "b02c21b65cf07d5994ed207fa389297388c477ba561f68459337f7880a12838e",
+      "colors": 1
+    },
+    "yanluo_open_case": {
+      "asset": "assets/art/g1/gate/yanluo_open_case.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_open_case/yanluo_open_case.png",
+      "member": "",
+      "label": "旧印盒 · 特写敞盖",
+      "size": [
+        304,
+        192
+      ],
+      "cell": [
+        304,
+        192
+      ],
+      "frames": 1,
+      "anchor": [
+        152,
+        182
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "19705de4da2f7b6537bdf99b0ea0f3a5fc5fb7c9c9d0592f128f114168e8662d",
+      "colors": 22
+    },
+    "yanluo_seal_detail": {
+      "asset": "assets/art/g1/gate/yanluo_seal_detail.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_seal_detail/yanluo_seal_detail.png",
+      "member": "",
+      "label": "阎罗印 · 獬豸钮",
+      "size": [
+        124,
+        136
+      ],
+      "cell": [
+        124,
+        136
+      ],
+      "frames": 1,
+      "anchor": [
+        62,
+        128
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "a81380aedfc642e1f67e9c97afaa7e1b84124998a4141435389724ec1fd8d093",
+      "colors": 13
+    },
+    "yanluo_seal_small": {
+      "asset": "assets/art/g1/gate/yanluo_seal_small.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_seal_small/yanluo_seal_small.png",
+      "member": "",
+      "label": "阎罗印 · 盒内远镜",
+      "size": [
+        8,
+        8
+      ],
+      "cell": [
+        8,
+        8
+      ],
+      "frames": 1,
+      "anchor": [
+        4,
+        8
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "c08eeca921ec45e94faf4c36a58f950c0c3d1dc17fe7f88e54c2598698087f01",
+      "colors": 4
+    },
+    "home_cracked_lantern": {
+      "asset": "assets/art/g1/gate/home_cracked_lantern.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_cracked_lantern/home_cracked_lantern.png",
+      "member": "",
+      "label": "家传裂灯 · 裂纹向门",
+      "size": [
+        28,
+        52
+      ],
+      "cell": [
+        28,
+        52
+      ],
+      "frames": 1,
+      "anchor": [
+        14,
+        4
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "c0cb399133cb165ec15582e15784d1abc5bffa302e865f0448cb974782f04259",
+      "colors": 10
+    },
+    "home_copper_bell": {
+      "asset": "assets/art/g1/gate/home_copper_bell.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_copper_bell/home_copper_bell.png",
+      "member": "",
+      "label": "门边 · 铜铃",
+      "size": [
+        12,
+        12
+      ],
+      "cell": [
+        12,
+        12
+      ],
+      "frames": 1,
+      "anchor": [
+        5,
+        1
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "c0470061d6b22eb086bf2e4470c6e9dccbce005cbf5bde53c7b91b2066105690",
+      "colors": 3
+    },
+    "home_bell_cord": {
+      "asset": "assets/art/g1/gate/home_bell_cord.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_bell_cord/home_bell_cord.png",
+      "member": "",
+      "label": "铜铃 · 系绳",
+      "size": [
+        3,
+        20
+      ],
+      "cell": [
+        3,
+        20
+      ],
+      "frames": 1,
+      "anchor": [
+        1,
+        0
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "ed7186234174d0fdf1a9f3ab48b110c15212bec081b460c722d02f877f3f94d5",
+      "colors": 1
+    },
+    "home_return_gate": {
+      "asset": "assets/art/g1/gate/home_return_gate.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_return_gate/home_return_gate.png",
+      "member": "",
+      "label": "村口 · 原门框与侧墙",
+      "size": [
+        424,
+        352
+      ],
+      "cell": [
+        424,
+        352
+      ],
+      "frames": 1,
+      "anchor": [
+        324,
+        346
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "f7c5fd10a3af67ccaeb189b17aa19de9c0e047ae4426da9eef4a207bcaa6e07f",
+      "colors": 20
+    },
+    "home_lantern_hook": {
+      "asset": "assets/art/g1/gate/home_lantern_hook.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_lantern_hook/home_lantern_hook.png",
+      "member": "",
+      "label": "原檐下 · 铁门钩",
+      "size": [
+        14,
+        24
+      ],
+      "cell": [
+        14,
+        24
+      ],
+      "frames": 1,
+      "anchor": [
+        7,
+        20
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "30ac2df89de7a584f887dacbd780a7f8e34343fbec435ba30b60f5cc8d19b784",
+      "colors": 13
+    },
+    "yanluo_inscription": {
+      "asset": "assets/art/g1/gate/yanluo_inscription.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_inscription/yanluo_inscription.png",
+      "member": "",
+      "label": "印身阴刻 · 閻羅之印",
+      "size": [
+        116,
+        50
+      ],
+      "cell": [
+        116,
+        50
+      ],
+      "frames": 1,
+      "anchor": [
+        58,
+        25
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "9e6c723d0159c3955c97c5eb9929c4ed3610fc4b01a444f02a79f15da62ff65f",
+      "colors": 2
+    },
+    "yanluo_contact_shadow": {
+      "asset": "assets/art/g1/gate/yanluo_contact_shadow.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_contact_shadow/yanluo_contact_shadow.png",
+      "member": "",
+      "label": "旧印盒 · 接触阴影",
+      "size": [
+        304,
+        36
+      ],
+      "cell": [
+        304,
+        36
+      ],
+      "frames": 1,
+      "anchor": [
+        152,
+        18
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        153
+      ],
+      "sha256": "45ea2284f411c169f8f3aff920697f14efa4513dd8a31e6cafbc82a6cc7fc039",
+      "colors": 1
+    },
+    "home_bell_mount": {
+      "asset": "assets/art/g1/gate/home_bell_mount.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_bell_mount/home_bell_mount.png",
+      "member": "",
+      "label": "铜铃 · 铃口与悬舌",
+      "size": [
+        14,
+        16
+      ],
+      "cell": [
+        14,
+        16
+      ],
+      "frames": 1,
+      "anchor": [
+        7,
+        3
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "f4020b608c744c44d38bd369f0ff70800b334aa821ddcb7c9731b64af37a9f8a",
+      "colors": 5
+    },
+    "home_lantern_crack": {
+      "asset": "assets/art/g1/gate/home_lantern_crack.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_lantern_crack/home_lantern_crack_sheet.png",
+      "member": "",
+      "label": "裂灯 · 纸缝与灯心",
+      "size": [
+        84,
+        52
+      ],
+      "cell": [
+        28,
+        52
+      ],
+      "frames": 3,
+      "anchor": [
+        14,
+        4
+      ],
+      "frame_ms": [
+        600,
+        400,
+        800
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "d8f48d2e41d561d80bece1585fb90ed411735ffdcdb1db6c64c92519329e5851",
+      "colors": 5
+    },
+    "keeper_hang_lantern": {
+      "asset": "assets/art/g1/gate/keeper_hang_lantern.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_sheet.png",
+      "member": "",
+      "label": "归人 · 双手托举还灯",
+      "size": [
+        1824,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 19,
+      "anchor": [
+        48,
+        79
+      ],
+      "frame_ms": [
+        500,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        200,
+        600,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        400,
+        500
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "b717b2f044ca186810cb15d2fab755018f5de014c3d7df05c4d6ca540ae07308",
+      "colors": 11
+    },
+    "keeper_release_hand": {
+      "asset": "assets/art/g1/gate/keeper_release_hand.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_sheet.png",
+      "member": "",
+      "label": "归人 · 前袖与松手",
+      "size": [
+        1824,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 19,
+      "anchor": [
+        48,
+        79
+      ],
+      "frame_ms": [
+        500,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        200,
+        600,
+        300,
+        300,
+        300,
+        300,
+        300,
+        300,
+        400,
+        500
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "1b664f9c619861726210e2995e1a90bbcdc08df0e22feb36095a30a10c5ebb40",
+      "colors": 8
+    },
+    "home_dawn_fields": {
+      "asset": "assets/art/g1/gate/home_dawn_fields.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/环境/home_dawn_fields.png",
+      "member": "",
+      "label": "远景 · 晨雾与村舍",
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "34debe9f93312338ede4d72da079269baf10ab9d8bc2c54417d60f0c3bb7d539",
+      "colors": 15
+    },
+    "home_seal_flagstones": {
+      "asset": "assets/art/g1/gate/home_seal_flagstones.png",
+      "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/环境/home_seal_flagstones.png",
+      "member": "",
+      "label": "印盒特写 · 门枕石下",
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "25de1d785ce16a36f42ce85accd7f2da45873ecdc690dacf5c4aeefdbf7ed89d",
+      "colors": 14
+    },
+    "keeper_lamp_lit": {
+      "asset": "assets/art/g1/gate/keeper_lamp_lit.png",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+      "member": "",
+      "label": "手灯 · 暖芯",
+      "size": [
+        20,
+        12
+      ],
+      "cell": [
+        10,
+        12
+      ],
+      "frames": 2,
+      "anchor": [
+        5,
+        0
+      ],
+      "frame_ms": [
+        220,
+        220
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8e98b24005c24d5677084d3e5a8394d4b0720dbabbc9b4d4b2a286e41edda7e2",
+      "colors": 4
+    },
+    "home_night_fields": {
+      "asset": "assets/art/g1/gate/home_night_fields.png",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc01_village_depart.ora",
+      "member": "data/layer_005.png",
+      "label": "村口 · C 批夜间底板",
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "frame_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "85bd611fb807d3ec1676161ebfa99df14aa73babb80e40a6660053cbced744c6",
+      "colors": 17
+    },
+    "soul_float": {
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "anchor": [
+        16,
+        28
+      ],
+      "world_scale": 3.2,
+      "reuse": "G0",
+      "files": {
+        "assets/art/common/soul_float.png": "f14edd0a48a53bad1843b41fea6c45da9f9e13bb437a651ea862b640796a957b"
+      }
+    },
+    "player_walk": {
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 8,
+      "anchor": [
+        48,
+        79
+      ],
+      "world_scale": 2.4,
+      "reuse": "G0",
+      "files": {
+        "assets/art/chr/player/player_walk_00.png": "203d3c7c0b187fff75086dae909d95650165efb0b90e9bccc0b1410537c48eb6",
+        "assets/art/chr/player/player_walk_01.png": "f8283b1faeea2a761237a935a8724cf321f8deca3d5e31cf2cde0c3e9470aa58",
+        "assets/art/chr/player/player_walk_02.png": "fa8d038bd8020413d6c757997c6b4c279b3266203701294876f8058fcc67d3b8",
+        "assets/art/chr/player/player_walk_03.png": "32aaa8e0cf617c5f849ed1fee437c81280d9137d3ecfb71d4fc48ca5cbc3e03f",
+        "assets/art/chr/player/player_walk_04.png": "48be67af2503911ac24c10eb83d17d946cda9e452fb383c94b8ce68eb8cd1f7c",
+        "assets/art/chr/player/player_walk_05.png": "5232f0e845d625d3140cfd9f6dde11500a9609d9eab98f4865f7a22783f90f38",
+        "assets/art/chr/player/player_walk_06.png": "bd49ce3ea3493cee9ae8c2785b75f91f2f9718713ea9d6fbd394e8cf769e4c64",
+        "assets/art/chr/player/player_walk_07.png": "f4215277a1a20943b4aa5a69ebeee4307c5a5b0a10996617fc0b31b6e6c87978"
+      }
+    },
+    "player_idle": {
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "anchor": [
+        48,
+        79
+      ],
+      "world_scale": 2.4,
+      "reuse": "G0",
+      "files": {
+        "assets/art/chr/player/player_idle_00.png": "3cc934cb4dfe704f4ee6c0ca57c08e74a16f7bea2fd399b8aaebfa4243e518d7",
+        "assets/art/chr/player/player_idle_01.png": "16c81376654d00688d3afe2d6438fafc44257b1be9cf17fc8ae150ff13cf3a5a",
+        "assets/art/chr/player/player_idle_02.png": "76a207e1dac8e90a725a16545965173f465b9155e161c98e3277fbb20ddb6501",
+        "assets/art/chr/player/player_idle_03.png": "d1e2c049d025cb8abf043a7097bd05cfd6d59e64587f11971d06f77787a7cf21"
+      }
+    }
+  },
+  "media": {
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/G1_首尾村口_挂铃还灯与空镜实机对照.png": {
+      "sha256": "1979ec913d4639f89d730fd28be91a7988df275ad48e08ceb4cf4b0a80d5a5dd",
+      "bytes": 785268,
+      "size": [
+        1512,
+        1670
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/动图/1-1_开场村口_实机全幅_挂铃出村.gif": {
+      "sha256": "50c2e9fd4504e7fe8d6d9ee4198a4a265d5fc6fc7f90cee72e79902355c1c707",
+      "bytes": 14725220,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 148,
+      "seconds": 14.8,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/动图/5-6_终章村口_实机全幅_还灯空镜.gif": {
+      "sha256": "9ebb525f348fa11de18fd6ac144f805af1d0234c27104532c02e8fda4a9d5843",
+      "bytes": 13371726,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 294,
+      "seconds": 29.4,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/动图/5-6_终章村口_实机离场与无人空镜.gif": {
+      "sha256": "e27ddfdda438d001cc0a4aa144bf6c9a31da92ac5b8130b595fd67392b5c20dc",
+      "bytes": 8788383,
+      "size": [
+        864,
+        486
+      ],
+      "frames": 132,
+      "seconds": 13.2,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/动图/G1_首尾村口_实机同步_左挂铃右还灯.gif": {
+      "sha256": "8641d83aa046ac3479afff76455c0b6593aed60cdf4730e5cc3e577fbc36e368",
+      "bytes": 534198,
+      "size": [
+        920,
+        624
+      ],
+      "frames": 57,
+      "seconds": 5.7,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F088_1080p.png": {
+      "sha256": "260728bba3a81448328d023a95ec9c0db23d4daf833813a15f2205e6a732b23e",
+      "bytes": 120104,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F102_1080p.png": {
+      "sha256": "60224519db55d531b91457bbb0ca9f510696c536cffbb8def13e6fab29304e11",
+      "bytes": 120212,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F111_1080p.png": {
+      "sha256": "c9a145805fa30ddaeff2f898b209e4f78c14bbb0f3ab0e7ede5601217b2ead7f",
+      "bytes": 120900,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F114_1080p.png": {
+      "sha256": "9d6774a2a192c8298b020a6bcbb68e55a65465793274c8e9cd8761a8e7ce7a80",
+      "bytes": 120964,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F117_1080p.png": {
+      "sha256": "1675da03a16ff9295a04aff91e405be27acede05c3cf5f7b50bcc816535acccf",
+      "bytes": 121065,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F119_1080p.png": {
+      "sha256": "4efe1aa0ff484d508d0d9475d80ab484800d06e92aad60b386239897aeaad206",
+      "bytes": 120493,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F125_1080p.png": {
+      "sha256": "cc6bc9ffde256f9d7440adb72645fe7787eea2e5c94082534080e73f080b703d",
+      "bytes": 120730,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F128_1080p.png": {
+      "sha256": "1ff5b5f4b5b1a6e81b624077418c9cdadc8380675f13c2ca4244f79a218ffb2c",
+      "bytes": 120789,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F134_1080p.png": {
+      "sha256": "2fe33bb3e4920d4113b121ac6c330bf72b01bf49f51b604a6bf232b46e6431ca",
+      "bytes": 120890,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F147_1080p.png": {
+      "sha256": "3fdbdf8c4174f76fe1c145fd3a564e8094bc9ebf3bdf24dd948e611ad1d8e522",
+      "bytes": 143887,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F156_1080p.png": {
+      "sha256": "67280bd72374c20f001077cd89a56659099ea70526c0f0a1bedeaca0a8eaad7f",
+      "bytes": 459840,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F166_1080p.png": {
+      "sha256": "3c8253c729b64f563138ff0f549d034635b2980afe76c338f1c90c0786ad244b",
+      "bytes": 449234,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F192_1080p.png": {
+      "sha256": "7a8479623f7fc7eaa695b4eaff5b6bea5bd7e3be1986a9d0334c50f8aadb9d7a",
+      "bytes": 417187,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_F211_1080p.png": {
+      "sha256": "12f2e5209eaa5848de831231fc2bab7313bd6592aa5d1aa6efb206c215ef71f9",
+      "bytes": 416428,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_入镜_1080p.png": {
+      "sha256": "2e2cf6dc319977a22a4bc6a90d77de33c298439af0ec3c7e3cb1633440e759a3",
+      "bytes": 368663,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/1-1_开场村口_收尾_1080p.png": {
+      "sha256": "dbe3911dd8cfc16d1c5a3686fb9eb8deaf368cf2117306f143f088dd1301b505",
+      "bytes": 415543,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F000_1080p.png": {
+      "sha256": "210e9e93eb8621e23daa5875391316a6fdb3a583ee50e000752c123a31131405",
+      "bytes": 284010,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F025_1080p.png": {
+      "sha256": "c0d6c5df07d3da7a59ceb473a8da67e56e970503bd0415cab2521e130cc6c480",
+      "bytes": 284040,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F042_1080p.png": {
+      "sha256": "11e068d4fb4cb6d9732ea3e5eb71959d39b899673f6b1fc945f145b670430790",
+      "bytes": 283895,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F074_1080p.png": {
+      "sha256": "23d6a779cca951a098081d9914b56af763079087ae38d147e803a4ce3c795245",
+      "bytes": 139046,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F088_1080p.png": {
+      "sha256": "6132fa2232a490cfd20bc2f09daa0bf2c67d6cfa97b5d4c3960ad147bda97840",
+      "bytes": 103569,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F102_1080p.png": {
+      "sha256": "fa00c5aeffe4adfb8d0c9309d232b7c8ac95fae1aa4e7fb1d851a79a0ac1e90f",
+      "bytes": 103241,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F111_1080p.png": {
+      "sha256": "2b0bb7c5f7455d502537c4d04f9eb757d4b104017eaf3b919690c1e20b31fb22",
+      "bytes": 104363,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F114_1080p.png": {
+      "sha256": "5835e5fb51bf2a92d6d223e5d5727f9ae9fd05627b557becf03af17883885ebd",
+      "bytes": 103859,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F117_1080p.png": {
+      "sha256": "77947b878b492fbf99e7ed954fc252acd944812aa7d435d0e7c73d891cd85fd5",
+      "bytes": 103977,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F119_1080p.png": {
+      "sha256": "476e1b20fe3bafb298b7260c983f86afb8002883a9296094154551adf6cebe84",
+      "bytes": 104074,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F125_1080p.png": {
+      "sha256": "0c360cb19fbb07abf77da6707b57a239d8b764319f17313bf5dfd1b6e8b2037b",
+      "bytes": 104563,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F128_1080p.png": {
+      "sha256": "fecdb91b9decdb6371f789f266f68dd9e30a657dfa11cb555eede31156f3bd76",
+      "bytes": 104893,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F134_1080p.png": {
+      "sha256": "daee25babec7400b6acf28d4ed9402c290acca61e94a409ac86bd364377b9e02",
+      "bytes": 104512,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F147_1080p.png": {
+      "sha256": "9f7b5d9036f5caaf55e0e1a2dee76d4fc04641b220d199a8038d9af38bde21cf",
+      "bytes": 104481,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F156_1080p.png": {
+      "sha256": "c06ddd2e463e962a28861b8db45340761ef07beca1552500553a146ce420058b",
+      "bytes": 104236,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F166_1080p.png": {
+      "sha256": "454be22bdf973baa334ee5f7770e8473083956e2a0addf5eb749928db883f730",
+      "bytes": 104201,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F192_1080p.png": {
+      "sha256": "5a45882cb957e330b5e27ad6f3c11dfac37780ecca2f67b7da0200929e01280b",
+      "bytes": 102331,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F211_1080p.png": {
+      "sha256": "028aabd7416fa1185a2b2f5defb7b37f048ee48002a87b4ff956462333469a3d",
+      "bytes": 102229,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F230_1080p.png": {
+      "sha256": "36f6a4abc020a84e12cf1afa6da06ba644f4075f4fd45b2cde8e39610954e0c1",
+      "bytes": 146099,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F255_1080p.png": {
+      "sha256": "f79a2bb5157943a6db0c21c0f66c4df888dc930a4e9ec8f9b285f593785dbb0d",
+      "bytes": 284510,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F276_1080p.png": {
+      "sha256": "fc219767d0e859dc97e5cceae050f1c22a0e3a7dd11b01a08e9a9a255b7d374e",
+      "bytes": 284736,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_F287_1080p.png": {
+      "sha256": "9135f61437bde25a7e27d74bb0919ad012f181ef5bbf5cf6c59a29bc529f2da0",
+      "bytes": 284419,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_入镜_1080p.png": {
+      "sha256": "17e40bd408e68c322ed43c01d715c0fb935efa5ddb644430aed26076c23f580f",
+      "bytes": 284050,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-1080p/5-6_终章村口_收尾_1080p.png": {
+      "sha256": "2038ebaf33097e6c65c6818f0c40ca56661ac7a68ab4704cc665a6264bf5a601",
+      "bytes": 284407,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F088_720p.png": {
+      "sha256": "d2021c808358e9dc188b941c72c0cb5a4330d29b7eaa977d617009571e653aa0",
+      "bytes": 98558,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F102_720p.png": {
+      "sha256": "6eb08e213fcb9a6753b38a651f7a5a13fed636b8318bfc5dec202678816c0850",
+      "bytes": 98750,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F111_720p.png": {
+      "sha256": "82b6667980adaf04dbff13cbc764e34006be2068d9686f8163b5a0e71518a9c1",
+      "bytes": 99086,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F114_720p.png": {
+      "sha256": "94d956911cc8cbc7bcce06106291c97b97edc16eb117b8deed6e891cfbaac0bc",
+      "bytes": 99380,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F117_720p.png": {
+      "sha256": "a2f0e63a92e81568cca43838262b084faa24678580dbe6bb13fe56ba14e33cbe",
+      "bytes": 99415,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F119_720p.png": {
+      "sha256": "5327c01300693b12c40d7c0706690e79139c766e63b7d72be0f01343a7c98af1",
+      "bytes": 98873,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F125_720p.png": {
+      "sha256": "d4f65d3dd226544293a470fd8837c4e531268576eaff586d041031776a18c56c",
+      "bytes": 99038,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F128_720p.png": {
+      "sha256": "a50587c03abe02fa6a24181abbc385b3c9e690eeeee86dc240315a9d8e1d34a6",
+      "bytes": 99032,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F134_720p.png": {
+      "sha256": "cbfb709a980a4f051995ae7f6ddeda3f1bf361596d9b41c66818f2a3b9e63b63",
+      "bytes": 98956,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F147_720p.png": {
+      "sha256": "bca96405a92f7c9a2102f7f61a7f6eec97aef649a82ec404a6991da641e781c8",
+      "bytes": 112883,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F156_720p.png": {
+      "sha256": "33dbaf04a0b327d6a9a68a6bf741d9eeacca07a317351a7670ba264b9b9e8d35",
+      "bytes": 347948,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F166_720p.png": {
+      "sha256": "db0e7e08d602854f197ccd297678df472408b704658f6af9d6adb185b1932ea4",
+      "bytes": 339201,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F192_720p.png": {
+      "sha256": "6a4d66ec0b5622cceb1c7b2b7db6ff8654ab950e260922a35f3e76de8454c2ff",
+      "bytes": 313992,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_F211_720p.png": {
+      "sha256": "ab868fa719b8317f97195b4262560784881df0cf0af549cfcdc193e649df9b7d",
+      "bytes": 313613,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_入镜_720p.png": {
+      "sha256": "360dc82e3fdfeccb37d2604a8b9b8d925a78624c88597b23b1c4dac4817e20fe",
+      "bytes": 288431,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/1-1_开场村口_收尾_720p.png": {
+      "sha256": "f77ed655205f8d6f63ec2cbca2d44f46c48781cbe042ea7b912c19749920e5ad",
+      "bytes": 313746,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F000_720p.png": {
+      "sha256": "de24283c965373156cdf45990258c0c1ff1eaf4fab9f8ca61b8d6673f842937f",
+      "bytes": 235255,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F025_720p.png": {
+      "sha256": "2cdfd27cd75b4093a2afb4bbcd959dc98994b5a6d116ce669206332c581f15aa",
+      "bytes": 235203,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F042_720p.png": {
+      "sha256": "2305e73f3cdc49ef3178a1490c106911ec0d9617b704c2ce32dc723c719013b0",
+      "bytes": 235038,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F074_720p.png": {
+      "sha256": "b8e7eabc1a90e54ffef3b9ded95fbed1b2a63ac492d0998abe6c954b66bd734e",
+      "bytes": 112887,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F088_720p.png": {
+      "sha256": "9c18cc753bf445bf62063c641f5d48059936e43e3b52c4882aa92bb62e17d129",
+      "bytes": 85545,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F102_720p.png": {
+      "sha256": "4184cba4be6bf8e2fbf7272d85a972a7760859769d7e5bff959c4f8bb9346e85",
+      "bytes": 85223,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F111_720p.png": {
+      "sha256": "72f37565247a790eacc581c89b5931b43d34ff3132a34aaa1dafce01ee4ea298",
+      "bytes": 85866,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F114_720p.png": {
+      "sha256": "f4e2ed23dfcc174860fed7572c64bea368f52f981112176e5ecd8a5dd8b06e91",
+      "bytes": 85656,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F117_720p.png": {
+      "sha256": "bb7059b6b2907c2fee0e2365b6cf3bdc038c52453b4ff5e0fd443a55e27a85a5",
+      "bytes": 85825,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F119_720p.png": {
+      "sha256": "92f25dc2ab6a42b70989c23257dcea5b9b012f4afb5ac63c9d641d2014cc569d",
+      "bytes": 85855,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F125_720p.png": {
+      "sha256": "3cfe3c472b2d82b02f47cc85e82ce2509ea9b62d1fe9c09a7db5754dbfd41e76",
+      "bytes": 86254,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F128_720p.png": {
+      "sha256": "75e67b3e4ae5eaa99a53840f53afac59aa94d28ddb3fae54cd9a10da33b954a3",
+      "bytes": 86419,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F134_720p.png": {
+      "sha256": "a9afa76553ef21987347647a697e7e7042704aefa088c235afa03f84c71b5ce9",
+      "bytes": 86234,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F147_720p.png": {
+      "sha256": "9344803acf18a83157852cc9fe078719c3198d6341d1b3f8f8be2ebcb6c17f30",
+      "bytes": 86200,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F156_720p.png": {
+      "sha256": "d4f05c07326b8255e18ebd387868cb71db9301e67be86bc7c43a4493b399215a",
+      "bytes": 86027,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F166_720p.png": {
+      "sha256": "070c3e4127ac49197f3b3460e277e46029bbbf1ab67fd6d0ffebe7523559fdf4",
+      "bytes": 85757,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F192_720p.png": {
+      "sha256": "5ce4c9f2fae46b2a0ee1d164e63441a8179d4193f8ace423871b41e4848d3b18",
+      "bytes": 84184,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F211_720p.png": {
+      "sha256": "daa9cc3fa9f51cd051f7fc6d739acc38e991cf20cf6a44eee08d1dfbed0947ba",
+      "bytes": 83784,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F230_720p.png": {
+      "sha256": "d51c5b0bd47de4dfd4eed07fea1ab11e18e0c20fe057ff7bda8246f8c41c5c71",
+      "bytes": 117724,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F255_720p.png": {
+      "sha256": "5b1f0f94f4a08749917908a4c21720d99a377aabe63a659209a4df88c3ad72d3",
+      "bytes": 235742,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F276_720p.png": {
+      "sha256": "d1f3b4e98778b697eda7afb9ff82228db99a93d49491f69935daacd81e53a514",
+      "bytes": 235706,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_F287_720p.png": {
+      "sha256": "f7021cb80c5014b1df9934c0612bc335e9463940c2cbf645717727da0c3eb7c1",
+      "bytes": 235628,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_入镜_720p.png": {
+      "sha256": "80b9f4ed2f996be14591f18def6f9f731de3f3344e27c7a9fd3c9cc4e3296dca",
+      "bytes": 235117,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/实机-720p/5-6_终章村口_收尾_720p.png": {
+      "sha256": "da55e9e77238f6eda0e7ea89f1263de7bfe8e01636f6bb4a5876b69c884a7370",
+      "bytes": 235628,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/录屏/1-1_开场村口_实机全幅_1080p.mp4": {
+      "sha256": "63c4be5449cbf26357f9ebc37b2ed6766613adb306e05215968408f7cc38f01d",
+      "bytes": 11028232,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 148,
+      "seconds": 14.8,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/录屏/1-1_开场村口_实机全幅_720p.mp4": {
+      "sha256": "6df7c8cc6a2880ae903d0ad44d4b085c5d2f986a8d725f3ea2f3d4faf51ddc42",
+      "bytes": 6866839,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 148,
+      "seconds": 14.8,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/录屏/5-6_终章村口_实机全幅_1080p.mp4": {
+      "sha256": "a81f7a0c6ad035fd0a82f294b94cbb2ebd60a4abb6ad94465c7a329dedd33f3b",
+      "bytes": 8533094,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 294,
+      "seconds": 29.4,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-首尾村口挂铃与还灯实机-v0.0.1/录屏/5-6_终章村口_实机全幅_720p.mp4": {
+      "sha256": "d7f68ec4cef745121cc5dba567e24db9500bcad5d68bb4d7b7fadf795869e94a",
+      "bytes": 6877849,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 294,
+      "seconds": 29.4,
+      "fps": 10,
+      "audio": false
+    }
+  },
+  "runtime": {
+    "assets/art/g1/gate/evening.gdshader": "623e211e335de03a7f6e15801f51a2dc7651ee431176a3bbc1e74b9de6601c83",
+    "assets/art/g1/gate/evening.gdshader.uid": "47721f76535f50a0b2131ba325f948bd54c2c8387dea343a0f33978ca7172293",
+    "assets/art/g1/gate/home_bell_cord.png": "ed7186234174d0fdf1a9f3ab48b110c15212bec081b460c722d02f877f3f94d5",
+    "assets/art/g1/gate/home_bell_cord.png.import": "30adafb147474a159ca563647ca7824744aebda189a0165b16ffc8a4714a8b2a",
+    "assets/art/g1/gate/home_bell_mount.png": "f4020b608c744c44d38bd369f0ff70800b334aa821ddcb7c9731b64af37a9f8a",
+    "assets/art/g1/gate/home_bell_mount.png.import": "e97412985d79bb2d5f0e3ef6e7e882d9ecee9d72bc34d85478580e065dc4a3fa",
+    "assets/art/g1/gate/home_copper_bell.png": "c0470061d6b22eb086bf2e4470c6e9dccbce005cbf5bde53c7b91b2066105690",
+    "assets/art/g1/gate/home_copper_bell.png.import": "6375c563ab8c296808b4a9bdb32f383e63cbed8cb226914520ac4d25657047c9",
+    "assets/art/g1/gate/home_cracked_lantern.png": "c0cb399133cb165ec15582e15784d1abc5bffa302e865f0448cb974782f04259",
+    "assets/art/g1/gate/home_cracked_lantern.png.import": "a779aacce46b38c147c0c7c7a1fc49e665d278ec5ea197889511c4de7ccd9296",
+    "assets/art/g1/gate/home_dawn_fields.png": "34debe9f93312338ede4d72da079269baf10ab9d8bc2c54417d60f0c3bb7d539",
+    "assets/art/g1/gate/home_dawn_fields.png.import": "81df617a5ff1f2c7f504d574c857a7e37d098669e7bf55c84088b6f990194b8d",
+    "assets/art/g1/gate/home_lantern_crack.png": "d8f48d2e41d561d80bece1585fb90ed411735ffdcdb1db6c64c92519329e5851",
+    "assets/art/g1/gate/home_lantern_crack.png.import": "a7a8d489c7b06fc4c237e03536a7183d623038ea6b192916382687141a94798c",
+    "assets/art/g1/gate/home_lantern_hook.png": "30ac2df89de7a584f887dacbd780a7f8e34343fbec435ba30b60f5cc8d19b784",
+    "assets/art/g1/gate/home_lantern_hook.png.import": "770bc5182bc7d2f9f5d4f86b606527c063d556f4b47cf4226be80e718d1d82e9",
+    "assets/art/g1/gate/home_night_fields.png": "85bd611fb807d3ec1676161ebfa99df14aa73babb80e40a6660053cbced744c6",
+    "assets/art/g1/gate/home_night_fields.png.import": "37492336e794cfdae850c0dc8b400adb75a05e69f09489155af461a27e280000",
+    "assets/art/g1/gate/home_old_seal_case.png": "b7fa3545f69ce840898719ba15957723b717855907cf37862c1bdb78eb55fb72",
+    "assets/art/g1/gate/home_old_seal_case.png.import": "d770f35c6f627b2cd01171523ae6fcabf1a22ef7dd13015d48792477afa857a8",
+    "assets/art/g1/gate/home_return_gate.png": "f7c5fd10a3af67ccaeb189b17aa19de9c0e047ae4426da9eef4a207bcaa6e07f",
+    "assets/art/g1/gate/home_return_gate.png.import": "c62bc6e204c1943c429884d144cf37b3e2b2aef573c2ae41ee58020917fb91b1",
+    "assets/art/g1/gate/home_seal_flagstones.png": "25de1d785ce16a36f42ce85accd7f2da45873ecdc690dacf5c4aeefdbf7ed89d",
+    "assets/art/g1/gate/home_seal_flagstones.png.import": "a3554d29def356308496cee5f63e056348316beb274823fb6f67e863ac92ea73",
+    "assets/art/g1/gate/keeper_cliff_walk_left.png": "038fd755802a48f784015ed8e2dcac1ef6a71a6da96ad921ba3b823617d87060",
+    "assets/art/g1/gate/keeper_cliff_walk_left.png.import": "68a9f70dc52c0f108de5e1835d8a5aa099715445774f6770a3cd3f05252d187b",
+    "assets/art/g1/gate/keeper_hall_idle_left.png": "1db5071249b39ee19419d3b411a9391522cc27575ee505e2c3e5fff34a63f103",
+    "assets/art/g1/gate/keeper_hall_idle_left.png.import": "3e089a10ae30f04bf393077c75e50e3139f83eec7c882b995535b51c0b1cc1d3",
+    "assets/art/g1/gate/keeper_hang_lantern.png": "b717b2f044ca186810cb15d2fab755018f5de014c3d7df05c4d6ca540ae07308",
+    "assets/art/g1/gate/keeper_hang_lantern.png.import": "a201673309e45df347964ec8849cded15529a106e4e8b5459c9bddddf105dd19",
+    "assets/art/g1/gate/keeper_lamp_halo.png": "b02c21b65cf07d5994ed207fa389297388c477ba561f68459337f7880a12838e",
+    "assets/art/g1/gate/keeper_lamp_halo.png.import": "9a866462e393de7c687dd87f2f692003b780660133bb1b30f6afdb0824de50da",
+    "assets/art/g1/gate/keeper_lamp_lit.png": "8e98b24005c24d5677084d3e5a8394d4b0720dbabbc9b4d4b2a286e41edda7e2",
+    "assets/art/g1/gate/keeper_lamp_lit.png.import": "e546f74bd6bda6d29830e35564b0c2c705847e816458f6b710d8c25cb9afa79e",
+    "assets/art/g1/gate/keeper_offering_gaze.png": "c6f81d6fab77417e6aeb28fed498f4e67488fcfdb2c309e2c850f0e71a3ff007",
+    "assets/art/g1/gate/keeper_offering_gaze.png.import": "b41c5ebc15e4c33bd4fb9c95f60b72f1cb3dfc9ffec05f0cddb1fbf1a6f4e80a",
+    "assets/art/g1/gate/keeper_release_hand.png": "1b664f9c619861726210e2995e1a90bbcdc08df0e22feb36095a30a10c5ebb40",
+    "assets/art/g1/gate/keeper_release_hand.png.import": "33d7c7383719cd1a3a14581d966684ecf2bcc8abf7014da6901bff0f5fbfca22",
+    "assets/art/g1/gate/offering_return_contact.png": "1b70b1071cf2b77abaea63a9453112aba2f7dbf2133bb30da3fb6fbbf9f32117",
+    "assets/art/g1/gate/offering_return_contact.png.import": "71b6bf9777e82df0c45c70b611cf0457062e2b828b592f76ad51dfd44a772150",
+    "assets/art/g1/gate/terrace_valley_mist.png": "c61d342b5807741b36e28a83a28897f35baa7dc8fe79fb8f353933539a3185ec",
+    "assets/art/g1/gate/terrace_valley_mist.png.import": "fbeaa7caeedd695ae74fde78b1b9ddb3de5f2600c21fc42787645428efda0d33",
+    "assets/art/g1/gate/yanluo_contact_shadow.png": "45ea2284f411c169f8f3aff920697f14efa4513dd8a31e6cafbc82a6cc7fc039",
+    "assets/art/g1/gate/yanluo_contact_shadow.png.import": "07e9551d5cf667a142231049604aed29d26b41567b9719764f5cdc68bca931b3",
+    "assets/art/g1/gate/yanluo_inscription.png": "9e6c723d0159c3955c97c5eb9929c4ed3610fc4b01a444f02a79f15da62ff65f",
+    "assets/art/g1/gate/yanluo_inscription.png.import": "e4b959eafbd01f95d7d944addce15da68405a666326f4603397a9aa35223dab5",
+    "assets/art/g1/gate/yanluo_open_case.png": "19705de4da2f7b6537bdf99b0ea0f3a5fc5fb7c9c9d0592f128f114168e8662d",
+    "assets/art/g1/gate/yanluo_open_case.png.import": "1c253e40cd4a3a21adb885737eeead1c743c0bb8d3966431cbc419aa3be9c8ed",
+    "assets/art/g1/gate/yanluo_seal_detail.png": "a81380aedfc642e1f67e9c97afaa7e1b84124998a4141435389724ec1fd8d093",
+    "assets/art/g1/gate/yanluo_seal_detail.png.import": "c8d0f2b2f7cea62c32f351c466ad4f3b937c9fddf9d2073bbd0995f678460ab3",
+    "assets/art/g1/gate/yanluo_seal_small.png": "c08eeca921ec45e94faf4c36a58f950c0c3d1dc17fe7f88e54c2598698087f01",
+    "assets/art/g1/gate/yanluo_seal_small.png.import": "d23f4eb5546e44858d8027e5e039c8a79cd0576a5da1e6929eeb20f18c47aa05",
+    "scenes/level/g1/gate/ch01_sc01_village_depart.tscn": "d737b989e50a2ce5f5d3ecf626141011a423f671b1a0bb1c15d930aff2890965",
+    "scenes/level/g1/gate/ch05_sc06_village_return.tscn": "2402024706edc4f0c6dc206fd42c04f2993c57f8b91ced65e85deb55701fcdb6",
+    "scenes/level/g1/gate/village_gate.tscn": "c85fa4e5606c00c3914597c1351a882ec8a5828d56203c784cbdf85863a7fddc",
+    "scripts/level/g1/gate/village_gate.gd": "38d1bde1a8a72634a5f80d6cb7167859bf73e787633961a2daafdffc53eef04f",
+    "scripts/level/g1/gate/village_gate.gd.uid": "bee9be60d0c9405886d0d4f8cc4094930abb286044f29d228167615069040be7"
+  }
+}
