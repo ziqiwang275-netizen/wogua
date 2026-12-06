@@ -1,0 +1,557 @@
+{
+  "board": "docs/assets/art/设计稿/第四章孟婆庄-v0.0.1/五章三十关氛围总览-全幅齐套.png",
+  "size_px": [
+    2200,
+    1280
+  ],
+  "chapter_counts": [
+    6,
+    7,
+    5,
+    6,
+    6
+  ],
+  "order": "按通关顺序，各格直接取制作清单登记的全幅。",
+  "scenes": [
+    {
+      "source_sha256": "9f6f7382cc394908f1b7e6f6540527536de25abc5aaa3c99f67a3ccfac0f0da2",
+      "level": "1-1",
+      "name": "村口",
+      "id": "ch01_sc01_village_depart",
+      "production_order": 1,
+      "source": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        318,
+        85,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "9d0ff82bb533f30391faa9699ed6e0fd6530ac997a1177920199fd1cd06beec4",
+      "level": "1-2",
+      "name": "小巷",
+      "id": "ch01_sc02_alley",
+      "production_order": 15,
+      "source": "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc02_alley.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        602,
+        85,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "44145ccb29f563324e33eca25813dcecd2a7bd2686e05587b7b2e04a5d4ae97f",
+      "level": "1-3",
+      "name": "山路",
+      "id": "ch01_sc03_mountain_road",
+      "production_order": 16,
+      "source": "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc03_mountain_road.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        886,
+        85,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "26654312fb9c7ab724c43d646f61dafc1806531af3bbfe6a37d7c80550c97de8",
+      "level": "1-4",
+      "name": "崖下",
+      "id": "ch01_sc04_cliff_night",
+      "production_order": 13,
+      "source": "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch01_sc04_cliff_night.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1170,
+        85,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "463449dbba3130e1d7e66474ae3bdea24d4070af8fe9da318bf17d92b0a73193",
+      "level": "1-5",
+      "name": "渡口",
+      "id": "ch01_sc05_ferry_night",
+      "production_order": 10,
+      "source": "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch01_sc05_ferry_night.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1454,
+        85,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "d32c164c646aa7e72f6cc8a1d9f855453a3b37fb450083f75b492e3efe9be8cf",
+      "level": "1-6",
+      "name": "阴阳路口",
+      "id": "ch01_sc06_yin_yang_fork",
+      "production_order": 17,
+      "source": "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc06_yin_yang_fork.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1738,
+        85,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "97fff560db439fbdaef4800d806298ee5e856706bd89e944a435e671ecf53008",
+      "level": "2-1",
+      "name": "纸扎铺",
+      "id": "ch02_sc01_paper_shop",
+      "production_order": 18,
+      "source": "docs/assets/art/设计稿/第二章纸扎铺与巷口-v0.0.1/场景/ch02_sc01_paper_shop.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        176,
+        321,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "d08f8c646b55cc7bbb5c783a7b2d38527b223551e2ff04d18aac4b3e737dfcdc",
+      "level": "2-2",
+      "name": "巷口",
+      "id": "ch02_sc02_alley_children",
+      "production_order": 19,
+      "source": "docs/assets/art/设计稿/第二章纸扎铺与巷口-v0.0.1/场景/ch02_sc02_alley_children.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        460,
+        321,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "2b269c4f1dd65bbad6af9c8a1d2b3b96317877beb01b541422ec368e16338029",
+      "level": "2-3",
+      "name": "河滩",
+      "id": "ch02_sc03_river_lights",
+      "production_order": 20,
+      "source": "docs/assets/art/设计稿/第二章河滩与石桥-v0.0.1/场景/ch02_sc03_river_lights.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        744,
+        321,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "2ec7d1244af54089ad316980911032dc7f3d33fdac3ffad35aa168b9f681f37d",
+      "level": "2-4",
+      "name": "石桥",
+      "id": "ch02_sc04_stone_bridge",
+      "production_order": 21,
+      "source": "docs/assets/art/设计稿/第二章河滩与石桥-v0.0.1/场景/ch02_sc04_stone_bridge.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1028,
+        321,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "07b565d212caab71e6821ffd69c13384460960af87106534bc2e1e9f3f844e36",
+      "level": "2-5",
+      "name": "义庄",
+      "id": "ch02_sc05_mortuary",
+      "production_order": 3,
+      "source": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/2-5-义庄.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1312,
+        321,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "ae41e48d906a2f31f11c996b8020d09fc396cac7c4dbd9774ec4fa7980d74c4d",
+      "level": "2-6",
+      "name": "乱葬岗",
+      "id": "ch02_sc06_mass_graves",
+      "production_order": 22,
+      "source": "docs/assets/art/设计稿/第二章乱葬岗与野坟-v0.0.1/场景/ch02_sc06_mass_graves.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1596,
+        321,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "86f2f71288aff7d1f5831c72db9d3ce02e175bc0306bff178b931b2ccc10dde5",
+      "level": "2-7",
+      "name": "野坟",
+      "id": "ch02_sc07_lonely_grave",
+      "production_order": 23,
+      "source": "docs/assets/art/设计稿/第二章乱葬岗与野坟-v0.0.1/场景/ch02_sc07_lonely_grave.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1880,
+        321,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "70918d22115edda1e9d20183221809f08444d64df5d763f74734e10eaaeb9b9e",
+      "level": "3-1",
+      "name": "官道",
+      "id": "ch03_sc01_post_road",
+      "production_order": 6,
+      "source": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc01_post_road.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        460,
+        557,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "8cd2525dceed12b4238536d6dd855393ac3f3c332b6f37f5a5c829ad4bfc488e",
+      "level": "3-2",
+      "name": "停尸祠堂",
+      "id": "ch03_sc02_mourning_hall",
+      "production_order": 8,
+      "source": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc02_mourning_hall.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        744,
+        557,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "1054b2ec5921bf27d2246a69eca3c839d346ce0e00f52e7c06ee1fcd12d439e1",
+      "level": "3-3",
+      "name": "驿站窄桥",
+      "id": "ch03_sc03_post_bridge",
+      "production_order": 9,
+      "source": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc03_post_bridge.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1028,
+        557,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "2a5aab50d4c2ad4572e34cd7d0d3a839e84ce9d34b32d2d5ee56b43651564d2b",
+      "level": "3-4",
+      "name": "庙前街",
+      "id": "ch03_sc04_temple_street",
+      "production_order": 7,
+      "source": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc04_temple_street.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1312,
+        557,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "5bacad38e29e4becd5d9df93fbd6b03713753af38344a16af43d6a6fbb72c795",
+      "level": "3-5",
+      "name": "城隍庙",
+      "id": "ch03_sc05_city_god_temple",
+      "production_order": 4,
+      "source": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1596,
+        557,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "f6e5588152f185a06544a10220b96ed8c68b82f00f0755c4489046dde208bf88",
+      "level": "4-1",
+      "name": "门内侧",
+      "id": "ch04_sc01_inner_gate",
+      "production_order": 26,
+      "source": "docs/assets/art/设计稿/第四章门内侧与鬼门关-v0.0.1/场景/ch04_sc01_inner_gate.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        318,
+        793,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "7491e23be69f90761ca9bd2d94feed1dfe2265937513e1fb8ee35c34a37b7038",
+      "level": "4-2",
+      "name": "鬼门关",
+      "id": "ch04_sc02_ghost_gate",
+      "production_order": 27,
+      "source": "docs/assets/art/设计稿/第四章门内侧与鬼门关-v0.0.1/场景/ch04_sc02_ghost_gate.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        602,
+        793,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "31df7ff4274784e8e5907ddbb8bce90d84ec371039f5f9ad67e9f41efdb12c44",
+      "level": "4-3",
+      "name": "黄泉路",
+      "id": "ch04_sc03_yellow_springs",
+      "production_order": 28,
+      "source": "docs/assets/art/设计稿/第四章黄泉路-v0.0.1/场景/ch04_sc03_yellow_springs.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        886,
+        793,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "c2836de3ac5c524bc5292a6a861e6713051be93316aa9cb7c213a63a252104c7",
+      "level": "4-4",
+      "name": "望乡台",
+      "id": "ch04_sc04_homeward_terrace",
+      "production_order": 5,
+      "source": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/4-4-望乡台.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1170,
+        793,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "4adb8298fd3f921565a44b9c739ff5654bb7b6b78f29430fb6de41ec8943649d",
+      "level": "4-5",
+      "name": "判官厅",
+      "id": "ch04_sc05_magistrate_hall",
+      "production_order": 29,
+      "source": "docs/assets/art/设计稿/第四章判官厅-v0.0.1/场景/ch04_sc05_magistrate_hall.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1454,
+        793,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "800e216b7f194e107b8e1ec62dbf19f5013b1425092985934e0479e22195e950",
+      "level": "4-6",
+      "name": "孟婆庄",
+      "id": "ch04_sc06_mengpo_house",
+      "production_order": 30,
+      "source": "docs/assets/art/设计稿/第四章孟婆庄-v0.0.1/场景/ch04_sc06_mengpo_house.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1738,
+        793,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "cd6f203fba0d6474f9b5608082419b4d709e18318e36b9fa2fed67af8a4e257e",
+      "level": "5-1",
+      "name": "渡口",
+      "id": "ch05_sc01_ferry_return",
+      "production_order": 11,
+      "source": "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc01_ferry_return.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        318,
+        1029,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "6e6365527f79c7cbc90af78c5eb5d480af35be9c090eafc254b3dd9f117c75ec",
+      "level": "5-2",
+      "name": "江心",
+      "id": "ch05_sc02_midriver",
+      "production_order": 12,
+      "source": "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc02_midriver.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        602,
+        1029,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "8ca02609727c9931994f94750881614d385ccf41730679effd7d0ec25109b2e9",
+      "level": "5-3",
+      "name": "崖下",
+      "id": "ch05_sc03_cliff_dawn",
+      "production_order": 14,
+      "source": "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch05_sc03_cliff_dawn.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        886,
+        1029,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "608b1420be1d08ad5631658e69c3ea1a2f232bb36eb5b0c6c79fbc2247c5d4de",
+      "level": "5-4",
+      "name": "祠堂",
+      "id": "ch05_sc04_closed_hall",
+      "production_order": 24,
+      "source": "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/场景/ch05_sc04_closed_hall.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1170,
+        1029,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "624e2d92b4bce1b8d9c94273c36482c15b048484329f65149b6c1b4102b5f455",
+      "level": "5-5",
+      "name": "供桌",
+      "id": "ch05_sc05_offering_table",
+      "production_order": 25,
+      "source": "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/场景/ch05_sc05_offering_table.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1454,
+        1029,
+        272,
+        153
+      ]
+    },
+    {
+      "source_sha256": "0083d2e0426a257ca93a0ae6581f49b50c57014ebc6df1bafaaa01d4cf2c517c",
+      "level": "5-6",
+      "name": "村口",
+      "id": "ch05_sc06_village_return",
+      "production_order": 2,
+      "source": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/5-6-终章村口.png",
+      "source_size_px": [
+        960,
+        540
+      ],
+      "board_rect_xywh": [
+        1738,
+        1029,
+        272,
+        153
+      ]
+    }
+  ]
+}

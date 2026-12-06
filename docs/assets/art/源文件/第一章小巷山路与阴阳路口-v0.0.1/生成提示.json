@@ -1,0 +1,42 @@
+[
+  {
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/1-2-小巷.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png",
+      "assets/art/village/lit_house.png"
+    ],
+    "tr": false,
+    "p": "Use case stylized-concept. Wogua is an ancient Chinese supernatural folk tale told in detailed hand-clustered side-view retro pixel art, composed for 960x540. Traditional Chinese rural materials, disciplined silhouettes, real pixel shapes and edges, matte low-chroma ink navy, dusty slate, aged earth and warm old wood; match the finished reference. Full bleed, no letters, captions, logos or UI. Paint an EMPTY horizontal 16:9 game environment, tight SIDE VIEW of a village alley at night, in contrast to the open village entrance. The real camera looks across a lateral stone-paved lane (walking plane y=81%–85%), not down the lane. Cropped tiled eaves press in from top left and right. At right a substantial weathered timber residence with one small dim amber paper-lattice window, cracked muted blue-grey plaster, a drainage gutter and shadows from bamboo. At far left the eaves of an older house. The middle-left (x=18–49%, from y=39% down to y=79%) is a quieter OPEN recessed courtyard on the OTHER SIDE of the near walking lane; show a little deep blue foliage, rooflines behind and worn earth there, empty foreground so a separate tiled courtyard screen-wall and through-opening can later stand in that region. One or two tiny human traces like an empty basket leaning by a closed door. Rich darks under the projecting roof, varied brick sizes and chinks in pavement. Reference 1 broad placement only; 2 color and detail; 3 village vernacular. No people, ghosts, lantern carrier, middle-left entrance arch, standing divider wall or pasted-in sprites. Thin slice of night sky only. Intimate, inhabited stillness.",
+    "id": "ch01_sc02_alley"
+  },
+  {
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/1-3-山路.png",
+      "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch01_sc04_cliff_night.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png"
+    ],
+    "tr": false,
+    "p": "Use case stylized-concept. Wogua is an ancient Chinese supernatural folk tale told in detailed hand-clustered side-view retro pixel art, composed for 960x540. Traditional Chinese rural materials, disciplined silhouettes, real pixel shapes and edges, matte low-chroma ink navy, dusty slate, aged earth and warm old wood; match the finished reference. Full bleed, no letters, captions, logos or UI. EMPTY 16:9 mountain trail at blue midnight. Reference 1 framing: one enormous, half-dead wind-bent Chinese pine above the RIGHT shoulder, from its trunk one bare limb extends across open sky and a second is dense with needles. Reference 2 near-cliff geology and pixel density, but here the view opens to a distant, wide cut between THREE overlapping ridge silhouettes. Make this unmistakably a climb. A single, uninterrupted winding stone and earth path in cross section climbs laterally from lower LEFT (feet plane x25% y83%) to a HIGHER grassy shoulder on right (x64% y69%), its contour clearly visible under a future lantern bearer and distant ghost. Worn slabs and tiny loose shale align along the slope. Foreground far bottom dark, rolling hillside flanks, NO FLAT STRAIGHT ROAD or giant right cliff. Low desaturated blue mist held only in the valley bottoms; keep the peaks dark and distinct. Clean spatial shapes, thinner detail on distant silhouettes, a few sharp grass blades framing bottom, softly silvered edges only on scree. No sun/moon disk, buildings, structures, grave markers, people, figures, fire, bells or artificial light. Full game-side panorama; elegant composition with room to place characters.",
+    "id": "ch01_sc03_mountain_road"
+  },
+  {
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/1-6-阴阳路口.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png",
+      "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch01_sc04_cliff_night.png"
+    ],
+    "tr": false,
+    "p": "Use case stylized-concept. Wogua is an ancient Chinese supernatural folk tale told in detailed hand-clustered side-view retro pixel art, composed for 960x540. Traditional Chinese rural materials, disciplined silhouettes, real pixel shapes and edges, matte low-chroma ink navy, dusty slate, aged earth and warm old wood; match the finished reference. Full bleed, no letters, captions, logos or UI. EMPTY 16:9 narrative environment, the final fork where the living stop and a spirit moves on. The twilight beyond is unknowable. Broad old Chinese locust tree with claw-like limbs arches from the LEFT over a dark dirt crossroads. Two tracks are visibly separate: near dark shoulder for the living travels straight across bottom third y81%, a faint chalk-pale seam of packed earth curves from the middle up to an UPRIGHT, narrow REGION OF STILL PALE LIGHT on the RIGHT at x=75–85% (lower tip at y=73%). The light is an unadorned nearly opaque pearl-white opening to nowhere between two receding groups of dark branches, about 13% of image width; no discernible world inside. Bordered by dense shadow, softened irregular top edge through foliage, tiny old stone edges reflect it at the ground. Narrow dark threshold shadow cast across the pale track before the opening. It is NOT a gothic gate, no glowing magic ring or neon/laser, no luminous smoke across the rest of the image. No architectural gate or tombstone in the center/left: the existing local approach markers will be assembled there. Some reeds, wild grasses and near-black bushes, distant blue foothills only at left with sparse low grey haze. Reference 1 geometry and trees; refs 2–3 established ink-and-slate materials. Still, grave and spare; keep the white patch locally legible in the dark. No text, symbols, people, spirits, silhouettes of people, colored flame or fixed amber lights.",
+    "id": "ch01_sc06_yin_yang_fork"
+  },
+  {
+    "refs": [
+      "assets/art/village/earth_temple_wall.png",
+      "assets/art/village/lit_house.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png"
+    ],
+    "tr": true,
+    "p": "Use case stylized-concept. Wogua is an ancient Chinese supernatural folk tale told in detailed hand-clustered side-view retro pixel art, composed for 960x540. Traditional Chinese rural materials, disciplined silhouettes, real pixel shapes and edges, matte low-chroma ink navy, dusty slate, aged earth and warm old wood; match the finished reference. Full bleed, no letters, captions, logos or UI. Single modular, modest CHINESE COURTYARD SCREEN WALL with an open rectangular pedestrian passage slightly RIGHT OF CENTER, reusable in a sideways-scrolling village alley. True transparent sprite. The module is one continuous narrow-length MASS: long grey weathered low left wing, narrow door surround, short right wing; roof crest stepping up just one course over the doorway. Grey fired brick and worn pale lime plaster, a few exposed brick courses, black-blue clay roof tiles, honest stone feet with moss, tiny worn threshold stone under the opening. The THROUGH OPENING MUST BE FULLY TRANSPARENT so the separate courtyard is visible; NO wooden door leaf, black painted opening, window, rear wall, houses or filling. Background outside the wall also transparent. Mostly front elevation with shallow top planes of tile, same viewing direction as the game; entire solid from coping to ground line fits within the canvas, left and right ends clean and complete, no scenery or attached building. Broad simple silhouette, irregular patches of missing plaster, NOT a grand ceremonial arch or temple building. Width about 2.3x height; the OPEN HOLE at the center-right should be at least 23% of width, tall enough for adult person. Restrained cool dark nighttime stone but sufficient midtone contrast, explicitly crisp retro pixel material read, minimal ground contact moss, no cast ground shadow, no wood label, no orange lights, no people or letters.",
+    "id": "alley_tiled_wall_passage"
+  }
+]

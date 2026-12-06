@@ -1,0 +1,787 @@
+{
+  "batch": "第四章黄泉路-v0.0.1",
+  "level": "4-3 黄泉路",
+  "production_order": 28,
+  "chapter_progress": "28/30 关全幅概念待人工审",
+  "canonical_export": "docs/assets/art/设计稿/第四章黄泉路-v0.0.1/场景/ch04_sc03_yellow_springs.png",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "coordinates": "原画左上为原点，尺寸与锚点以像素计。分件锚点为单格坐标。",
+  "design_basis": "D07 v0.8 第四章。四段黑各回头一次，五次中给望乡台留一次，经过的灯距离小于 200 px 会牵魂。本批四个地貌名称为概念构图。",
+  "workflow": "四段各取代表状态。ORA 隐藏或显示两层「回头显形」，并在三个主角层中择一，可预演受牵、回首或俯身。第 2 段展示避灯，可在源稿切换为回头。PNG 为 D09 采用图，ORA 合成保留灯晕精度。",
+  "parts": [
+    {
+      "id": "player_soul_avoid_lamp",
+      "path": "docs/assets/art/源文件/全篇共用分件/player_soul_avoid_lamp/v0.0.1/player_soul_avoid_lamp.png",
+      "size_px": [
+        96,
+        96
+      ],
+      "anchor_xy": [
+        48,
+        79
+      ],
+      "frames": 1,
+      "note": "魂身避灯俯身，面朝左，足底投影与共用魂身一致。",
+      "master": "docs/assets/art/源文件/全篇共用分件/player_soul_avoid_lamp/v0.0.1/player_soul_avoid_lamp_master.png",
+      "master_size_px": [
+        1317,
+        1194
+      ]
+    },
+    {
+      "id": "player_soul_backtrail_echo",
+      "path": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/player_soul_backtrail_echo/player_soul_backtrail_echo.png",
+      "size_px": [
+        96,
+        96
+      ],
+      "anchor_xy": [
+        48,
+        79
+      ],
+      "frames": 1,
+      "note": "以共用受牵魂身取形，压低色阶，仅在回头时显示。",
+      "derived_from": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png"
+    },
+    {
+      "id": "player_soul_yellow_road_states_sheet",
+      "path": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/黄泉路魂身状态/player_soul_yellow_road_states_sheet.png",
+      "size_px": [
+        288,
+        96
+      ],
+      "anchor_xy": [
+        48,
+        79
+      ],
+      "frames": 3,
+      "note": "从左至右为受灯牵引、回首认路、俯身避灯。三格按状态取用。",
+      "frame_size_px": [
+        96,
+        96
+      ],
+      "playback": "state_selected",
+      "loop": false,
+      "states": [
+        "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+        "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png",
+        "docs/assets/art/源文件/全篇共用分件/player_soul_avoid_lamp/v0.0.1/player_soul_avoid_lamp.png"
+      ]
+    },
+    {
+      "id": "yellow_road_reveal_stone_bend",
+      "path": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/来路显形/yellow_road_reveal_stone_bend.png",
+      "size_px": [
+        506,
+        106
+      ],
+      "anchor_xy": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "note": "关外石弯实际地表的透明截层，仅作回头显形。",
+      "scene_origin_xy": [
+        42,
+        366
+      ]
+    },
+    {
+      "id": "yellow_road_reveal_reed_bank",
+      "path": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/来路显形/yellow_road_reveal_reed_bank.png",
+      "size_px": [
+        533,
+        105
+      ],
+      "anchor_xy": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "note": "贴地苇荡实际地表的透明截层，仅作回头显形。",
+      "scene_origin_xy": [
+        0,
+        376
+      ]
+    },
+    {
+      "id": "yellow_road_reveal_culvert",
+      "path": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/来路显形/yellow_road_reveal_culvert.png",
+      "size_px": [
+        626,
+        82
+      ],
+      "anchor_xy": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "note": "暗涵窄堤实际地表的透明截层，仅作回头显形。",
+      "scene_origin_xy": [
+        0,
+        335
+      ]
+    },
+    {
+      "id": "yellow_road_reveal_terrace_foot",
+      "path": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/来路显形/yellow_road_reveal_terrace_foot.png",
+      "size_px": [
+        664,
+        95
+      ],
+      "anchor_xy": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "note": "台前坡脚实际地表的透明截层，仅作回头显形。",
+      "scene_origin_xy": [
+        0,
+        397
+      ]
+    }
+  ],
+  "sections": [
+    {
+      "section": 1,
+      "title": "关外石弯",
+      "scene_id": "ch04_sc03_yellow_springs_01_stone_bend",
+      "visual_state": "弯道上第一次回望",
+      "description": "左侧石缝与来路上的自己显形，远处有人提灯。",
+      "size_px": [
+        960,
+        540
+      ],
+      "anchor_xy": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "master": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/生成母稿/ch04_sc03_yellow_springs_01_stone_bend.png",
+      "master_size_px": [
+        1672,
+        941
+      ],
+      "export": "docs/assets/art/设计稿/第四章黄泉路-v0.0.1/场景/ch04_sc03_yellow_springs_01_stone_bend.png",
+      "layered_source": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分层/ch04_sc03_yellow_springs_01_stone_bend.ora",
+      "road_revealed": true,
+      "layers_bottom_to_top": [
+        {
+          "layer": "夜路底景 · 来路隐去",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "visible": true,
+          "master": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/生成母稿/ch04_sc03_yellow_springs_01_stone_bend.png"
+        },
+        {
+          "layer": "回头显形 · 走过的路面",
+          "rect_xywh": [
+            42,
+            366,
+            506,
+            106
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/来路显形/yellow_road_reveal_stone_bend.png"
+        },
+        {
+          "layer": "回头显形 · 来路上的自己",
+          "rect_xywh": [
+            233,
+            344,
+            113,
+            113
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/player_soul_backtrail_echo/player_soul_backtrail_echo.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            289,
+            437
+          ],
+          "flip_x": false
+        },
+        {
+          "layer": "提灯余光",
+          "rect_xywh": [
+            773,
+            324,
+            105,
+            97
+          ],
+          "visible": true,
+          "lamp_center_xy": [
+            825,
+            372
+          ]
+        },
+        {
+          "layer": "过路提灯老人",
+          "rect_xywh": [
+            808,
+            331,
+            71,
+            91
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/全篇共用分件/elder_lantern_keeper_stand/v0.0.1/elder_lantern_keeper_stand.png",
+          "source_anchor_xy": [
+            44,
+            106
+          ],
+          "scene_anchor_xy": [
+            844,
+            417
+          ],
+          "flip_x": true
+        },
+        {
+          "layer": "主角 · 受灯牵引",
+          "rect_xywh": [
+            474,
+            333,
+            136,
+            136
+          ],
+          "visible": false,
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            542,
+            445
+          ],
+          "flip_x": false
+        },
+        {
+          "layer": "主角 · 回首认路",
+          "rect_xywh": [
+            474,
+            333,
+            136,
+            136
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            542,
+            445
+          ],
+          "flip_x": false
+        },
+        {
+          "layer": "主角 · 俯身避灯",
+          "rect_xywh": [
+            474,
+            333,
+            136,
+            136
+          ],
+          "visible": false,
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_avoid_lamp/v0.0.1/player_soul_avoid_lamp.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            542,
+            445
+          ],
+          "flip_x": false
+        }
+      ]
+    },
+    {
+      "section": 2,
+      "title": "贴地苇荡",
+      "scene_id": "ch04_sc03_yellow_springs_02_reed_bank",
+      "visual_state": "苇荡里俯身避灯",
+      "description": "灯从右侧迎面靠近，主角压低身形，眼前的路收回暗处。",
+      "size_px": [
+        960,
+        540
+      ],
+      "anchor_xy": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "master": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/生成母稿/ch04_sc03_yellow_springs_02_reed_bank.png",
+      "master_size_px": [
+        1672,
+        941
+      ],
+      "export": "docs/assets/art/设计稿/第四章黄泉路-v0.0.1/场景/ch04_sc03_yellow_springs_02_reed_bank.png",
+      "layered_source": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分层/ch04_sc03_yellow_springs_02_reed_bank.ora",
+      "road_revealed": false,
+      "layers_bottom_to_top": [
+        {
+          "layer": "夜路底景 · 来路隐去",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "visible": true,
+          "master": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/生成母稿/ch04_sc03_yellow_springs_02_reed_bank.png"
+        },
+        {
+          "layer": "回头显形 · 走过的路面",
+          "rect_xywh": [
+            0,
+            376,
+            533,
+            105
+          ],
+          "visible": false,
+          "source": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/来路显形/yellow_road_reveal_reed_bank.png"
+        },
+        {
+          "layer": "回头显形 · 来路上的自己",
+          "rect_xywh": [
+            250,
+            344,
+            113,
+            113
+          ],
+          "visible": false,
+          "source": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/player_soul_backtrail_echo/player_soul_backtrail_echo.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            306,
+            437
+          ],
+          "flip_x": false
+        },
+        {
+          "layer": "提灯余光",
+          "rect_xywh": [
+            718,
+            331,
+            105,
+            97
+          ],
+          "visible": true,
+          "lamp_center_xy": [
+            770,
+            379
+          ]
+        },
+        {
+          "layer": "过路提灯老人",
+          "rect_xywh": [
+            749,
+            327,
+            91,
+            115
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/全篇共用分件/elder_lantern_keeper_stand/v0.0.1/elder_lantern_keeper_stand.png",
+          "source_anchor_xy": [
+            44,
+            106
+          ],
+          "scene_anchor_xy": [
+            795,
+            436
+          ],
+          "flip_x": true
+        },
+        {
+          "layer": "主角 · 受灯牵引",
+          "rect_xywh": [
+            457,
+            338,
+            136,
+            136
+          ],
+          "visible": false,
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            525,
+            450
+          ],
+          "flip_x": false
+        },
+        {
+          "layer": "主角 · 回首认路",
+          "rect_xywh": [
+            457,
+            338,
+            136,
+            136
+          ],
+          "visible": false,
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            525,
+            450
+          ],
+          "flip_x": false
+        },
+        {
+          "layer": "主角 · 俯身避灯",
+          "rect_xywh": [
+            457,
+            338,
+            136,
+            136
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_avoid_lamp/v0.0.1/player_soul_avoid_lamp.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            525,
+            450
+          ],
+          "flip_x": false
+        }
+      ]
+    },
+    {
+      "section": 3,
+      "title": "暗涵窄堤",
+      "scene_id": "ch04_sc03_yellow_springs",
+      "visual_state": "灯队经过后回望石涵",
+      "description": "过路灯队留在身后，回头只看见刚走过的桥面及自己的残影。",
+      "size_px": [
+        960,
+        540
+      ],
+      "anchor_xy": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "master": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/生成母稿/ch04_sc03_yellow_springs.png",
+      "master_size_px": [
+        1672,
+        941
+      ],
+      "export": "docs/assets/art/设计稿/第四章黄泉路-v0.0.1/场景/ch04_sc03_yellow_springs.png",
+      "layered_source": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分层/ch04_sc03_yellow_springs.ora",
+      "road_revealed": true,
+      "layers_bottom_to_top": [
+        {
+          "layer": "夜路底景 · 来路隐去",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "visible": true,
+          "master": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/生成母稿/ch04_sc03_yellow_springs.png"
+        },
+        {
+          "layer": "回头显形 · 走过的路面",
+          "rect_xywh": [
+            0,
+            335,
+            626,
+            82
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/来路显形/yellow_road_reveal_culvert.png"
+        },
+        {
+          "layer": "回头显形 · 来路上的自己",
+          "rect_xywh": [
+            354,
+            283,
+            113,
+            113
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/player_soul_backtrail_echo/player_soul_backtrail_echo.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            410,
+            376
+          ],
+          "flip_x": false
+        },
+        {
+          "layer": "过路灯队 · 候行魂组",
+          "rect_xywh": [
+            124,
+            278,
+            166,
+            103
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+          "source_anchor_xy": [
+            84,
+            98
+          ],
+          "scene_anchor_xy": [
+            207,
+            375
+          ],
+          "flip_x": false
+        },
+        {
+          "layer": "提灯余光",
+          "rect_xywh": [
+            321,
+            272,
+            105,
+            97
+          ],
+          "visible": true,
+          "lamp_center_xy": [
+            373,
+            320
+          ]
+        },
+        {
+          "layer": "过路提灯老人",
+          "rect_xywh": [
+            302,
+            268,
+            91,
+            115
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/全篇共用分件/elder_lantern_keeper_stand/v0.0.1/elder_lantern_keeper_stand.png",
+          "source_anchor_xy": [
+            44,
+            106
+          ],
+          "scene_anchor_xy": [
+            348,
+            377
+          ],
+          "flip_x": false
+        },
+        {
+          "layer": "主角 · 受灯牵引",
+          "rect_xywh": [
+            562,
+            267,
+            136,
+            136
+          ],
+          "visible": false,
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            630,
+            379
+          ],
+          "flip_x": true
+        },
+        {
+          "layer": "主角 · 回首认路",
+          "rect_xywh": [
+            562,
+            267,
+            136,
+            136
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            630,
+            379
+          ],
+          "flip_x": false
+        },
+        {
+          "layer": "主角 · 俯身避灯",
+          "rect_xywh": [
+            562,
+            267,
+            136,
+            136
+          ],
+          "visible": false,
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_avoid_lamp/v0.0.1/player_soul_avoid_lamp.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            630,
+            379
+          ],
+          "flip_x": false
+        }
+      ]
+    },
+    {
+      "section": 4,
+      "title": "台前坡脚",
+      "scene_id": "ch04_sc03_yellow_springs_04_terrace_foot",
+      "visual_state": "坡脚最后一次回望",
+      "description": "最后一眼沿来路回望，坡顶和望乡台的灯窗继续隐去。",
+      "size_px": [
+        960,
+        540
+      ],
+      "anchor_xy": [
+        0,
+        0
+      ],
+      "frames": 1,
+      "master": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/生成母稿/ch04_sc03_yellow_springs_04_terrace_foot.png",
+      "master_size_px": [
+        1672,
+        941
+      ],
+      "export": "docs/assets/art/设计稿/第四章黄泉路-v0.0.1/场景/ch04_sc03_yellow_springs_04_terrace_foot.png",
+      "layered_source": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分层/ch04_sc03_yellow_springs_04_terrace_foot.ora",
+      "road_revealed": true,
+      "layers_bottom_to_top": [
+        {
+          "layer": "夜路底景 · 来路隐去",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "visible": true,
+          "master": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/生成母稿/ch04_sc03_yellow_springs_04_terrace_foot.png"
+        },
+        {
+          "layer": "回头显形 · 走过的路面",
+          "rect_xywh": [
+            0,
+            397,
+            664,
+            95
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/来路显形/yellow_road_reveal_terrace_foot.png"
+        },
+        {
+          "layer": "回头显形 · 来路上的自己",
+          "rect_xywh": [
+            356,
+            358,
+            113,
+            113
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/player_soul_backtrail_echo/player_soul_backtrail_echo.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            412,
+            451
+          ],
+          "flip_x": false
+        },
+        {
+          "layer": "主角 · 受灯牵引",
+          "rect_xywh": [
+            600,
+            338,
+            136,
+            136
+          ],
+          "visible": false,
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            668,
+            450
+          ],
+          "flip_x": false
+        },
+        {
+          "layer": "主角 · 回首认路",
+          "rect_xywh": [
+            600,
+            338,
+            136,
+            136
+          ],
+          "visible": true,
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            668,
+            450
+          ],
+          "flip_x": false
+        },
+        {
+          "layer": "主角 · 俯身避灯",
+          "rect_xywh": [
+            600,
+            338,
+            136,
+            136
+          ],
+          "visible": false,
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_avoid_lamp/v0.0.1/player_soul_avoid_lamp.png",
+          "source_anchor_xy": [
+            48,
+            79
+          ],
+          "scene_anchor_xy": [
+            668,
+            450
+          ],
+          "flip_x": false
+        }
+      ]
+    }
+  ],
+  "review": {
+    "four_sections": "docs/assets/art/设计稿/第四章黄泉路-v0.0.1/黄泉路四段合览.png",
+    "same_camera_toggle": "docs/assets/art/设计稿/第四章黄泉路-v0.0.1/石涵回头前后.png",
+    "before": "docs/assets/art/设计稿/第四章黄泉路-v0.0.1/状态对照/ch04_sc03_yellow_springs_before_look.png",
+    "progress": "docs/assets/art/设计稿/第四章黄泉路-v0.0.1/全篇进度-28张样板.png"
+  },
+  "status": "概念稿待人工审，游戏接入与玩法验证待排期"
+}

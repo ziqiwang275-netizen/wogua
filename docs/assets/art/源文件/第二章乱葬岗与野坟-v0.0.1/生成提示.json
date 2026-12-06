@@ -1,0 +1,53 @@
+[
+  {
+    "id": "ch02_sc06_mass_graves",
+    "transparent": false,
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/2-6-乱葬岗.png",
+      "docs/assets/art/设计稿/第二章河滩与石桥-v0.0.1/场景/ch02_sc04_stone_bridge.png"
+    ],
+    "prompt": "Art direction: Wogua, a Chinese classical ghost-story side-scrolling game. Quiet humane mood. Individually placed pixel clusters, low-key 32-color ink-blue, blue-gray stone, subdued ochre paper and wood; warm amber reserved for local lamplight and muted cinnabar for the old seal. Sharp economical retro pixel art, native 960x540 scene detail, not painting. No overlay, no captions, no type. Build an empty widescreen 16:9 burial ridge at night. Follow ref1 graveyard and silhouettes of bent wind-pine far left, thick root and canopy right, ref2 pixel scale. Foreground hero site: a SINGLE knee-high small rounded mound of newly turned earth at x56%, crest y70%, feet y78%, loose pebble and a short plain leaning uninscribed split wood marker poking from the mound, a worn elliptical foot track CIRCLING just this mound like the ground a small child has been pacing repeatedly. The enclosing trail is subtle natural ochre bare soil in blue grass, uneven with glimpses of foot impressions, visible at thumbnail. Off-axis ignored old unmarked grave cairns taper across two distant ridges on left and back. Slight elevated side view to read loop, open path at x28% y78% for later compositing a person. Open space at the front-left of the central mound for the child. Irregular near clumps, wet dark reeds, small isolated ground fog at mountain bases behind graves. No village, no temple, no people/ghosts, no lamps, no fake writing, no crosses, no carved grand mausoleums."
+  },
+  {
+    "id": "ch02_sc07_lonely_grave",
+    "transparent": false,
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/2-7-野坟.png",
+      "docs/assets/art/设计稿/第二章河滩与石桥-v0.0.1/场景/ch02_sc04_stone_bridge.png",
+      "docs/assets/art/源文件/村口土地庙与交付门槛-v0.0.1/分层稿/earth_temple-合成.png"
+    ],
+    "prompt": "Art direction: Wogua, a Chinese classical ghost-story side-scrolling game. Quiet humane mood. Individually placed pixel clusters, low-key 32-color ink-blue, blue-gray stone, subdued ochre paper and wood; warm amber reserved for local lamplight and muted cinnabar for the old seal. Sharp economical retro pixel art, native 960x540 scene detail, not painting. No overlay, no captions, no type. Empty WIDE 16:9 blue-hour rural graveyard-edge forecourt in ancient China. This is a subtle new scene for the previous-ref temple: KEEP RIGHT THIRD A COMPLETELY EMPTY SPOT FOR THE SEPARATE TEMPLE SPRITE, do not draw any building or door or roof there. Ground contact of future temple at x75%, y78%. A low weathered gray fieldstone boundary wall with tile caps runs from the left to x52%, stops at broken end. A single overgrown wild grave mound at x24% y76%, WITHOUT stone marker (separate sprite); left gnarled branches frame the near margin, beyond the boundary wall a few old pines and soft ink-blue foothills; a few tiny roof silhouettes far on the left horizon. Court right is an old still stone-clad platform, no steps, at y79%, not a modern paved plaza. Clear generous foreground for two actors before the temple, flat traffic plane. Reserve dark pine trunks or mountain shapes on the empty right to frame the shrine to be layered over. Same pixel scale as ref2. Barely a little gray haze only at hill bases. No lights, people, ghost, seal or shrine."
+  },
+  {
+    "id": "apprentice_soul_turn",
+    "transparent": true,
+    "references": [
+      "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png"
+    ],
+    "prompt": "Art direction: Wogua, a Chinese classical ghost-story side-scrolling game. Quiet humane mood. Individually placed pixel clusters, low-key 32-color ink-blue, blue-gray stone, subdued ochre paper and wood; warm amber reserved for local lamplight and muted cinnabar for the old seal. Sharp economical retro pixel art, native 960x540 scene detail, not painting. No overlay, no captions, no type. Generate a professional horizontal ANIMATION SPRITESHEET, EXACTLY FOUR full-body sprites in ONE ROW of 4 evenly spaced identical-size cells, TRUE TRANSPARENT background. Preserve every identifying feature of the provided little ghost apprentice: Chinese child with tied hair knot and short flyaways, soft round cheek, shabby wrap tunic, dark loose sash, patched short trousers, cloth shoes, muted cold blue-gray palette, no vivid glow. Every cel of the SAME design, dimensions, line weight, brightness and scale and same foot baseline, head and complete feet fully visible, plenty of transparent gutter between equal cells, no overlap. Native design suitable for a 48x72 sprite. Sequence of four DISTINCT successive poses of the child slowing on his way round his grave and turning toward a caller to his left: 1 moving RIGHT in profile near foot forward; 2 stopping, feet closer under hips and head turning toward viewer; 3 three-quarter LEFT face shoulders beginning to follow while weight on rear foot, side ties swing out; 4 fully LEFT, left foot making a clear small forward step. Child naturally looking down at the start, lifting gaze by end. Different stride, head and body angles per cel, consistent size. Transparent everywhere between silhouettes; no atmospheric layers, no shadow, no text, no numbers, no floor line or border, no props. Canvas composition very wide for four isolated cels."
+  },
+  {
+    "id": "earth_seal",
+    "transparent": true,
+    "references": [],
+    "prompt": "Art direction: Wogua, a Chinese classical ghost-story side-scrolling game. Quiet humane mood. Individually placed pixel clusters, low-key 32-color ink-blue, blue-gray stone, subdued ochre paper and wood; warm amber reserved for local lamplight and muted cinnabar for the old seal. Sharp economical retro pixel art, native 960x540 scene detail, not painting. No overlay, no captions, no type. Isolated transparent GAME PROP for a narrative close-up: one humble palm-sized timeworn stone seal used at a rural Chinese earth-god shrine. Three-quarter underside view with the stamping face tilted TOWARD the viewer, taking up half of silhouette, a notched square soapstone body dark brown/slate, small squat undecorated arched carved grip receding UP and BACK. A narrow worn rim has dull cinnabar residue and worn nicks; inside it the square stone plane is clean, unlettered and empty so a name can later be manually cut. A nick on the lower left corner, ochre edge on upper left. Readable chunky clusters for 72x72 native. Tight palette, no glow, no ornament or imperial dragon, no jewelry, no tassel, no text, no glyphs, NO hands, accessories, cast shadow or ground. Single object fully visible surrounded by genuine alpha."
+  },
+  {
+    "id": "player_inspect_seal",
+    "transparent": true,
+    "references": [
+      "assets/art/chr/player/player_idle_00.png"
+    ],
+    "prompt": "Wogua Chinese ghost story retro pixel GAME SPRITE, single full body sprite, truly transparent background. Match the reference identity and clothing exactly: young traveling lantern keeper, black topknot and trailing brown head scarf, warm brown short robe tied over dark trousers, dark cloth shoes, slight build. Three-quarter profile facing RIGHT, shoulders slightly rounded, head down looking intently into his raised cupped RIGHT palm, elbow flexed, hand at mid-chest IN FRONT OF and visibly separated from his body silhouette. Open palm UP flat and empty, a palm-sized stone seal will be composited onto it separately. Other arm relaxed and empty. Honest, quiet recognition. Feet firmly planted, no sitting, no kneeling. Full head and shoes visible. Readable pixel clusters at about 48x84 visible native px, crisp simple dark outline, restrained indigo shadows, ochre edge catch on face and upturned palm, clothing swatches same as supplied sprite. No props, lamp, seal or paper, no glow, no ground or shadow, no panel, no text. One figure only, centered."
+  },
+  {
+    "id": "earth_temple_courtyard",
+    "transparent": true,
+    "references": [
+      "docs/assets/art/源文件/村口土地庙与交付门槛-v0.0.1/分层稿/earth_temple-合成.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/2-7-野坟.png",
+      "docs/assets/art/设计稿/第二章河滩与石桥-v0.0.1/场景/ch02_sc04_stone_bridge.png"
+    ],
+    "prompt": "Create a TRUE TRANSPARENT high-detail production pixel sprite of ONE modest Chinese village earth-god shrine. Faithfully remaster the first small game asset for an actual 352x248 px independent building: low, wide, horizontally extended weathered dark indigo curved tiled eaves, upturned tips, three simple bays, central shut wooden double doors with faint honey crack along seam, two recessed lattice side windows warm dim amber hanging lamps, crumbling limewash above rough stone plinth, pilasters, one narrow undecorated dark horizontal plaque. Study the second reference for WEATHERED materials and the third for actual native pixel DETAIL and restrained color. Dark blue lunar light from upper left, stone and timber with high-quality tightly clustered pixel texture, chipped brick around pilasters, old moss, an uneven stone foundation naturally feathering into scattered weeds at its feet. Asymmetrical wear but building is nearly front-on with a little roof depth. Strong contrast details in roof tiling and aged plaster, high-quality coherent PC pixel adventure architecture, no oversized pixels, furniture, offering table, characters, text, invented letters, statues, imperial ornament, surrounding fences, scene or atmosphere. No continuous surrounding ground, no sky. Isolated full silhouette, all roof points and footing fully on canvas, TRUE alpha out to all edges."
+  }
+]

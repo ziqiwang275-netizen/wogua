@@ -1,0 +1,55 @@
+[
+  {
+    "asset_id": "ch01_sc05_ferry_night",
+    "prompt": "Traditional Chinese supernatural folk tale side-scrolling pixel art game Wogua. Use the attached official art as exact style and visual-density reference. Restrained 1990s hand-clustered pixel art with clean coherent contours, controlled ink-navy, dull slate, gray-indigo, muted earth/old timber, amber reserved for lanterns. Quiet attentive melancholy. No modern details, words, borders, labels, panels or UI. Create a refined 16:9 FULL LANDSCAPE EMPTY BACKPLATE for a rural Chinese ferry landing at late night before dawn. Retain the original thumbnail's lateral river and mist-banked distant mountains. Wide unhurried horizontal river as center of frame, far bank small tiled-roof hamlet at upper right, willow tree with drooping branches framing upper left, tiny distant window, open sky. Near left: earth landing with an FLAT horizontal readable strip to place an altar, two small actors and a flight of stone steps later. Design ONE low earthen promontory projecting from bottom left towards middle left, horizontal dry ground plane at y about 69% height extending from x=0 to x=39%, then bank descends naturally towards central water surface. Leave lower middle/right two thirds OPEN WATER to place a ferry with a contact waterline at y=80%. Dark reeds in bottommost corners only. Gently banded low grey-blue mist only at distant hill feet, no white cloud veil. Tiny brush/plant details around large calm pixel clusters and subtle horizontal ripples. No boats, people, dock steps, lit lamps, stone platforms or altar anywhere; they are assembled later. Full bleed landscape.",
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/1-5-渡口.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png"
+    ],
+    "transparent": false
+  },
+  {
+    "asset_id": "ferry_skiff_hull",
+    "prompt": "Traditional Chinese supernatural folk tale side-scrolling pixel art game Wogua. Use the attached official art as exact style and visual-density reference. Restrained 1990s hand-clustered pixel art with clean coherent contours, controlled ink-navy, dull slate, gray-indigo, muted earth/old timber, amber reserved for lanterns. Quiet attentive melancholy. No modern details, words, borders, labels, panels or UI. Make ONE isolated TRANSPARENT empty antique rural Chinese wooden ferry skiff, strict lateral side-on game view, with slight view into its interior from above (15 degrees). Wide canvas about 2.6:1. Boat spans almost entire width and is roughly 5.5 times wider than high; narrow weathered open dark brown and muted brown-grey riverboat with low raised prow on LEFT and blunt lifted stern on RIGHT. Broad uninterrupted hull silhouette, 3 lengthwise strakes; identifiable pale wooden rectangular repair patch tied by two black lashings near left third and a tiny rusty red tied cord on bow. Thick gunwale, two worn thwarts visible. Pixel sprite sharp integer-like edges. Complete extremities, no ferryman, people, mast, sail, canopy, water, reflection or shadow. Entire backdrop transparent incl. outside silhouette. Lighting neutral soft blue night from above left.",
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png"
+    ],
+    "transparent": true
+  },
+  {
+    "asset_id": "faceless_ferryman_pole",
+    "prompt": "Traditional Chinese supernatural folk tale side-scrolling pixel art game Wogua. Use the attached official art as exact style and visual-density reference. Restrained 1990s hand-clustered pixel art with clean coherent contours, controlled ink-navy, dull slate, gray-indigo, muted earth/old timber, amber reserved for lanterns. Quiet attentive melancholy. No modern details, words, borders, labels, panels or UI. ONE isolated full-length Chinese folklore faceless ferryman sprite facing LEFT side profile, upright with long bamboo punting pole grasped in both hands, braced feet at same ground level. His visibly blank, ash-grey featureless face under a modest bamboo rain hat is unmistakably empty: smooth silhouette without eyes, nose, mouth or beard. Worn short charcoal-blue layered hemp clothes, straw rain cape, coarse woven hat and worn shoes. Rural working man, humble not a warrior. Pole angles only mildly towards the left, keep whole pole and figure within frame. Fine readable stepped pixels and sparse old-wood glints on pole, dark cool shadows, matching the small figure in attached concept. NO lantern, no boat, water, plinth, cast shadow. Actual transparent background and around body and pole, one sprite only. Portrait canvas.",
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png"
+    ],
+    "transparent": true
+  },
+  {
+    "asset_id": "ferry_landing_steps",
+    "prompt": "Traditional Chinese supernatural folk tale side-scrolling pixel art game Wogua. Use the attached official art as exact style and visual-density reference. Restrained 1990s hand-clustered pixel art with clean coherent contours, controlled ink-navy, dull slate, gray-indigo, muted earth/old timber, amber reserved for lanterns. Quiet attentive melancholy. No modern details, words, borders, labels, panels or UI. Single isolated landing prop sprite, ancient southern Chinese riverside ferry steps: a connected flight of five large weathered blue-gray granite treads stepping DOWN FROM LEFT TO RIGHT, left end high and cut vertically, lower right end touches the waterline. Seen from SIDE with just enough view into top surfaces to read the walking plane, same camera as rural side-scroller reference. Broad flat left platform integral to top step. A few chipped stones with muted moss seams, dark damp band on two lowest risers. No handrails or posts. Unmistakable stepped silhouette, convincing weight. One dry object on actual transparent background, no dirt rectangle, rocks around it, flowers, grass, shadow outside, water or reflection. Landscape canvas, width around 2.6 times full visible height.",
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png"
+    ],
+    "transparent": true
+  },
+  {
+    "asset_id": "ch05_sc01_ferry_return",
+    "prompt": "Edit reference 1 into a barely pre-dawn version of the EXACT SAME EMPTY Chinese riverbank and CAMERA; reference 2 only for retro-pixel style. Lock willow trunk/canopy, every roof, mountain ridge coordinates, left earth landing and shoreline exactly in place, identical crop. A hushed soft gray with subdued dusty mauve over the low EASTERN horizon behind the right bank. Lift the indigo night shadows subtly, dissolve the amber distant window, show a restrained band of pewter dawn on open water. Tiny interrupted reflections. Still too dark for sunlight. Sparse blue-grey mist lies only at the feet of the mountains. Leave all foreground open as reference 1. No boat, people, birds, structures, lanterns, sun disk, stars, text or interface. Premium restrained retro Chinese pixel environment, full bleed 16:9.",
+    "references": [
+      "docs/assets/art/源文件/两次渡口与江心-v0.0.1/生成母稿/ch01_sc05_ferry_night.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png"
+    ],
+    "transparent": false
+  },
+  {
+    "asset_id": "ch05_sc02_midriver",
+    "prompt": "New 16:9 horizontal narrative keyframe of 5-2 Midriver for the same antique rural Chinese supernatural game. True FROM INSIDE THE BOAT CAMERA, a quiet intimate almost over-the-shoulder shot: camera just aft and right of a young brown-robed Han Chinese male lantern bearer with black cloth topknot, in worn clothes matching ref 3. He occupies LEFT third, sitting hunched in the ferry at predawn, neck bent, side silhouette looking DOWN over gunwale at quiet water; hand relaxed on the gunwale. Ref 1 is the EXACT OPEN WOODEN SKIFF: three dark strakes, two worn cross-thwarts, short pale repair patch tied with two black lashings, rust-colored cord at left bow. Show its interior, a cropped seat and near rail across lower quarter on a strong diagonal from lower left to mid-right. The water close to him occupies over half the composition. Gentle narrow ripples, broken dim reflection of HIS leaning head just outside rail, no second person in the water. No other character or ghost, no wet reflection of a full moon. A barely visible sliver of the same distant ridgelines as ref 2 along very top, with distant mist at mountain feet only. Subdued pre-dawn slate blue, dull brown, calm with open negative space to right. Ref 4 exact target for readable authentic low-resolution retro pixel clusters: clear stepped silhouettes, deliberately arranged broken pixel runs on water, no anti-aliased painterly blur, no text caption UI or border. This is a different viewpoint from the side elevations, do not show the entire boat from shore. No oarsman near camera. Full bleed.",
+    "references": [
+      "docs/assets/art/源文件/全篇共用分件/ferry_skiff_hull/v0.0.1/ferry_skiff_hull_master.png",
+      "docs/assets/art/源文件/两次渡口与江心-v0.0.1/生成母稿/ch01_sc05_ferry_night.png",
+      "assets/art/chr/player/player_idle_00.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png"
+    ],
+    "transparent": false
+  }
+]

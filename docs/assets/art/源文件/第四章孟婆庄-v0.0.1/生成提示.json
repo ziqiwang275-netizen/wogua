@@ -1,0 +1,67 @@
+[
+  {
+    "id": "env",
+    "target": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/生成母稿/ch04_sc06_mengpo_house.png",
+    "dimensions": [
+      1672,
+      941
+    ],
+    "references": [
+      "docs/assets/art/设计稿/第四章判官厅-v0.0.1/场景/ch04_sc05_magistrate_hall.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/4-6-孟婆庄.png"
+    ],
+    "prompt": "A side-scrolling Chinese classical supernatural folk-tale videogame, same small clustered retro pixel characters and textures as the supplied reference. Night Road fixed palette midnight #0d1117 slate #1e2e43 #2d405c #475b77, old wood #47393c #6d5349, restrained amber #b67c54, old paper #c4bba8, no neon. Deliberate pixel clusters, hard pixel stairs, elegant value grouping at 960x540 screen resolution. Paint a wide 16:9 full-screen background plate ONLY, post-imperial Chinese folklore: from the public candlelit underworld tribunal in ref 1 we arrive at a modest lonely riverside soup kitchen at Meng Po's threshold. Reference 2 conveys the old composition with dark path at left / timber shelter at right. Landscape master with BEAUTIFUL ASYMMETRICAL ALMOST SQUARE-ON camera. Deeply overhanging eaves of BLACKENED CLAY ROOF TILES with several broken tiles and meandering thatch, sparse straw, downward carved roof beam, take up upper RIGHT two thirds, cropped right corner. Coppery sooty plaster on right has rough patched texture, a hanging loop of dried gourds, plain bamboo baskets, old iron ladle and tattered woven reed blind to evoke a working ancient kitchen, no writing. Open on LEFT to a wide expanse of still blue-gray river, cloudy cold shore, distant silhouettes and very low grey mist ONLY along a distant bank. Calm domestic scale, not a grand hall or spectacular fantasy landscape. Broad slate stone forecourt is level at approximately 78–83% canvas height for actors, tiny scattered organic reflections, the moon itself never shown. A thin wooden support post far left of the shed at x24%, second at far right edge of screen. IMPORTANT leave open air and clean mid-dark negative space between x45–70%, y55–78%, where two small actors and bowl will go. Leave rightmost floor x76–96% free of furniture for our own stove at y75%. Subtle angled pool of warm ember spill low RIGHT, modest warmth on back plaster and a sliver of reflected copper, gradually dying into ink-blue around the left path; no orange flood. Painted like the first reference in beautiful art-directed 1990s adventure game pixel art, not painterly smooth gradients. No people, figures, ghosts, bowls, stove, pot, table, brazier, fireplace, flames, banners, readable characters, roof signs, electricity, HUD. The portable stove/cook/hero/bowl will be provided separately."
+  },
+  {
+    "id": "stove",
+    "target": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_brick_hearth/mengpo_brick_hearth_master.png",
+    "dimensions": [
+      1649,
+      954
+    ],
+    "references": [
+      "docs/assets/art/设计稿/第四章判官厅-v0.0.1/场景/ch04_sc05_magistrate_hall.png",
+      "assets/art/village/incense_burner.png"
+    ],
+    "prompt": "A side-scrolling Chinese classical supernatural folk-tale videogame, same small clustered retro pixel characters and textures as the supplied reference. Night Road fixed palette midnight #0d1117 slate #1e2e43 #2d405c #475b77, old wood #47393c #6d5349, restrained amber #b67c54, old paper #c4bba8, no neon. Deliberate pixel clusters, hard pixel stairs, elegant value grouping at 960x540 screen resolution. One self-contained prop on transparent RGBA: a vernacular Chinese wood-fired brick kitchen stove and integrated black iron wok-cauldron, low broad stove seen almost front-on with slight view from above and from left. Wide shallow ellipsoid open iron cauldron top inset in a heavy soot-darkened stove surface, small glimpse dull brown broth, clay masonry weathered in blue grey, chipped surface with many large irregular individually laid dark brick shapes around a squat single arched hearth door with a few dull RED ORANGE embers inside and 2 short charred sticks ending just inside the hearth. Different from the tiny ritual incense burner in ref 2; reads as ordinary working Chinese cookstove, no bronze animal or stand. Broad low silhouette about 1.75:1, level base, roughly 145×85 final pixels. Strong graphic front aperture, dark potside, a few restrained old ochre painted reflected edges; iron cauldron and chimney base integrated as ONE single cutout. No walls, external floor, smoke or steam, ground shadow, separate spoon, extra bowls, people or UI. Firm hand-placed low-res edges in the genre of the first reference."
+  },
+  {
+    "id": "bowl",
+    "target": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_soup_bowl/mengpo_soup_bowl_master.png",
+    "dimensions": [
+      1726,
+      911
+    ],
+    "references": [
+      "docs/assets/art/设计稿/第四章判官厅-v0.0.1/场景/ch04_sc05_magistrate_hall.png",
+      "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/offering_plate_dawn/offering_plate_dawn.png",
+      "assets/art/cemetery/offering_plate.png"
+    ],
+    "prompt": "A side-scrolling Chinese classical supernatural folk-tale videogame, same small clustered retro pixel characters and textures as the supplied reference. Night Road fixed palette midnight #0d1117 slate #1e2e43 #2d405c #475b77, old wood #47393c #6d5349, restrained amber #b67c54, old paper #c4bba8, no neon. Deliberate pixel clusters, hard pixel stairs, elegant value grouping at 960x540 screen resolution. A single humble deep Chinese soup bowl (ONE object) isolated cutout on true transparent alpha. Same grey-blue coarse stoneware and the faded cobalt double ring from the previous chapter's offering dish in ref2–3, but a functionally different deep rounded belly, little ring foot and a small ELLIPSE OF DARK TEA-COLOURED SOUP visible WITHIN the rim. Near-front game elevation, slight high view of the liquid. Strong readable silhouette at 27×16 px, small like a two-handed rice bowl, ratio around 1.9:1. Quiet pale slate ceramic, one broken warm glint only on rim, dark blue outside edge. Elegant, everyday old Chinese kitchenware, no motifs beyond two quiet brush strokes, no handles, food chunks, bread, spoons, steam, lettering, floor or cast shadow. Center precisely one bowl, complete."
+  },
+  {
+    "id": "act",
+    "target": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_master.png",
+    "dimensions": [
+      2172,
+      724
+    ],
+    "references": [
+      "docs/assets/art/设计稿/第四章判官厅-v0.0.1/场景/ch04_sc05_magistrate_hall.png",
+      "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png"
+    ],
+    "prompt": "A side-scrolling Chinese classical supernatural folk-tale videogame, same small clustered retro pixel characters and textures as the supplied reference. Night Road fixed palette midnight #0d1117 slate #1e2e43 #2d405c #475b77, old wood #47393c #6d5349, restrained amber #b67c54, old paper #c4bba8, no neon. Deliberate pixel clusters, hard pixel stairs, elegant value grouping at 960x540 screen resolution. Create a PRODUCTION HORIZONTAL THREE-CELL CHARACTER ANIMATION SPRITE SHEET. WIDE ~3:1 image, THREE full-body poses separated by generous fully transparent gutters. One identical elderly Chinese woman Meng Po, three successive frames of the SAME scope and scale, SAME left-facing PROFILE, SAME feet locked to exactly SAME BASELINE relative to three identical cells. She has a plain grey bun pinned with a wood pin, lined kind but unreadable face, small stoop, faded slate indigo crossed robe, warm worn pale taupe apron with cloth sash stitched hem, flat dark cloth slippers. Naturalistic Chinese proportions like actors in ref1, 6 heads tall even with stoop, not chibi or cute. Full silhouette head to feet. Character faces LEFT (nose points toward the LEFT edge), offers an imaginary small bowl toward the LEFT, with palms facing up or cupped close TOGETHER. NO physical bowl, pot or any held prop in ANY frame (we will layer literally the exact same separate ceramic sprite onto her hands for every frame). HAND SOCKETS AT EQUAL HEIGHT TO ONE ANOTHER WITHIN A POSE. Pose 1 LEFT cell: receiver unseen, woman stands upright with elbows tucked, bare cupped hands close to waist in front of torso, preparing the bowl. Pose 2 CENTER cell: lifts cupped hands and leans very slightly forward, elbows half opened, bowl moves to chest level. Pose 3 RIGHT cell: arms extended toward the LEFT away from her chest, palms together support an invisible bowl, shoulders inclining forward, quiet waiting pose, her hands reach well beyond her nose, enough clear space above fingertips to add the little bowl. Ankles and hem stay stationary in all three cells, held hands MUST be progressively further forward from her belly as cells progress, sleeves change creases subtly. Hands and silhouette must be readable at final figure height of 93 px (not a portrait). Cold night colors on most of body, restrained warm edge on hair, knuckles only. Three consistent full body images from same exposure, firmly separated by transparent margins, pixel-art sprite sheet, same design, no grid, labels, cast shadows, checker pattern or background."
+  },
+  {
+    "id": "steam",
+    "target": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/hearth_soup_steam/hearth_soup_steam_master.png",
+    "dimensions": [
+      1200,
+      1310
+    ],
+    "references": [
+      "docs/assets/art/设计稿/第四章判官厅-v0.0.1/场景/ch04_sc05_magistrate_hall.png"
+    ],
+    "prompt": "A tiny pixel-art environmental VFX cutout for an ancient Chinese adventure game. Isolated on a true fully transparent background, two sparse threadlike ribbons of soup steam, folding gracefully up and slightly to left from the open kettle. An irregular broken S curve, lower thread a little broader, no hard outlined cloud, no huge grey puff, no vessel or ground or character, absolutely no text. Crisp restrained 16-bit stepped pixel clusters, two or three flat SLATE-BLUE tones #2d405c #3a4e6c #475b77 only, deliberately dim transparent gaps, compact useful at 35x38 screen pixels. Lightest steam is dark-medium desaturated slate, no white, glow or white fog. An airy, subtle effect in the aesthetic of the scene reference, no border."
+  }
+]

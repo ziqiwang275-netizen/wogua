@@ -1,0 +1,41 @@
+[
+  {
+    "id": "ch05_sc04_closed_hall",
+    "transparent": false,
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/5-4-祠堂.png",
+      "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch05_sc03_cliff_dawn.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/5-6-终章村口.png"
+    ],
+    "prompt": "Wogua, Chinese folklore side-scrolling retro pixel game. Wide 16:9 side view with visible, carefully grouped hard-edged pixel clusters for an actual 960x540 native scene. In the same visual timeline between the blue early dawn in ref 2 and gray-peach morning in ref 3. Cool ink navy, slate blue, earthen brown, old-paper haze. Restrained dawn raking from left; mountain mist only in muted bands around the mountain FEET. No glossy modern fantasy, no text/UI, no lettering or border. Create an EMPTY rural forecourt on the return walk, before a locked ancestral hall is placed on a separate layer. The old reference is for the road height and field site ONLY. Do NOT draw any building, doorway or steps in the center or left, leave this area free for compositing a roughly half-screen-wide facade. Narrow low rough masonry wall and a little dark foliage along the leftmost edge; visible layers of dim leafless hills and wet pines in the middle distance; fallen leaves to the side. Restrained framing with small-scale eaves or a tree at the extreme right edge only, pre-sunrise shadow and a subdued sliver of pale horizon. An old empty flagstone forecourt stretches horizontally at 75-84% of image height across frame, enough space for a walker and a building resting on y79%; more grass and broken stone in the lower corners. A gentle directional light from the LEFT, quiet difficult homecoming. No buildings in the staging area, people, ghosts, lamps, altars, tombstones or objects marking interaction."
+  },
+  {
+    "id": "ch05_sc05_offering_table",
+    "transparent": false,
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/5-5-供桌.png",
+      "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch05_sc03_cliff_dawn.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/5-6-终章村口.png"
+    ],
+    "prompt": "Wogua, Chinese folklore side-scrolling retro pixel game. Wide 16:9 side view with visible, carefully grouped hard-edged pixel clusters for an actual 960x540 native scene. In the same visual timeline between the blue early dawn in ref 2 and gray-peach morning in ref 3. Cool ink navy, slate blue, earthen brown, old-paper haze. Restrained dawn raking from left; mountain mist only in muted bands around the mountain FEET. No glossy modern fantasy, no text/UI, no lettering or border. Return to the original wayside offering spot as an EMPTY environment with an old monumental gnarled Chinese scholar tree on the FAR RIGHT. Match the thumbnail camera, old tomb markers on left edge and the far right trunk and roots; the long bough sweeps across the TOP RIGHT, tree bark carefully shaded in clusters. Top-left quarter OPEN sky; distant village, layered hills morning gently lighter and warmer than at the cliff, thin old-paper/gray-peach sky without a bright sun disk, only short gray haze in hollow. Shallow line of low grass and scattered old stone flanking a quiet empty firm level road across lower third, contact at y79%, plenty of clean calm area at x30–65% for the original small table and a returning young man. Make the road natural not a centered perspective path. This is a support layer: omit ALL tables, any dishes, offerings, props, humans, ghost figures, lamps, flowers, spirit fire and incense. Understated ache and empty air, elegant Chinese pixel scene, no fog veil over foreground."
+  },
+  {
+    "id": "ancestral_hall_closed",
+    "transparent": true,
+    "references": [
+      "assets/art/village/ancestral_hall.png",
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc02_mourning_hall.png",
+      "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch05_sc03_cliff_dawn.png"
+    ],
+    "prompt": "Wogua production game asset, a single fully opaque-fronted rural Chinese ancestral hall FACADE in TRUE TRANSPARENCY, high-quality retro pixel architecture at native about 420x314 pixels. Faithfully rebuild the facade from ref1 for the return to ref2 building seen from outside. Exact simple profile: shallow symmetric gray curved tile roof, ridge with restrained upturned ends, slim carved lintel, two small square side lattice windows, broad peeling blue-gray plaster facade, muted ochre-brown worn posts and exposed irregular stone base matching interior columns and lattice joinery in ref2. A tall SHUT pair of dark, solid wooden panel doors side by side in the center. Their continuous central seam and two worn iron door rings must read immediately. Door is entirely closed, deep shadow under lintel, no light leaking out. Blank small plaque. Frontal side-scroller elevation with very slight view of the gray tiled roof. A couple of worn steps leading to a stone threshold, moss in joints, weeds only at foot. Use the limited dim ink blue, blue slate, bleached clay, ox-blood aged timber colors of refs. Natural early cool morning rakes the LEFT edges gently, right in shadow. Distinct tiling and old brick visible but not noisy. Humble compact building, NOT elaborate city temple or palace. No warm lanterns, light pools, ritual objects, surrounding buildings, yard, foreground ground outside footprint, characters, free-standing door fittings, text, ghosts or UI. Entire roof, steps and foot clear of all image borders; all exterior and negative space transparent."
+  },
+  {
+    "id": "player_return_look_down",
+    "transparent": true,
+    "references": [
+      "assets/art/chr/player/player_idle_00.png",
+      "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch05_sc03_cliff_dawn.png"
+    ],
+    "prompt": "Transparent 2D retro pixel game character, one production pose on genuine alpha, no vignette, no environment. The exact slim young Chinese adult traveler with black topknot, two short brown fabric scarf tails, worn belted brown tunic, small waist pouch and dark tied cloth shoes in the first reference, and same body proportions and warm/cool palette as figure in second scene. FULL body side profile FACING LEFT, eyes lowered diagonally LEFT toward an offscreen offering at waist height. Neck tilts just a little forward, shoulders quietly settle. Both arms at rest, hands EMPTY below the belt at his sides, nothing raised and no holding gesture; feet planted, close together, no active step. This is the silent recognition beat at dawn in a rural Chinese ghost story, contemplative, subtle. Crisp pixel clusters sized for 96x96 transparent frame with roughly 60px visible body, adult proportions about 5.5 to 6 heads tall, identical recognizable costume design. Natural soft left dawn key, no dramatic outline or aura, no ritual props, bells, lantern, weapon, table, object, writing, or shadow. Single unclipped wearable silhouette from head to shoes with transparent margin."
+  }
+]

@@ -1,0 +1,48 @@
+[
+  {
+    "id": "ch02_sc03_river_lights",
+    "transparent": false,
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/2-3-河滩.png",
+      "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch01_sc05_ferry_night.png"
+    ],
+    "prompt": "Wogua, a traditional Chinese folklore side-scrolling pixel game. Match the finished reference's sized pixel clusters and limited ink navy, slate-blue, dull old wood, warm paper amber only for flames. Quiet, humane, no text/interface/framing. A new 16:9 full-bleed EMPTY environment background for a pebbled shoal. Ref1 old composition, ref2 finish and pixel density. Camera side-on but slightly elevated; broad calm shallow water in lower half, wet pebbles visible under the surface near shore. Left foreground: reed bed and a tawny gravel beach slants into the water in the lower left; a flat stone just left of center low enough to leave a lantern on it. Mid-to-lower center and right at y78–85% unobstructed waist-deep indigo water to composite a wading young man, ghost child and floating lotus lanterns later. Reflections broken in quiet thin irregular horizontal dashes. In distance a barely readable small rural hamlet, overlapping ridges and a little muted mist only at the mountain bases. A willow sprig at upper left, silver grass and pebbles anchor lower edges. The dark open water should read as a single calm plane. NO boat, ferryman, bridge, figures, lit lamps or river lanterns, they're separate layers. No large moon or white glow. Excellent controlled pixel-art environment detailing intended at 960x540."
+  },
+  {
+    "id": "ch02_sc04_stone_bridge",
+    "transparent": false,
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/2-4-石桥.png",
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc03_post_bridge.png"
+    ],
+    "prompt": "Wogua, a traditional Chinese folklore side-scrolling pixel game. Match the finished reference's sized pixel clusters and limited ink navy, slate-blue, dull old wood, warm paper amber only for flames. Quiet, humane, no text/interface/framing. Wide 16:9 EMPTY mountain gorge environment, to accept a separately composited Chinese stone bridge. Two PATH ENDS at the SAME elevation y=66% of frame, approached horizontally: left broad light slate trail ending abruptly at x=27%; right gray gravel trail starting x=73%, both extending off-screen horizontally. Natural rough crag and moss sides slant down into a dark steep ravine with a small watercourse visible below near y=91%. Leave the entire GAP between the opposing ledges OPEN, clear negative space, no bridge, no plank, tree crossing, fallen trunk, rail posts, or rope. In the blue middle distance through the gap read several layered hill silhouettes, little fog only on mountain feet. An old wind-shaped pine high on the RIGHT cliff rim and low shrubs on the left set a much more isolated, windswept mood than the inhabited relay station of ref2. No buildings, people, illumination, writing. Ref1 topography, ref2 material value separation only. Side-scroller camera near level, no top-down or perspective road into distance. Precise pixel art, elegant open view."
+  },
+  {
+    "id": "river_lotus_lantern",
+    "transparent": true,
+    "references": [
+      "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch01_sc05_ferry_night.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/2-3-河滩.png"
+    ],
+    "prompt": "Wogua, a traditional Chinese folklore side-scrolling pixel game. Match the finished reference's sized pixel clusters and limited ink navy, slate-blue, dull old wood, warm paper amber only for flames. Quiet, humane, no text/interface/framing. Create ONE isolated small traditional Chinese floating river offering lantern (not a handheld lantern), seen from a near-lateral slight high angle. Several folded old pink/buff mulberry-paper petals around one short beeswax candle, single visible golden wick and amber-lit paper interiors, darker rusty-red undersides, thin flat folded floating base. Intentional asymmetry, simple bold readable folded silhouette, legible as a lotus at about 30x20 pixels. No metal handle, hanging cord, glass or electric lamp. True transparent background, no water, reflection, shadows, fire particles or baked halo outside sprite. Design the actual lantern only. Ref images for folk materials and night light."
+  },
+  {
+    "id": "stone_bridge_arch",
+    "transparent": true,
+    "references": [
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc03_post_bridge.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/2-4-石桥.png"
+    ],
+    "prompt": "Wogua, a traditional Chinese folklore side-scrolling pixel game. Match the finished reference's sized pixel clusters and limited ink navy, slate-blue, dull old wood, warm paper amber only for flames. Quiet, humane, no text/interface/framing. ONE complete isolated old Chinese single-span STONE ARCH FOOTBRIDGE, side-scroller prop true transparent alpha outside and THROUGH the arch. Low and long, width about 4 times overall height. Precise near SIDE ELEVATION, left and right walk-on edges at exactly the same ground height; broad worn flagstone walking surface rises gently toward center. One shallow segmental arch with wedge voussoirs and a square keystone, irregular large weathered indigo-grey stone blocks, low broken parapets with short separated square stone bollards mostly at the far edge so actors remain legible. Two stubby end abutments stop at a common lower line. A few patches of restrained moss in cracks. Human-scale ancient rural stone masonry, legible tight clusters; no red timber, no wood deck, no grand city architecture. Both ends fully contained horizontally, no bank rectangles, no scenery/river, no shadow or reflection and absolutely no people, lamps, railings across entire front, writing or background. Ref1 stone finish and game camera, ref2 regional landscape only, material here must be masonry."
+  },
+  {
+    "id": "player_wade_reach",
+    "transparent": true,
+    "references": [
+      "assets/art/chr/player/player_idle_00.png",
+      "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+      "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch01_sc05_ferry_night.png"
+    ],
+    "prompt": "Wogua, a traditional Chinese folklore side-scrolling pixel game. Match the finished reference's sized pixel clusters and limited ink navy, slate-blue, dull old wood, warm paper amber only for flames. Quiet, humane, no text/interface/framing. A single isolated transparent side-view action sprite of the protagonist in ref1: young slender Chinese lantern bearer, black cloth topknot with trailing ribbon, brown cross-collar short robe, pale cuff bands, cloth belt with a small pouch, dark trousers. Facing RIGHT and leaning forward with bent knees, both EMPTY hands extended RIGHT and downward, one open palm just above the other, intent on lifting the small spirit child whose size only is shown in ref2. DO NOT depict the child, water, glow, equipment or a lamp. Full silhouette including legs and shoes; legs will be masked by a separate shallow-water layer. Side-view silhouette needs plausible balance as he wades, calm protective expression, recognizably same character as ref1. Crisp chunky pixel edges and tiny amber side-light on knuckles, quiet blue shadows on tunic. Designed to stay legible when reduced to about 70x85 pixels, true alpha around and between limbs. One pose only."
+  }
+]

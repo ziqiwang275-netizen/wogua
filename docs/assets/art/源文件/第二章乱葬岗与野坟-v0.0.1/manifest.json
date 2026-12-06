@@ -1,0 +1,760 @@
+{
+  "batch": "第二章乱葬岗与野坟-v0.0.1",
+  "version": "v0.0.1",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "coordinates": "像素坐标从左上起算。透明动作固定画布与脚底锚点，从左至右播放一次。ORA 保留导出限色前可编辑分层。",
+  "scenes": [
+    {
+      "id": "ch02_sc06_mass_graves",
+      "level": "2-6",
+      "name": "乱葬岗",
+      "production_order": 22,
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "status": "全幅概念待人工审",
+      "master": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/生成母稿/ch02_sc06_mass_graves.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "export": "docs/assets/art/设计稿/第二章乱葬岗与野坟-v0.0.1/场景/ch02_sc06_mass_graves.png",
+      "layered_source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分层/ch02_sc06_mass_graves.ora",
+      "placements": [
+        {
+          "layer": "山脚薄雾与墓场底景",
+          "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/生成母稿/ch02_sc06_mass_graves.png",
+          "kind": "image",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "source_size": [
+            1672,
+            941
+          ]
+        },
+        {
+          "layer": "左坡旧残碑",
+          "source": "assets/art/env/roadside/grave_markers.png",
+          "kind": "image",
+          "opacity": 0.76,
+          "edge": true,
+          "rect_xywh": [
+            24,
+            303,
+            152,
+            58
+          ],
+          "source_size": [
+            181,
+            67
+          ],
+          "local_anchor": [
+            90.5,
+            67
+          ],
+          "anchor_xy": [
+            100,
+            361
+          ]
+        },
+        {
+          "layer": "提灯人足下",
+          "kind": "glow",
+          "rgb": [
+            13,
+            17,
+            23
+          ],
+          "alpha": 145,
+          "rect_xywh": [
+            256,
+            423,
+            68,
+            12
+          ]
+        },
+        {
+          "layer": "孩子足下",
+          "kind": "glow",
+          "rgb": [
+            13,
+            17,
+            23
+          ],
+          "alpha": 145,
+          "rect_xywh": [
+            468,
+            410,
+            46,
+            9
+          ]
+        },
+        {
+          "layer": "提灯照见路边",
+          "kind": "glow",
+          "rgb": [
+            228,
+            182,
+            119
+          ],
+          "alpha": 47,
+          "rect_xywh": [
+            266,
+            361,
+            109,
+            76
+          ]
+        },
+        {
+          "layer": "提灯人朝右叫名",
+          "source": "assets/art/chr/player/player_idle_00.png",
+          "kind": "image",
+          "asset_id": "player_idle_00",
+          "rect_xywh": [
+            204,
+            290,
+            168,
+            168
+          ],
+          "source_size": [
+            96,
+            96
+          ],
+          "local_anchor": [
+            48,
+            79
+          ],
+          "anchor_xy": [
+            288,
+            428
+          ]
+        },
+        {
+          "layer": "手灯",
+          "source": "assets/art/common/lantern_body.png",
+          "kind": "image",
+          "asset_id": "lantern_body",
+          "rect_xywh": [
+            292,
+            381,
+            16,
+            20
+          ],
+          "source_size": [
+            10,
+            12
+          ],
+          "local_anchor": [
+            5,
+            0
+          ],
+          "anchor_xy": [
+            300,
+            381
+          ]
+        },
+        {
+          "layer": "幼魂 · 停步回望",
+          "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_02.png",
+          "kind": "image",
+          "asset_id": "apprentice_soul_turn",
+          "frame": 2,
+          "rect_xywh": [
+            464,
+            337,
+            55,
+            82
+          ],
+          "source_size": [
+            48,
+            72
+          ],
+          "local_anchor": [
+            24,
+            68
+          ],
+          "anchor_xy": [
+            492,
+            414
+          ]
+        },
+        {
+          "layer": "近坡荒草",
+          "source": "assets/art/env/roadside/grave_verge.png",
+          "kind": "image",
+          "opacity": 0.82,
+          "edge": true,
+          "rect_xywh": [
+            -22,
+            459,
+            410,
+            94
+          ],
+          "source_size": [
+            327,
+            78
+          ],
+          "local_anchor": [
+            163.5,
+            78
+          ],
+          "anchor_xy": [
+            183,
+            553
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch02_sc07_lonely_grave",
+      "level": "2-7",
+      "name": "野坟",
+      "production_order": 23,
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "status": "全幅概念待人工审",
+      "master": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/生成母稿/ch02_sc07_lonely_grave.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "export": "docs/assets/art/设计稿/第二章乱葬岗与野坟-v0.0.1/场景/ch02_sc07_lonely_grave.png",
+      "layered_source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分层/ch02_sc07_lonely_grave.ora",
+      "placements": [
+        {
+          "layer": "山脚与庙前空场",
+          "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/生成母稿/ch02_sc07_lonely_grave.png",
+          "kind": "image",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "source_size": [
+            1672,
+            941
+          ]
+        },
+        {
+          "layer": "野坟旧碑",
+          "source": "assets/art/cemetery/tombstone_gate.png",
+          "kind": "image",
+          "rect_xywh": [
+            181,
+            337,
+            45,
+            66
+          ],
+          "source_size": [
+            76,
+            100
+          ],
+          "local_anchor": [
+            38.0,
+            100
+          ],
+          "anchor_xy": [
+            204,
+            403
+          ]
+        },
+        {
+          "layer": "庙身落影",
+          "kind": "glow",
+          "rgb": [
+            13,
+            17,
+            23
+          ],
+          "alpha": 145,
+          "rect_xywh": [
+            505,
+            365,
+            433,
+            45
+          ]
+        },
+        {
+          "layer": "村东土地庙",
+          "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_temple_courtyard/earth_temple_courtyard.png",
+          "kind": "image",
+          "asset_id": "earth_temple_courtyard",
+          "rect_xywh": [
+            535,
+            143,
+            368,
+            256
+          ],
+          "source_size": [
+            368,
+            256
+          ],
+          "local_anchor": [
+            184,
+            252
+          ],
+          "anchor_xy": [
+            719,
+            395
+          ]
+        },
+        {
+          "layer": "石槛余光",
+          "kind": "glow",
+          "rgb": [
+            228,
+            182,
+            119
+          ],
+          "alpha": 53,
+          "rect_xywh": [
+            662,
+            376,
+            105,
+            37
+          ]
+        },
+        {
+          "layer": "庙门双层石槛",
+          "source": "docs/assets/art/源文件/村口土地庙与交付门槛-v0.0.1/png/earth_temple_threshold.png",
+          "kind": "image",
+          "asset_id": "earth_temple_threshold",
+          "rect_xywh": [
+            664,
+            386,
+            109,
+            15
+          ],
+          "source_size": [
+            44,
+            6
+          ],
+          "local_anchor": [
+            22,
+            1
+          ],
+          "anchor_xy": [
+            718,
+            388
+          ]
+        },
+        {
+          "layer": "合门后的一线灯光",
+          "source": "docs/assets/art/源文件/村口土地庙与交付门槛-v0.0.1/png/earth_temple_steady_light.png",
+          "kind": "image",
+          "opacity": 0.69,
+          "rect_xywh": [
+            671,
+            285,
+            96,
+            108
+          ],
+          "source_size": [
+            49,
+            54
+          ],
+          "local_anchor": [
+            24.5,
+            54
+          ],
+          "anchor_xy": [
+            719,
+            393
+          ]
+        },
+        {
+          "layer": "看印人足下",
+          "kind": "glow",
+          "rgb": [
+            13,
+            17,
+            23
+          ],
+          "alpha": 145,
+          "rect_xywh": [
+            484,
+            436,
+            91,
+            14
+          ]
+        },
+        {
+          "layer": "脚边手灯暖光",
+          "kind": "glow",
+          "rgb": [
+            228,
+            182,
+            119
+          ],
+          "alpha": 43,
+          "rect_xywh": [
+            460,
+            404,
+            93,
+            65
+          ]
+        },
+        {
+          "layer": "搁在石上的手灯",
+          "source": "assets/art/common/lantern_body.png",
+          "kind": "image",
+          "asset_id": "lantern_body",
+          "rect_xywh": [
+            497,
+            420,
+            16,
+            20
+          ],
+          "source_size": [
+            10,
+            12
+          ],
+          "local_anchor": [
+            5,
+            0
+          ],
+          "anchor_xy": [
+            505,
+            420
+          ]
+        },
+        {
+          "layer": "提灯人 · 垂目看印",
+          "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/player_inspect_seal/player_inspect_seal.png",
+          "kind": "image",
+          "asset_id": "player_inspect_seal",
+          "frame": 0,
+          "rect_xywh": [
+            449,
+            302,
+            170,
+            170
+          ],
+          "source_size": [
+            96,
+            96
+          ],
+          "local_anchor": [
+            48,
+            79
+          ],
+          "anchor_xy": [
+            534,
+            442
+          ]
+        },
+        {
+          "layer": "手中土地印",
+          "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_seal/earth_seal.png",
+          "kind": "image",
+          "asset_id": "earth_seal",
+          "frame": 0,
+          "rect_xywh": [
+            546,
+            361,
+            16,
+            14
+          ],
+          "source_size": [
+            72,
+            72
+          ],
+          "local_anchor": [
+            36,
+            68
+          ],
+          "anchor_xy": [
+            554,
+            374
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "apprentice_soul_turn",
+      "name": "纸扎幼魂停步回头",
+      "size": [
+        48,
+        72
+      ],
+      "master": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_master.png",
+      "master_size": [
+        2172,
+        724
+      ],
+      "frame_count": 4,
+      "frames": [
+        "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_00.png",
+        "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_01.png",
+        "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_02.png",
+        "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_03.png"
+      ],
+      "sheet": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_sheet.png",
+      "sheet_size": [
+        192,
+        72
+      ],
+      "frame_ms": [
+        130,
+        120,
+        150,
+        190
+      ],
+      "loop": false,
+      "anchor": [
+        24,
+        68
+      ],
+      "anchor_role": "脚底",
+      "alpha_bbox": [
+        [
+          8,
+          6,
+          40,
+          68
+        ],
+        [
+          11,
+          6,
+          37,
+          68
+        ],
+        [
+          8,
+          5,
+          39,
+          68
+        ],
+        [
+          12,
+          7,
+          45,
+          68
+        ]
+      ],
+      "facing": [
+        "右",
+        "右前",
+        "左前",
+        "左"
+      ],
+      "used_in": [
+        "2-6"
+      ]
+    },
+    {
+      "id": "player_inspect_seal",
+      "name": "提灯人低头看印",
+      "size": [
+        96,
+        96
+      ],
+      "master": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/player_inspect_seal/player_inspect_seal_master.png",
+      "master_size": [
+        948,
+        1659
+      ],
+      "frame_count": 1,
+      "frames": [
+        "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/player_inspect_seal/player_inspect_seal.png"
+      ],
+      "sheet": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/player_inspect_seal/player_inspect_seal.png",
+      "sheet_size": [
+        96,
+        96
+      ],
+      "frame_ms": [],
+      "loop": false,
+      "anchor": [
+        48,
+        79
+      ],
+      "anchor_role": "脚底",
+      "alpha_bbox": [
+        [
+          36,
+          19,
+          62,
+          79
+        ]
+      ],
+      "facing": [
+        "右"
+      ],
+      "used_in": [
+        "2-7"
+      ],
+      "palm_anchor": [
+        59,
+        40
+      ]
+    },
+    {
+      "id": "earth_seal",
+      "name": "土地印",
+      "size": [
+        72,
+        72
+      ],
+      "master": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_seal/earth_seal_master.png",
+      "master_size": [
+        1448,
+        1086
+      ],
+      "frame_count": 1,
+      "frames": [
+        "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_seal/earth_seal.png"
+      ],
+      "sheet": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_seal/earth_seal.png",
+      "sheet_size": [
+        72,
+        72
+      ],
+      "frame_ms": [],
+      "loop": false,
+      "anchor": [
+        36,
+        68
+      ],
+      "anchor_role": "印体底线中点",
+      "alpha_bbox": [
+        [
+          9,
+          4,
+          63,
+          68
+        ]
+      ],
+      "facing": [
+        "印面朝镜头"
+      ],
+      "used_in": [
+        "2-7"
+      ],
+      "inscription": "D07 确认属于提灯人父亲，未给出具体姓名。印面留白，特写 ORA 内预留独立透明刻字层。",
+      "layered_source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_seal/earth_seal.ora",
+      "inscription_quad_xy": [
+        [
+          19,
+          29
+        ],
+        [
+          46,
+          33
+        ],
+        [
+          43,
+          60
+        ],
+        [
+          14,
+          56
+        ]
+      ]
+    },
+    {
+      "id": "earth_temple_courtyard",
+      "name": "村东土地庙庙身",
+      "size": [
+        368,
+        256
+      ],
+      "master": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_temple_courtyard/earth_temple_courtyard_master.png",
+      "master_size": [
+        1494,
+        1052
+      ],
+      "frames": [
+        "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_temple_courtyard/earth_temple_courtyard.png"
+      ],
+      "sheet": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_temple_courtyard/earth_temple_courtyard.png",
+      "frame_count": 1,
+      "sheet_size": [
+        368,
+        256
+      ],
+      "frame_ms": [],
+      "loop": false,
+      "anchor": [
+        184,
+        252
+      ],
+      "anchor_role": "台基落地中心",
+      "alpha_bbox": [
+        [
+          3,
+          10,
+          365,
+          252
+        ]
+      ],
+      "facing": [
+        "正面"
+      ],
+      "used_in": [
+        "2-7"
+      ],
+      "reference": "docs/assets/art/源文件/村口土地庙与交付门槛-v0.0.1/分层稿/earth_temple-合成.png"
+    }
+  ],
+  "chapter_pages": [
+    {
+      "level": "2-1",
+      "title": "纸扎铺",
+      "source": "docs/assets/art/设计稿/第二章纸扎铺与巷口-v0.0.1/场景/ch02_sc01_paper_shop.png"
+    },
+    {
+      "level": "2-2",
+      "title": "巷口",
+      "source": "docs/assets/art/设计稿/第二章纸扎铺与巷口-v0.0.1/场景/ch02_sc02_alley_children.png"
+    },
+    {
+      "level": "2-3",
+      "title": "河滩",
+      "source": "docs/assets/art/设计稿/第二章河滩与石桥-v0.0.1/场景/ch02_sc03_river_lights.png"
+    },
+    {
+      "level": "2-4",
+      "title": "石桥",
+      "source": "docs/assets/art/设计稿/第二章河滩与石桥-v0.0.1/场景/ch02_sc04_stone_bridge.png"
+    },
+    {
+      "level": "2-5",
+      "title": "义庄",
+      "source": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/2-5-义庄.png"
+    },
+    {
+      "level": "2-6",
+      "title": "乱葬岗",
+      "source": "docs/assets/art/设计稿/第二章乱葬岗与野坟-v0.0.1/场景/ch02_sc06_mass_graves.png"
+    },
+    {
+      "level": "2-7",
+      "title": "野坟",
+      "source": "docs/assets/art/设计稿/第二章乱葬岗与野坟-v0.0.1/场景/ch02_sc07_lonely_grave.png"
+    }
+  ],
+  "review_board": "docs/assets/art/设计稿/第二章乱葬岗与野坟-v0.0.1/乱葬岗与野坟合览.png",
+  "chapter_board": "docs/assets/art/设计稿/第二章乱葬岗与野坟-v0.0.1/第二章七关合览.png",
+  "progress_board": "docs/assets/art/设计稿/第二章乱葬岗与野坟-v0.0.1/全篇进度-23张样板.png"
+}

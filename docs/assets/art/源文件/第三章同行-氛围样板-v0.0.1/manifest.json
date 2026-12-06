@@ -1,0 +1,239 @@
+{
+  "batch": "第三章同行-氛围样板-v0.0.1",
+  "version": "v0.0.1",
+  "type": "场景氛围静态审图稿",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "coordinate_system": "像素，左上原点，向右向下为正。场景锚点为画布左上，人物锚点为脚底部署点。placements 按由后到前排序，anchor 为场景坐标。",
+  "master_and_export": "未限色的生成母稿供返修。场景采用图已映射至 D09。两份 ORA 保存限色前合成及各层。共用分件采用图为二值透明 PNG，当前姿态均为单帧。",
+  "scenes": [
+    {
+      "level": "3-1",
+      "name": "官道",
+      "id": "ch03_sc01_post_road",
+      "production_order": 6,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frame_count": 1,
+      "export": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc01_post_road.png",
+      "master": "docs/assets/art/源文件/第三章同行-氛围样板-v0.0.1/生成母稿/ch03_sc01_post_road.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "placements": [
+        {
+          "part": "procession_souls_wait",
+          "anchor": [
+            222,
+            455
+          ],
+          "scale": 0.85,
+          "mirror": false
+        },
+        {
+          "part": "elder_lantern_keeper_stand",
+          "anchor": [
+            338,
+            457
+          ],
+          "scale": 0.92,
+          "mirror": false
+        }
+      ],
+      "layered_source": "docs/assets/art/源文件/第三章同行-氛围样板-v0.0.1/分层/ch03_sc01_post_road.ora"
+    },
+    {
+      "level": "3-2",
+      "name": "停尸祠堂",
+      "id": "ch03_sc02_mourning_hall",
+      "production_order": 8,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frame_count": 1,
+      "export": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc02_mourning_hall.png",
+      "master": "docs/assets/art/源文件/第三章同行-氛围样板-v0.0.1/生成母稿/ch03_sc02_mourning_hall.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "placements": []
+    },
+    {
+      "level": "3-3",
+      "name": "驿站窄桥",
+      "id": "ch03_sc03_post_bridge",
+      "production_order": 9,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frame_count": 1,
+      "export": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc03_post_bridge.png",
+      "master": "docs/assets/art/源文件/第三章同行-氛围样板-v0.0.1/生成母稿/ch03_sc03_post_bridge.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "placements": [
+        {
+          "part": "procession_souls_wait",
+          "anchor": [
+            810,
+            332
+          ],
+          "scale": 0.76,
+          "mirror": true
+        },
+        {
+          "part": "elder_lantern_keeper_stand",
+          "anchor": [
+            704,
+            341
+          ],
+          "scale": 0.82,
+          "mirror": true
+        }
+      ],
+      "layered_source": "docs/assets/art/源文件/第三章同行-氛围样板-v0.0.1/分层/ch03_sc03_post_bridge.ora"
+    },
+    {
+      "level": "3-4",
+      "name": "庙前街",
+      "id": "ch03_sc04_temple_street",
+      "production_order": 7,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "anchor": [
+        0,
+        0
+      ],
+      "frame_count": 1,
+      "export": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc04_temple_street.png",
+      "master": "docs/assets/art/源文件/第三章同行-氛围样板-v0.0.1/生成母稿/ch03_sc04_temple_street.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "placements": []
+    },
+    {
+      "level": "3-5",
+      "name": "城隍庙",
+      "id": "ch03_sc05_city_god_temple",
+      "production_order": 4,
+      "status": "复用首批全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "export": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png",
+      "sha256": "5bacad38e29e4becd5d9df93fbd6b03713753af38344a16af43d6a6fbb72c795"
+    }
+  ],
+  "shared_parts": [
+    {
+      "id": "elder_lantern_keeper_stand",
+      "version": "v0.0.1",
+      "export": "docs/assets/art/源文件/全篇共用分件/elder_lantern_keeper_stand/v0.0.1/elder_lantern_keeper_stand.png",
+      "master": "docs/assets/art/源文件/全篇共用分件/elder_lantern_keeper_stand/v0.0.1/elder_lantern_keeper_stand_master.png",
+      "size": [
+        88,
+        112
+      ],
+      "anchor": [
+        44,
+        106
+      ],
+      "source_crop_xywh": [
+        233,
+        234,
+        674,
+        1020
+      ],
+      "visible_bounds": [
+        11,
+        6,
+        77,
+        106
+      ],
+      "facing": "右",
+      "frame_count": 1,
+      "used_in": [
+        "3-1",
+        "3-3"
+      ],
+      "master_size": [
+        1086,
+        1448
+      ],
+      "visible_bounds_format": "left,top,right-exclusive,bottom-exclusive"
+    },
+    {
+      "id": "procession_souls_wait",
+      "version": "v0.0.1",
+      "export": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+      "master": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait_master.png",
+      "size": [
+        168,
+        104
+      ],
+      "anchor": [
+        84,
+        98
+      ],
+      "source_crop_xywh": [
+        240,
+        96,
+        1195,
+        768
+      ],
+      "visible_bounds": [
+        13,
+        7,
+        155,
+        98
+      ],
+      "facing": "右",
+      "frame_count": 1,
+      "used_in": [
+        "3-1",
+        "3-3"
+      ],
+      "master_size": [
+        1672,
+        941
+      ],
+      "visible_bounds_format": "left,top,right-exclusive,bottom-exclusive"
+    }
+  ],
+  "chapter_board": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/第三章五关合览.png",
+  "full_progress_board": "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/全篇进度-09张样板.png",
+  "generation_log": "docs/assets/art/源文件/第三章同行-氛围样板-v0.0.1/生成提示.json"
+}

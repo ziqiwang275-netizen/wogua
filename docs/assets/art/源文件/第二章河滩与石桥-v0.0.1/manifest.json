@@ -1,0 +1,560 @@
+{
+  "batch": "第二章河滩与石桥-v0.0.1",
+  "version": "v0.0.1",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "coordinates": "场景以左上为原点，单位为像素。分件锚点相对未裁切的单帧透明画布。摆放表按从底至顶排列，ORA 保存限色前合成，审图 PNG 与新增分件采用图按 D09 限色。",
+  "scenes": [
+    {
+      "level": "2-3",
+      "name": "河滩",
+      "id": "ch02_sc03_river_lights",
+      "production_order": 20,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "export": "docs/assets/art/设计稿/第二章河滩与石桥-v0.0.1/场景/ch02_sc03_river_lights.png",
+      "master": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/生成母稿/ch02_sc03_river_lights.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "master_role": "无角色环境",
+      "layered_source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc03_river_lights.ora",
+      "placements": [
+        {
+          "layer": "无角色环境",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "kind": "sprite",
+          "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/生成母稿/ch02_sc03_river_lights.png"
+        },
+        {
+          "layer": "石上手灯 · 反光",
+          "rect_xywh": [
+            309,
+            372,
+            91,
+            51
+          ],
+          "kind": "light",
+          "light_peak_alpha": 34
+        },
+        {
+          "layer": "石上的手灯",
+          "rect_xywh": [
+            346,
+            380,
+            17,
+            21
+          ],
+          "kind": "sprite",
+          "source": "assets/art/common/lantern_body.png",
+          "asset_id": "lantern_body",
+          "anchor_xy": [
+            354,
+            380
+          ]
+        },
+        {
+          "layer": "远河灯 · 光晕",
+          "rect_xywh": [
+            775,
+            344,
+            39,
+            23
+          ],
+          "kind": "light",
+          "light_peak_alpha": 34
+        },
+        {
+          "layer": "远河灯 · 水中倒影",
+          "rect_xywh": [
+            783,
+            361,
+            23,
+            10
+          ],
+          "kind": "reflection"
+        },
+        {
+          "layer": "远河灯",
+          "rect_xywh": [
+            785,
+            348,
+            19,
+            15
+          ],
+          "kind": "sprite",
+          "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/river_lotus_lantern/river_lotus_lantern.png",
+          "asset_id": "river_lotus_lantern",
+          "anchor_xy": [
+            795,
+            361
+          ]
+        },
+        {
+          "layer": "中河灯 · 光晕",
+          "rect_xywh": [
+            694,
+            367,
+            51,
+            31
+          ],
+          "kind": "light",
+          "light_peak_alpha": 38
+        },
+        {
+          "layer": "中河灯 · 水中倒影",
+          "rect_xywh": [
+            705,
+            390,
+            29,
+            10
+          ],
+          "kind": "reflection"
+        },
+        {
+          "layer": "中河灯",
+          "rect_xywh": [
+            707,
+            372,
+            25,
+            20
+          ],
+          "kind": "sprite",
+          "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/river_lotus_lantern/river_lotus_lantern.png",
+          "asset_id": "river_lotus_lantern",
+          "anchor_xy": [
+            719,
+            390
+          ]
+        },
+        {
+          "layer": "近河灯 · 光晕",
+          "rect_xywh": [
+            576,
+            389,
+            77,
+            47
+          ],
+          "kind": "light",
+          "light_peak_alpha": 42
+        },
+        {
+          "layer": "近河灯 · 水中倒影",
+          "rect_xywh": [
+            593,
+            425,
+            42,
+            15
+          ],
+          "kind": "reflection"
+        },
+        {
+          "layer": "近河灯",
+          "rect_xywh": [
+            595,
+            397,
+            38,
+            30
+          ],
+          "kind": "sprite",
+          "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/river_lotus_lantern/river_lotus_lantern.png",
+          "asset_id": "river_lotus_lantern",
+          "anchor_xy": [
+            614,
+            423
+          ]
+        },
+        {
+          "layer": "幼魂 · 向右逐灯",
+          "rect_xywh": [
+            485,
+            351,
+            48,
+            72
+          ],
+          "kind": "sprite",
+          "source": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+          "submerge_y_range": [
+            400,
+            416
+          ],
+          "asset_id": "apprentice_soul_wait",
+          "anchor_xy": [
+            509,
+            419
+          ]
+        },
+        {
+          "layer": "提灯人 · 伸手向右",
+          "rect_xywh": [
+            418,
+            324,
+            96,
+            112
+          ],
+          "kind": "sprite",
+          "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/player_wade_reach/player_wade_reach.png",
+          "submerge_y_range": [
+            402,
+            424
+          ],
+          "asset_id": "player_wade_reach",
+          "anchor_xy": [
+            445,
+            429
+          ]
+        },
+        {
+          "layer": "脚前水线 · 提灯人",
+          "rect_xywh": [
+            419,
+            397,
+            67,
+            19
+          ],
+          "kind": "sprite",
+          "source": "assets/art/village/stream_surface.png",
+          "elliptical_waterline_mask": true,
+          "asset_id": "stream_surface",
+          "anchor_xy": [
+            453,
+            398
+          ]
+        },
+        {
+          "layer": "脚前水线 · 幼魂",
+          "rect_xywh": [
+            488,
+            397,
+            42,
+            13
+          ],
+          "kind": "sprite",
+          "source": "assets/art/village/stream_surface.png",
+          "elliptical_waterline_mask": true,
+          "asset_id": "stream_surface",
+          "anchor_xy": [
+            509,
+            398
+          ]
+        }
+      ]
+    },
+    {
+      "level": "2-4",
+      "name": "石桥",
+      "id": "ch02_sc04_stone_bridge",
+      "production_order": 21,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "export": "docs/assets/art/设计稿/第二章河滩与石桥-v0.0.1/场景/ch02_sc04_stone_bridge.png",
+      "master": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/生成母稿/ch02_sc04_stone_bridge.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "master_role": "无角色环境",
+      "layered_source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分层/ch02_sc04_stone_bridge.ora",
+      "placements": [
+        {
+          "layer": "无角色环境",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "kind": "sprite",
+          "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/生成母稿/ch02_sc04_stone_bridge.png"
+        },
+        {
+          "layer": "旧石拱桥",
+          "rect_xywh": [
+            231,
+            298,
+            496,
+            88
+          ],
+          "kind": "sprite",
+          "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/stone_bridge_arch/stone_bridge_arch.png",
+          "abutment_feather_left_right_px": [
+            37,
+            38
+          ],
+          "asset_id": "stone_bridge_arch",
+          "anchor_xy": [
+            479,
+            381
+          ]
+        },
+        {
+          "layer": "幼魂 · 停在左岸",
+          "rect_xywh": [
+            187,
+            269,
+            48,
+            72
+          ],
+          "kind": "sprite",
+          "source": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+          "asset_id": "apprentice_soul_wait",
+          "anchor_xy": [
+            211,
+            337
+          ]
+        },
+        {
+          "layer": "回身手灯 · 暖光",
+          "rect_xywh": [
+            732,
+            270,
+            83,
+            73
+          ],
+          "kind": "light",
+          "light_peak_alpha": 43
+        },
+        {
+          "layer": "提灯人 · 右岸回望",
+          "rect_xywh": [
+            705,
+            218,
+            144,
+            144
+          ],
+          "kind": "sprite",
+          "source": "assets/art/chr/player/player_idle_00.png",
+          "flip_h": true,
+          "asset_id": "player_idle_00",
+          "anchor_xy": [
+            775,
+            336
+          ]
+        },
+        {
+          "layer": "手灯",
+          "rect_xywh": [
+            764,
+            296,
+            17,
+            21
+          ],
+          "kind": "sprite",
+          "source": "assets/art/common/lantern_body.png",
+          "asset_id": "lantern_body",
+          "anchor_xy": [
+            772,
+            296
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "river_lotus_lantern",
+      "adopted": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/river_lotus_lantern/river_lotus_lantern.png",
+      "master": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/river_lotus_lantern/river_lotus_lantern_master.png",
+      "size": [
+        40,
+        32
+      ],
+      "master_size": [
+        1536,
+        1024
+      ],
+      "alpha_bbox": [
+        3,
+        6,
+        38,
+        29
+      ],
+      "anchor": [
+        20,
+        28
+      ],
+      "frames": 1,
+      "facing": "侧视",
+      "anchor_description": "灯底水线中点",
+      "name": "纸莲河灯",
+      "export": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/river_lotus_lantern/river_lotus_lantern.png",
+      "frame_count": 1,
+      "used_in": [
+        "2-3"
+      ],
+      "alpha": "RGBA 二值透明",
+      "sequence": [
+        "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/river_lotus_lantern/river_lotus_lantern.png"
+      ]
+    },
+    {
+      "id": "stone_bridge_arch",
+      "adopted": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/stone_bridge_arch/stone_bridge_arch.png",
+      "master": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/stone_bridge_arch/stone_bridge_arch_master.png",
+      "size": [
+        496,
+        88
+      ],
+      "master_size": [
+        2172,
+        724
+      ],
+      "alpha_bbox": [
+        3,
+        5,
+        493,
+        84
+      ],
+      "anchor": [
+        248,
+        83
+      ],
+      "frames": 1,
+      "facing": "侧视",
+      "anchor_description": "桥底基线中点投影",
+      "name": "青石拱桥",
+      "export": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/stone_bridge_arch/stone_bridge_arch.png",
+      "frame_count": 1,
+      "used_in": [
+        "2-4"
+      ],
+      "alpha": "RGBA 二值透明",
+      "sequence": [
+        "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/stone_bridge_arch/stone_bridge_arch.png"
+      ]
+    },
+    {
+      "id": "player_wade_reach",
+      "adopted": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/player_wade_reach/player_wade_reach.png",
+      "master": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/player_wade_reach/player_wade_reach_master.png",
+      "size": [
+        96,
+        112
+      ],
+      "master_size": [
+        1312,
+        1199
+      ],
+      "alpha_bbox": [
+        6,
+        6,
+        90,
+        106
+      ],
+      "anchor": [
+        27,
+        105
+      ],
+      "frames": 1,
+      "facing": "右",
+      "anchor_description": "双脚之间，鞋底线",
+      "name": "提灯人涉水伸手",
+      "export": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/player_wade_reach/player_wade_reach.png",
+      "frame_count": 1,
+      "used_in": [
+        "2-3"
+      ],
+      "alpha": "RGBA 二值透明",
+      "sequence": [
+        "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/player_wade_reach/player_wade_reach.png"
+      ]
+    },
+    {
+      "name": "纸扎学徒幼魂",
+      "id": "apprentice_soul_wait",
+      "export": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+      "size": [
+        48,
+        72
+      ],
+      "anchor": [
+        24,
+        68
+      ],
+      "frame_count": 1,
+      "used_in": [
+        "2-3",
+        "2-4"
+      ],
+      "source_status": "沿用既有采用图，锚点为本批摆放基准"
+    },
+    {
+      "name": "提灯人待机第 1 帧",
+      "id": "player_idle_00",
+      "export": "assets/art/chr/player/player_idle_00.png",
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        79
+      ],
+      "frame_count": 1,
+      "used_in": [
+        "2-4"
+      ],
+      "source_status": "沿用既有采用图，锚点为本批摆放基准"
+    },
+    {
+      "name": "手灯",
+      "id": "lantern_body",
+      "export": "assets/art/common/lantern_body.png",
+      "size": [
+        10,
+        12
+      ],
+      "anchor": [
+        5,
+        0
+      ],
+      "frame_count": 1,
+      "used_in": [
+        "2-3",
+        "2-4"
+      ],
+      "source_status": "沿用既有采用图，锚点为本批摆放基准"
+    },
+    {
+      "name": "浅溪水面",
+      "id": "stream_surface",
+      "export": "assets/art/village/stream_surface.png",
+      "size": [
+        48,
+        24
+      ],
+      "anchor": [
+        24,
+        1
+      ],
+      "frame_count": 1,
+      "used_in": [
+        "2-3"
+      ],
+      "source_status": "沿用既有采用图，锚点为本批摆放基准"
+    }
+  ],
+  "review_board": "docs/assets/art/设计稿/第二章河滩与石桥-v0.0.1/河滩与石桥合览.png",
+  "progress_board": "docs/assets/art/设计稿/第二章河滩与石桥-v0.0.1/全篇进度-21张样板.png"
+}

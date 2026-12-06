@@ -1,0 +1,697 @@
+{
+  "batch": "第四章孟婆庄-v0.0.1",
+  "scene_id": "ch04_sc06_mengpo_house",
+  "level": "4-6 孟婆庄",
+  "production_order": 30,
+  "status": "全幅概念待人工审",
+  "size_px": [
+    960,
+    540
+  ],
+  "anchor_xy": [
+    0,
+    0
+  ],
+  "frames": 1,
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "master": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/生成母稿/ch04_sc06_mengpo_house.png",
+  "master_size_px": [
+    1672,
+    941
+  ],
+  "export": "docs/assets/art/设计稿/第四章孟婆庄-v0.0.1/场景/ch04_sc06_mengpo_house.png",
+  "editable": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分层/ch04_sc06_mengpo_house.ora",
+  "reference_recipe": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/拼板与样板参数.json",
+  "reuse_decisions": [
+    {
+      "path": "assets/art/cemetery/offering_table.png",
+      "reason": "原缩略稿用桌保留为灶旁备餐案。"
+    },
+    {
+      "path": "assets/art/village/incense_burner.png",
+      "reason": "原缩略稿用香炉作灶位占形，另画可见炉膛与汤锅的砖灶。"
+    },
+    {
+      "path": "assets/art/cemetery/offering_plate.png",
+      "reason": "缩略稿供碟带供食。深腹汤碗另画。"
+    },
+    {
+      "path": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/offering_plate_dawn/offering_plate_dawn.png",
+      "reason": "采用其灰釉、青线作材质参考。"
+    },
+    {
+      "path": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/player_wade_reach/player_wade_reach.png",
+      "reason": "涉水伸手姿势带活人衣色，双臂向前取物。"
+    },
+    {
+      "path": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+      "reason": "第 1 格伸手易读成接碗。"
+    },
+    {
+      "path": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png",
+      "reason": "第 2 格水平镜像，身体朝离开的方向，回望汤碗，双手与碗留空。"
+    }
+  ],
+  "choices": "选递出待答的一刻。主角记得，不接也不喝。河岸开口预接第五章渡口。",
+  "parts": [
+    {
+      "id": "mengpo_brick_hearth",
+      "path": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_brick_hearth/mengpo_brick_hearth.png",
+      "size_px": [
+        176,
+        104
+      ],
+      "frame_size_px": [
+        176,
+        104
+      ],
+      "frames": 1,
+      "anchor_xy": [
+        88,
+        98
+      ],
+      "anchor_definition": "砖灶底边中点",
+      "kind": "新绘",
+      "master": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_brick_hearth/mengpo_brick_hearth_master.png",
+      "crop_xywh": [
+        124,
+        96,
+        1404,
+        793
+      ]
+    },
+    {
+      "id": "mengpo_soup_bowl",
+      "path": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_soup_bowl/mengpo_soup_bowl.png",
+      "size_px": [
+        32,
+        24
+      ],
+      "frame_size_px": [
+        32,
+        24
+      ],
+      "frames": 1,
+      "anchor_xy": [
+        16,
+        19
+      ],
+      "anchor_definition": "圈足承托点",
+      "kind": "新绘",
+      "master": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_soup_bowl/mengpo_soup_bowl_master.png",
+      "crop_xywh": [
+        497,
+        228,
+        731,
+        460
+      ]
+    },
+    {
+      "id": "hearth_soup_steam",
+      "path": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/hearth_soup_steam/hearth_soup_steam.png",
+      "size_px": [
+        40,
+        48
+      ],
+      "frame_size_px": [
+        40,
+        48
+      ],
+      "frames": 1,
+      "anchor_xy": [
+        31,
+        42
+      ],
+      "anchor_definition": "锅口起气点",
+      "kind": "新绘",
+      "master": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/hearth_soup_steam/hearth_soup_steam_master.png",
+      "crop_xywh": [
+        314,
+        315,
+        391,
+        736
+      ]
+    },
+    {
+      "id": "offering_table",
+      "path": "assets/art/cemetery/offering_table.png",
+      "size_px": [
+        110,
+        46
+      ],
+      "frame_size_px": [
+        110,
+        46
+      ],
+      "frames": 1,
+      "anchor_xy": [
+        55,
+        46
+      ],
+      "anchor_definition": "桌脚底边中点",
+      "kind": "沿用原透明件"
+    },
+    {
+      "id": "player_soul_look_back_01",
+      "path": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png",
+      "size_px": [
+        96,
+        96
+      ],
+      "frame_size_px": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor_xy": [
+        48,
+        79
+      ],
+      "anchor_definition": "魂身足底投影",
+      "kind": "沿用回望第 2 格，场景水平镜像"
+    },
+    {
+      "id": "mengpo_offer_bowl_body_00",
+      "path": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_00.png",
+      "size_px": [
+        96,
+        112
+      ],
+      "frame_size_px": [
+        96,
+        112
+      ],
+      "frames": 1,
+      "anchor_xy": [
+        60,
+        104
+      ],
+      "anchor_definition": "两鞋底中点",
+      "kind": "无碗姿势分件",
+      "state": "收捧",
+      "bowl_contact_xy": [
+        48,
+        57
+      ]
+    },
+    {
+      "id": "mengpo_offer_bowl_00",
+      "path": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_00.png",
+      "size_px": [
+        96,
+        112
+      ],
+      "frame_size_px": [
+        96,
+        112
+      ],
+      "frames": 1,
+      "anchor_xy": [
+        60,
+        104
+      ],
+      "anchor_definition": "两鞋底中点",
+      "kind": "带碗动作单帧",
+      "state": "收捧"
+    },
+    {
+      "id": "mengpo_offer_bowl_body_01",
+      "path": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_01.png",
+      "size_px": [
+        96,
+        112
+      ],
+      "frame_size_px": [
+        96,
+        112
+      ],
+      "frames": 1,
+      "anchor_xy": [
+        60,
+        104
+      ],
+      "anchor_definition": "两鞋底中点",
+      "kind": "无碗姿势分件",
+      "state": "抬碗",
+      "bowl_contact_xy": [
+        41,
+        46
+      ]
+    },
+    {
+      "id": "mengpo_offer_bowl_01",
+      "path": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_01.png",
+      "size_px": [
+        96,
+        112
+      ],
+      "frame_size_px": [
+        96,
+        112
+      ],
+      "frames": 1,
+      "anchor_xy": [
+        60,
+        104
+      ],
+      "anchor_definition": "两鞋底中点",
+      "kind": "带碗动作单帧",
+      "state": "抬碗"
+    },
+    {
+      "id": "mengpo_offer_bowl_body_02",
+      "path": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_02.png",
+      "size_px": [
+        96,
+        112
+      ],
+      "frame_size_px": [
+        96,
+        112
+      ],
+      "frames": 1,
+      "anchor_xy": [
+        60,
+        104
+      ],
+      "anchor_definition": "两鞋底中点",
+      "kind": "无碗姿势分件",
+      "state": "递出待答",
+      "bowl_contact_xy": [
+        27,
+        45
+      ]
+    },
+    {
+      "id": "mengpo_offer_bowl_02",
+      "path": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_02.png",
+      "size_px": [
+        96,
+        112
+      ],
+      "frame_size_px": [
+        96,
+        112
+      ],
+      "frames": 1,
+      "anchor_xy": [
+        60,
+        104
+      ],
+      "anchor_definition": "两鞋底中点",
+      "kind": "带碗动作单帧",
+      "state": "递出待答"
+    },
+    {
+      "id": "mengpo_offer_bowl_sheet",
+      "path": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_sheet.png",
+      "size_px": [
+        288,
+        112
+      ],
+      "frame_size_px": [
+        96,
+        112
+      ],
+      "frames": 3,
+      "anchor_xy": [
+        60,
+        104
+      ],
+      "anchor_definition": "每格两鞋底中点",
+      "kind": "带碗采用序列",
+      "ordered_paths": [
+        "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_00.png",
+        "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_01.png",
+        "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_02.png"
+      ]
+    },
+    {
+      "id": "mengpo_offer_bowl_body_sheet",
+      "path": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_sheet.png",
+      "size_px": [
+        288,
+        112
+      ],
+      "frame_size_px": [
+        96,
+        112
+      ],
+      "frames": 3,
+      "anchor_xy": [
+        60,
+        104
+      ],
+      "anchor_definition": "每格两鞋底中点",
+      "kind": "无碗编辑序列",
+      "ordered_paths": [
+        "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_00.png",
+        "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_01.png",
+        "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_02.png"
+      ]
+    }
+  ],
+  "states": [
+    {
+      "index": 0,
+      "name": "收捧",
+      "body": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_00.png",
+      "composite": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_00.png",
+      "source_crop_xywh": [
+        270,
+        47,
+        209,
+        617
+      ],
+      "body_content_xywh": [
+        44,
+        11,
+        31,
+        93
+      ],
+      "feet_xy": [
+        60,
+        104
+      ],
+      "hand_contact_xy": [
+        48,
+        57
+      ],
+      "bowl_rect_xywh": [
+        36,
+        43,
+        24,
+        18
+      ],
+      "sample_duration_ms": 280,
+      "playback": "进入"
+    },
+    {
+      "index": 1,
+      "name": "抬碗",
+      "body": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_01.png",
+      "composite": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_01.png",
+      "source_crop_xywh": [
+        952,
+        53,
+        268,
+        611
+      ],
+      "body_content_xywh": [
+        36,
+        12,
+        40,
+        92
+      ],
+      "feet_xy": [
+        60,
+        104
+      ],
+      "hand_contact_xy": [
+        41,
+        46
+      ],
+      "bowl_rect_xywh": [
+        29,
+        32,
+        24,
+        18
+      ],
+      "sample_duration_ms": 200,
+      "playback": "过渡"
+    },
+    {
+      "index": 2,
+      "name": "递出待答",
+      "body": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_02.png",
+      "composite": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_02.png",
+      "source_crop_xywh": [
+        1599,
+        66,
+        370,
+        598
+      ],
+      "body_content_xywh": [
+        22,
+        14,
+        56,
+        90
+      ],
+      "feet_xy": [
+        60,
+        104
+      ],
+      "hand_contact_xy": [
+        27,
+        45
+      ],
+      "bowl_rect_xywh": [
+        15,
+        31,
+        24,
+        18
+      ],
+      "sample_duration_ms": 1200,
+      "playback": "停在末格等待选择"
+    }
+  ],
+  "action_playback": "从收捧到抬碗，再递出停在末格。审图动图循环，末格停留 1200 ms；正式交互的等候时长按选择。",
+  "coordinates": "画布左上为原点。锚点为单帧未裁边画布坐标，尺寸单位 px。分层稿按状态同时开关对应孟婆和汤碗两层。",
+  "placements": [
+    {
+      "layer": "河岸灶棚",
+      "source": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/生成母稿/ch04_sc06_mengpo_house.png",
+      "rect_xywh": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "visible": true,
+      "action_frame": null
+    },
+    {
+      "layer": "旧备餐案脚下",
+      "source": null,
+      "rect_xywh": [
+        620,
+        404,
+        112,
+        10
+      ],
+      "visible": true,
+      "action_frame": null,
+      "kind": "地面接触暗部"
+    },
+    {
+      "layer": "柴灶脚下",
+      "source": null,
+      "rect_xywh": [
+        744,
+        418,
+        174,
+        16
+      ],
+      "visible": true,
+      "action_frame": null,
+      "kind": "地面接触暗部"
+    },
+    {
+      "layer": "旧供桌作备餐案",
+      "source": "assets/art/cemetery/offering_table.png",
+      "rect_xywh": [
+        618,
+        357,
+        120,
+        50
+      ],
+      "visible": true,
+      "action_frame": null,
+      "mirror_x": false,
+      "shade": "r=val*0.80:g=val*0.85:b=val*0.90",
+      "scene_anchor_xy": [
+        678,
+        407
+      ]
+    },
+    {
+      "layer": "青砖汤灶与铁锅",
+      "source": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_brick_hearth/mengpo_brick_hearth.png",
+      "rect_xywh": [
+        731,
+        321,
+        192,
+        113
+      ],
+      "visible": true,
+      "action_frame": null,
+      "mirror_x": false,
+      "shade": null,
+      "scene_anchor_xy": [
+        827,
+        427
+      ]
+    },
+    {
+      "layer": "锅口蒸汽",
+      "source": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/hearth_soup_steam/hearth_soup_steam.png",
+      "rect_xywh": [
+        783,
+        322,
+        40,
+        48
+      ],
+      "visible": true,
+      "action_frame": null,
+      "mirror_x": false,
+      "shade": null,
+      "scene_anchor_xy": [
+        814,
+        364
+      ]
+    },
+    {
+      "layer": "孟婆脚下",
+      "source": null,
+      "rect_xywh": [
+        545,
+        431,
+        54,
+        10
+      ],
+      "visible": true,
+      "action_frame": null,
+      "kind": "地面接触暗部"
+    },
+    {
+      "layer": "魂身回望 · 双手垂下",
+      "source": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png",
+      "rect_xywh": [
+        406,
+        311,
+        154,
+        154
+      ],
+      "visible": true,
+      "action_frame": null,
+      "mirror_x": true,
+      "shade": null,
+      "scene_anchor_xy": [
+        483,
+        438
+      ]
+    },
+    {
+      "layer": "孟婆 · 收捧",
+      "source": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_00.png",
+      "rect_xywh": [
+        499,
+        307,
+        120,
+        140
+      ],
+      "visible": false,
+      "action_frame": 0,
+      "mirror_x": false,
+      "shade": null,
+      "scene_anchor_xy": [
+        574,
+        437
+      ]
+    },
+    {
+      "layer": "汤碗 · 收捧",
+      "source": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_soup_bowl/mengpo_soup_bowl.png",
+      "rect_xywh": [
+        544,
+        361,
+        30,
+        22
+      ],
+      "visible": false,
+      "action_frame": 0,
+      "mirror_x": false,
+      "shade": null,
+      "scene_anchor_xy": [
+        559,
+        378
+      ]
+    },
+    {
+      "layer": "孟婆 · 抬碗",
+      "source": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_01.png",
+      "rect_xywh": [
+        499,
+        307,
+        120,
+        140
+      ],
+      "visible": false,
+      "action_frame": 1,
+      "mirror_x": false,
+      "shade": null,
+      "scene_anchor_xy": [
+        574,
+        437
+      ]
+    },
+    {
+      "layer": "汤碗 · 抬碗",
+      "source": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_soup_bowl/mengpo_soup_bowl.png",
+      "rect_xywh": [
+        535,
+        347,
+        30,
+        22
+      ],
+      "visible": false,
+      "action_frame": 1,
+      "mirror_x": false,
+      "shade": null,
+      "scene_anchor_xy": [
+        550,
+        364
+      ]
+    },
+    {
+      "layer": "孟婆 · 递出待答",
+      "source": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_02.png",
+      "rect_xywh": [
+        499,
+        307,
+        120,
+        140
+      ],
+      "visible": true,
+      "action_frame": 2,
+      "mirror_x": false,
+      "shade": null,
+      "scene_anchor_xy": [
+        574,
+        437
+      ]
+    },
+    {
+      "layer": "汤碗 · 递出待答",
+      "source": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_soup_bowl/mengpo_soup_bowl.png",
+      "rect_xywh": [
+        518,
+        346,
+        30,
+        22
+      ],
+      "visible": true,
+      "action_frame": 2,
+      "mirror_x": false,
+      "shade": null,
+      "scene_anchor_xy": [
+        533,
+        363
+      ]
+    }
+  ],
+  "review": "docs/assets/art/设计稿/第四章孟婆庄-v0.0.1/孟婆递碗动作审图.png",
+  "animation": "docs/assets/art/设计稿/第四章孟婆庄-v0.0.1/孟婆递碗同机位.gif",
+  "world": "docs/assets/art/设计稿/第四章孟婆庄-v0.0.1/五章三十关氛围总览-全幅齐套.png",
+  "world_sources": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/三十关总览用图.json"
+}

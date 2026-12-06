@@ -1,0 +1,450 @@
+{
+  "batch": "第一章小巷山路与阴阳路口-v0.0.1",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "version": "v0.0.1",
+  "coordinate_system": "像素，左上原点。场景锚点为画布左上，演员为脚底。源帧矩形按 x/y/宽/高，透明裁边按左上右下。",
+  "sources": "母稿和 ORA 保存限色前环境与可编辑图层，正式样板和新共用件以夜路色板导出。",
+  "scenes": [
+    {
+      "id": "ch01_sc02_alley",
+      "level": "1-2",
+      "name": "小巷",
+      "production_order": 15,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "export": "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc02_alley.png",
+      "master": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/生成母稿/ch01_sc02_alley.png",
+      "master_role": "空场环境",
+      "master_size": [
+        1672,
+        941
+      ],
+      "layered_source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc02_alley.ora",
+      "placements": [
+        {
+          "layer": "环境",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/生成母稿/ch01_sc02_alley.png"
+        },
+        {
+          "layer": "妹妹的魂",
+          "rect_xywh": [
+            340,
+            372,
+            18,
+            27
+          ],
+          "source": "assets/art/common/soul_float.png",
+          "source_bounds_ltrb": [
+            11,
+            13,
+            21,
+            28
+          ]
+        },
+        {
+          "layer": "墙根压影",
+          "rect_xywh": [
+            68,
+            418,
+            406,
+            14
+          ]
+        },
+        {
+          "layer": "瓦檐院墙与穿门",
+          "rect_xywh": [
+            62,
+            289,
+            416,
+            144
+          ],
+          "rgb_multiplier": 0.71,
+          "source": "docs/assets/art/源文件/全篇共用分件/alley_tiled_wall_passage/v0.0.1/alley_tiled_wall_passage.png",
+          "asset_id": "alley_tiled_wall_passage",
+          "anchor_xy": [
+            350,
+            427
+          ]
+        },
+        {
+          "layer": "灯晕与地面落光",
+          "lamp_center": [
+            564,
+            428
+          ],
+          "ground_center": [
+            556,
+            452
+          ]
+        },
+        {
+          "layer": "提灯人步行",
+          "rect_xywh": [
+            493,
+            355,
+            120,
+            120
+          ],
+          "source": "assets/art/chr/player/player_walk_04.png",
+          "source_rect": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "flip_h": false,
+          "anchor_xy": [
+            553,
+            454
+          ]
+        },
+        {
+          "layer": "手灯",
+          "rect_xywh": [
+            555,
+            418,
+            14,
+            16
+          ],
+          "source": "assets/art/common/lantern_body.png",
+          "source_bounds_ltrb": [
+            0,
+            0,
+            10,
+            12
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch01_sc03_mountain_road",
+      "level": "1-3",
+      "name": "山路",
+      "production_order": 16,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "export": "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc03_mountain_road.png",
+      "master": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/生成母稿/ch01_sc03_mountain_road.png",
+      "master_role": "空场环境",
+      "master_size": [
+        1672,
+        941
+      ],
+      "layered_source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc03_mountain_road.ora",
+      "placements": [
+        {
+          "layer": "环境",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/生成母稿/ch01_sc03_mountain_road.png"
+        },
+        {
+          "layer": "妹妹的魂",
+          "rect_xywh": [
+            384,
+            367,
+            19,
+            28
+          ],
+          "source": "assets/art/common/soul_float.png",
+          "source_bounds_ltrb": [
+            11,
+            13,
+            21,
+            28
+          ]
+        },
+        {
+          "layer": "灯晕与地面落光",
+          "lamp_center": [
+            590,
+            335
+          ],
+          "ground_center": [
+            597,
+            356
+          ]
+        },
+        {
+          "layer": "回身短摇铃",
+          "rect_xywh": [
+            537,
+            257,
+            120,
+            120
+          ],
+          "source": "assets/art/chr/player/player_bell_short_sheet.png",
+          "source_rect": [
+            96,
+            0,
+            96,
+            96
+          ],
+          "flip_h": true,
+          "anchor_xy": [
+            597,
+            356
+          ]
+        },
+        {
+          "layer": "手灯",
+          "rect_xywh": [
+            584,
+            329,
+            13,
+            16
+          ],
+          "source": "assets/art/common/lantern_body.png",
+          "source_bounds_ltrb": [
+            0,
+            0,
+            10,
+            12
+          ]
+        },
+        {
+          "layer": "铜铃与系绳",
+          "rect_xywh": [
+            569,
+            317,
+            8,
+            8
+          ],
+          "source": "assets/art/common/bell.png",
+          "source_bounds_ltrb": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "cord_xy": [
+            [
+              578,
+              313
+            ],
+            [
+              573,
+              319
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch01_sc06_yin_yang_fork",
+      "level": "1-6",
+      "name": "阴阳路口",
+      "production_order": 17,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "export": "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc06_yin_yang_fork.png",
+      "master": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/生成母稿/ch01_sc06_yin_yang_fork.png",
+      "master_role": "空场环境",
+      "master_size": [
+        1672,
+        941
+      ],
+      "layered_source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/分层/ch01_sc06_yin_yang_fork.ora",
+      "placements": [
+        {
+          "layer": "环境",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "source": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/生成母稿/ch01_sc06_yin_yang_fork.png"
+        },
+        {
+          "layer": "路肩旧碑",
+          "rect_xywh": [
+            240,
+            354,
+            39,
+            72
+          ],
+          "rgb_multiplier": 0.77,
+          "source": "assets/art/cemetery/tombstone_gate.png",
+          "source_bounds_ltrb": [
+            1,
+            0,
+            74,
+            100
+          ]
+        },
+        {
+          "layer": "过界魂队",
+          "rect_xywh": [
+            603,
+            332,
+            55,
+            36
+          ],
+          "rgb_multiplier": 0.86,
+          "source": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+          "source_bounds_ltrb": [
+            13,
+            7,
+            155,
+            98
+          ],
+          "asset_id": "procession_souls_wait"
+        },
+        {
+          "layer": "妹妹的魂",
+          "rect_xywh": [
+            702,
+            317,
+            15,
+            22
+          ],
+          "rgb_multiplier": 1.06,
+          "source": "assets/art/common/soul_float.png",
+          "source_bounds_ltrb": [
+            11,
+            13,
+            21,
+            28
+          ]
+        },
+        {
+          "layer": "脚底影",
+          "rect_xywh": [
+            505,
+            442,
+            36,
+            6
+          ]
+        },
+        {
+          "layer": "主角止步",
+          "rect_xywh": [
+            465,
+            349,
+            120,
+            120
+          ],
+          "source": "assets/art/chr/player/player_idle_00.png",
+          "source_rect": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "flip_h": false,
+          "anchor_xy": [
+            525,
+            448
+          ]
+        },
+        {
+          "layer": "手灯",
+          "rect_xywh": [
+            525,
+            415,
+            12,
+            14
+          ],
+          "rgb_multiplier": 0.52,
+          "source": "assets/art/common/lantern_body.png",
+          "source_bounds_ltrb": [
+            0,
+            0,
+            10,
+            12
+          ]
+        }
+      ]
+    }
+  ],
+  "shared_parts": [
+    {
+      "id": "alley_tiled_wall_passage",
+      "version": "v0.0.1",
+      "export": "docs/assets/art/源文件/全篇共用分件/alley_tiled_wall_passage/v0.0.1/alley_tiled_wall_passage.png",
+      "master": "docs/assets/art/源文件/全篇共用分件/alley_tiled_wall_passage/v0.0.1/alley_tiled_wall_passage_master.png",
+      "size": [
+        416,
+        144
+      ],
+      "master_size": [
+        1881,
+        836
+      ],
+      "visible_bounds_ltrb": [
+        4,
+        16,
+        412,
+        140
+      ],
+      "anchor": [
+        288,
+        138
+      ],
+      "anchor_type": "穿门门槛下缘中点",
+      "facing": "正面，洞口偏右",
+      "frame_count": 1,
+      "used_in": [
+        "1-2"
+      ],
+      "planned_reuse": [
+        "2-2"
+      ]
+    }
+  ],
+  "existing_shared_reuse": [
+    {
+      "id": "procession_souls_wait",
+      "export": "docs/assets/art/源文件/全篇共用分件/procession_souls_wait/v0.0.1/procession_souls_wait.png",
+      "used_in_this_batch": [
+        "1-6"
+      ]
+    }
+  ],
+  "chapter_one": {
+    "1-1": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png",
+    "1-2": "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc02_alley.png",
+    "1-3": "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc03_mountain_road.png",
+    "1-4": "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch01_sc04_cliff_night.png",
+    "1-5": "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch01_sc05_ferry_night.png",
+    "1-6": "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc06_yin_yang_fork.png"
+  },
+  "generation_log": "docs/assets/art/源文件/第一章小巷山路与阴阳路口-v0.0.1/生成提示.json",
+  "board": "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/第一章六关合览.png",
+  "progress": "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/全篇进度-17张样板.png"
+}

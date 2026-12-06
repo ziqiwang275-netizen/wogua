@@ -1,0 +1,54 @@
+[
+  {
+    "asset_id": "ch03_sc01_post_road",
+    "prompt": "Generate a new, visually accomplished 16:9 horizontal full-bleed concept key for a playable scene in this traditional Chinese supernatural side-scrolling game. Match supplied references' deliberately constructed low-resolution hand-clustered pixel art, restrained moonlit slate/ink/misty indigo palette with a trace of old parchment and lantern amber, aged Chinese folk buildings in timber and grey tile. 960x540 target. Single cinematic game view. Clean clustered crisp silhouettes with breathing space, subdued edges; only light objects catch warm highlights. Human, humane, no gore. No writing, captions, borders, panels or interface. THE POST ROAD: wide and genuinely horizontal, very late night on an open hard-packed imperial postal road under tall dark cypresses with horizontal calligraphic branches, far mountains with thin low foot mist, a low almost invisible stone mile marker, ample sky. A broad lit-by-moon roadway occupies the lowest fifth of the image running completely across it. The right half has the small young brown-robed topknot lantern bearer walking LEFT with a single dim, warm square bamboo oil lamp, trailed on the far right by a loose file of four pale-blue robe-shaped ghosts. Leave the entire left half of the walking plane open with no figures: another procession will be composited facing right on that side later, at the same scale. Main figure height about 16% of entire frame, feet exactly around y=83%. Cool hillside ambience. The road crosses paths horizontally from opposing sides, absolutely no axial temple, bridge or center altar. A deep unbroken stretch of open road separates the two group positions.",
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png"
+    ],
+    "transparent_generation": false
+  },
+  {
+    "asset_id": "ch03_sc04_temple_street",
+    "prompt": "Generate a new, visually accomplished 16:9 horizontal full-bleed concept key for a playable scene in this traditional Chinese supernatural side-scrolling game. Match supplied references' deliberately constructed low-resolution hand-clustered pixel art, restrained moonlit slate/ink/misty indigo palette with a trace of old parchment and lantern amber, aged Chinese folk buildings in timber and grey tile. 960x540 target. Single cinematic game view. Clean clustered crisp silhouettes with breathing space, subdued edges; only light objects catch warm highlights. Human, humane, no gore. No writing, captions, borders, panels or interface. TEMPLE APPROACH STREET, distinct from the inside of the temple. Exterior with dramatic but readable receding diagonal perspective. Raised side camera looking down a richly textured procession street from lower left to a far smaller City God temple GATE at UPPER RIGHT; low folk shops with shuttered doors, worn wooden carrying poles, a few unlit cloth awnings; layers of staggered roof edges guide the eye to the gate. THREE processions visibly staggered in depth along the street: first group of five approaching along foreground left, second under shop eaves, distant third at the narrow right-hand doorway. A few simple muted cold blue shrouded souls follow each leader. Three unequal spaced pools of amber from hand lanterns lead away in depth. A band of stone street at bottom, as a traversable foreground. Crowd is patient and anxious, stooped silhouettes facing in same direction, faces tiny. Show the stone gateway outside, no indoor hall, no central statue, table, seal, or symmetric altar composition. Storefronts distinctive humble ancient Chinese market. Travel direction toward right instead of heraldic symmetry.",
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png"
+    ],
+    "transparent_generation": false
+  },
+  {
+    "asset_id": "ch03_sc02_mourning_hall",
+    "prompt": "Generate a new, visually accomplished 16:9 horizontal full-bleed concept key for a playable scene in this traditional Chinese supernatural side-scrolling game. Match supplied references' deliberately constructed low-resolution hand-clustered pixel art, restrained moonlit slate/ink/misty indigo palette with a trace of old parchment and lantern amber, aged Chinese folk buildings in timber and grey tile. 960x540 target. Single cinematic game view. Clean clustered crisp silhouettes with breathing space, subdued edges; only light objects catch warm highlights. Human, humane, no gore. No writing, captions, borders, panels or interface. The ancestral hall repurposed for the dead during a village epidemic. A long, quiet interior with exposed dark timber rafters and screen windows, not a temple courtyard. From a side-on side-aisle viewpoint with mild diagonal depth show several orderly parallel ranks of low salvaged narrow wooden door panels raised on stools. Seventeen resting places implied in depth, covered modestly and completely by long plain old off-white cloths, distinctive parallel narrow shrouds with low forms, no exposed bodies, no blood. Make the individual door boards and cross battens visible at the ends. The visual rhythm of blue-grey folded cloth and dark intervals is the subject. In a single break in the repeating rows a kneeling relative and an older woman stand quietly holding hands; one young lantern-bearer in simple brown robe waits in a side aisle holding a small amber lantern. Single slender shaft of cold moonlight from a high lattice window, one low amber lantern flash at a hand. Scale 12–15% of scene height for characters. Rightmost foreground partly screened by a post, longest group of white-covered boards across middle, rows fade into darkness. A memorial to a community, no empty coffin focal point, no coffin lids, no supernatural spectacle, no ornate gold.",
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/2-5-义庄.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png"
+    ],
+    "transparent_generation": false
+  },
+  {
+    "asset_id": "ch03_sc03_post_bridge",
+    "prompt": "Generate a new, visually accomplished 16:9 horizontal full-bleed concept key for a playable scene in this traditional Chinese supernatural side-scrolling game. Match supplied references' deliberately constructed low-resolution hand-clustered pixel art, restrained moonlit slate/ink/misty indigo palette with a trace of old parchment and lantern amber, aged Chinese folk buildings in timber and grey tile. 960x540 target. Single cinematic game view. Clean clustered crisp silhouettes with breathing space, subdued edges; only light objects catch warm highlights. Human, humane, no gore. No writing, captions, borders, panels or interface. POST STATION BOTTLENECK. Night at a humble relay inn, seen straight ACROSS a narrow stone-walled stream. Show the entire unusually slender HAND-HEWN SINGLE-PLANK footbridge spanning a clear deep gap in the CENTER from x=30% to x=68%, absolutely no people standing ON the bridge; from the side it is a thin fragile horizontal silhouette outlined against water and dull reflections. Two distinct low stone embankments at equal height with walking surface about y=73%. On the LEFT bank a short queue of cool robe-shaped traveling spirits with a young brown-clothed escort holding one small square bamboo lantern pauses toward the bridge. On the RIGHT bank show the timber post station set back, wooden hitching post and tied travel packs, an empty dirt waiting apron around x=73–95%, deliberately keep the right bank unobstructed for the opposing travelers to be added later. Hipped roof silhouettes and a slender unlit station flag make the inn recognizable, gentle warm kitchen window extremely subdued. No monumental arched stone bridge, no grand temple, no fog covering bridge. The middle of the image should be uncluttered. A quiet moment of yielding before two groups pass single file.",
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/1-1-开场村口.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png"
+    ],
+    "transparent_generation": false
+  },
+  {
+    "asset_id": "elder_lantern_keeper_stand",
+    "prompt": "One single reusable full-body transparent PNG sprite master, a Chinese elder lantern keeper in the same classical folk-ghost side-scrolling pixel art world as reference. True transparent background, no shadow or floor, no other characters. Side-on slightly three-quarter, facing RIGHT, feet on same baseline, distinctive bent back and thin old beard, plain faded blue-grey linen robe with patched straw-brown hem, cloth-wrapped feet and small soft cloth cap. One arm extends a simple modest square BAMBOO FRAMED glowing amber OIL LANTERN to his RIGHT. On the opposite side a clearly distinguishable little hollow bamboo handbell and loop hang from his relaxed hand. Strong silhouette readable in tiny sprites with forward back curve, quiet watchful dignity. About 72x96 native pixel aesthetic, limited jagged pixel clusters, cool restrained darkest outlines, small amber core, simple broad forms. No outer glow, no text, no halo. Centered single object with ample clear transparent margin on all four sides. This is a cutout game character, not an illustration with a landscape.",
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png"
+    ],
+    "transparent_generation": true
+  },
+  {
+    "asset_id": "procession_souls_wait",
+    "prompt": "A SINGLE reusable TRANSPARENT horizontal pixel sprite of a loose group of exactly THREE DIFFERENT pale wandering ancestral souls waiting in SIDE VIEW facing RIGHT: a shawled older woman, a thin young laborer with tied-back hair, and a shorter stooping elder, in simple historical Chinese rural shrouds and robes. Individual varied silhouettes with slight spaces of true alpha between people; all at the same baseline. Soft blue-gray moonlit fabric as in the spectral queue on the right of the provided image. Design as a low-key static queue silhouette that will be used multiple times at night. Large flat stepped clusters with restrained 4-tone palette #2d405c, #475b77, #5d728c, #798590; recognize each individual contour at small native resolution. Sharp stepped pixel sprite boundaries and monochrome cool lighting. No floor, no sky, no ground shadows, no cast glow, no lamps, no warm features, no weapons, no painted checkerboard, no lettering, no labels. Overall landscape layout on fully transparent alpha.",
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png"
+    ],
+    "transparent_generation": true
+  }
+]

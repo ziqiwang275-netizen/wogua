@@ -1,0 +1,77 @@
+[
+  {
+    "id": "hall",
+    "target": "docs/assets/art/源文件/第四章判官厅-v0.0.1/生成母稿/ch04_sc05_magistrate_hall.png",
+    "size_px": [
+      1672,
+      941
+    ],
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/4-5-判官厅.png"
+    ],
+    "prompt": "Make a new widescreen 16:9 background plate for a beautiful Chinese folklore retro pixel game. An ancient subterranean Chinese magistrate's records hall, as a real inhabited late-imperial county yamen interior in a supernatural story. The first reference is our previous city god temple, study its restrained blue shadows and hand-dithered pixel material. Second is the old rough idea only. Camera is INSIDE the chamber looking across the horizontal game floor, near front-on elevation with slight view from above of furniture tops. Clear readable clusters, very fine controlled 1-2 pixel steps intended to resolve into 960x540, dark muted navy palette. Deep coffered ceiling and heavy time-blackened rafters, patinated red-black timber columns, worn blue-grey brick, iron-capped column feet, a recessed painted folding screen with subtle ancient river-and-mountain linework on the LEFT behind the judge. Long ascending openwork candle racks populated by many tiny rhythmic ragged points of warm amber *from LEFT to center only*. Layered rows of differing heights, some spent and some lit, thin wax stalactites, subtle shallow amber reflections on dark tiled floor. Asymmetrical lateral composition, left and center have subdued but distinct amber light and interest, rightmost quarter is a genuinely DARK cool side alcove framed by the shadow of a massive column near x=68%; dim carved wood lattice, coiled twine and reed blind up high but no lamps/light inside. Rows of candles must remain background decor behind the characters. In game coords 960x540 leave a completely free continuous dark flagstone floor in bottom 30%, including around x=420 y=425 for desk and x=730 y=445 for shadow figure. Crucial: empty central floor and empty right alcove; NO central desk, desk chair, throne, table, statue, altar, book, seal, magistrate, people, spirits. We will composite our own movable props. No stage curtains, window daylight, exterior sky, golden statues, modern items, text or Chinese writing, UI or border. Restrict bright pale yellow to pinprick candle tips, keep facing room vast and dim, no orange wash or giant flames. Mood inscrutable and hushed, emphasize an old judicial archive over a temple. Designed hand-placed deep blue pixel art, not photoreal, no blur. Floor at bottom, architecture avoids blocking the figures."
+  },
+  {
+    "id": "seal",
+    "target": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/fengdu_seal/fengdu_seal_master.png",
+    "size_px": [
+      1254,
+      1254
+    ],
+    "references": [
+      "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_seal/earth_seal.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png"
+    ],
+    "prompt": "Paint one isolated inventory/world sprite with actual transparent alpha: the Fengdu underworld magistracy office seal of ancient China, a small heavy official square bronze stamp with a low SQUATTING CHINESE CHI-BEAST KNOB cast in one piece with its base. Reference 1 is a previous plain ring-handled brown Earth Seal in this story; keep similar three-quarter perspective and material wear but make this new silhouette unmistakably different: horizontal crouching beast with raised blunt muzzle to the left, one curved tail against the back. Broad square bronze base in deep ink slate and warm oxidized umber, two worn copper bevels, narrow dried muted cinnabar line at contact edge, no neon jade or gemstones. Simple bold species silhouette at a final 34–40 pixels high, fine but clear clustered pixel art like reference 2. Object occupies middle 75% of square canvas, entirely visible, horizontal bottom contact, left three-quarter face. Dark blue and old bronze palette #171e27 #283a54 #47393c #6d5349 #b67c54 with just a little ochre and one dull red edge. NO floor or cast shadow, NO second print, characters, big official flag, captions, book, hand, engraving text, glows or UI."
+  },
+  {
+    "id": "judge",
+    "target": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_check_register/magistrate_check_register_master.png",
+    "size_px": [
+      1180,
+      1333
+    ],
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png"
+    ],
+    "prompt": "One isolated full-figure Chinese UNDERWORLD MAGISTRATE CHECKING THE REGISTER, native retro pixel game transparent sprite, side view biased three-quarters facing RIGHT. Late Ming Chinese civil official with black winged gauze official hat (low lateral extensions), narrow obsidian moustache and short neat grey beard, dark indigo official robe with a small muted red-brown embroidered chest patch. Reserved, aged and solemn Chinese face, pale warm pixels just on his brows and fingertips, no glowing eyes. Bent forward perched at a low writing posture, torso leans to right, his RIGHT ARM extends a slender bamboo calligraphy brush down and right toward the open register which will be composited separately. Left sleeve gathered against torso. Draw complete folded robe and shoes, seated on invisible bench, both shoes at lower edge, focus on head, arm and brush against isolation. No chair, no desk, no paper, no lamp or table baked in. Anatomy and line weight match the little official-sized figures in the reference 960×540 game painting. Render intentional chunky 16-bit game sprite clusters resolving well to a 90 to 120 pixel height; limited night palette navy, brown/red and desaturated ochre; side edge lightly lit from upper left. Actual clear transparent alpha, no background, no cast shadow, no added text or decorative frame."
+  },
+  {
+    "id": "ledger",
+    "target": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_name_register/magistrate_name_register_master.png",
+    "size_px": [
+      1942,
+      809
+    ],
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png",
+      "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_seal/earth_seal.png"
+    ],
+    "prompt": "Create an isolated transparent production sprite of a very old OPEN Chinese underworld judge's NAME REGISTER. A low horizontal object sitting on a desk, viewed from just slightly ABOVE and from the front, broad visible facing pages, aged irregular ochre rag paper with signs of sewn binding and narrow old dark indigo covers. Spread opens wide, right leaf a little raised; broad layout 2.4:1. On both leaves, a few vertical columns of very restrained tiny dark ink marks reminiscent of traditional Chinese clerical list entries; ONLY schematic marks that suggest names, no readable invented name. Reserve enough surface on the RIGHT-hand leaf for an editor to cross one entry out later. Calm flat broad pixel clusters in desaturated old-paper #ac9487 #c4bba8 #866c64, edges warm brown, shadows ink navy, no yellow parchment glow. Front-facing world prop for a Chinese pixel-art game in reference 1, reference 2 conveys sprite palette. Show only the book; no brush, no seal stamps, no hands, no other objects, no tassels, no shadow outside object. Transparent background, compact pixel clusters, readable at 80 by 30 pixels."
+  },
+  {
+    "id": "pass",
+    "target": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/road_pass_fengdu/road_pass_fengdu_master.png",
+    "size_px": [
+      2172,
+      724
+    ],
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png"
+    ],
+    "prompt": "Single small folded-open Chinese travel document used as a prop on a table in a supernatural 16-bit pixel art game. The paper is oriented horizontally at a low three-quarter view, with near edge facing viewer, about 3:1 width:height in silhouette, short worn parchment strip with one neat fold line, the loose corner on the RIGHT hangs slightly toward camera. A few faded tiny vertical brush marks and two very faint small old red signets on its LEFT half only. Right half is visibly empty for a NEW square vermilion stamp to be composited later. Different from a book: single thin sheet with chipped folded edge, ink-blue shadow, cool greyed old paper #797f86 #ac9487, barely any bright color. Side-lit dimly, retro pixel-art with flat stepped contours, no new readable writing, no writing brush, no seal block, no hands, inkpad, floor, stars, backdrop or shadow. Isolated entirely on actual transparent alpha. Small game prop coherent with supplied reference."
+  },
+  {
+    "id": "ink",
+    "target": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_name_register/magistrate_register_ink_master.png",
+    "size_px": [
+      2149,
+      732
+    ],
+    "references": [
+      "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_name_register/magistrate_name_register_master.png"
+    ],
+    "prompt": "New production pixel-art sprite on transparent alpha. An open Chinese name register in a blue-grey Chinese underworld courtroom. The attached adoptable reference is 96x36 pixels and its ink markings disappeared at this size. Keep its same low open-book shape and grey-tan pages but REDESIGN THE INK so each column remains clear at the final 88 pixels total width: use FOUR columns of thick dark near-black Chinese calligraphy-like entry marks on EACH of two facing leaves. Each column should have three substantial brush-like groupings, strokes 2 whole pixels wide at final 88px. Broad dramatic high contrast almost black ink on medium taupe paper, like an official Ming-era handwritten registry under candlelight. Do not include actual legible personal or family names, use unmistakable calligraphic abbreviated clusters. Need an entire obvious dark vertical column on the right leaf for an editor to cross out. No diagonal slash yet. Readable unambiguous book with a spine and worn deep-indigo thread binding and straight back upper edge; avoid mug/book standing upright, stays almost flat on desk. Broad low silhouette 3:1. Entire object isolated, zero text/titles around it, no shadow, no extra object or background. Strong silhouette, deliberate pixel clusters, no photorealistic noise."
+  }
+]

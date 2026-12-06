@@ -1,0 +1,629 @@
+{
+  "batch": "第四章判官厅-v0.0.1",
+  "production_order": 29,
+  "scene_id": "ch04_sc05_magistrate_hall",
+  "scene": "4-5 判官厅",
+  "status": "全幅概念待人工审",
+  "basis": "D07 判官验名册，父亲条目已划去，主角在屋内烛光照不到的一角给自己的路引盖丰都印。",
+  "reuse_evidence": {
+    "recipe": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/拼板与样板参数.json",
+    "city_god_full": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png",
+    "rough": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/4-5-判官厅.png",
+    "previous_earth_seal": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_seal/earth_seal.png",
+    "decision": "3-5 缩略稿用了 shrine_table、red_candle_pickup，4-5 缩略稿用了 candle_altar。3-5 采用全幅的八角印案单独拆出。石座与红烛分别落层，侧案和魂身引用既有文件。土地印只参考材质。"
+  },
+  "choices": "丰都印采用伏兽铜钮，印文右丰左都。右侧用旧长案盖引，父亲姓名待定，名册只画墨栏与勾销笔迹。",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "coordinates": "原图左上起算，单位 px。底边锚点可在画布边缘。ORA 按由底向顶顺序记录。",
+  "size_px": [
+    960,
+    540
+  ],
+  "anchor_xy": [
+    0,
+    0
+  ],
+  "frames": 1,
+  "master": "docs/assets/art/源文件/第四章判官厅-v0.0.1/生成母稿/ch04_sc05_magistrate_hall.png",
+  "master_size_px": [
+    1672,
+    941
+  ],
+  "export": "docs/assets/art/设计稿/第四章判官厅-v0.0.1/场景/ch04_sc05_magistrate_hall.png",
+  "editable": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分层/ch04_sc05_magistrate_hall.ora",
+  "parts": [
+    {
+      "id": "city_god_seal_dais",
+      "path": "docs/assets/art/源文件/全篇共用分件/city_god_seal_dais/v0.0.1/city_god_seal_dais.png",
+      "size_px": [
+        176,
+        80
+      ],
+      "frames": 1,
+      "frame_size_px": [
+        176,
+        80
+      ],
+      "anchor_xy": [
+        88,
+        75
+      ],
+      "anchor_definition": "案脚底边中点",
+      "kind": "原画拆件",
+      "source": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png",
+      "crop_xywh": [
+        416,
+        342,
+        176,
+        80
+      ],
+      "repair": "案面 (495,346,26,13) 取同画面 (469,346,26,13) 木纹补平，去掉原城隍印。"
+    },
+    {
+      "id": "shrine_table",
+      "path": "assets/art/village/shrine_table.png",
+      "size_px": [
+        58,
+        26
+      ],
+      "frames": 1,
+      "frame_size_px": [
+        58,
+        26
+      ],
+      "anchor_xy": [
+        28,
+        0
+      ],
+      "anchor_definition": "案面上沿 · D06 原锚点",
+      "kind": "直接复用",
+      "application": "实例变换详见分层记录"
+    },
+    {
+      "id": "candle_altar",
+      "path": "assets/art/village/candle_altar.png",
+      "size_px": [
+        46,
+        80
+      ],
+      "frames": 1,
+      "frame_size_px": [
+        46,
+        80
+      ],
+      "anchor_xy": [
+        23,
+        80
+      ],
+      "anchor_definition": "石座底边中点",
+      "kind": "直接复用",
+      "application": "实例变换详见分层记录"
+    },
+    {
+      "id": "red_candle_pickup",
+      "path": "assets/art/village/red_candle_pickup.png",
+      "size_px": [
+        8,
+        30
+      ],
+      "frames": 1,
+      "frame_size_px": [
+        8,
+        30
+      ],
+      "anchor_xy": [
+        4,
+        30
+      ],
+      "anchor_definition": "红烛底边中点",
+      "kind": "直接复用",
+      "application": "实例变换详见分层记录"
+    },
+    {
+      "id": "player_soul_look_back_00",
+      "path": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+      "size_px": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "frame_size_px": [
+        96,
+        96
+      ],
+      "anchor_xy": [
+        48,
+        79
+      ],
+      "anchor_definition": "足底投影",
+      "kind": "直接复用",
+      "application": "实例变换详见分层记录"
+    },
+    {
+      "id": "candle_hall_flame",
+      "path": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/candle_hall_flame/candle_hall_flame.png",
+      "size_px": [
+        8,
+        12
+      ],
+      "frames": 1,
+      "frame_size_px": [
+        8,
+        12
+      ],
+      "anchor_xy": [
+        4,
+        10
+      ],
+      "anchor_definition": "焰根与烛芯对齐",
+      "kind": "从厅内已燃烛火提取",
+      "source": "docs/assets/art/源文件/第四章判官厅-v0.0.1/生成母稿/ch04_sc05_magistrate_hall.png",
+      "crop_xywh": [
+        87,
+        350,
+        12,
+        16
+      ]
+    },
+    {
+      "id": "magistrate_check_register",
+      "path": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_check_register/magistrate_check_register.png",
+      "size_px": [
+        96,
+        136
+      ],
+      "frames": 1,
+      "frame_size_px": [
+        96,
+        136
+      ],
+      "anchor_xy": [
+        48,
+        128
+      ],
+      "anchor_definition": "靴底中点",
+      "kind": "新绘",
+      "master": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_check_register/magistrate_check_register_master.png"
+    },
+    {
+      "id": "magistrate_name_register",
+      "path": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_name_register/magistrate_name_register.png",
+      "size_px": [
+        96,
+        36
+      ],
+      "frames": 1,
+      "frame_size_px": [
+        96,
+        36
+      ],
+      "anchor_xy": [
+        48,
+        31
+      ],
+      "anchor_definition": "书脊近端",
+      "kind": "新绘",
+      "master": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_name_register/magistrate_name_register_master.png",
+      "ink_master": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_name_register/magistrate_register_ink_master.png"
+    },
+    {
+      "id": "register_cancel_mark",
+      "path": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/register_cancel_mark/register_cancel_mark.png",
+      "size_px": [
+        96,
+        36
+      ],
+      "frames": 1,
+      "frame_size_px": [
+        96,
+        36
+      ],
+      "anchor_xy": [
+        48,
+        31
+      ],
+      "anchor_definition": "与名册对齐，透明叠加层",
+      "kind": "勾销笔迹"
+    },
+    {
+      "id": "fengdu_seal",
+      "path": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/fengdu_seal/fengdu_seal.png",
+      "size_px": [
+        48,
+        48
+      ],
+      "frames": 1,
+      "frame_size_px": [
+        48,
+        48
+      ],
+      "anchor_xy": [
+        24,
+        42
+      ],
+      "anchor_definition": "印底接触面中点",
+      "kind": "新绘",
+      "master": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/fengdu_seal/fengdu_seal_master.png"
+    },
+    {
+      "id": "fengdu_seal_imprint",
+      "path": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/fengdu_seal_imprint/fengdu_seal_imprint.png",
+      "size_px": [
+        48,
+        48
+      ],
+      "frames": 1,
+      "frame_size_px": [
+        48,
+        48
+      ],
+      "anchor_xy": [
+        24,
+        24
+      ],
+      "anchor_definition": "朱印中心",
+      "kind": "可分离印文",
+      "reading": "右丰左都，正读印迹，非镜像印底。"
+    },
+    {
+      "id": "road_pass_fengdu_00",
+      "path": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/road_pass_fengdu/road_pass_fengdu_00.png",
+      "size_px": [
+        96,
+        28
+      ],
+      "frames": 1,
+      "frame_size_px": [
+        96,
+        28
+      ],
+      "anchor_xy": [
+        48,
+        22
+      ],
+      "anchor_definition": "纸张近缘中点",
+      "kind": "盖印前",
+      "master": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/road_pass_fengdu/road_pass_fengdu_master.png"
+    },
+    {
+      "id": "road_pass_fengdu_01",
+      "path": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/road_pass_fengdu/road_pass_fengdu_01.png",
+      "size_px": [
+        96,
+        28
+      ],
+      "frames": 1,
+      "frame_size_px": [
+        96,
+        28
+      ],
+      "anchor_xy": [
+        48,
+        22
+      ],
+      "anchor_definition": "纸张近缘中点",
+      "kind": "盖印后",
+      "master": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/road_pass_fengdu/road_pass_fengdu_master.png"
+    },
+    {
+      "id": "road_pass_fengdu_sheet",
+      "path": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/road_pass_fengdu/road_pass_fengdu_sheet.png",
+      "size_px": [
+        192,
+        28
+      ],
+      "frames": 2,
+      "frame_size_px": [
+        96,
+        28
+      ],
+      "anchor_xy": [
+        48,
+        22
+      ],
+      "anchor_definition": "每格纸张近缘中点",
+      "kind": "透明双格状态表",
+      "order": [
+        "盖印前",
+        "盖印后"
+      ],
+      "playback": "按状态取格"
+    }
+  ],
+  "placements": [
+    {
+      "layer": "判官厅 · 左烛廊与右侧暗角",
+      "rect_xywh": [
+        0,
+        0,
+        960,
+        540
+      ],
+      "source": "docs/assets/art/源文件/第四章判官厅-v0.0.1/生成母稿/ch04_sc05_magistrate_hall.png"
+    },
+    {
+      "layer": "八角印案脚下",
+      "rect_xywh": [
+        322,
+        427,
+        243,
+        13
+      ],
+      "source": null,
+      "kind": "案脚接地暗部"
+    },
+    {
+      "layer": "侧案脚下",
+      "rect_xywh": [
+        672,
+        446,
+        125,
+        9
+      ],
+      "source": null,
+      "kind": "案脚接地暗部"
+    },
+    {
+      "layer": "旧石烛座 · 内侧",
+      "rect_xywh": [
+        558,
+        337,
+        40,
+        68
+      ],
+      "source": "assets/art/village/candle_altar.png",
+      "flip_x": false,
+      "shade_lut": null,
+      "scene_anchor_xy": [
+        578,
+        405
+      ]
+    },
+    {
+      "layer": "旧石烛座 · 内侧红烛",
+      "rect_xywh": [
+        575,
+        345,
+        6,
+        23
+      ],
+      "source": "assets/art/village/red_candle_pickup.png",
+      "flip_x": false,
+      "shade_lut": null,
+      "scene_anchor_xy": [
+        578,
+        368
+      ]
+    },
+    {
+      "layer": "旧石烛座 · 前排",
+      "rect_xywh": [
+        237,
+        340,
+        60,
+        104
+      ],
+      "source": "assets/art/village/candle_altar.png",
+      "flip_x": false,
+      "shade_lut": null,
+      "scene_anchor_xy": [
+        267,
+        444
+      ]
+    },
+    {
+      "layer": "旧石烛座 · 前排红烛",
+      "rect_xywh": [
+        262,
+        350,
+        10,
+        38
+      ],
+      "source": "assets/art/village/red_candle_pickup.png",
+      "flip_x": false,
+      "shade_lut": null,
+      "scene_anchor_xy": [
+        267,
+        388
+      ]
+    },
+    {
+      "layer": "前排烛芯",
+      "rect_xywh": [
+        263,
+        342,
+        8,
+        12
+      ],
+      "source": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/candle_hall_flame/candle_hall_flame.png",
+      "flip_x": false,
+      "shade_lut": null,
+      "scene_anchor_xy": [
+        267,
+        352
+      ]
+    },
+    {
+      "layer": "内侧烛芯",
+      "rect_xywh": [
+        576,
+        339,
+        6,
+        9
+      ],
+      "source": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/candle_hall_flame/candle_hall_flame.png",
+      "flip_x": false,
+      "shade_lut": null,
+      "scene_anchor_xy": [
+        579,
+        347
+      ]
+    },
+    {
+      "layer": "判官验册 · 执笔",
+      "rect_xywh": [
+        371,
+        233,
+        127,
+        180
+      ],
+      "source": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_check_register/magistrate_check_register.png",
+      "flip_x": false,
+      "shade_lut": null,
+      "scene_anchor_xy": [
+        435,
+        402
+      ]
+    },
+    {
+      "layer": "城隍庙旧八角印案 · 已清旧印",
+      "rect_xywh": [
+        312,
+        332,
+        241,
+        110
+      ],
+      "source": "docs/assets/art/源文件/全篇共用分件/city_god_seal_dais/v0.0.1/city_god_seal_dais.png",
+      "flip_x": false,
+      "shade_lut": null,
+      "scene_anchor_xy": [
+        432,
+        435
+      ]
+    },
+    {
+      "layer": "案上摊开的名册",
+      "rect_xywh": [
+        433,
+        324,
+        82,
+        32
+      ],
+      "source": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_name_register/magistrate_name_register.png",
+      "flip_x": false,
+      "shade_lut": null,
+      "scene_anchor_xy": [
+        474,
+        352
+      ]
+    },
+    {
+      "layer": "名册 · 父亲条目勾销",
+      "rect_xywh": [
+        433,
+        324,
+        82,
+        32
+      ],
+      "source": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/register_cancel_mark/register_cancel_mark.png",
+      "flip_x": false,
+      "shade_lut": null,
+      "scene_anchor_xy": [
+        474,
+        352
+      ]
+    },
+    {
+      "layer": "笔尖压在名册上",
+      "rect_xywh": [
+        454,
+        305,
+        40,
+        37
+      ],
+      "source": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_check_register/magistrate_check_register.png",
+      "source_scaled_wh": [
+        127,
+        180
+      ],
+      "scaled_crop_xywh": [
+        83,
+        72,
+        40,
+        37
+      ]
+    },
+    {
+      "layer": "暗角侧案 · 旧木案",
+      "rect_xywh": [
+        672,
+        396,
+        125,
+        56
+      ],
+      "source": "assets/art/village/shrine_table.png",
+      "flip_x": false,
+      "shade_lut": "r=val*0.72:g=val*0.76:b=val*0.86",
+      "scene_anchor_xy": [
+        732,
+        396
+      ]
+    },
+    {
+      "layer": "主角路引 · 旧印与纸面",
+      "rect_xywh": [
+        705,
+        382,
+        81,
+        22
+      ],
+      "source": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/road_pass_fengdu/road_pass_fengdu_00.png",
+      "flip_x": false,
+      "shade_lut": "r=val*0.63:g=val*0.69:b=val*0.76",
+      "scene_anchor_xy": [
+        745,
+        399
+      ]
+    },
+    {
+      "layer": "路引落下丰都朱迹",
+      "rect_xywh": [
+        760,
+        390,
+        11,
+        7
+      ],
+      "source": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/fengdu_seal_imprint/fengdu_seal_imprint.png",
+      "flip_x": false,
+      "shade_lut": "r=val*0.82:g=val*0.80:b=val*0.83",
+      "scene_anchor_xy": [
+        766,
+        394
+      ]
+    },
+    {
+      "layer": "丰都印 · 刚从纸上提起",
+      "rect_xywh": [
+        751,
+        367,
+        28,
+        28
+      ],
+      "source": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/fengdu_seal/fengdu_seal.png",
+      "flip_x": false,
+      "shade_lut": "r=val*0.84:g=val*0.86:b=val*0.90",
+      "scene_anchor_xy": [
+        765,
+        391
+      ]
+    },
+    {
+      "layer": "主角魂身 · 手扶印钮",
+      "rect_xywh": [
+        727,
+        317,
+        144,
+        144
+      ],
+      "source": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+      "flip_x": true,
+      "shade_lut": "r=val*0.79:g=val*0.83:b=val*0.90",
+      "scene_anchor_xy": [
+        799,
+        435
+      ]
+    }
+  ],
+  "review": "docs/assets/art/设计稿/第四章判官厅-v0.0.1/印案与丰都印审图.png",
+  "progress": "docs/assets/art/设计稿/第四章判官厅-v0.0.1/全篇进度-29张样板.png"
+}

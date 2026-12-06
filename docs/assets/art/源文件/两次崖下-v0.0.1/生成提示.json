@@ -1,0 +1,30 @@
+[
+  {
+    "key": "ch01_sc04_cliff_night",
+    "tr": false,
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/1-4-崖下.png",
+      "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc01_ferry_return.png"
+    ],
+    "p": "Use case stylized-concept. Create an empty 16:9 side-scrolling environment backplate for Wogua, a quiet ancient Chinese folklore pixel game. Reference 1 sets the claustrophobic night mood of the foot of a cliff. Reference 2 sets the finish, subdued indigo-grey palette and retro pixel density of the neighboring chapter. No village, river, buildings, boat or figures. Full bleed, single game camera. At night a narrow, nearly level worn stone and dirt footpath crosses the ENTIRE lower fifth of frame, its walkable center at y=82% with clear dark ground below. See the path sideways, not a road receding to a vanishing point. At LEFT a triangular slice of distant Chinese mountain ranges with a little cool blue-grey mist held at their feet, and one beautifully crooked, sparsely needled pine framing the opening. In center and right: an ancient, tall layered rock face in shadow with subtle slanted shale fissures behind the path, tucked roots and fern silhouettes. Keep that middle wall calm so a separate close-up overhanging rock ledge can be layered onto its upper RIGHT section. Let the open patch of night sky and mountain distance on the left keep it legible. Dark bottom foreground, stones close to camera, restrained matte pixel clusters designed at a 960x540 scale; broad shaped masses, angular forms, restrained surface detail, no airbrushed blur or uniform dithering. No people, no soul, no light sources, no fireflies, no interface, letters, symbols or borders."
+  },
+  {
+    "key": "cliff_overhang_strata",
+    "tr": true,
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/1-4-崖下.png",
+      "assets/art/common/cliff_face.png",
+      "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc01_ferry_return.png"
+    ],
+    "p": "Asset: transparent PARALLAX FOREGROUND environment layer for an ancient Chinese night road below a sheer cliff. Draw a large distinct RIGHT-HAND rock buttress with a low overhanging eave projecting far to the LEFT (a flattened lip taking about half its width in upper third, hollow recess underneath the lip, right half is a single connected irregular column down to the path). A striking jagged V notch in the underside of the tip and THREE broad oblique strata with a forked mineral vein make this cliff recognizable on both trips. Region below the left lip remains TRANSPARENT so a small traveler can stand there, as in the thumbnail. The massive steep stone feels geologically heavy and continues off right and upper boundaries. For integration make its upper and right body substantial at edges, never a free-floating little boulder; the foot of the right column tapers into angular talus at the bottom. Neutral desaturated blue-grey high enough local contrast to grade both to ink night and pearly morning. Dark deepest strata, muted grey bevels along bedding, tiny tufts of withered moss. No oranges, white snow, acid greens, sky or tinted backdrop. Reference 1 regional rock geometry/mood, reference 2 old tile's color group and grain only (this new foreground piece spans many tile widths), reference 3 established detailed retro pixel aesthetic. Wide horizontal canvas about 3:2. Full isolated rock, solid nontranslucent pixel clusters inside, true alpha around its awkward geological profile. No rectangular backing, border, writing, people, trees, mountains behind, path, lamp or cast shadow outside silhouette."
+  },
+  {
+    "key": "ch05_sc03_cliff_dawn",
+    "tr": false,
+    "refs": [
+      "docs/assets/art/源文件/两次崖下-v0.0.1/生成母稿/ch01_sc04_cliff_night.png",
+      "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc01_ferry_return.png"
+    ],
+    "p": "Use case lighting-weather. Reference 1 is the edit target: same locked camera, preserve the exact cliff silhouette, pine trunk and large branch forks, rock foot, the low trail's location and its walkable plane, foreground silhouettes and the V of the distant mountains. Reference 2 is neighboring fifth-chapter pre-dawn art style and palette. Relight the EMPTY environment of reference 1 to ten or twenty minutes after the ferry: first light at an ancient Chinese mountain pass, the young traveler is walking home. A cool dull-ivory pearl sky confined to the triangular LEFT opening, thin pink-grey at horizon, gentle grazing light from the left picks out the diagonal fractures of the big cliff, dew on stone, the pine root and the top rim of path. Recessed strata stay indigo and deep blue, low dark-grey mist only at the bases of far mountains. Let natural soft light disclose previously hidden rock structure. Restrained mineral morning, no orange sunrise, disk or generated light shafts. DO NOT add anyone, lights or objects. The sun is out of the shot. Pixel-art surface at the exact same density as the night reference, same composition, wide 16:9 used as paired backgrounds for a narrative game. No type, borders, HUD."
+  }
+]

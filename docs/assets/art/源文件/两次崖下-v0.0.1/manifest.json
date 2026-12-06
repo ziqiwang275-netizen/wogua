@@ -1,0 +1,268 @@
+{
+  "batch": "两次崖下-v0.0.1",
+  "version": "v0.0.1",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "coordinate_system": "像素，左上原点。部署矩形为 x/y/宽/高，角色锚点为脚底。分层文件保留限色前合成与各层，采用图按夜路色板导出。",
+  "concept_basis": "D07 的 1-4 铃失效与 5-3 无工具，沿用既有三十关缩略图机位。",
+  "scenes": [
+    {
+      "level": "1-4",
+      "name": "崖下 · 铃失声",
+      "id": "ch01_sc04_cliff_night",
+      "production_order": 13,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "export": "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch01_sc04_cliff_night.png",
+      "master": "docs/assets/art/源文件/两次崖下-v0.0.1/生成母稿/ch01_sc04_cliff_night.png",
+      "master_role": "无角色环境母稿",
+      "master_size": [
+        1672,
+        941
+      ],
+      "layered_source": "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch01_sc04_cliff_night.ora",
+      "placements": [
+        {
+          "layer": "山隘与旧路",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "source": "docs/assets/art/源文件/两次崖下-v0.0.1/生成母稿/ch01_sc04_cliff_night.png"
+        },
+        {
+          "layer": "共用崖檐与石脉",
+          "rect_xywh": [
+            313,
+            -20,
+            648,
+            432
+          ],
+          "asset_id": "cliff_overhang_strata",
+          "source": "docs/assets/art/源文件/全篇共用分件/cliff_overhang_strata/v0.0.1/cliff_overhang_strata.png",
+          "anchor_xy": [
+            865,
+            393
+          ],
+          "light_treatment": "夜间压低明度"
+        },
+        {
+          "layer": "灯晕与落影",
+          "rect_xywh": [
+            427,
+            324,
+            160,
+            108
+          ]
+        },
+        {
+          "layer": "停步的随行魂",
+          "rect_xywh": [
+            361,
+            360,
+            19,
+            29
+          ],
+          "source": "assets/art/common/soul_float.png",
+          "visible_source_bounds": [
+            11,
+            13,
+            21,
+            28
+          ]
+        },
+        {
+          "layer": "主角摇铃 · 击出帧",
+          "rect_xywh": [
+            442,
+            321,
+            120,
+            120
+          ],
+          "source": "assets/art/chr/player/player_bell_short_sheet.png",
+          "source_rect": [
+            96,
+            0,
+            96,
+            96
+          ],
+          "flip_h": false,
+          "anchor_xy": [
+            502,
+            420
+          ],
+          "source_frame": "BellStrike / 第 2 帧（共 2 帧），取静态截面"
+        },
+        {
+          "layer": "手灯",
+          "rect_xywh": [
+            501,
+            393,
+            14,
+            17
+          ],
+          "source": "assets/art/common/lantern_body.png",
+          "visible_source_bounds": [
+            0,
+            0,
+            10,
+            12
+          ]
+        },
+        {
+          "layer": "铜铃与系绳",
+          "rect_xywh": [
+            524,
+            382,
+            8,
+            8
+          ],
+          "source": "assets/art/common/bell.png",
+          "visible_source_bounds": [
+            0,
+            0,
+            4,
+            4
+          ],
+          "cord_xy": [
+            [
+              519,
+              377
+            ],
+            [
+              527,
+              383
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "level": "5-3",
+      "name": "崖下 · 晨色回望",
+      "id": "ch05_sc03_cliff_dawn",
+      "production_order": 14,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "export": "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch05_sc03_cliff_dawn.png",
+      "master": "docs/assets/art/源文件/两次崖下-v0.0.1/生成母稿/ch05_sc03_cliff_dawn.png",
+      "master_role": "无角色环境母稿",
+      "master_size": [
+        1672,
+        941
+      ],
+      "layered_source": "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch05_sc03_cliff_dawn.ora",
+      "placements": [
+        {
+          "layer": "山隘与旧路",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "source": "docs/assets/art/源文件/两次崖下-v0.0.1/生成母稿/ch05_sc03_cliff_dawn.png"
+        },
+        {
+          "layer": "共用崖檐与石脉",
+          "rect_xywh": [
+            313,
+            -20,
+            648,
+            432
+          ],
+          "asset_id": "cliff_overhang_strata",
+          "source": "docs/assets/art/源文件/全篇共用分件/cliff_overhang_strata/v0.0.1/cliff_overhang_strata.png",
+          "anchor_xy": [
+            865,
+            393
+          ],
+          "light_treatment": "晨光提亮斜纹"
+        },
+        {
+          "layer": "晨路脚影",
+          "rect_xywh": [
+            362,
+            414,
+            45,
+            8
+          ]
+        },
+        {
+          "layer": "归途主角 · 向左",
+          "rect_xywh": [
+            324,
+            321,
+            120,
+            120
+          ],
+          "source": "assets/art/chr/player/player_walk_04.png",
+          "source_rect": [
+            0,
+            0,
+            96,
+            96
+          ],
+          "flip_h": true,
+          "anchor_xy": [
+            384,
+            420
+          ]
+        }
+      ]
+    }
+  ],
+  "shared_parts": [
+    {
+      "id": "cliff_overhang_strata",
+      "version": "v0.0.1",
+      "export": "docs/assets/art/源文件/全篇共用分件/cliff_overhang_strata/v0.0.1/cliff_overhang_strata.png",
+      "master": "docs/assets/art/源文件/全篇共用分件/cliff_overhang_strata/v0.0.1/cliff_overhang_strata_master.png",
+      "size": [
+        648,
+        432
+      ],
+      "master_size": [
+        1536,
+        1024
+      ],
+      "frame_count": 1,
+      "anchor": [
+        552,
+        413
+      ],
+      "anchor_type": "右侧崖脚落地点",
+      "facing": "石檐向左，岩柱在右",
+      "visible_bounds_ltrb": [
+        15,
+        0,
+        648,
+        428
+      ],
+      "used_in": [
+        "1-4",
+        "5-3"
+      ]
+    }
+  ],
+  "board": "docs/assets/art/设计稿/两次崖下-v0.0.1/两次崖下同机位合览.png",
+  "progress": "docs/assets/art/设计稿/两次崖下-v0.0.1/全篇进度-14张样板.png",
+  "generation_log": "docs/assets/art/源文件/两次崖下-v0.0.1/生成提示.json"
+}

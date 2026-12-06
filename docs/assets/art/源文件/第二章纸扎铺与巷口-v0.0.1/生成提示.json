@@ -1,0 +1,40 @@
+[
+  {
+    "t": false,
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/2-1-纸扎铺.png",
+      "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc02_alley.png"
+    ],
+    "p": "Wogua, a Chinese supernatural folklore side-scrolling game, authentic detailed retro pixel art. Match the finished art's crisp stepped silhouettes, limited midnight slate blue and ink, old wood, paper buff, tiny muted amber, a few isolated lit edges. Painterly atmosphere built from controlled pixel clusters. Full image without text, lettering, logos, borders, UI. Wide 16:9 level key, ch02-sc01 'shop of a paper effigy maker', quiet and humane, three days after the first journey. Input 1 indicates horizontal blocking only, input 2 exact material style and pixel scale. Broad open-front village workshop across the LEFT two-thirds; see into its warm inner workspace from the cool lane. Inside on left, a grieving middle-aged Chinese mother with rolled-up sleeves sits at a workbench, binding thin split bamboo with her hands. A half-finished PAPER HORSE with uncovered lattice ribs and crumpled pale paper over its neck, a pair of unfinished unpainted upright paper effigies and thin paper offcuts are unmistakable silhouettes in her shop. Subtle amber wick at her bench, no festivity, no bright red decorative lanterns. In front of the threshold, lower center-left, leave clear bare paving at x35–53%, y78–82% for a small separate miniature paper HOUSE and a separate child ghost. Open worn lane on lower right for a returning lantern bearer, distant winter roofs at right under faint mist. Camera fixed at SIDE ELEVATION, horizontal floor at about y82%. Mother is a natural small-scale adult at seated work, about 14% frame height. Dwell on tactile folded sheets and bamboo lattice, avoid clutter in gameplay plane. No children, traveler or miniature house; these will be added as layers. Shop should feel like a place her son worked in.",
+    "id": "ch02_sc01_paper_shop"
+  },
+  {
+    "t": false,
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/2-2-巷口.png",
+      "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc02_alley.png",
+      "docs/assets/art/源文件/全篇共用分件/alley_tiled_wall_passage/v0.0.1/alley_tiled_wall_passage.png"
+    ],
+    "p": "Wogua, a Chinese supernatural folklore side-scrolling game, authentic detailed retro pixel art. Match the finished art's crisp stepped silhouettes, limited midnight slate blue and ink, old wood, paper buff, tiny muted amber, a few isolated lit edges. Painterly atmosphere built from controlled pixel clusters. Full image without text, lettering, logos, borders, UI. Wide 16:9 Chinese village lane mouth at winter night, intimate domestic life. Reference 1 for small house on RIGHT and open left, 2 for palette, reference 3 is a SEPARATE modular courtyard wall which will be composited later, DO NOT paint this wall or any freestanding arch in the open left-middle of this backdrop. Camera side-on across horizontal flagstone street occupying lower quarter. At right an open modest family threshold, glowing amber paper window; outside the doorway, TWO SMALL LIVING Chinese CHILDREN absorbed in a game: one kneels, one leans in, pushing an old wooden spinning top or playing with a small knucklebone on the paving, subtly different silhouettes. Normal warm skin, black hair and everyday clay-red/brown cotton garments. Figures about 10–12 percent of frame height, at x69–82%, feet at y78%. A modest localized pool of warmth at their feet, not glowing outlines. Across left half: recessed dark courtyard and distant cottages, leave x5–46% of the lower midground free to insert the existing tiled screen-wall. Discreet tree branches upper left. Outer lane outside their domestic light on lower center-left should remain open and dark, leaving room for the child ghost to face the playing children, with ample readable separation. Human subject is those two living children only, no spirits, lantern bearer, paper dolls, market, temple or glowing door portal. Deliberate diagonals of light and stone connect door-step to lane.",
+    "id": "ch02_sc02_alley_children"
+  },
+  {
+    "t": true,
+    "refs": [
+      "assets/art/common/soul_float.png",
+      "assets/art/chr/player/player_idle_00.png",
+      "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc02_alley.png"
+    ],
+    "p": "Wogua, a Chinese supernatural folklore side-scrolling game, authentic detailed retro pixel art. Match the finished art's crisp stepped silhouettes, limited midnight slate blue and ink, old wood, paper buff, tiny muted amber, a few isolated lit edges. Painterly atmosphere built from controlled pixel clusters. Full image without text, lettering, logos, borders, UI. ONE isolated full-body true-alpha transparent game sprite, traditional rural Chinese paper-maker's apprentice CHILD SOUL waiting, facing RIGHT in clear three-quarter profile. Child age roughly eight, visibly short, around three-and-a-half heads high with a round cheek, small tied crown tuft with cloth band, plain short patched cross-collar work smock, short calves and feet close together. Hands held tentatively near his own chest, eyes turned right toward the other children; restrained and wistful. Lower hems trail in two slightly tapering wisps, feet lifted, quiet human silhouette still readable. Pale fog-blue and desaturated moon-white paper shades; dark slate internal creases, subtle near-white highlight on brow and sleeves. No warm colors, adult beard, horror wounds, magic particles or huge white halo. Reference 1 ghost material, 2 human shape language only, 3 overall pixel rendering. Deliberate clean pixel silhouette for a final visible size about 30x47 pixels; no fussy patterns. Only the child, one pose, generous genuine alpha all around, no floor shadow, background or placard.",
+    "id": "apprentice_soul_wait"
+  },
+  {
+    "t": true,
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/2-1-纸扎铺.png",
+      "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc02_alley.png"
+    ],
+    "p": "Wogua, a Chinese supernatural folklore side-scrolling game, authentic detailed retro pixel art. Match the finished art's crisp stepped silhouettes, limited midnight slate blue and ink, old wood, paper buff, tiny muted amber, a few isolated lit edges. Painterly atmosphere built from controlled pixel clusters. Full image without text, lettering, logos, borders, UI. True transparent isolated game prop, an unfinished traditional Chinese paper funerary miniature HOUSE, built for the child of a bamboo-paper artisan. Single small tabletop craft model viewed in low side-on three-quarter like a side scrolling game item. LEFT half: creased matte pale buff rice paper covering a tiny front wall with a single square window, paper folds and paste seams. RIGHT half roof and wall left OPEN: dominant clear honey-brown tied bamboo ribs, ridge pole, 3 triangular roof rafters, floor tray, criss-cross lashings. Actual ALPHA THROUGH THE OPEN bamboo cage and outside. Modest handmade one-room rural grey-tiled-roof silhouette executed in paper; no stone plinth or pagoda form. Proportions a bit wider than tall, horizontal. No letters, fire, lamps, people, workshop backdrop, ground shadow. Ref 1 folk story and ref 2 style. Use restrained old parchment and subdued brown dusty shadows lit by small oil wick from left. Chunked pixel artwork that holds at roughly 92×64 pixels.",
+    "id": "paper_house_unfinished"
+  }
+]

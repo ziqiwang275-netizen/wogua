@@ -1,0 +1,75 @@
+[
+  {
+    "id": "ch04_sc01_inner_gate",
+    "transparent": false,
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png",
+      "docs/assets/art/设计稿/第三章同行-氛围样板-v0.0.1/场景/ch03_sc04_temple_street.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/4-1-门内侧.png"
+    ],
+    "prompt": "Wogua, a traditional Chinese folklore side-view game. Authentic high-end retro pixel-art environment with deliberately grouped stepped pixels at the 960x540 working resolution. Very restrained ink navy, gray-blue, worn brown timber and old stone; intimate, human, night. No text, UI, neon, bright fog or cinematic bloom. WIDE 16:9 EMPTY backplate. Reverse shot from the city god TEMPLE interior looking OUT across the same front court toward the temple street. This view looks AWAY from the altar, statue, temple steps and facade of ref1; they are BEHIND the camera. Show the exterior flagstones through the opening with dark shuttered low shop houses of ref2, same roofs and lattice, quiet roof skyline, a little foothill mist, no moon disk. Perspective low enough for side-view characters; street stone walkway at y63-72%, broad flagstone threshold approach and darker interior floor in foreground at y82-100%. Frame only a sliver of inside shadow at bottom; the two massive door jambs, underside of inner lintel and open door leaves will be composited as a separate foreground and MUST be omitted from this empty background plate. No warm glow yet (a passing lantern is added after); subtle cool outside light, faint silver seams of paving. No additional gate or overlit vanishing point, no statues or altar in the opening, no living or dead persons, lights, offerings, text or crowds. Clean simple dark values retain the architectural forms."
+  },
+  {
+    "id": "city_god_gate_inner_frame",
+    "transparent": true,
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/4-1-门内侧.png"
+    ],
+    "prompt": "Wogua, a traditional Chinese folklore side-view game. Authentic high-end retro pixel-art environment with deliberately grouped stepped pixels at the 960x540 working resolution. Very restrained ink navy, gray-blue, worn brown timber and old stone; intimate, human, night. No text, UI, neon, bright fog or cinematic bloom. Create a single TRUE TRANSPARENT architectural FOREGROUND OVERLAY with a wide horizontal 16:9 canvas for a reverse shot from just inside the old city god temple looking OUT. It fills the outer margins like stage wings. Entire center is an OPEN HOLE of TRUE alpha from just below the overhead lintel down to a low threshold. From the room side, both open door leaves recede obliquely against the two lateral walls and reveal worn iron pivot pins, cross rails, no exterior signage. Reconstruct the red-brown paint chipped from the heavy posts, dark carved corbels, faded ragged cloth backs and stone footings from reference 1, under deep blue shade; do NOT draw the deity or altar. Near-silhouette wood along leftmost 16% and rightmost 17%, heavy overhead crossbeam across top 9%, a low, aged stone sill below the opening at y80%, blue-black inside flagstones on lowest 17%; gentle converging perspective of pavement into aperture to unmistakably place viewer inside. Broad opening x18..83%, y14..77% is cutout, permits seeing outdoor actors. Shallow natural neutral outer rim light, NO built-in lamp. No landscape, courtyard, street, sky, solid fill, paper or checkerboard in opening, figures, extra architecture, text, shadow beyond footprint. Tight full-bleed frame; its outer trim can run to canvas edges. Pixel-art game overlay, quiet readable detail."
+  },
+  {
+    "id": "ch04_sc02_ghost_gate",
+    "transparent": false,
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/4-2-鬼门关.png",
+      "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc06_yin_yang_fork.png"
+    ],
+    "prompt": "Wogua, a traditional Chinese folklore side-view game. Authentic high-end retro pixel-art environment with deliberately grouped stepped pixels at the 960x540 working resolution. Very restrained ink navy, gray-blue, worn brown timber and old stone; intimate, human, night. No text, UI, neon, bright fog or cinematic bloom. Wide 16:9 empty environment backplate for a Chinese underworld border crossing. The road just walked appears ONLY to the LEFT as a subdued crooked ribbon of blue-gray damp flagstones curving from x3% in mid-distance into left foreground and across to middle. To the RIGHT it is consumed by almost featureless ink-black shadow, with a very faint dark ground plane to stand on near y80%. Top of frame mostly deep near-black old sky; sparse reeds, a barely visible stone retaining wall, a sliver of fog at the very base of distant hills on left only. The center-right at x60-78% is completely EMPTY to accept a separately drawn checkpoint arch. Visually distinct dark court boundary, no daylight, moon, lanterns or fire. Preserve a few deliberate legible blue planes and strong silhouette contrast, not uniformly black. No gate, street buildings, signs, lighted passage (unlike ref2), decorations, figures or imagery of western hell. No arrows or writing."
+  },
+  {
+    "id": "ghost_checkpoint_arch",
+    "transparent": true,
+    "references": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/三十关缩略图/4-2-鬼门关.png",
+      "assets/art/village/archway.png",
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png"
+    ],
+    "prompt": "Wogua, a traditional Chinese folklore side-view game. Authentic high-end retro pixel-art environment with deliberately grouped stepped pixels at the 960x540 working resolution. Very restrained ink navy, gray-blue, worn brown timber and old stone; intimate, human, night. No text, UI, neon, bright fog or cinematic bloom. ONE isolated weathered underworld checkpoint gate as a TRUE TRANSPARENT game prop, an old Chinese administrative pass. Frontal elevation with a slight view of underside of eaves; full silhouette and both pillar feet in frame. Match the twin squared pillars, simple stepped stone footings and short concave gray-tiled roof of refs 1–2; remaster the converging geometry into one plausible structure, no duplicate roofs or overlapping gates. Worn dark hewn stone posts, old black wood ties and simple ancient mortise joinery, chips and tiny restrained gray-blue highlights on the LEFT faces. A SMALL shallow shelf for inspecting a travel document built into the INNER face of the RIGHT-hand post, waist height. Keep a tall empty passage between posts, entire open space alpha, no crossbar at human height, no solid black hole painted in it. Cold, ancient and quiet, no monsters, lanterns, signs, coffin, skulls, fabricated text, background or floor. No gold/green light. Native about 340x300, clean recognizable silhouette."
+  },
+  {
+    "id": "player_soul_look_back",
+    "transparent": true,
+    "references": [
+      "assets/art/chr/player/player_idle_00.png",
+      "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png"
+    ],
+    "prompt": "Wogua, a traditional Chinese folklore side-view game. Authentic high-end retro pixel-art environment with deliberately grouped stepped pixels at the 960x540 working resolution. Very restrained ink navy, gray-blue, worn brown timber and old stone; intimate, human, night. No text, UI, neon, bright fog or cinematic bloom. A TWO-CEL horizontal game sprite sheet on GENUINE TRANSPARENT alpha, TWO equal cells, two full-body drawings of the SAME adult male ghost protagonist. Use image 1 for exact identity: youthful adult pilgrim with black topknot and trailing cloth head tie, crossed robe, hip satchel and tied trousers. Image 2 is ONLY cool ghost coloration, NEVER make him childlike. Render the adult figure without any lantern, with cool blue-gray cloth and hair, slightly paler face and hands. Frame 1 LEFT CELL: standing with body and face pointing RIGHT, upper body leaning forward a little, hand drawn toward an unseen passing lamp offscreen right. Frame 2 RIGHT CELL: walking body still angled RIGHT, one foot planted toward the right, but FACE, nose and gaze visibly turned LEFT back over his shoulder; empty hands, one trailing arm. Clear anatomy and readable change of gaze for play. Side scroller proportion, about 5.5 heads tall. Matched heights and grounded baseline. Clear transparent gutter, full unclipped feet and hair in each equal half. Solid crisp pixel clusters at adoptable 96x96 frame, no glowing aura, white rim, fog, cast shadow, background, props, numbers or text.\n\nAdopted refinement on the generated sheet:\nCorrect the TARGET horizontal two-pose sprite sheet (first image). Preserve the LEFT pose and palette. In the RIGHT CELL make the look-back readable even when the figure is only 60 pixels tall. TURN HIS HEAD ALL THE WAY TO THE LEFT into an unmistakable LEFT-FACING SIDE PROFILE, NOT a three-quarter portrait, not facing the viewer. His nose and chin PROJECT into transparent space on the LEFT side of his head. Hair mass, topknot and both ribbon tails MUST extend to the RIGHT of the head, and his pale forehead, nose and jaw silhouette must occupy the LEFTMOST edge. Shift his head slightly toward his left shoulder; twist the upper shoulders toward the left. The waist satchel, hips, trousers and striding feet STILL travel to the RIGHT. Strongly separate face highlight and dark hair to resolve at native pixel size. Keep body at reference height and baseline, same adult male Chinese brown-costumed protagonist from second image translated to slate ghost colors of first sheet. Clean muted cold blue-gray, white only in tiny highlights. Same poses/scale/composition/costume otherwise. Two cells only, wide horizontal layout with ample transparent gutter, no floor shadow, no background, no glow, transparent cutout."
+  },
+  {
+    "id": "player_fallen_still",
+    "transparent": true,
+    "references": [
+      {
+        "source": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png",
+        "crop_xywh": [
+          618,
+          393,
+          177,
+          57
+        ]
+      },
+      "assets/art/chr/player/player_idle_00.png"
+    ],
+    "prompt": "Wogua, a traditional Chinese folklore side-view game. Authentic high-end retro pixel-art environment with deliberately grouped stepped pixels at the 960x540 working resolution. Very restrained ink navy, gray-blue, worn brown timber and old stone; intimate, human, night. No text, UI, neon, bright fog or cinematic bloom. Isolate and cleanly redraw just the prone figure from reference 1 into a true-alpha full body pixel sprite for a quiet, non-graphic story beat. Match his black topknot tied in a strip and brown cloth robes of the reference young adult. Same collapsed side-lying curled posture, one bent forearm near cheek, loose sleeve, bent knees, other boot extended; face down and away. Head on the LEFT and feet on the RIGHT, entire silhouette horizontal. Cool dark muted browns, tiny dull warm touches at sleeve and hair. No wound or blood, no ghost, lantern, ground, cast shadow or halo; empty around absolutely all sides. Keep the shape and scale convincing viewed from a short distance. A single isolated object."
+  },
+  {
+    "id": "checkpoint_pass_reader",
+    "transparent": true,
+    "references": [
+      "assets/art/village/archway.png",
+      "docs/assets/art/源文件/全篇共用分件/elder_lantern_keeper_stand/v0.0.1/elder_lantern_keeper_stand.png"
+    ],
+    "prompt": "Wogua, a traditional Chinese folklore side-view game. Authentic high-end retro pixel-art environment with deliberately grouped stepped pixels at the 960x540 working resolution. Very restrained ink navy, gray-blue, worn brown timber and old stone; intimate, human, night. No text, UI, neon, bright fog or cinematic bloom. Single full-body ancient Chinese underworld pass examiner, a quiet minor civil functionary rather than a martial guard. True transparent background. Facing LEFT, head bowed and sleeves brought together in front of waist reading a small unfolded pale buff oblong paper travel permit held between his hands, a single faint dull red stamp on the paper, NO legible text. Older narrow profile in dark charcoal blue long robe, straight old gauze or cloth cap, aged cloth and soft shoes; keep face subdued and away from camera. Restrained cold reflected light from left. Paper and gesture must be distinct from the dark sleeves, small paper not a large bound book. Native visible height ~90-100 pixels. No light, lantern, weapons, chains, spiky fantasy gear, stage, desk or surrounding ground. Whole figure in frame, no aura, no floating objects or text."
+  }
+]

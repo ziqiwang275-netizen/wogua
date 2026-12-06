@@ -1,0 +1,414 @@
+{
+  "batch": "两次渡口与江心-v0.0.1",
+  "version": "v0.0.1",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "coordinate_system": "左上原点，像素单位。场景锚点在左上。共用件锚点均为单帧画布局部坐标。",
+  "sources": "生成母稿与 ORA 保存限色前的环境色。三张场景采用图与三件透明分件按夜路色板导出。",
+  "scenes": [
+    {
+      "level": "1-5",
+      "id": "ch01_sc05_ferry_night",
+      "name": "渡口 · 隔水候舟",
+      "production_order": 10,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "export": "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch01_sc05_ferry_night.png",
+      "master": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/生成母稿/ch01_sc05_ferry_night.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "layered_source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch01_sc05_ferry_night.ora",
+      "placements": [
+        {
+          "layer": "舟影与水线",
+          "rect_xywh": [
+            508,
+            367,
+            332,
+            68
+          ],
+          "derived_from": "ferry_skiff_hull"
+        },
+        {
+          "layer": "入水石阶 · 岸线过渡",
+          "rect_xywh": [
+            296,
+            374,
+            176,
+            60
+          ],
+          "asset_id": "ferry_landing_steps",
+          "source": "docs/assets/art/源文件/全篇共用分件/ferry_landing_steps/v0.0.1/ferry_landing_steps.png",
+          "anchor_xy": [
+            384,
+            430
+          ],
+          "treatment": "采用图边缘按岸线渐隐，原件保留完整"
+        },
+        {
+          "layer": "旧供桌",
+          "rect_xywh": [
+            96,
+            348,
+            87,
+            36
+          ],
+          "source": "assets/art/cemetery/offering_table.png",
+          "visible_source_rect_ltrb": [
+            0,
+            0,
+            110,
+            46
+          ]
+        },
+        {
+          "layer": "素供碟",
+          "rect_xywh": [
+            127,
+            343,
+            21,
+            8
+          ],
+          "source": "assets/art/cemetery/offering_plate.png",
+          "visible_source_rect_ltrb": [
+            2,
+            2,
+            26,
+            10
+          ]
+        },
+        {
+          "layer": "随行魂",
+          "rect_xywh": [
+            197,
+            351,
+            18,
+            27
+          ],
+          "source": "assets/art/common/soul_float.png",
+          "visible_source_rect_ltrb": [
+            11,
+            13,
+            21,
+            28
+          ]
+        },
+        {
+          "layer": "木渡舟",
+          "rect_xywh": [
+            508,
+            367,
+            332,
+            68
+          ],
+          "asset_id": "ferry_skiff_hull",
+          "source": "docs/assets/art/源文件/全篇共用分件/ferry_skiff_hull/v0.0.1/ferry_skiff_hull.png",
+          "anchor_xy": [
+            674,
+            429
+          ]
+        },
+        {
+          "layer": "无脸船夫",
+          "rect_xywh": [
+            708,
+            308,
+            72,
+            96
+          ],
+          "asset_id": "faceless_ferryman_pole",
+          "source": "docs/assets/art/源文件/全篇共用分件/faceless_ferryman_pole/v0.0.1/faceless_ferryman_pole.png",
+          "anchor_xy": [
+            748,
+            400
+          ]
+        },
+        {
+          "layer": "灯晕与落光",
+          "rect_xywh": [
+            230,
+            335,
+            85,
+            69
+          ]
+        },
+        {
+          "layer": "提灯人",
+          "rect_xywh": [
+            237,
+            315,
+            30,
+            72
+          ],
+          "source": "assets/art/chr/player/player_idle_00.png",
+          "visible_source_rect_ltrb": [
+            35,
+            19,
+            60,
+            79
+          ]
+        },
+        {
+          "layer": "手灯",
+          "rect_xywh": [
+            261,
+            351,
+            12,
+            14
+          ],
+          "source": "assets/art/common/lantern_body.png",
+          "visible_source_rect_ltrb": [
+            0,
+            0,
+            10,
+            12
+          ]
+        },
+        {
+          "layer": "近侧船舷遮挡",
+          "rect_xywh": [
+            508,
+            367,
+            332,
+            68
+          ],
+          "derived_from": "ferry_skiff_hull"
+        }
+      ]
+    },
+    {
+      "level": "5-1",
+      "id": "ch05_sc01_ferry_return",
+      "name": "渡口 · 原舟归岸",
+      "production_order": 11,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "export": "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc01_ferry_return.png",
+      "master": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/生成母稿/ch05_sc01_ferry_return.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "layered_source": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/分层/ch05_sc01_ferry_return.ora",
+      "placements": [
+        {
+          "layer": "舟影与水线",
+          "rect_xywh": [
+            402,
+            378,
+            332,
+            68
+          ],
+          "derived_from": "ferry_skiff_hull"
+        },
+        {
+          "layer": "入水石阶 · 岸线过渡",
+          "rect_xywh": [
+            296,
+            374,
+            176,
+            60
+          ],
+          "asset_id": "ferry_landing_steps",
+          "source": "docs/assets/art/源文件/全篇共用分件/ferry_landing_steps/v0.0.1/ferry_landing_steps.png",
+          "anchor_xy": [
+            384,
+            430
+          ],
+          "treatment": "采用图边缘按岸线渐隐，原件保留完整"
+        },
+        {
+          "layer": "旧供桌",
+          "rect_xywh": [
+            96,
+            348,
+            87,
+            36
+          ],
+          "source": "assets/art/cemetery/offering_table.png",
+          "visible_source_rect_ltrb": [
+            0,
+            0,
+            110,
+            46
+          ]
+        },
+        {
+          "layer": "木渡舟",
+          "rect_xywh": [
+            402,
+            378,
+            332,
+            68
+          ],
+          "asset_id": "ferry_skiff_hull",
+          "source": "docs/assets/art/源文件/全篇共用分件/ferry_skiff_hull/v0.0.1/ferry_skiff_hull.png",
+          "anchor_xy": [
+            568,
+            440
+          ]
+        },
+        {
+          "layer": "无脸船夫",
+          "rect_xywh": [
+            602,
+            319,
+            72,
+            96
+          ],
+          "asset_id": "faceless_ferryman_pole",
+          "source": "docs/assets/art/源文件/全篇共用分件/faceless_ferryman_pole/v0.0.1/faceless_ferryman_pole.png",
+          "anchor_xy": [
+            642,
+            411
+          ]
+        },
+        {
+          "layer": "提灯人",
+          "rect_xywh": [
+            473,
+            344,
+            30,
+            72
+          ],
+          "source": "assets/art/chr/player/player_idle_00.png",
+          "visible_source_rect_ltrb": [
+            35,
+            19,
+            60,
+            79
+          ]
+        },
+        {
+          "layer": "近侧船舷遮挡",
+          "rect_xywh": [
+            402,
+            378,
+            332,
+            68
+          ],
+          "derived_from": "ferry_skiff_hull"
+        }
+      ]
+    },
+    {
+      "level": "5-2",
+      "id": "ch05_sc02_midriver",
+      "name": "江心 · 舟中看水",
+      "production_order": 12,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "export": "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc02_midriver.png",
+      "master": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/生成母稿/ch05_sc02_midriver.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "perspective_reference": "docs/assets/art/源文件/全篇共用分件/ferry_skiff_hull/v0.0.1/ferry_skiff_hull.png",
+      "view": "船内另绘，沿用舟身补板、双绑绳、船首旧绳及主角头巾"
+    }
+  ],
+  "shared_parts": [
+    {
+      "id": "ferry_skiff_hull",
+      "export": "docs/assets/art/源文件/全篇共用分件/ferry_skiff_hull/v0.0.1/ferry_skiff_hull.png",
+      "master": "docs/assets/art/源文件/全篇共用分件/ferry_skiff_hull/v0.0.1/ferry_skiff_hull_master.png",
+      "size": [
+        332,
+        68
+      ],
+      "master_size": [
+        2021,
+        778
+      ],
+      "frame_count": 1,
+      "anchor": [
+        166,
+        62
+      ],
+      "anchor_type": "水线中点",
+      "facing": "船头向左",
+      "use": {
+        "1-5": "分层采用",
+        "5-1": "分层采用",
+        "5-2": "船内视角生成参考"
+      }
+    },
+    {
+      "id": "faceless_ferryman_pole",
+      "export": "docs/assets/art/源文件/全篇共用分件/faceless_ferryman_pole/v0.0.1/faceless_ferryman_pole.png",
+      "master": "docs/assets/art/源文件/全篇共用分件/faceless_ferryman_pole/v0.0.1/faceless_ferryman_pole_master.png",
+      "size": [
+        72,
+        96
+      ],
+      "master_size": [
+        1024,
+        1536
+      ],
+      "frame_count": 1,
+      "anchor": [
+        40,
+        92
+      ],
+      "anchor_type": "双脚之间",
+      "facing": "朝左",
+      "use": {
+        "1-5": "分层采用",
+        "5-1": "分层采用"
+      }
+    },
+    {
+      "id": "ferry_landing_steps",
+      "export": "docs/assets/art/源文件/全篇共用分件/ferry_landing_steps/v0.0.1/ferry_landing_steps.png",
+      "master": "docs/assets/art/源文件/全篇共用分件/ferry_landing_steps/v0.0.1/ferry_landing_steps_master.png",
+      "size": [
+        176,
+        60
+      ],
+      "master_size": [
+        2021,
+        778
+      ],
+      "frame_count": 1,
+      "anchor": [
+        88,
+        56
+      ],
+      "anchor_type": "最低阶底边中点投影",
+      "facing": "向右下水",
+      "use": {
+        "1-5": "分层采用",
+        "5-1": "分层采用"
+      }
+    }
+  ],
+  "generation_log": "docs/assets/art/源文件/两次渡口与江心-v0.0.1/生成提示.json",
+  "board": "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/两次渡口与江心合览.png",
+  "progress": "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/全篇进度-12张样板.png"
+}

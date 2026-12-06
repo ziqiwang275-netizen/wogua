@@ -1,0 +1,292 @@
+{
+  "batch": "第二章纸扎铺与巷口-v0.0.1",
+  "version": "v0.0.1",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "coordinates": "场景锚点为左上，坐标为像素。分件锚点为脚下或底座边界。ORA 保留限色前合成和可编辑图层。",
+  "scenes": [
+    {
+      "level": "2-1",
+      "name": "纸扎铺",
+      "id": "ch02_sc01_paper_shop",
+      "production_order": 18,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "export": "docs/assets/art/设计稿/第二章纸扎铺与巷口-v0.0.1/场景/ch02_sc01_paper_shop.png",
+      "master": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/生成母稿/ch02_sc01_paper_shop.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "master_role": "环境含扎纸的母亲、纸马与纸人",
+      "layered_source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc01_paper_shop.ora",
+      "placements": [
+        {
+          "layer": "环境与店内人物",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/生成母稿/ch02_sc01_paper_shop.png"
+        },
+        {
+          "layer": "纸房底影",
+          "rect_xywh": [
+            345,
+            419,
+            110,
+            9
+          ]
+        },
+        {
+          "layer": "半糊纸房",
+          "rect_xywh": [
+            348,
+            358,
+            104,
+            74
+          ],
+          "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分件/paper_house_unfinished/paper_house_unfinished.png",
+          "rgb_multiplier": 0.99,
+          "asset_id": "paper_house_unfinished",
+          "anchor_xy": [
+            400,
+            428
+          ]
+        },
+        {
+          "layer": "纸扎学徒幼魂",
+          "rect_xywh": [
+            434,
+            342,
+            65,
+            97
+          ],
+          "source": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+          "flip_h": true,
+          "asset_id": "apprentice_soul_wait",
+          "anchor_xy": [
+            466,
+            434
+          ]
+        },
+        {
+          "layer": "手灯光与落影",
+          "lamp_center": [
+            730,
+            404
+          ],
+          "ground_center": [
+            741,
+            452
+          ]
+        },
+        {
+          "layer": "提灯人",
+          "rect_xywh": [
+            636,
+            279,
+            210,
+            210
+          ],
+          "source": "assets/art/chr/player/player_idle_00.png",
+          "flip_h": true,
+          "anchor_xy": [
+            741,
+            452
+          ]
+        },
+        {
+          "layer": "手灯",
+          "rect_xywh": [
+            720,
+            393,
+            18,
+            22
+          ],
+          "source": "assets/art/common/lantern_body.png"
+        }
+      ]
+    },
+    {
+      "level": "2-2",
+      "name": "巷口",
+      "id": "ch02_sc02_alley_children",
+      "production_order": 19,
+      "status": "全幅概念待人工审",
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "export": "docs/assets/art/设计稿/第二章纸扎铺与巷口-v0.0.1/场景/ch02_sc02_alley_children.png",
+      "master": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/生成母稿/ch02_sc02_alley_children.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "master_role": "环境含门口玩陀螺的两个孩子",
+      "layered_source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分层/ch02_sc02_alley_children.ora",
+      "placements": [
+        {
+          "layer": "巷口与玩陀螺的孩子",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ],
+          "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/生成母稿/ch02_sc02_alley_children.png"
+        },
+        {
+          "layer": "墙根压影",
+          "rect_xywh": [
+            -25,
+            410,
+            507,
+            15
+          ]
+        },
+        {
+          "layer": "瓦檐院墙与穿门",
+          "rect_xywh": [
+            -40,
+            237,
+            540,
+            187
+          ],
+          "source": "docs/assets/art/源文件/全篇共用分件/alley_tiled_wall_passage/v0.0.1/alley_tiled_wall_passage.png",
+          "rgb_multiplier": 0.67,
+          "asset_id": "alley_tiled_wall_passage",
+          "anchor_xy": [
+            334,
+            416
+          ]
+        },
+        {
+          "layer": "纸扎学徒幼魂",
+          "rect_xywh": [
+            486,
+            339,
+            65,
+            97
+          ],
+          "source": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+          "asset_id": "apprentice_soul_wait",
+          "anchor_xy": [
+            518,
+            431
+          ]
+        },
+        {
+          "layer": "手灯光与落影",
+          "lamp_center": [
+            250,
+            402
+          ],
+          "ground_center": [
+            240,
+            453
+          ]
+        },
+        {
+          "layer": "提灯人",
+          "rect_xywh": [
+            135,
+            280,
+            210,
+            210
+          ],
+          "source": "assets/art/chr/player/player_idle_00.png",
+          "anchor_xy": [
+            240,
+            453
+          ]
+        },
+        {
+          "layer": "手灯",
+          "rect_xywh": [
+            242,
+            393,
+            18,
+            22
+          ],
+          "source": "assets/art/common/lantern_body.png"
+        }
+      ]
+    }
+  ],
+  "parts": [
+    {
+      "id": "apprentice_soul_wait",
+      "export": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+      "master": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait_master.png",
+      "size": [
+        48,
+        72
+      ],
+      "master_size": [
+        1001,
+        1572
+      ],
+      "frame_count": 1,
+      "anchor": [
+        24,
+        68
+      ],
+      "anchor_type": "脚底部署点",
+      "facing": "向右",
+      "used_in": [
+        "2-1",
+        "2-2"
+      ]
+    },
+    {
+      "id": "paper_house_unfinished",
+      "export": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分件/paper_house_unfinished/paper_house_unfinished.png",
+      "master": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分件/paper_house_unfinished/paper_house_unfinished_master.png",
+      "size": [
+        96,
+        68
+      ],
+      "master_size": [
+        1499,
+        1049
+      ],
+      "frame_count": 1,
+      "anchor": [
+        48,
+        64
+      ],
+      "anchor_type": "纸房底座中点",
+      "facing": "糊纸在左，竹骨在右",
+      "used_in": [
+        "2-1"
+      ]
+    }
+  ],
+  "existing_parts": [
+    {
+      "id": "alley_tiled_wall_passage",
+      "export": "docs/assets/art/源文件/全篇共用分件/alley_tiled_wall_passage/v0.0.1/alley_tiled_wall_passage.png",
+      "source_level": "1-2",
+      "reused_in": "2-2"
+    }
+  ],
+  "board": "docs/assets/art/设计稿/第二章纸扎铺与巷口-v0.0.1/纸扎铺与巷口合览.png",
+  "progress": "docs/assets/art/设计稿/第二章纸扎铺与巷口-v0.0.1/全篇进度-19张样板.png",
+  "generation_log": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/生成提示.json"
+}

@@ -1,0 +1,408 @@
+{
+  "batch": "第五章祠堂与供桌-v0.0.1",
+  "version": "v0.0.1",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "coordinates": "场景与分件从未裁切画布左上计像素。所有采用图均为静态单帧。图层由底至顶记录，ORA 保留输出 D09 限色前的合成。",
+  "scenes": [
+    {
+      "id": "ch05_sc04_closed_hall",
+      "level": "5-4",
+      "name": "祠堂",
+      "production_order": 24,
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "status": "全幅概念待人工审",
+      "master": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/生成母稿/ch05_sc04_closed_hall.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "export": "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/场景/ch05_sc04_closed_hall.png",
+      "layered_source": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分层/ch05_sc04_closed_hall.ora",
+      "placements": [
+        {
+          "layer": "晨色石院",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/生成母稿/ch05_sc04_closed_hall.png",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ]
+        },
+        {
+          "layer": "屋基落影",
+          "kind": "shadow",
+          "alpha": 150,
+          "rect_xywh": [
+            134,
+            376,
+            440,
+            45
+          ]
+        },
+        {
+          "layer": "回程祠堂闭门立面",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/ancestral_hall_closed/ancestral_hall_closed.png",
+          "asset_id": "ancestral_hall_closed",
+          "flip_h": false,
+          "anchor_xy": [
+            347,
+            401
+          ],
+          "rect_xywh": [
+            147,
+            69,
+            400,
+            336
+          ]
+        },
+        {
+          "layer": "阶前脚影",
+          "kind": "shadow",
+          "alpha": 148,
+          "rect_xywh": [
+            566,
+            413,
+            62,
+            12
+          ]
+        },
+        {
+          "layer": "提灯人待机第 1 帧",
+          "kind": "image",
+          "source": "assets/art/chr/player/player_idle_00.png",
+          "asset_id": "player_idle_00",
+          "flip_h": true,
+          "anchor_xy": [
+            597,
+            420
+          ],
+          "rect_xywh": [
+            522,
+            297,
+            150,
+            150
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch05_sc05_offering_table",
+      "level": "5-5",
+      "name": "供桌",
+      "production_order": 25,
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "status": "全幅概念待人工审",
+      "master": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/生成母稿/ch05_sc05_offering_table.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "export": "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/场景/ch05_sc05_offering_table.png",
+      "layered_source": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分层/ch05_sc05_offering_table.ora",
+      "placements": [
+        {
+          "layer": "老槐与墓道",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/生成母稿/ch05_sc05_offering_table.png",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ]
+        },
+        {
+          "layer": "桌下阴影",
+          "kind": "shadow",
+          "alpha": 128,
+          "rect_xywh": [
+            330,
+            410,
+            230,
+            23
+          ]
+        },
+        {
+          "layer": "左侧桌足落影",
+          "kind": "shadow",
+          "alpha": 120,
+          "rect_xywh": [
+            324,
+            416,
+            58,
+            10
+          ]
+        },
+        {
+          "layer": "右侧桌足落影",
+          "kind": "shadow",
+          "alpha": 118,
+          "rect_xywh": [
+            493,
+            416,
+            58,
+            10
+          ]
+        },
+        {
+          "layer": "墓地旧供桌",
+          "kind": "image",
+          "source": "assets/art/cemetery/offering_table.png",
+          "asset_id": "offering_table",
+          "flip_h": false,
+          "anchor_xy": [
+            442,
+            422
+          ],
+          "rect_xywh": [
+            343,
+            349,
+            199,
+            73
+          ]
+        },
+        {
+          "layer": "旧供碟与三枚素包",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/offering_plate_dawn/offering_plate_dawn.png",
+          "asset_id": "offering_plate_dawn",
+          "flip_h": false,
+          "anchor_xy": [
+            437,
+            352
+          ],
+          "rect_xywh": [
+            402,
+            317,
+            70,
+            38
+          ]
+        },
+        {
+          "layer": "停步脚影",
+          "kind": "shadow",
+          "alpha": 153,
+          "rect_xywh": [
+            551,
+            419,
+            60,
+            11
+          ]
+        },
+        {
+          "layer": "归途停步垂目",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/player_return_look_down/player_return_look_down.png",
+          "asset_id": "player_return_look_down",
+          "flip_h": false,
+          "anchor_xy": [
+            580,
+            424
+          ],
+          "rect_xywh": [
+            494,
+            282,
+            172,
+            172
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "ancestral_hall_closed",
+      "name": "回程祠堂闭门立面",
+      "frame_count": 1,
+      "size": [
+        400,
+        336
+      ],
+      "anchor": [
+        200,
+        332
+      ],
+      "anchor_role": "阶下台基底线中心",
+      "facing": "正面",
+      "export": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/ancestral_hall_closed/ancestral_hall_closed.png",
+      "master": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/ancestral_hall_closed/ancestral_hall_closed_master.png",
+      "master_size": [
+        1450,
+        1085
+      ],
+      "alpha_bbox": [
+        5,
+        4,
+        395,
+        332
+      ],
+      "used_in": [
+        "5-4"
+      ],
+      "source_status": "本批新制"
+    },
+    {
+      "id": "player_return_look_down",
+      "name": "归途停步垂目",
+      "frame_count": 1,
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        79
+      ],
+      "anchor_role": "足底",
+      "facing": "左",
+      "export": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/player_return_look_down/player_return_look_down.png",
+      "master": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/player_return_look_down/player_return_look_down_master.png",
+      "master_size": [
+        1254,
+        1254
+      ],
+      "alpha_bbox": [
+        40,
+        19,
+        60,
+        79
+      ],
+      "used_in": [
+        "5-5"
+      ],
+      "source_status": "本批新制"
+    },
+    {
+      "id": "offering_table",
+      "name": "墓地旧供桌",
+      "frame_count": 1,
+      "size": [
+        110,
+        46
+      ],
+      "anchor": [
+        55,
+        46
+      ],
+      "anchor_role": "底线中心",
+      "facing": "正面",
+      "export": "assets/art/cemetery/offering_table.png",
+      "used_in": [
+        "5-5"
+      ],
+      "source_status": "直接引用现有采用图"
+    },
+    {
+      "id": "offering_plate_dawn",
+      "name": "旧供碟与三枚素包",
+      "frame_count": 1,
+      "size": [
+        64,
+        36
+      ],
+      "anchor": [
+        32,
+        33
+      ],
+      "anchor_role": "盘底中央",
+      "facing": "正面",
+      "export": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/offering_plate_dawn/offering_plate_dawn.png",
+      "master": "docs/assets/art/源文件/两图关键地标-v0.0.1/原画/offering_master.png",
+      "master_size": [
+        1536,
+        1024
+      ],
+      "source_rect_xywh": [
+        574,
+        115,
+        382,
+        200
+      ],
+      "reference": "assets/art/cemetery/offering_plate.png",
+      "alpha_bbox": [
+        4,
+        4,
+        60,
+        33
+      ],
+      "used_in": [
+        "5-5"
+      ],
+      "source_status": "从墓地供桌与供碟既有母稿取同一碟素包，按本镜头尺寸重新导出"
+    },
+    {
+      "id": "player_idle_00",
+      "name": "提灯人待机第 1 帧",
+      "frame_count": 1,
+      "size": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        79
+      ],
+      "anchor_role": "足底",
+      "facing": "原图朝右，本批镜像朝左",
+      "export": "assets/art/chr/player/player_idle_00.png",
+      "used_in": [
+        "5-4"
+      ],
+      "source_status": "直接引用现有采用图"
+    }
+  ],
+  "chapter_pages": [
+    {
+      "level": "5-1",
+      "title": "渡口",
+      "source": "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc01_ferry_return.png"
+    },
+    {
+      "level": "5-2",
+      "title": "江心",
+      "source": "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc02_midriver.png"
+    },
+    {
+      "level": "5-3",
+      "title": "崖下",
+      "source": "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch05_sc03_cliff_dawn.png"
+    },
+    {
+      "level": "5-4",
+      "title": "祠堂",
+      "source": "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/场景/ch05_sc04_closed_hall.png"
+    },
+    {
+      "level": "5-5",
+      "title": "供桌",
+      "source": "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/场景/ch05_sc05_offering_table.png"
+    },
+    {
+      "level": "5-6",
+      "title": "村口",
+      "source": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/5-6-终章村口.png"
+    }
+  ],
+  "review_board": "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/祠堂与供桌合览.png",
+  "chapter_board": "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/第五章六关合览.png",
+  "progress_board": "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/全篇进度-25张样板.png"
+}

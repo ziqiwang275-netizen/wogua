@@ -1,0 +1,639 @@
+{
+  "batch": "第四章门内侧与鬼门关-v0.0.1",
+  "version": "v0.0.1",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "coordinates": "尺寸单位为原画像素，锚点从未裁边的单帧画布左上起算。ORA 保存限色前的可编辑合成。两个魂身格按叙事状态分别取用。",
+  "scenes": [
+    {
+      "id": "ch04_sc01_inner_gate",
+      "level": "4-1",
+      "name": "门内侧",
+      "production_order": 26,
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "status": "全幅概念待人工审",
+      "master": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/生成母稿/ch04_sc01_inner_gate.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "export": "docs/assets/art/设计稿/第四章门内侧与鬼门关-v0.0.1/场景/ch04_sc01_inner_gate.png",
+      "layered_source": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分层/ch04_sc01_inner_gate.ora",
+      "continuity": {
+        "reference": "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/3-5-城隍庙.png",
+        "note": "从城隍庙门内往外看，门外倒地身形相对 3-5 镜像；主角魂身无灯无脚影。"
+      },
+      "placements": [
+        {
+          "layer": "门外庙街",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/生成母稿/ch04_sc01_inner_gate.png",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ]
+        },
+        {
+          "layer": "倒地身形的接地暗部",
+          "kind": "shadow",
+          "rgb": [
+            13,
+            17,
+            23
+          ],
+          "alpha": 125,
+          "rect_xywh": [
+            270,
+            380,
+            137,
+            14
+          ]
+        },
+        {
+          "layer": "提灯人倒地身形",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/player_fallen_still/player_fallen_still.png",
+          "asset_id": "player_fallen_still",
+          "frame": 0,
+          "flip_h": true,
+          "opacity": 1.0,
+          "rgb_multiplier": 0.83,
+          "anchor_xy": [
+            339,
+            388
+          ],
+          "rect_xywh": [
+            270,
+            347,
+            137,
+            45
+          ]
+        },
+        {
+          "layer": "过路老人脚影",
+          "kind": "shadow",
+          "rgb": [
+            13,
+            17,
+            23
+          ],
+          "alpha": 140,
+          "rect_xywh": [
+            566,
+            369,
+            66,
+            15
+          ]
+        },
+        {
+          "layer": "手灯映在门外石板",
+          "kind": "light",
+          "rgb": [
+            228,
+            182,
+            119
+          ],
+          "alpha": 80,
+          "rect_xywh": [
+            567,
+            356,
+            148,
+            30
+          ]
+        },
+        {
+          "layer": "手灯局部暖光",
+          "kind": "light",
+          "rgb": [
+            228,
+            182,
+            119
+          ],
+          "alpha": 117,
+          "rect_xywh": [
+            580,
+            265,
+            121,
+            91
+          ]
+        },
+        {
+          "layer": "过路提灯老人",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/全篇共用分件/elder_lantern_keeper_stand/v0.0.1/elder_lantern_keeper_stand.png",
+          "asset_id": "elder_lantern_keeper_stand",
+          "frame": 0,
+          "flip_h": false,
+          "opacity": 1.0,
+          "rgb_multiplier": 1.0,
+          "anchor_xy": [
+            608,
+            378
+          ],
+          "rect_xywh": [
+            553,
+            245,
+            110,
+            140
+          ]
+        },
+        {
+          "layer": "城隍庙门扉内侧",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/city_god_gate_inner_frame/city_god_gate_inner_frame.png",
+          "asset_id": "city_god_gate_inner_frame",
+          "frame": 0,
+          "flip_h": false,
+          "opacity": 1.0,
+          "rgb_multiplier": 1.0,
+          "anchor_xy": [
+            480,
+            423
+          ],
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ]
+        },
+        {
+          "layer": "过路灯掠过石槛",
+          "kind": "sill_glint",
+          "rgb": [
+            228,
+            182,
+            119
+          ],
+          "alpha": 87,
+          "rect_xywh": [
+            494,
+            419,
+            150,
+            18
+          ]
+        },
+        {
+          "layer": "主角魂身 · 受灯牵引与回首 · 受灯牵引",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+          "asset_id": "player_soul_look_back",
+          "frame": 0,
+          "flip_h": false,
+          "opacity": 0.87,
+          "rgb_multiplier": 1.0,
+          "anchor_xy": [
+            469,
+            478
+          ],
+          "rect_xywh": [
+            378,
+            328,
+            182,
+            182
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ch04_sc02_ghost_gate",
+      "level": "4-2",
+      "name": "鬼门关",
+      "production_order": 27,
+      "size": [
+        960,
+        540
+      ],
+      "frame_count": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "status": "全幅概念待人工审",
+      "master": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/生成母稿/ch04_sc02_ghost_gate.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "export": "docs/assets/art/设计稿/第四章门内侧与鬼门关-v0.0.1/场景/ch04_sc02_ghost_gate.png",
+      "layered_source": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分层/ch04_sc02_ghost_gate.ora",
+      "continuity": {
+        "reference": "docs/assets/art/设计稿/第一章小巷山路与阴阳路口-v0.0.1/场景/ch01_sc06_yin_yang_fork.png",
+        "note": "沿用 1-6 的界碑。来路留出可辨的青石，前路隐入暗处。"
+      },
+      "placements": [
+        {
+          "layer": "回首可见的石路",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/生成母稿/ch04_sc02_ghost_gate.png",
+          "rect_xywh": [
+            0,
+            0,
+            960,
+            540
+          ]
+        },
+        {
+          "layer": "来路旧界碑",
+          "kind": "image",
+          "source": "assets/art/cemetery/tombstone_gate.png",
+          "asset_id": "tombstone_gate",
+          "frame": 0,
+          "flip_h": false,
+          "opacity": 1.0,
+          "rgb_multiplier": 0.61,
+          "anchor_xy": [
+            175,
+            413
+          ],
+          "rect_xywh": [
+            153,
+            352,
+            45,
+            61
+          ]
+        },
+        {
+          "layer": "关柱脚下",
+          "kind": "shadow",
+          "rgb": [
+            13,
+            17,
+            23
+          ],
+          "alpha": 132,
+          "rect_xywh": [
+            483,
+            414,
+            258,
+            29
+          ]
+        },
+        {
+          "layer": "鬼门关验引门楼",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/ghost_checkpoint_arch/ghost_checkpoint_arch.png",
+          "asset_id": "ghost_checkpoint_arch",
+          "frame": 0,
+          "flip_h": false,
+          "opacity": 1.0,
+          "rgb_multiplier": 0.78,
+          "anchor_xy": [
+            615,
+            435
+          ],
+          "rect_xywh": [
+            487,
+            135,
+            256,
+            304
+          ]
+        },
+        {
+          "layer": "验引吏脚下",
+          "kind": "shadow",
+          "rgb": [
+            13,
+            17,
+            23
+          ],
+          "alpha": 101,
+          "rect_xywh": [
+            623,
+            421,
+            57,
+            15
+          ]
+        },
+        {
+          "layer": "验引吏与展开路引",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/checkpoint_pass_reader/checkpoint_pass_reader.png",
+          "asset_id": "checkpoint_pass_reader",
+          "frame": 0,
+          "flip_h": false,
+          "opacity": 1.0,
+          "rgb_multiplier": 0.91,
+          "anchor_xy": [
+            648,
+            432
+          ],
+          "rect_xywh": [
+            612,
+            313,
+            72,
+            126
+          ]
+        },
+        {
+          "layer": "主角魂身 · 受灯牵引与回首 · 回首认路",
+          "kind": "image",
+          "source": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png",
+          "asset_id": "player_soul_look_back",
+          "frame": 1,
+          "flip_h": false,
+          "opacity": 0.9,
+          "rgb_multiplier": 1.0,
+          "anchor_xy": [
+            571,
+            434
+          ],
+          "rect_xywh": [
+            496,
+            311,
+            149,
+            149
+          ]
+        }
+      ]
+    }
+  ],
+  "assets": [
+    {
+      "id": "city_god_gate_inner_frame",
+      "name": "城隍庙门扉内侧",
+      "master": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/city_god_gate_inner_frame/city_god_gate_inner_frame_master.png",
+      "master_size": [
+        1672,
+        941
+      ],
+      "frames": [
+        "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/city_god_gate_inner_frame/city_god_gate_inner_frame.png"
+      ],
+      "sheet": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/city_god_gate_inner_frame/city_god_gate_inner_frame.png",
+      "frame_count": 1,
+      "size": [
+        960,
+        540
+      ],
+      "sheet_size": [
+        960,
+        540
+      ],
+      "anchor": [
+        480,
+        423
+      ],
+      "anchor_role": "门槛上沿中点",
+      "facing": "从内向外",
+      "used_in": [
+        "4-1"
+      ],
+      "alpha_bbox": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ],
+      "playback": "静态单帧"
+    },
+    {
+      "id": "ghost_checkpoint_arch",
+      "name": "鬼门关验引门楼",
+      "master": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/ghost_checkpoint_arch/ghost_checkpoint_arch_master.png",
+      "master_size": [
+        1334,
+        1179
+      ],
+      "frames": [
+        "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/ghost_checkpoint_arch/ghost_checkpoint_arch.png"
+      ],
+      "sheet": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/ghost_checkpoint_arch/ghost_checkpoint_arch.png",
+      "frame_count": 1,
+      "size": [
+        256,
+        304
+      ],
+      "sheet_size": [
+        256,
+        304
+      ],
+      "anchor": [
+        128,
+        300
+      ],
+      "anchor_role": "双柱落地基线中心",
+      "facing": "正面",
+      "used_in": [
+        "4-2"
+      ],
+      "alpha_bbox": [
+        [
+          8,
+          4,
+          247,
+          300
+        ]
+      ],
+      "playback": "静态单帧"
+    },
+    {
+      "id": "player_fallen_still",
+      "name": "提灯人倒地身形",
+      "master": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/player_fallen_still/player_fallen_still_master.png",
+      "master_size": [
+        2172,
+        724
+      ],
+      "frames": [
+        "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/player_fallen_still/player_fallen_still.png"
+      ],
+      "sheet": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/player_fallen_still/player_fallen_still.png",
+      "frame_count": 1,
+      "size": [
+        120,
+        40
+      ],
+      "sheet_size": [
+        120,
+        40
+      ],
+      "anchor": [
+        60,
+        36
+      ],
+      "anchor_role": "身形贴地基线中心",
+      "facing": "头朝左，反打镜像朝右",
+      "used_in": [
+        "4-1"
+      ],
+      "alpha_bbox": [
+        [
+          4,
+          7,
+          116,
+          36
+        ]
+      ],
+      "playback": "静态单帧"
+    },
+    {
+      "id": "checkpoint_pass_reader",
+      "name": "验引吏与展开路引",
+      "master": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/checkpoint_pass_reader/checkpoint_pass_reader_master.png",
+      "master_size": [
+        1091,
+        1441
+      ],
+      "frames": [
+        "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/checkpoint_pass_reader/checkpoint_pass_reader.png"
+      ],
+      "sheet": "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/checkpoint_pass_reader/checkpoint_pass_reader.png",
+      "frame_count": 1,
+      "size": [
+        64,
+        112
+      ],
+      "sheet_size": [
+        64,
+        112
+      ],
+      "anchor": [
+        32,
+        106
+      ],
+      "anchor_role": "足底",
+      "facing": "左",
+      "used_in": [
+        "4-2"
+      ],
+      "alpha_bbox": [
+        [
+          11,
+          4,
+          51,
+          106
+        ]
+      ],
+      "playback": "静态单帧"
+    },
+    {
+      "id": "player_soul_look_back",
+      "name": "主角魂身 · 受灯牵引与回首",
+      "master": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_master.png",
+      "master_size": [
+        1774,
+        887
+      ],
+      "frames": [
+        "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+        "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png"
+      ],
+      "sheet": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_sheet.png",
+      "frame_count": 2,
+      "size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        192,
+        96
+      ],
+      "anchor": [
+        48,
+        79
+      ],
+      "anchor_role": "足底投影",
+      "facing": "身向右，第 1 格望右、第 2 格回望左",
+      "used_in": [
+        "4-1",
+        "4-2"
+      ],
+      "alpha_bbox": [
+        [
+          36,
+          19,
+          71,
+          79
+        ],
+        [
+          32,
+          20,
+          68,
+          79
+        ]
+      ],
+      "playback": "按状态取单帧，各停留至状态切换，无固定帧时，不循环",
+      "states": [
+        {
+          "frame": 0,
+          "name": "随灯牵引",
+          "level": "4-1"
+        },
+        {
+          "frame": 1,
+          "name": "回首认路",
+          "level": "4-2"
+        }
+      ]
+    },
+    {
+      "id": "elder_lantern_keeper_stand",
+      "name": "过路提灯老人",
+      "size": [
+        88,
+        112
+      ],
+      "sheet_size": [
+        88,
+        112
+      ],
+      "frame_count": 1,
+      "frames": [
+        "docs/assets/art/源文件/全篇共用分件/elder_lantern_keeper_stand/v0.0.1/elder_lantern_keeper_stand.png"
+      ],
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_lantern_keeper_stand/v0.0.1/elder_lantern_keeper_stand.png",
+      "anchor": [
+        44,
+        106
+      ],
+      "anchor_role": "足底",
+      "used_in": [
+        "4-1"
+      ],
+      "playback": "静态单帧",
+      "source_status": "沿用既有透明件"
+    },
+    {
+      "id": "tombstone_gate",
+      "name": "来路旧界碑",
+      "size": [
+        76,
+        100
+      ],
+      "sheet_size": [
+        76,
+        100
+      ],
+      "frame_count": 1,
+      "frames": [
+        "assets/art/cemetery/tombstone_gate.png"
+      ],
+      "sheet": "assets/art/cemetery/tombstone_gate.png",
+      "anchor": [
+        37,
+        100
+      ],
+      "anchor_role": "碑底中心",
+      "used_in": [
+        "4-2"
+      ],
+      "playback": "静态单帧",
+      "source_status": "沿用既有透明件"
+    }
+  ],
+  "review_board": "docs/assets/art/设计稿/第四章门内侧与鬼门关-v0.0.1/门内侧与鬼门关合览.png",
+  "parts_board": "docs/assets/art/设计稿/第四章门内侧与鬼门关-v0.0.1/分件规格.png",
+  "progress_board": "docs/assets/art/设计稿/第四章门内侧与鬼门关-v0.0.1/全篇进度-27张样板.png"
+}
