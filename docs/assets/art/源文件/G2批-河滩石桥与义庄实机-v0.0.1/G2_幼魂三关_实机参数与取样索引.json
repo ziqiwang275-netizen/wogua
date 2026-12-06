@@ -1,0 +1,2900 @@
+{
+  "batch": "G2批-河滩石桥与义庄实机-v0.0.1",
+  "branch": "art/asset-integration",
+  "head": "e2f24b7",
+  "date": "2026-12-06",
+  "engine": "4.7.2-stable (steam)",
+  "entries": [
+    "res://scenes/level/g2/child/ch02_sc03_river_lights.tscn",
+    "res://scenes/level/g2/child/ch02_sc04_stone_bridge.tscn",
+    "res://scenes/level/g2/child/ch02_sc05_mortuary.tscn"
+  ],
+  "controls": "F6 运行。1/2/3 切换本组三关，R 重开。A/D 左右，Shift 冲刺，空格借用 bell 输入叫名，E 近身抱起或进堂举灯。",
+  "scope": "按 D07 第二章和 D06-A02 的独立美术试装。未替换 D06 §13.1 两图 Demo 主线。叫名冷却 12 秒，未接冷却惩罚、失败回纸铺、全局流程及存档。无对白录音。",
+  "space": "左上为原点。960×540 A 乘 2 转 1920×1080 W。角色 2.4 W，幼魂 1.6 W，横版镜头 1.25×。xy 是裁切分层左上角，anchor 是单格锚点。source_ms 为原样板曝光，实机据动作事件和步程换格。",
+  "art": "D06 v0.4.13，D09 夜路 32 色 v0.0.7。26 组取件，23 透明、3 净底。23 张新增，3 张原工程直接引用。另引 G0 行走、待机。",
+  "family": {
+    "base": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+    "turn": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_sheet.png",
+    "carry": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/apprentice_soul_cradled/apprentice_soul_cradled.png"
+  },
+  "sources": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/manifest.json",
+  "uninstalled": [
+    "近河灯 · 光晕",
+    "中河灯 · 光晕",
+    "远河灯 · 光晕",
+    "石上手灯 · 反光"
+  ],
+  "skip_note": "B 批的四个空光晕层无可见像素。运行时取原有 keeper_lamp_halo，不改母稿。",
+  "scenes": {
+    "2-3": {
+      "anchors": "旧伸手 (27,105) × 1.32 W，后身及前臂 (48,79) × 2.4 W。骨盆 (31,44) × 1.6 W。托起局部掌位 (18,-16)，抱行 (10,-29)，按后身源格坐标相对脚点计，整个组一起镜像。",
+      "surface_A": 403,
+      "rock_y_A": 405,
+      "bank_y_A": 417,
+      "shore_A": 210,
+      "reach_from_A": 446,
+      "waterline": "幼魂窄纹只缩横轴。石面收起大水纹，边缘留在脚下。下水自动把灯留在石头上。",
+      "play": "水中叫名不改追灯方向，D 走近按 E 托抱，A 抱回干岸，再向右走、空格叫名。手臂和骨盆逐步验证。",
+      "beats": [
+        {
+          "beat": "lure",
+          "tick": 0,
+          "hero_A": [
+            190.0,
+            417.0
+          ],
+          "child_A": [
+            476.4001,
+            418.0
+          ]
+        },
+        {
+          "beat": "ignored",
+          "tick": 24,
+          "hero_A": [
+            190.0,
+            417.0
+          ],
+          "child_A": [
+            481.2004,
+            418.0
+          ]
+        },
+        {
+          "beat": "lure",
+          "tick": 74,
+          "hero_A": [
+            190.0,
+            417.0
+          ],
+          "child_A": [
+            491.201,
+            418.0
+          ]
+        },
+        {
+          "beat": "reach",
+          "tick": 460,
+          "hero_A": [
+            485.9135,
+            417.0
+          ],
+          "child_A": [
+            518.0,
+            418.0
+          ]
+        },
+        {
+          "beat": "lift",
+          "tick": 507,
+          "hero_A": [
+            485.0,
+            417.0
+          ],
+          "child_A": [
+            506.6,
+            397.8
+          ]
+        },
+        {
+          "beat": "carry",
+          "tick": 570,
+          "hero_A": [
+            486.0,
+            417.0
+          ],
+          "child_A": [
+            474.0,
+            382.2
+          ]
+        },
+        {
+          "beat": "lower",
+          "tick": 981,
+          "hero_A": [
+            209.7105,
+            417.0
+          ],
+          "child_A": [
+            197.7105,
+            382.2
+          ]
+        },
+        {
+          "beat": "shore",
+          "tick": 1041,
+          "hero_A": [
+            209.7105,
+            417.0
+          ],
+          "child_A": [
+            174.7105,
+            417.0
+          ]
+        },
+        {
+          "beat": "answer",
+          "tick": 1198,
+          "hero_A": [
+            289.9975,
+            417.0
+          ],
+          "child_A": [
+            174.7105,
+            417.0
+          ]
+        },
+        {
+          "beat": "follow",
+          "tick": 1248,
+          "hero_A": [
+            289.9975,
+            417.0
+          ],
+          "child_A": [
+            174.7105,
+            417.0
+          ]
+        }
+      ],
+      "grip_error_W": 0
+    },
+    "2-4": {
+      "deck_A": [
+        [
+          230,
+          337
+        ],
+        [
+          292,
+          334
+        ],
+        [
+          342,
+          329
+        ],
+        [
+          386,
+          323
+        ],
+        [
+          433,
+          318
+        ],
+        [
+          478,
+          316
+        ],
+        [
+          532,
+          318
+        ],
+        [
+          589,
+          324
+        ],
+        [
+          640,
+          330
+        ],
+        [
+          688,
+          334
+        ],
+        [
+          726,
+          337
+        ]
+      ],
+      "arch_origin": [
+        231,
+        298
+      ],
+      "far_bank_min_A": 734,
+      "play": "过到右岸按空格，主角回身等候，孩子沿同一条石板脊线追上。会合脚点隔 58 W，随后可继续走。",
+      "beats": [
+        {
+          "beat": "wait",
+          "tick": 0,
+          "hero_A": [
+            258.0,
+            336.0
+          ],
+          "child_A": [
+            210.0,
+            337.0
+          ]
+        },
+        {
+          "beat": "call",
+          "tick": 414,
+          "hero_A": [
+            776.0018,
+            337.0
+          ],
+          "child_A": [
+            210.0,
+            337.0
+          ]
+        },
+        {
+          "beat": "cross",
+          "tick": 464,
+          "hero_A": [
+            776.0018,
+            337.0
+          ],
+          "child_A": [
+            211.8,
+            337.0
+          ]
+        },
+        {
+          "beat": "met",
+          "tick": 762,
+          "hero_A": [
+            776.0018,
+            337.0
+          ],
+          "child_A": [
+            747.0018,
+            337.0
+          ]
+        }
+      ]
+    },
+    "2-5": {
+      "door_A": 257,
+      "start_A": [
+        217,
+        467
+      ],
+      "inside_min_A": 440,
+      "open_coffin": [
+        692,
+        447
+      ],
+      "lid": [
+        824,
+        450
+      ],
+      "path_origin": [
+        164,
+        232
+      ],
+      "play": "先进入暗堂再按 E，高举后 0.48 秒灯芯出现，1.05 秒铺满地光，亮灯后约 1.67 秒开始走，T0505 跨过左柱。棺和斜盖分别使用暗、亮两格。",
+      "beats": [
+        {
+          "beat": "wait",
+          "tick": 0,
+          "hero_A": [
+            294.0,
+            454.0
+          ],
+          "child_A": [
+            217.0,
+            467.0
+          ]
+        },
+        {
+          "beat": "raise",
+          "tick": 320,
+          "hero_A": [
+            491.0811,
+            454.0
+          ],
+          "child_A": [
+            217.0,
+            467.0
+          ]
+        },
+        {
+          "beat": "light",
+          "tick": 348,
+          "hero_A": [
+            491.0811,
+            454.0
+          ],
+          "child_A": [
+            217.0,
+            467.0
+          ]
+        },
+        {
+          "beat": "enter",
+          "tick": 448,
+          "hero_A": [
+            491.0811,
+            454.0
+          ],
+          "child_A": [
+            217.7,
+            467.0
+          ]
+        },
+        {
+          "beat": "inside",
+          "tick": 659,
+          "hero_A": [
+            491.0811,
+            454.0
+          ],
+          "child_A": [
+            419.0811,
+            454.0
+          ]
+        },
+        {
+          "beat": "follow",
+          "tick": 753,
+          "hero_A": [
+            491.0811,
+            454.0
+          ],
+          "child_A": [
+            419.0811,
+            454.0
+          ]
+        }
+      ]
+    }
+  },
+  "parts": {
+    "lotus_near": {
+      "file": "assets/art/g2/child/lotus_near.png",
+      "label": "近河灯",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc03_river_lights.ora",
+      "member": "data/layer003.png",
+      "xy": [
+        595,
+        397
+      ],
+      "size": [
+        38,
+        30
+      ],
+      "cell": [
+        38,
+        30
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "e0dcb8b569703707fc3d04c3b8ef203f6087ac2c1a34ae67617db8395336ec9c",
+      "visible_colors": 12,
+      "outside_D09": 0
+    },
+    "near_reflection": {
+      "file": "assets/art/g2/child/near_reflection.png",
+      "label": "近河灯 · 水中倒影",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc03_river_lights.ora",
+      "member": "data/layer004.png",
+      "xy": [
+        593,
+        425
+      ],
+      "size": [
+        42,
+        15
+      ],
+      "cell": [
+        42,
+        15
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "a01f53c3c7c15e04b0b416267dc4630957ad82395d225738e3454f9c95f2d2d1",
+      "visible_colors": 2,
+      "outside_D09": 0
+    },
+    "lotus_mid": {
+      "file": "assets/art/g2/child/lotus_mid.png",
+      "label": "中河灯",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc03_river_lights.ora",
+      "member": "data/layer006.png",
+      "xy": [
+        707,
+        372
+      ],
+      "size": [
+        25,
+        20
+      ],
+      "cell": [
+        25,
+        20
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "c80c8d696989862097e147e4d33f7068792043d905e8626ff5978f21a6086542",
+      "visible_colors": 11,
+      "outside_D09": 0
+    },
+    "mid_reflection": {
+      "file": "assets/art/g2/child/mid_reflection.png",
+      "label": "中河灯 · 水中倒影",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc03_river_lights.ora",
+      "member": "data/layer007.png",
+      "xy": [
+        705,
+        390
+      ],
+      "size": [
+        29,
+        10
+      ],
+      "cell": [
+        29,
+        10
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "ce7674ca59ee3a21db56c7c586373104d7387433a83854f877aab85bba324493",
+      "visible_colors": 1,
+      "outside_D09": 0
+    },
+    "lotus_far": {
+      "file": "assets/art/g2/child/lotus_far.png",
+      "label": "远河灯",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc03_river_lights.ora",
+      "member": "data/layer009.png",
+      "xy": [
+        785,
+        348
+      ],
+      "size": [
+        19,
+        15
+      ],
+      "cell": [
+        19,
+        15
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "ac5f3830487d4ecb3872e9a0175956c4aa638fb656f41eaaacec7926edc6f11f",
+      "visible_colors": 11,
+      "outside_D09": 0
+    },
+    "far_reflection": {
+      "file": "assets/art/g2/child/far_reflection.png",
+      "label": "远河灯 · 水中倒影",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc03_river_lights.ora",
+      "member": "data/layer010.png",
+      "xy": [
+        783,
+        361
+      ],
+      "size": [
+        23,
+        10
+      ],
+      "cell": [
+        23,
+        10
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "550813980b7fb58cf01eb7e9a4c1386be726a7a04423b2f6930ea6937d861d51",
+      "visible_colors": 1,
+      "outside_D09": 0
+    },
+    "lantern_rock": {
+      "file": "assets/art/g2/child/lantern_rock.png",
+      "label": "石上的手灯",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc03_river_lights.ora",
+      "member": "data/layer012.png",
+      "xy": [
+        346,
+        380
+      ],
+      "size": [
+        17,
+        21
+      ],
+      "cell": [
+        17,
+        21
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "9277a665992ac41d7222f0a7a77da02df1776cbe6a2a7f83cafc9d3c58bd6bea",
+      "visible_colors": 3,
+      "outside_D09": 0
+    },
+    "river_unlit": {
+      "file": "assets/art/g2/child/river_unlit.png",
+      "label": "无角色环境",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc03_river_lights.ora",
+      "member": "data/layer014.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "d6d18adb057736a0850a9a8df8a88c5b612553a961f517a55390948ffd260689",
+      "visible_colors": 15,
+      "outside_D09": 0
+    },
+    "stone_bridge_arch": {
+      "file": "assets/art/g2/child/stone_bridge_arch.png",
+      "label": "旧石拱桥",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc04_stone_bridge.ora",
+      "member": "data/layer003.png",
+      "xy": [
+        231,
+        298
+      ],
+      "size": [
+        496,
+        88
+      ],
+      "cell": [
+        496,
+        88
+      ],
+      "frames": 1,
+      "anchor": [
+        248,
+        83
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "d74b13030ecf326c8e7d04c3fd1ae99d905942886f6ab2aa729e082d07df4b69",
+      "visible_colors": 18,
+      "outside_D09": 0
+    },
+    "double_bank": {
+      "file": "assets/art/g2/child/double_bank.png",
+      "label": "无角色环境",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc04_stone_bridge.ora",
+      "member": "data/layer004.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "6067edf37c8bfd3ab6dbc82dc01179a8a9d0c1cc71e0f93b60c3f26296e9fff4",
+      "visible_colors": 15,
+      "outside_D09": 0
+    },
+    "player_rescue_body": {
+      "file": "assets/art/g2/child/player_rescue_body.png",
+      "label": "涉水托抱 · 后身与远臂",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_body/player_rescue_body_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        288,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 3,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [
+        950,
+        110,
+        110
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "b5debaa418016fc9807ef28af263f15a3bc43ade1e015d6c9e44efcf2ecc57ec",
+      "visible_colors": 16,
+      "outside_D09": 0
+    },
+    "player_rescue_forearm": {
+      "file": "assets/art/g2/child/player_rescue_forearm.png",
+      "label": "涉水托抱 · 覆在孩子腰腿前的近侧手臂",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_rescue_forearm/player_rescue_forearm_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        288,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 3,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [
+        950,
+        110,
+        110
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "1948b79f6383faabac8a6cbc573b896a4420d8ff4e264fce942534acbed24d17",
+      "visible_colors": 13,
+      "outside_D09": 0
+    },
+    "player_call_name": {
+      "file": "assets/art/g2/child/player_call_name.png",
+      "label": "拢手张口叫名",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_call_name/player_call_name.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [
+        850
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "64113cfcfaf39ab47402c2adbe0cf1d330e0f6378c0e263d46a30b0216ab8848",
+      "visible_colors": 15,
+      "outside_D09": 0
+    },
+    "player_raise_lamp": {
+      "file": "assets/art/g2/child/player_raise_lamp.png",
+      "label": "举灯照路",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/player_raise_lamp/player_raise_lamp.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [
+        1050
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "877ef7a402ea60661ead1dfbeeead7b8c89c8281f6a6ed456bd81738718e2bdd",
+      "visible_colors": 13,
+      "outside_D09": 0
+    },
+    "apprentice_soul_cradled": {
+      "file": "assets/art/g2/child/apprentice_soul_cradled.png",
+      "label": "学徒屈腿侧靠 · 托抱专用姿势",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/apprentice_soul_cradled/apprentice_soul_cradled.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        64,
+        72
+      ],
+      "cell": [
+        64,
+        72
+      ],
+      "frames": 1,
+      "anchor": [
+        31,
+        44
+      ],
+      "source_ms": [
+        950
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "cde5949415eb6d060d453114b267db635852f397c10fb3446854f176379d0453",
+      "visible_colors": 10,
+      "outside_D09": 0
+    },
+    "mortuary_empty_coffin": {
+      "file": "assets/art/g2/child/mortuary_empty_coffin.png",
+      "label": "义庄中央空棺",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_empty_coffin/mortuary_empty_coffin_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        448,
+        88
+      ],
+      "cell": [
+        224,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        112,
+        82
+      ],
+      "source_ms": [
+        0,
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "e81d9d18b228cefecec871f739f44395bfa194f14e0f08cf8a8f4902dbdbfec2",
+      "visible_colors": 18,
+      "outside_D09": 0
+    },
+    "mortuary_leaning_lid": {
+      "file": "assets/art/g2/child/mortuary_leaning_lid.png",
+      "label": "斜靠棺盖 · 与棺身分层",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_leaning_lid/mortuary_leaning_lid_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        240,
+        140
+      ],
+      "cell": [
+        120,
+        140
+      ],
+      "frames": 2,
+      "anchor": [
+        92,
+        133
+      ],
+      "source_ms": [
+        0,
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "07eef346259715dcbbf3bc7aedc77eb6d900af238a44870c5b759d8568180c39",
+      "visible_colors": 17,
+      "outside_D09": 0
+    },
+    "mortuary_lantern_path": {
+      "file": "assets/art/g2/child/mortuary_lantern_path.png",
+      "label": "举灯后显现的门内光路",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/mortuary_lantern_path/mortuary_lantern_path.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        679,
+        276
+      ],
+      "cell": [
+        679,
+        276
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "7dec80d4123115dba39bd38d4639d14c2bc624bd04f86c8945c79619b17c12d6",
+      "visible_colors": 20,
+      "outside_D09": 0
+    },
+    "river_rescue_waterline": {
+      "file": "assets/art/g2/child/river_rescue_waterline.png",
+      "label": "没过腿脚的前景水线",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分件/river_rescue_waterline/river_rescue_waterline_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        224,
+        24
+      ],
+      "cell": [
+        112,
+        24
+      ],
+      "frames": 2,
+      "anchor": [
+        56,
+        5
+      ],
+      "source_ms": [
+        700,
+        950
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "5631cc5b229fabdbae470d4ccbcc211080b28e60a2f6201c4e68d93fae7a9d33",
+      "visible_colors": 5,
+      "outside_D09": 0
+    },
+    "apprentice_soul_wait": {
+      "file": "assets/art/g2/child/apprentice_soul_wait.png",
+      "label": "右，纸铺镜像朝左",
+      "source": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "cell": [
+        48,
+        72
+      ],
+      "frames": 1,
+      "anchor": [
+        24,
+        68
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "2da54ea666cc4798390af7e2f9983598e61a6b0034aa6cb6ae2ad9fbde6155b4",
+      "visible_colors": 10,
+      "outside_D09": 0
+    },
+    "apprentice_soul_turn": {
+      "file": "assets/art/g2/child/apprentice_soul_turn.png",
+      "label": "原序列由右向左回首，本批取第 0、1 格",
+      "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        192,
+        72
+      ],
+      "cell": [
+        48,
+        72
+      ],
+      "frames": 4,
+      "anchor": [
+        24,
+        68
+      ],
+      "source_ms": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "f0b2f9d509694896e0957a5f41c04966346d5789295ef8bff72054181adc477a",
+      "visible_colors": 12,
+      "outside_D09": 0
+    },
+    "player_wade_reach": {
+      "file": "assets/art/g2/child/player_wade_reach.png",
+      "label": "右",
+      "source": "docs/assets/art/源文件/第二章河滩与石桥-v0.0.1/分件/player_wade_reach/player_wade_reach.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        96,
+        112
+      ],
+      "cell": [
+        96,
+        112
+      ],
+      "frames": 1,
+      "anchor": [
+        27,
+        105
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "881e15799eea66766387a0b603ba71093dc2e2bae96c94273b8472a43cde65e4",
+      "visible_colors": 15,
+      "outside_D09": 0
+    },
+    "lantern_body": {
+      "file": "assets/art/common/lantern_body.png",
+      "label": "正视，悬挂点",
+      "source": "assets/art/common/lantern_body.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        10,
+        12
+      ],
+      "cell": [
+        10,
+        12
+      ],
+      "frames": 1,
+      "anchor": [
+        5,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "ad79bc090d39c06ef0a6389c0e16b4db30f23f982c05a7715d07113f43f6ce68",
+      "visible_colors": 3,
+      "outside_D09": 0
+    },
+    "mortuary_unlit": {
+      "file": "assets/art/g2/child/mortuary_unlit.png",
+      "label": "无人物暗室",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/场景构件/mortuary_unlit.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "c9afc25b12a8fa610a07060a69b2ac18c3cf1a9dc1600aec07e269d08a03d9c6",
+      "visible_colors": 15,
+      "outside_D09": 0
+    },
+    "keeper_lamp_lit": {
+      "file": "assets/art/g1/gate/keeper_lamp_lit.png",
+      "label": "手灯",
+      "source": "assets/art/g1/gate/keeper_lamp_lit.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        20,
+        12
+      ],
+      "cell": [
+        10,
+        12
+      ],
+      "frames": 2,
+      "anchor": [
+        5,
+        0
+      ],
+      "source_ms": [
+        220,
+        220
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8e98b24005c24d5677084d3e5a8394d4b0720dbabbc9b4d4b2a286e41edda7e2",
+      "visible_colors": 4,
+      "outside_D09": 0
+    },
+    "keeper_lamp_halo": {
+      "file": "assets/art/g1/gate/keeper_lamp_halo.png",
+      "label": "灯晕",
+      "source": "assets/art/g1/gate/keeper_lamp_halo.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        84,
+        56
+      ],
+      "cell": [
+        84,
+        56
+      ],
+      "frames": 1,
+      "anchor": [
+        42,
+        17
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        56
+      ],
+      "sha256": "b02c21b65cf07d5994ed207fa389297388c477ba561f68459337f7880a12838e",
+      "visible_colors": 1,
+      "outside_D09": 0
+    },
+    "player_walk": {
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 8,
+      "anchor": [
+        48,
+        79
+      ],
+      "world_scale": 2.4,
+      "reuse": "G0",
+      "files": {
+        "assets/art/chr/player/player_walk_00.png": "203d3c7c0b187fff75086dae909d95650165efb0b90e9bccc0b1410537c48eb6",
+        "assets/art/chr/player/player_walk_01.png": "f8283b1faeea2a761237a935a8724cf321f8deca3d5e31cf2cde0c3e9470aa58",
+        "assets/art/chr/player/player_walk_02.png": "fa8d038bd8020413d6c757997c6b4c279b3266203701294876f8058fcc67d3b8",
+        "assets/art/chr/player/player_walk_03.png": "32aaa8e0cf617c5f849ed1fee437c81280d9137d3ecfb71d4fc48ca5cbc3e03f",
+        "assets/art/chr/player/player_walk_04.png": "48be67af2503911ac24c10eb83d17d946cda9e452fb383c94b8ce68eb8cd1f7c",
+        "assets/art/chr/player/player_walk_05.png": "5232f0e845d625d3140cfd9f6dde11500a9609d9eab98f4865f7a22783f90f38",
+        "assets/art/chr/player/player_walk_06.png": "bd49ce3ea3493cee9ae8c2785b75f91f2f9718713ea9d6fbd394e8cf769e4c64",
+        "assets/art/chr/player/player_walk_07.png": "f4215277a1a20943b4aa5a69ebeee4307c5a5b0a10996617fc0b31b6e6c87978"
+      }
+    },
+    "player_idle": {
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "anchor": [
+        48,
+        79
+      ],
+      "world_scale": 2.4,
+      "reuse": "G0",
+      "files": {
+        "assets/art/chr/player/player_idle_00.png": "3cc934cb4dfe704f4ee6c0ca57c08e74a16f7bea2fd399b8aaebfa4243e518d7",
+        "assets/art/chr/player/player_idle_01.png": "16c81376654d00688d3afe2d6438fafc44257b1be9cf17fc8ae150ff13cf3a5a",
+        "assets/art/chr/player/player_idle_02.png": "76a207e1dac8e90a725a16545965173f465b9155e161c98e3277fbb20ddb6501",
+        "assets/art/chr/player/player_idle_03.png": "d1e2c049d025cb8abf043a7097bd05cfd6d59e64587f11971d06f77787a7cf21"
+      }
+    }
+  },
+  "verification": {
+    "inputs": 45,
+    "samples": 6240,
+    "carry_samples": 1068,
+    "renderer": "OpenGL compatibility",
+    "hz": 60,
+    "comparison": "逐采样核对各项动作、镜头、贴图锚点及挂点数据。"
+  },
+  "takes": {
+    "720": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          24,
+          "bell",
+          true
+        ],
+        [
+          0,
+          28,
+          "bell",
+          false
+        ],
+        [
+          0,
+          96,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          96,
+          "sprint",
+          true
+        ],
+        [
+          0,
+          248,
+          "sprint",
+          false
+        ],
+        [
+          0,
+          449,
+          "move_right",
+          false
+        ],
+        [
+          0,
+          460,
+          "interact",
+          true
+        ],
+        [
+          0,
+          464,
+          "interact",
+          false
+        ],
+        [
+          0,
+          585,
+          "move_left",
+          true
+        ],
+        [
+          0,
+          1007,
+          "move_left",
+          false
+        ],
+        [
+          0,
+          1090,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          1178,
+          "move_right",
+          false
+        ],
+        [
+          0,
+          1198,
+          "bell",
+          true
+        ],
+        [
+          0,
+          1202,
+          "bell",
+          false
+        ],
+        [
+          1,
+          34,
+          "move_right",
+          true
+        ],
+        [
+          1,
+          66,
+          "sprint",
+          true
+        ],
+        [
+          1,
+          346,
+          "sprint",
+          false
+        ],
+        [
+          1,
+          370,
+          "move_right",
+          false
+        ],
+        [
+          1,
+          414,
+          "bell",
+          true
+        ],
+        [
+          1,
+          418,
+          "bell",
+          false
+        ],
+        [
+          1,
+          803,
+          "move_right",
+          true
+        ],
+        [
+          1,
+          850,
+          "move_right",
+          false
+        ],
+        [
+          2,
+          37,
+          "move_right",
+          true
+        ],
+        [
+          2,
+          252,
+          "move_right",
+          false
+        ],
+        [
+          2,
+          320,
+          "interact",
+          true
+        ],
+        [
+          2,
+          324,
+          "interact",
+          false
+        ],
+        [
+          2,
+          780,
+          "move_right",
+          true
+        ],
+        [
+          2,
+          860,
+          "move_right",
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 220,
+          "id": "ch02_sc03_river_lights",
+          "samples": {
+            "0000": 0,
+            "0054": 54,
+            "0114": 114,
+            "0217": 217,
+            "0311": 311,
+            "0360": 360,
+            "0448": 448,
+            "0490": 490,
+            "0539": 539,
+            "0561": 561,
+            "0624": 624,
+            "0711": 711,
+            "0754": 754,
+            "0824": 824,
+            "0893": 893,
+            "0937": 937,
+            "1008": 1008,
+            "1062": 1062,
+            "1185": 1185,
+            "1223": 1223,
+            "1308": 1308
+          },
+          "ticks": 1320
+        },
+        {
+          "count": 150,
+          "id": "ch02_sc04_stone_bridge",
+          "samples": {
+            "0000": 0,
+            "0128": 128,
+            "0182": 182,
+            "0280": 280,
+            "0391": 391,
+            "0442": 442,
+            "0494": 494,
+            "0572": 572,
+            "0612": 612,
+            "0697": 697,
+            "0768": 768,
+            "0888": 888
+          },
+          "ticks": 900
+        },
+        {
+          "count": 150,
+          "id": "ch02_sc05_mortuary",
+          "samples": {
+            "0000": 0,
+            "0120": 120,
+            "0265": 265,
+            "0339": 339,
+            "0369": 369,
+            "0426": 426,
+            "0482": 482,
+            "0526": 526,
+            "0588": 588,
+            "0683": 683,
+            "0724": 724,
+            "0888": 888
+          },
+          "ticks": 900
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1280.0,
+        720.0
+      ]
+    },
+    "1080": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          24,
+          "bell",
+          true
+        ],
+        [
+          0,
+          28,
+          "bell",
+          false
+        ],
+        [
+          0,
+          96,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          96,
+          "sprint",
+          true
+        ],
+        [
+          0,
+          248,
+          "sprint",
+          false
+        ],
+        [
+          0,
+          449,
+          "move_right",
+          false
+        ],
+        [
+          0,
+          460,
+          "interact",
+          true
+        ],
+        [
+          0,
+          464,
+          "interact",
+          false
+        ],
+        [
+          0,
+          585,
+          "move_left",
+          true
+        ],
+        [
+          0,
+          1007,
+          "move_left",
+          false
+        ],
+        [
+          0,
+          1090,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          1178,
+          "move_right",
+          false
+        ],
+        [
+          0,
+          1198,
+          "bell",
+          true
+        ],
+        [
+          0,
+          1202,
+          "bell",
+          false
+        ],
+        [
+          1,
+          34,
+          "move_right",
+          true
+        ],
+        [
+          1,
+          66,
+          "sprint",
+          true
+        ],
+        [
+          1,
+          346,
+          "sprint",
+          false
+        ],
+        [
+          1,
+          370,
+          "move_right",
+          false
+        ],
+        [
+          1,
+          414,
+          "bell",
+          true
+        ],
+        [
+          1,
+          418,
+          "bell",
+          false
+        ],
+        [
+          1,
+          803,
+          "move_right",
+          true
+        ],
+        [
+          1,
+          850,
+          "move_right",
+          false
+        ],
+        [
+          2,
+          37,
+          "move_right",
+          true
+        ],
+        [
+          2,
+          252,
+          "move_right",
+          false
+        ],
+        [
+          2,
+          320,
+          "interact",
+          true
+        ],
+        [
+          2,
+          324,
+          "interact",
+          false
+        ],
+        [
+          2,
+          780,
+          "move_right",
+          true
+        ],
+        [
+          2,
+          860,
+          "move_right",
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 220,
+          "id": "ch02_sc03_river_lights",
+          "samples": {
+            "0000": 0,
+            "0054": 54,
+            "0114": 114,
+            "0217": 217,
+            "0311": 311,
+            "0360": 360,
+            "0448": 448,
+            "0490": 490,
+            "0539": 539,
+            "0561": 561,
+            "0624": 624,
+            "0711": 711,
+            "0754": 754,
+            "0824": 824,
+            "0893": 893,
+            "0937": 937,
+            "1008": 1008,
+            "1062": 1062,
+            "1185": 1185,
+            "1223": 1223,
+            "1308": 1308
+          },
+          "ticks": 1320
+        },
+        {
+          "count": 150,
+          "id": "ch02_sc04_stone_bridge",
+          "samples": {
+            "0000": 0,
+            "0128": 128,
+            "0182": 182,
+            "0280": 280,
+            "0391": 391,
+            "0442": 442,
+            "0494": 494,
+            "0572": 572,
+            "0612": 612,
+            "0697": 697,
+            "0768": 768,
+            "0888": 888
+          },
+          "ticks": 900
+        },
+        {
+          "count": 150,
+          "id": "ch02_sc05_mortuary",
+          "samples": {
+            "0000": 0,
+            "0120": 120,
+            "0265": 265,
+            "0339": 339,
+            "0369": 369,
+            "0426": 426,
+            "0482": 482,
+            "0526": 526,
+            "0588": 588,
+            "0683": 683,
+            "0724": 724,
+            "0888": 888
+          },
+          "ticks": 900
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1920.0,
+        1080.0
+      ]
+    }
+  },
+  "exports": {
+    "fps": 10,
+    "frames": [
+      220,
+      150,
+      150
+    ],
+    "seconds": [
+      22,
+      15,
+      15
+    ],
+    "audio": false,
+    "notes": "T 为各关 60 Hz 步号。两档录屏和三条单关 GIF 保留全幅，每 6 步取一次。三关节选上中下各用 720p 全宽，高 352。区间含起不含止，按 10 fps 录屏帧编号。",
+    "extract": [
+      {
+        "y": 304,
+        "ranges": [
+          [
+            0,
+            16
+          ],
+          [
+            74,
+            118
+          ],
+          [
+            144,
+            184
+          ]
+        ]
+      },
+      {
+        "y": 248,
+        "ranges": [
+          [
+            45,
+            145
+          ]
+        ]
+      },
+      {
+        "y": 346,
+        "ranges": [
+          [
+            26,
+            126
+          ]
+        ]
+      }
+    ],
+    "board": [
+      [
+        54,
+        561,
+        1062
+      ],
+      [
+        442,
+        612,
+        768
+      ],
+      [
+        265,
+        426,
+        683
+      ]
+    ],
+    "detail_1080p_2x": {
+      "490": [
+        740,
+        650,
+        320,
+        240
+      ],
+      "561": [
+        770,
+        622,
+        320,
+        240
+      ],
+      "624": [
+        661,
+        650,
+        320,
+        240
+      ],
+      "754": [
+        597,
+        620,
+        320,
+        240
+      ],
+      "1008": [
+        342,
+        650,
+        320,
+        240
+      ],
+      "1062": [
+        321,
+        650,
+        320,
+        240
+      ]
+    }
+  },
+  "media": {
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/G2_河滩_伸手托抱与落地实机局部.png": {
+      "sha256": "4ba7c15c84abb0df2557f8f41d27250a37ff59c6dece7a1d777b1f94a7ad3657",
+      "bytes": 147191,
+      "size": [
+        2040,
+        1309
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/G2_河滩石桥与义庄_三关实机对照.png": {
+      "sha256": "18a68ff10f363c66d5ce8b18e3d6592b6c1786139912ea5347d2b02dbb5948a5",
+      "bytes": 1211347,
+      "size": [
+        2040,
+        1497
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/动图/2-3_河滩_实机全幅_水中叫名与抱回岸上.gif": {
+      "sha256": "66c57a664f81ce534a84860f15c192c5b1fc17f58ccbefc2a8c6c058539ed67e",
+      "bytes": 20656364,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 220,
+      "seconds": 22.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/动图/2-4_石桥_实机全幅_隔桥叫名与循桥返回.gif": {
+      "sha256": "585437f11d85a43151f7aea38d0e952b36e12923ed6af5e2dfabf554692d8fc7",
+      "bytes": 10266648,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 150,
+      "seconds": 15.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/动图/2-5_义庄_实机全幅_暗门等候与举灯引路.gif": {
+      "sha256": "6391ab60541693a4e8631a7800d072b55f9441a3eca7100a5dc4aa820df62921",
+      "bytes": 13815944,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 150,
+      "seconds": 15.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/动图/G2_三关实机节选_托抱叫名与点灯.gif": {
+      "sha256": "ffca41004182336573d13d29104e51deb4c3c4689a47cecb469ae971c4a18dc6",
+      "bytes": 7828819,
+      "size": [
+        880,
+        734
+      ],
+      "frames": 100,
+      "seconds": 10.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0000_1080p.png": {
+      "sha256": "5a70871601e4b96d571028ca9921c4bcdb7346d0d7ddbb80eb07f23b4d299538",
+      "bytes": 290013,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0054_1080p.png": {
+      "sha256": "e27b6cdfbeed7ed2a207e8701ba79cf898d81153796926eb63fdbec86818908f",
+      "bytes": 207743,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0114_1080p.png": {
+      "sha256": "bb55ffe6b702b86ae5d4d22e5b43d35ae39509b280d835357338295b4d9bb481",
+      "bytes": 288995,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0217_1080p.png": {
+      "sha256": "0379213905f0d02f1e913507bf9a9b78594f9c3e13bc33746dd67d11ebba37d8",
+      "bytes": 191545,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0311_1080p.png": {
+      "sha256": "43da70021f5adc01bab0243526eff44a314616150c20a22bb88e67540c7dc347",
+      "bytes": 176998,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0360_1080p.png": {
+      "sha256": "1fa2cc70b0cec9bcd2eb074d49660ea54436af9e1a0527cecd25cf7f0946af3d",
+      "bytes": 168898,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0448_1080p.png": {
+      "sha256": "449588a3ee0a24ad09f918b27f90d6039cc2b6b5bc2787e9579d9e580ed5388e",
+      "bytes": 165403,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0490_1080p.png": {
+      "sha256": "a41e19325590ee02671e2e1975fcb5967928e7667eb307fb9968be2567d8ff5f",
+      "bytes": 170818,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0539_1080p.png": {
+      "sha256": "8bb40d23cbe2282648e0da99cc6386e7005ae9f05c55167da75648b1f9f294dd",
+      "bytes": 167416,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0561_1080p.png": {
+      "sha256": "528b99212ba4cb9b73e1d81f883f20580c5a37062a97ec283304172f29b1cb0d",
+      "bytes": 167724,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0624_1080p.png": {
+      "sha256": "6f66acb468acf05334d783e784010ddf66abf92d3b3755de39effb17561c3fae",
+      "bytes": 166547,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0711_1080p.png": {
+      "sha256": "18787440c6133afbe1cbd622ff25483cf90db82d7b5608198709e28e26e69083",
+      "bytes": 176713,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0754_1080p.png": {
+      "sha256": "d31681335060c23526e85d2cb3020295c397ad0417a1002664d9a4cfce08f109",
+      "bytes": 182062,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0824_1080p.png": {
+      "sha256": "1560ed4fc47e8b581556af6f83f54ac1ba9ed50645980c603b44a3dd450286f1",
+      "bytes": 193865,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0893_1080p.png": {
+      "sha256": "cf506f541e0c5f3115d8684a479803df51ad0fba2204ee82dcc235a5f2943384",
+      "bytes": 206881,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T0937_1080p.png": {
+      "sha256": "e4886c0be173b971f37e717b8d472326eb67809d33517f556f66e0f89c99d614",
+      "bytes": 207250,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T1008_1080p.png": {
+      "sha256": "227197f784008821c211920c128eaf212108cb286d1ec0255e25889d56ea2190",
+      "bytes": 206642,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T1062_1080p.png": {
+      "sha256": "1795204de3f3a56b79ceb11f16450ae0f82dfa8d1dc3d0676399258585e9ba0c",
+      "bytes": 207073,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T1185_1080p.png": {
+      "sha256": "aeea44789a710aa4c417d4bd9d9dec2717406df3c2dfbbf42518ecf607389430",
+      "bytes": 206774,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T1223_1080p.png": {
+      "sha256": "b47f8749e8539be478f12ccac762cbee0771000cd6e52ec319c784157ff88d65",
+      "bytes": 207310,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-3_河滩_T1308_1080p.png": {
+      "sha256": "ad2a338c7b358d33f0097011e5de9fdc25cbeb8b2bad907f6db2578563df95ce",
+      "bytes": 207223,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-4_石桥_T0000_1080p.png": {
+      "sha256": "aac2c351a290c739fa67495ef1e1b269c6b30c4a508e0315874665caf541d358",
+      "bytes": 308919,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-4_石桥_T0128_1080p.png": {
+      "sha256": "b231af6c3d690acf672cc7d33af6bea948663a55ed10fc231a83ab026c7fb22d",
+      "bytes": 307937,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-4_石桥_T0182_1080p.png": {
+      "sha256": "4a8c4ea3281cd8b654afa4b23ae9cb845ebadf02d85772c78c0c10d8f0170028",
+      "bytes": 308243,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-4_石桥_T0280_1080p.png": {
+      "sha256": "6208e5112d027a98f2533d561f67fbc725bac1919def3e97cee8235f34929d32",
+      "bytes": 314817,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-4_石桥_T0391_1080p.png": {
+      "sha256": "2571256dc29ec61e5a7084a1d5545729dcf236a600b28eaac329de8649d71a0d",
+      "bytes": 314938,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-4_石桥_T0442_1080p.png": {
+      "sha256": "afd10f30c8822e06472d9b0eb3be69cbaf32eae497bcd138907671a1e5a4d9df",
+      "bytes": 230922,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-4_石桥_T0494_1080p.png": {
+      "sha256": "ca8cbfc2dc1cb33c150b59c925948be65427f8b6caad13039d355e9fe9a10b2e",
+      "bytes": 317280,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-4_石桥_T0572_1080p.png": {
+      "sha256": "97745f12a30a2e22b1bb0b7c6673a4bb861320e351cb8b2ea795e3dc7a8f2578",
+      "bytes": 317438,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-4_石桥_T0612_1080p.png": {
+      "sha256": "c304f73fd87222c71bd4e9643327d3f6b761e621e921ea42a08c6a310cce1ef0",
+      "bytes": 317611,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-4_石桥_T0697_1080p.png": {
+      "sha256": "309ec97f9f6fe4d990a520b2e852e4a3787355aef570a1e3cf51883f4c2598f7",
+      "bytes": 317500,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-4_石桥_T0768_1080p.png": {
+      "sha256": "594b705820cfb2689f23c0fedf10a9319783cd5faf5ded1bc92b24dd80b7df7a",
+      "bytes": 318184,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-4_石桥_T0888_1080p.png": {
+      "sha256": "90c2d96ae5858f3f88e86354604a31ada8bd060994cc5dc8619120ebd30c9f87",
+      "bytes": 299534,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-5_义庄_T0000_1080p.png": {
+      "sha256": "a33820c97bf24dfd0a9ff2cd84aad28d364996a5d78164f0ae2e563d3967f50e",
+      "bytes": 196854,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-5_义庄_T0120_1080p.png": {
+      "sha256": "e28b10f0a51deef8ecdb6693ad8a40e68435285ae0c857db5bfc1b1a1d6313b6",
+      "bytes": 194095,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-5_义庄_T0265_1080p.png": {
+      "sha256": "3fcb4bbe0771f2567ae9b59ebdea609fb3850ad7701e5e91a2a34539c3674b30",
+      "bytes": 188378,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-5_义庄_T0339_1080p.png": {
+      "sha256": "de299adfd052fb4b5d1f80d9974ad9550a8735876136a9ee1e6edabcaca0046a",
+      "bytes": 189813,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-5_义庄_T0369_1080p.png": {
+      "sha256": "ce46433b8e5a7483a2635855de6628845580e725edc1377820bcc05f95557372",
+      "bytes": 207536,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-5_义庄_T0426_1080p.png": {
+      "sha256": "03f5223a621583c1a6d461a3b2fb64784c05815ca395cc79a0f62329ebcb779b",
+      "bytes": 207952,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-5_义庄_T0482_1080p.png": {
+      "sha256": "4abc490ea1af329b5e15143bd09a1b1e5391fb67dc63235738ddfb91b60847e6",
+      "bytes": 207964,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-5_义庄_T0526_1080p.png": {
+      "sha256": "f8e51dfbe35f6b133751b3bb49740ff9a32cfb6f69549142748bec47783518e1",
+      "bytes": 207980,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-5_义庄_T0588_1080p.png": {
+      "sha256": "54a1e20728bab87ed3d1c563b3a5753e2ed90b2b43c4eb9c3d9dddf38b8b40ac",
+      "bytes": 207994,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-5_义庄_T0683_1080p.png": {
+      "sha256": "78ceb4e6f3853b19e727d5b51f42cd3887a1fff038235c6c8a8aa44836002c6e",
+      "bytes": 208467,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-5_义庄_T0724_1080p.png": {
+      "sha256": "35aa648bac06b81cd47ef3e83fef772380bbae5d606f9c6b13f4825ad710eb39",
+      "bytes": 208736,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-1080p/2-5_义庄_T0888_1080p.png": {
+      "sha256": "efddabbf6db6348f6c59a8885cc58371ccd5d5b4cf528676b042447623f6734b",
+      "bytes": 295077,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0000_720p.png": {
+      "sha256": "53f223a72f6cc0c4ccf6db4fa72e23675e4cf54c35fb63ea9ff7d45059fafcba",
+      "bytes": 228280,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0054_720p.png": {
+      "sha256": "83d430712aac35158f6c44dd7cc59a527b1bc09810c8871265ceaa5a083f0458",
+      "bytes": 175264,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0114_720p.png": {
+      "sha256": "f38e86638103284e1689ddb22df62ddcfcefa0d01a7c13367c2d4b3162461b22",
+      "bytes": 227264,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0217_720p.png": {
+      "sha256": "f2186255bb5755ccfb02c982c9a6817ab3ef56182d9b2c689349d88a514ed6bb",
+      "bytes": 161148,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0311_720p.png": {
+      "sha256": "77df46d0784052176ff2557a6bfd065bff1f3dcf0c86bc46c3400fbde571465d",
+      "bytes": 148701,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0360_720p.png": {
+      "sha256": "a6f26b219442fea82c8a431f2e79989584baa276e6ce9af5e451be953c496c10",
+      "bytes": 141167,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0448_720p.png": {
+      "sha256": "49f984c7e47ba92be8a8b452fd1217cbf5518ff0e771f3cee73364cec69dff66",
+      "bytes": 138890,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0490_720p.png": {
+      "sha256": "021e9c2a256082ff61f29e54e034e8d96fa4509a458b495d74fad55052bd77e3",
+      "bytes": 143321,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0539_720p.png": {
+      "sha256": "8230b22b2fa17029fe16b1a70febad1bf8ea4fcbcc5f391adc8f80e898da0826",
+      "bytes": 140217,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0561_720p.png": {
+      "sha256": "6b90ba904c1298350854e27df043b8383022e137bb0204de91b49ce2d32f0039",
+      "bytes": 140541,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0624_720p.png": {
+      "sha256": "308065287dccd19e39e636277c05b488ee090668ddb013a09547e9f7a807801a",
+      "bytes": 140122,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0711_720p.png": {
+      "sha256": "e165cc105d95bfcd176b9af373b03f4b3c20a75e87ca572674bfb3dcc15ec1e3",
+      "bytes": 148542,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0754_720p.png": {
+      "sha256": "f272086f276c74a1e7759b71336cc87d4c37308c695b4f74286d7c9a147bc0dd",
+      "bytes": 152648,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0824_720p.png": {
+      "sha256": "6746e1875e6908c8643f7eb9c39d84f2113ee43f27b1fefcc7d06d357a6bd593",
+      "bytes": 162778,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0893_720p.png": {
+      "sha256": "b221640da15ef13557bebb1f0da5f186b54f4c0ec5543b639ea86ef71f1cbb97",
+      "bytes": 174990,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T0937_720p.png": {
+      "sha256": "69326d896b104b55f2f6d2f56fd042e2013cd04bdfc808e93426b245c824281c",
+      "bytes": 174008,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T1008_720p.png": {
+      "sha256": "e841fad72d0d1e7f0ebc8fcc21b60674803a59b333a2c478a03246e2013f8339",
+      "bytes": 173782,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T1062_720p.png": {
+      "sha256": "7ceef037c9a1cd0a8a6d656096739fc7b110dfd7dd7fef90cdac86b76308544b",
+      "bytes": 175419,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T1185_720p.png": {
+      "sha256": "6391a058a270a164b01130e7bf85ee7379a1db752776eb9a4d790e3ac4d7fe4d",
+      "bytes": 174400,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T1223_720p.png": {
+      "sha256": "b51b5ab909ab4d7c89d0a3456811215c41bfd34c4a5d8efc6b98600b6eb1cbbe",
+      "bytes": 174954,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-3_河滩_T1308_720p.png": {
+      "sha256": "2912769da11d232752e6fb31e518c9bf9f696ed99448719a850379bbe976c454",
+      "bytes": 174719,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-4_石桥_T0000_720p.png": {
+      "sha256": "b15120a6d0b0fe664d82e21514e0fd189bf0bc10310159eed367a4740e497f2f",
+      "bytes": 248650,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-4_石桥_T0128_720p.png": {
+      "sha256": "5189f4f4d8d7514f05f2354baea09e4b3af890c145743ed6515f88830f88c837",
+      "bytes": 247113,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-4_石桥_T0182_720p.png": {
+      "sha256": "52988e40a2b6b0ca1b6f12a0054bd3f739adb49822e598c4955162e53a44c2db",
+      "bytes": 246579,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-4_石桥_T0280_720p.png": {
+      "sha256": "6aaffd9cf33b0bab9960636cea32fc1e3f13feb7ce4e686dfe3a8cd1a75ee41f",
+      "bytes": 252329,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-4_石桥_T0391_720p.png": {
+      "sha256": "b2f3fc9af68eff190b8cbbb8a9ddd9c2dd236784e5604e6caa2f3b0935154d20",
+      "bytes": 255062,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-4_石桥_T0442_720p.png": {
+      "sha256": "62e5385934213535f36632a7f87d482e89e881ae97643a8aa62a570cbdc5b70e",
+      "bytes": 201176,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-4_石桥_T0494_720p.png": {
+      "sha256": "46a2d218bc20432568c13f22d5fd74026baee8b945ee207ea753879e4a9c8934",
+      "bytes": 256222,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-4_石桥_T0572_720p.png": {
+      "sha256": "4558706d940dfaa3f22e9bb2a5f9f0d42a6b31a7bb578058aab91aa156bbcdf4",
+      "bytes": 256667,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-4_石桥_T0612_720p.png": {
+      "sha256": "40d1aa700661fee0547946c01883178e9a60408cdcaf92ed0e59d15ceb0efc5a",
+      "bytes": 256554,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-4_石桥_T0697_720p.png": {
+      "sha256": "bed969aba42d51185f4db05f65da390e0148dac07f07a3d90b2e6e835ba9d127",
+      "bytes": 256403,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-4_石桥_T0768_720p.png": {
+      "sha256": "4ddb44bb2a7587380cfac0d16a09e417cd29c5318287790d5d9a5c11dcc3a3bf",
+      "bytes": 256592,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-4_石桥_T0888_720p.png": {
+      "sha256": "98ebea7b7e55e380eed70aa879779de699229d5527ae4638e5371fb1d1ed69a4",
+      "bytes": 244642,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-5_义庄_T0000_720p.png": {
+      "sha256": "02806e5eabd1fad5e041433f5ad78b7dac5ee5feb6940243be03c34ef70eb88d",
+      "bytes": 161299,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-5_义庄_T0120_720p.png": {
+      "sha256": "7d6740b409edadc80aaca4f183a1429da99ae1641c26428b3b534a5914aa0598",
+      "bytes": 159574,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-5_义庄_T0265_720p.png": {
+      "sha256": "e2ff4170b64ebd9478a76dea180b02dea54927c0a4aed11fed7f273638c19a0b",
+      "bytes": 154576,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-5_义庄_T0339_720p.png": {
+      "sha256": "1aaca986b430da6df3bffbc61e53de39ed32b11eaa1c8945dc0e034d50dbd86c",
+      "bytes": 155566,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-5_义庄_T0369_720p.png": {
+      "sha256": "9e86193c382ab74cbac007a7a866cec0cb6efb534788ecc43d8bc60b54627af0",
+      "bytes": 169505,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-5_义庄_T0426_720p.png": {
+      "sha256": "f48ede9df8d788a0b8473b6ba26406374d8f5599814ad92a290802c3c46a5b9b",
+      "bytes": 168961,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-5_义庄_T0482_720p.png": {
+      "sha256": "5558bceedd3888efd2dde610ccd9fefbbc72706510c74e841a547d2e0350a9ce",
+      "bytes": 169067,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-5_义庄_T0526_720p.png": {
+      "sha256": "6f9916aa8a5743ccfdf6711037331e53ac13b48058db3e3e72ee85d8529cc056",
+      "bytes": 168898,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-5_义庄_T0588_720p.png": {
+      "sha256": "9c1f8f04486ae3dc31248a6738533b158363ae8dca6af813c928ba966e4984b8",
+      "bytes": 168882,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-5_义庄_T0683_720p.png": {
+      "sha256": "9898313720ce66da0910e772f9d5c67617bf481a5c0d912474917a8f9b913de6",
+      "bytes": 169922,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-5_义庄_T0724_720p.png": {
+      "sha256": "48bacb0a222470c91fd2b48205b2f5354507654307c6cabdcc6dd193322f52a1",
+      "bytes": 170121,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/实机-720p/2-5_义庄_T0888_720p.png": {
+      "sha256": "bf37bc3210c631a5c3f1dbc8bf3afd58be066fd90c360d549f3f7e93d7ec364e",
+      "bytes": 225420,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/录屏/2-3_河滩_实机全幅_1080p.mp4": {
+      "sha256": "e3d8271693cd415caa8d0f3ea2eb3e1d7820f82e26d75511fcb881d682f64c90",
+      "bytes": 6680166,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 220,
+      "seconds": 22.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/录屏/2-3_河滩_实机全幅_720p.mp4": {
+      "sha256": "4d85ca6f7848e9c31c62797bac831b5f4dc70d6cf452c3eccce53ad13b47df41",
+      "bytes": 5508062,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 220,
+      "seconds": 22.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/录屏/2-4_石桥_实机全幅_1080p.mp4": {
+      "sha256": "3c08889662c6ef5fa27c23ed328c861d91e23308963adff05f758accabf6f8ae",
+      "bytes": 5340233,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 150,
+      "seconds": 15.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/录屏/2-4_石桥_实机全幅_720p.mp4": {
+      "sha256": "3d2c22427df582e52c83a2581fe95c2ea046993f618cc62640ebdfc2d2993852",
+      "bytes": 3373304,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 150,
+      "seconds": 15.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/录屏/2-5_义庄_实机全幅_1080p.mp4": {
+      "sha256": "83f28724df1d3f51b86d581c6f71a4fd29d8138849b2c00a36d0884832f50adc",
+      "bytes": 6668632,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 150,
+      "seconds": 15.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-河滩石桥与义庄实机-v0.0.1/录屏/2-5_义庄_实机全幅_720p.mp4": {
+      "sha256": "722a14c07b2c9f89c94d19674f203a4e3cc32f85a3696cd2e6cdcea7cdd2d03e",
+      "bytes": 3908225,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 150,
+      "seconds": 15.0,
+      "fps": 10,
+      "audio": false
+    }
+  },
+  "runtime": {
+    "assets/art/g2/child/apprentice_soul_cradled.png": "cde5949415eb6d060d453114b267db635852f397c10fb3446854f176379d0453",
+    "assets/art/g2/child/apprentice_soul_cradled.png.import": "e8e30d1d35607c0c63e0e786abaf1d3ca1f3b5ecc77a7987ea73b3260e2ab7c0",
+    "assets/art/g2/child/apprentice_soul_turn.png": "f0b2f9d509694896e0957a5f41c04966346d5789295ef8bff72054181adc477a",
+    "assets/art/g2/child/apprentice_soul_turn.png.import": "309bece4d7c074f76144a1fe8e07a69b2707cd64760c862d899c1aaeb5813a46",
+    "assets/art/g2/child/apprentice_soul_wait.png": "2da54ea666cc4798390af7e2f9983598e61a6b0034aa6cb6ae2ad9fbde6155b4",
+    "assets/art/g2/child/apprentice_soul_wait.png.import": "6ce611b36e6a454447044a47d9c75e9df802ce8583076d25f65f4e9e3be75be6",
+    "assets/art/g2/child/double_bank.png": "6067edf37c8bfd3ab6dbc82dc01179a8a9d0c1cc71e0f93b60c3f26296e9fff4",
+    "assets/art/g2/child/double_bank.png.import": "4e115c797014cae5aaf54fe2cacfe11e0220c736db251ebc0f3ce69365557018",
+    "assets/art/g2/child/far_reflection.png": "550813980b7fb58cf01eb7e9a4c1386be726a7a04423b2f6930ea6937d861d51",
+    "assets/art/g2/child/far_reflection.png.import": "d6ee90bed570591ec84f2576ca9d18d734e2bd29e9a9b3a15c0595d601a213ba",
+    "assets/art/g2/child/lantern_rock.png": "9277a665992ac41d7222f0a7a77da02df1776cbe6a2a7f83cafc9d3c58bd6bea",
+    "assets/art/g2/child/lantern_rock.png.import": "32db9315bc10a86250ec915905e0ada4044696610adf98443d55b21eda0cb653",
+    "assets/art/g2/child/lotus_far.png": "ac5f3830487d4ecb3872e9a0175956c4aa638fb656f41eaaacec7926edc6f11f",
+    "assets/art/g2/child/lotus_far.png.import": "eae28adf583145a5acf4472b47d45617708b6ee76010871647c91f67411bda80",
+    "assets/art/g2/child/lotus_mid.png": "c80c8d696989862097e147e4d33f7068792043d905e8626ff5978f21a6086542",
+    "assets/art/g2/child/lotus_mid.png.import": "08b73ecbef027bbfc1ec5d77db57c885f610c93fabadec5d2db556926cc25a2a",
+    "assets/art/g2/child/lotus_near.png": "e0dcb8b569703707fc3d04c3b8ef203f6087ac2c1a34ae67617db8395336ec9c",
+    "assets/art/g2/child/lotus_near.png.import": "7c5bdecdd06a778a84559842f271bfaeafce799d1c283b33df673cb907f3e6a2",
+    "assets/art/g2/child/mid_reflection.png": "ce7674ca59ee3a21db56c7c586373104d7387433a83854f877aab85bba324493",
+    "assets/art/g2/child/mid_reflection.png.import": "307c31e1f22f68b104c88eff439ed1586200e0dff3bdfba59c898a183f4f938b",
+    "assets/art/g2/child/mortuary_empty_coffin.png": "e81d9d18b228cefecec871f739f44395bfa194f14e0f08cf8a8f4902dbdbfec2",
+    "assets/art/g2/child/mortuary_empty_coffin.png.import": "45bd48a5cc6577824833bd83de2e0909fd920ab678d49ff1fa96adba8500514d",
+    "assets/art/g2/child/mortuary_lantern_path.png": "7dec80d4123115dba39bd38d4639d14c2bc624bd04f86c8945c79619b17c12d6",
+    "assets/art/g2/child/mortuary_lantern_path.png.import": "d37905a7c652156527f5af6c2b2cb20f9417dce78f500931e7055859ce9b68c9",
+    "assets/art/g2/child/mortuary_leaning_lid.png": "07eef346259715dcbbf3bc7aedc77eb6d900af238a44870c5b759d8568180c39",
+    "assets/art/g2/child/mortuary_leaning_lid.png.import": "434791bd7093b334dbc1e9ecf9c5abdf086a5a37819b1b31384c45ab7f9a7cdb",
+    "assets/art/g2/child/mortuary_unlit.png": "c9afc25b12a8fa610a07060a69b2ac18c3cf1a9dc1600aec07e269d08a03d9c6",
+    "assets/art/g2/child/mortuary_unlit.png.import": "7fcbb58a67686c448fa9c77e59539906430dfe2fc5ad7dea22336b341e8e9059",
+    "assets/art/g2/child/near_reflection.png": "a01f53c3c7c15e04b0b416267dc4630957ad82395d225738e3454f9c95f2d2d1",
+    "assets/art/g2/child/near_reflection.png.import": "be847537dde0750a49978220b493ea96c6dc76c0677c9d65579375cf1aec54d9",
+    "assets/art/g2/child/path.gdshader": "38193bea36f13450004952ff619402e6d95af74f3d4eac408f9c5411aecd477c",
+    "assets/art/g2/child/path.gdshader.uid": "9a11b6bc22969c3b6914affd052d8d2f307f8cde6c3dc7b4f7e4322024511c1e",
+    "assets/art/g2/child/player_call_name.png": "64113cfcfaf39ab47402c2adbe0cf1d330e0f6378c0e263d46a30b0216ab8848",
+    "assets/art/g2/child/player_call_name.png.import": "94638d7c9ecb6cb177c0f944c6743d456b8a808a391436dbf09caded6e85c3ef",
+    "assets/art/g2/child/player_raise_lamp.png": "877ef7a402ea60661ead1dfbeeead7b8c89c8281f6a6ed456bd81738718e2bdd",
+    "assets/art/g2/child/player_raise_lamp.png.import": "0a48ae899e9a6a217f4923375e9860bb9d857ec649a3188618c35a0180005487",
+    "assets/art/g2/child/player_rescue_body.png": "b5debaa418016fc9807ef28af263f15a3bc43ade1e015d6c9e44efcf2ecc57ec",
+    "assets/art/g2/child/player_rescue_body.png.import": "6cf4eb438476c326afcb4b2a4d6dbb6c1cf0ecf79870cd590fe1f21a4088196f",
+    "assets/art/g2/child/player_rescue_forearm.png": "1948b79f6383faabac8a6cbc573b896a4420d8ff4e264fce942534acbed24d17",
+    "assets/art/g2/child/player_rescue_forearm.png.import": "fd78fcc8539f44a96482f504f65ed74d4fc986f17d3a586336b5d36f4d6739dd",
+    "assets/art/g2/child/player_wade_reach.png": "881e15799eea66766387a0b603ba71093dc2e2bae96c94273b8472a43cde65e4",
+    "assets/art/g2/child/player_wade_reach.png.import": "45d45eaf6291e25774f66701dd637dc0f19b200d21a174f6b76529b731ae7969",
+    "assets/art/g2/child/river_rescue_waterline.png": "5631cc5b229fabdbae470d4ccbcc211080b28e60a2f6201c4e68d93fae7a9d33",
+    "assets/art/g2/child/river_rescue_waterline.png.import": "2e63aa5c259a23ced5fbf223e8a47c62b8227af2debee06d5769065f1202d3c6",
+    "assets/art/g2/child/river_unlit.png": "d6d18adb057736a0850a9a8df8a88c5b612553a961f517a55390948ffd260689",
+    "assets/art/g2/child/river_unlit.png.import": "5bdca4c321e37b4b0144142328bfd7dbbcd258e3d902cd5d40aa47fd3257fd9c",
+    "assets/art/g2/child/stone_bridge_arch.png": "d74b13030ecf326c8e7d04c3fd1ae99d905942886f6ab2aa729e082d07df4b69",
+    "assets/art/g2/child/stone_bridge_arch.png.import": "57c49a318a0aea860d7091bdb89eaa074c5c5aa490ed3dbc3edc55427d414667",
+    "scenes/level/g2/child/ch02_sc03_river_lights.tscn": "e0b82541aee52ff6f73611534a138a34d916f3b593725067788b989cd6aeae80",
+    "scenes/level/g2/child/ch02_sc04_stone_bridge.tscn": "0ded7f500c048ac8555d2d373b93733d190aabb2f15cc2b0dccf4c9e20633c66",
+    "scenes/level/g2/child/ch02_sc05_mortuary.tscn": "7f4fa594a4f1e010102e99091ec19fd97584907f0e747c29a70525a294abdf04",
+    "scripts/level/g2/child/bridge.gd": "546d793239823d8dd24d136125bc3de04bbd14271531c467460163b95deab879",
+    "scripts/level/g2/child/bridge.gd.uid": "e98bc963f210257b96695cdbf8c90ec1e200dbd12934e372716063c85fd1e737",
+    "scripts/level/g2/child/guide.gd": "697f772765c7172613d94b199f9508ed9333b9efd68f3f13d90906801810f162",
+    "scripts/level/g2/child/guide.gd.uid": "8833025c21d22c0a6ad7643049fdad861bc1cbba093e642618d460668fb5e00e",
+    "scripts/level/g2/child/mortuary.gd": "137df4e25d92d2e12f692eec64344d3dc0caa1d7145d7e5e311e7177a6d0a500",
+    "scripts/level/g2/child/mortuary.gd.uid": "9007d09daf24d71a918c43d03d8ab2ccded58d3a54d42b6c238c5c13ecde5987",
+    "scripts/level/g2/child/river.gd": "d2b5fc68c8b27f5a640f8bca1db3502611a4d8a3e10fbef327de6f2e46571976",
+    "scripts/level/g2/child/river.gd.uid": "f953e3436094218b6d50a18f6e23c95935ecf985efd2d8d729369987c15478bd"
+  }
+}
