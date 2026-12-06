@@ -1,0 +1,59 @@
+{
+  "mengpo_moon_river": {
+    "id": "mengpo_moon_river",
+    "label": "残月、远山与冷河",
+    "frame_size": [
+      1170,
+      540
+    ],
+    "frames": 1,
+    "anchor": [
+      0,
+      0
+    ],
+    "anchor_type": "左上",
+    "sheet_size": [
+      1170,
+      540
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/环境/mengpo_moon_river.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/环境/mengpo_moon_river.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "侧视",
+    "frame_names": [
+      "空景"
+    ],
+    "origin": "E 批 4-6",
+    "reuse": false,
+    "playback": "静态 · 视差 0.5",
+    "parent": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/月下河湾.png",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        1817,
+        866
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        1170,
+        540
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        1170,
+        540
+      ]
+    ]
+  }
+}

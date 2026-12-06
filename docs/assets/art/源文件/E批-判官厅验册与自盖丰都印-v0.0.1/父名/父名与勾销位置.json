@@ -1,0 +1,26 @@
+{
+  "same_father_as": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/特写/earth_seal_father_name.svg",
+  "approved_name": null,
+  "preview_text": false,
+  "frame": 47,
+  "canvas": [
+    960,
+    540
+  ],
+  "center": [
+    698,
+    282
+  ],
+  "bounds": [
+    676,
+    214,
+    44,
+    131
+  ],
+  "order": [
+    "book",
+    "father_name",
+    "cancel_mark"
+  ],
+  "note": "名字尚未定稿。与 2-7 土地印共用同一父名，勾销线早已存在，验册时只读。"
+}

@@ -1,0 +1,2000 @@
+{
+  "ferry_skiff_hull": {
+    "id": "ferry_skiff_hull",
+    "label": "旧渡舟 · 船身",
+    "sheet": "docs/assets/art/源文件/全篇共用分件/ferry_skiff_hull/v0.0.1/ferry_skiff_hull.png",
+    "frame_size": [
+      332,
+      68
+    ],
+    "sheet_size": [
+      332,
+      68
+    ],
+    "anchor": [
+      166,
+      62
+    ],
+    "anchor_type": "水线中点",
+    "frames": 1,
+    "frame_names": [
+      "旧渡舟 · 船身"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "facing": "船头向左",
+    "origin": "1-5 与 5-1 原共用件",
+    "playback": "静态",
+    "cells": [
+      "docs/assets/art/源文件/全篇共用分件/ferry_skiff_hull/v0.0.1/ferry_skiff_hull.png"
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        332,
+        68
+      ]
+    ],
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/全篇共用分件/ferry_skiff_hull/v0.0.1/ferry_skiff_hull_master.png",
+    "alpha_bounds_ltrb": [
+      [
+        5,
+        8,
+        327,
+        62
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      }
+    ]
+  },
+  "faceless_ferryman_pole": {
+    "id": "faceless_ferryman_pole",
+    "label": "无脸船夫 · 持篙",
+    "sheet": "docs/assets/art/源文件/全篇共用分件/faceless_ferryman_pole/v0.0.1/faceless_ferryman_pole.png",
+    "frame_size": [
+      72,
+      96
+    ],
+    "sheet_size": [
+      72,
+      96
+    ],
+    "anchor": [
+      40,
+      92
+    ],
+    "anchor_type": "双脚之间",
+    "frames": 1,
+    "frame_names": [
+      "无脸船夫 · 持篙"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "facing": "朝左",
+    "origin": "1-5 与 5-1 原共用件",
+    "playback": "静态",
+    "cells": [
+      "docs/assets/art/源文件/全篇共用分件/faceless_ferryman_pole/v0.0.1/faceless_ferryman_pole.png"
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        72,
+        96
+      ]
+    ],
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/全篇共用分件/faceless_ferryman_pole/v0.0.1/faceless_ferryman_pole_master.png",
+    "alpha_bounds_ltrb": [
+      [
+        12,
+        4,
+        60,
+        92
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            8,
+            74
+          ],
+          [
+            134,
+            159
+          ]
+        ]
+      }
+    ]
+  },
+  "ferry_landing_steps": {
+    "id": "ferry_landing_steps",
+    "label": "入水石阶",
+    "sheet": "docs/assets/art/源文件/全篇共用分件/ferry_landing_steps/v0.0.1/ferry_landing_steps.png",
+    "frame_size": [
+      176,
+      60
+    ],
+    "sheet_size": [
+      176,
+      60
+    ],
+    "anchor": [
+      88,
+      56
+    ],
+    "anchor_type": "最低阶底边中点投影",
+    "frames": 1,
+    "frame_names": [
+      "入水石阶"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "facing": "向右下水",
+    "origin": "1-5 与 5-1 原共用件",
+    "playback": "静态",
+    "cells": [
+      "docs/assets/art/源文件/全篇共用分件/ferry_landing_steps/v0.0.1/ferry_landing_steps.png"
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        176,
+        60
+      ]
+    ],
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/全篇共用分件/ferry_landing_steps/v0.0.1/ferry_landing_steps_master.png",
+    "alpha_bounds_ltrb": [
+      [
+        3,
+        6,
+        173,
+        56
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      }
+    ]
+  },
+  "offering_table": {
+    "id": "offering_table",
+    "label": "渡口空桌",
+    "sheet": "assets/art/cemetery/offering_table.png",
+    "frame_size": [
+      110,
+      46
+    ],
+    "sheet_size": [
+      110,
+      46
+    ],
+    "anchor": [
+      55,
+      45
+    ],
+    "anchor_type": "近侧桌脚投影",
+    "frames": 1,
+    "frame_names": [
+      "渡口空桌"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "facing": "正面",
+    "origin": "1-5 旧桌",
+    "playback": "静态",
+    "cells": [
+      "assets/art/cemetery/offering_table.png"
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        110,
+        46
+      ]
+    ],
+    "reuse": true,
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        110,
+        46
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      }
+    ]
+  },
+  "temple_keeper_walk": {
+    "id": "temple_keeper_walk",
+    "frames": 8,
+    "label": "归人 · 无灯步态",
+    "anchor": [
+      48,
+      79
+    ],
+    "frame_size": [
+      96,
+      96
+    ],
+    "sheet_size": [
+      768,
+      96
+    ],
+    "frame_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "facing": "右",
+    "cells": [
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_00.png",
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_01.png",
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_02.png",
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_03.png",
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_04.png",
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_05.png",
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_06.png",
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_07.png"
+    ],
+    "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_sheet.png",
+    "parent": "assets/art/chr/player/player_walk_sheet.png",
+    "origin": "主角原格按 D09 转色",
+    "original_id": "keeper_walk",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ],
+      [
+        384,
+        0,
+        96,
+        96
+      ],
+      [
+        480,
+        0,
+        96,
+        96
+      ],
+      [
+        576,
+        0,
+        96,
+        96
+      ],
+      [
+        672,
+        0,
+        96,
+        96
+      ]
+    ],
+    "playback": "循环",
+    "reuse": true,
+    "anchor_type": "足底投影",
+    "alpha_bounds_ltrb": [
+      [
+        32,
+        18,
+        57,
+        79
+      ],
+      [
+        33,
+        18,
+        61,
+        79
+      ],
+      [
+        33,
+        18,
+        61,
+        79
+      ],
+      [
+        33,
+        18,
+        57,
+        79
+      ],
+      [
+        32,
+        18,
+        57,
+        79
+      ],
+      [
+        33,
+        18,
+        58,
+        79
+      ],
+      [
+        33,
+        18,
+        58,
+        79
+      ],
+      [
+        33,
+        18,
+        57,
+        79
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            0
+          ],
+          [
+            8,
+            8
+          ],
+          [
+            16,
+            16
+          ],
+          [
+            42,
+            42
+          ],
+          [
+            50,
+            50
+          ]
+        ]
+      },
+      {
+        "cell": 1,
+        "screen_frame_ranges_inclusive": [
+          [
+            1,
+            1
+          ],
+          [
+            9,
+            9
+          ],
+          [
+            17,
+            17
+          ],
+          [
+            43,
+            43
+          ],
+          [
+            51,
+            51
+          ]
+        ]
+      },
+      {
+        "cell": 2,
+        "screen_frame_ranges_inclusive": [
+          [
+            2,
+            2
+          ],
+          [
+            10,
+            10
+          ],
+          [
+            18,
+            18
+          ],
+          [
+            44,
+            44
+          ],
+          [
+            52,
+            52
+          ]
+        ]
+      },
+      {
+        "cell": 3,
+        "screen_frame_ranges_inclusive": [
+          [
+            3,
+            3
+          ],
+          [
+            11,
+            11
+          ],
+          [
+            19,
+            19
+          ],
+          [
+            45,
+            45
+          ],
+          [
+            53,
+            53
+          ]
+        ]
+      },
+      {
+        "cell": 4,
+        "screen_frame_ranges_inclusive": [
+          [
+            4,
+            4
+          ],
+          [
+            12,
+            12
+          ],
+          [
+            20,
+            20
+          ],
+          [
+            46,
+            46
+          ],
+          [
+            54,
+            54
+          ]
+        ]
+      },
+      {
+        "cell": 5,
+        "screen_frame_ranges_inclusive": [
+          [
+            5,
+            5
+          ],
+          [
+            13,
+            13
+          ],
+          [
+            21,
+            21
+          ],
+          [
+            47,
+            47
+          ],
+          [
+            55,
+            55
+          ]
+        ]
+      },
+      {
+        "cell": 6,
+        "screen_frame_ranges_inclusive": [
+          [
+            6,
+            6
+          ],
+          [
+            14,
+            14
+          ],
+          [
+            22,
+            22
+          ],
+          [
+            48,
+            48
+          ],
+          [
+            56,
+            56
+          ]
+        ]
+      },
+      {
+        "cell": 7,
+        "screen_frame_ranges_inclusive": [
+          [
+            7,
+            7
+          ],
+          [
+            15,
+            15
+          ],
+          [
+            23,
+            23
+          ],
+          [
+            49,
+            49
+          ],
+          [
+            57,
+            57
+          ]
+        ]
+      }
+    ],
+    "frame_names": [
+      "归人 · 无灯步态 00",
+      "归人 · 无灯步态 01",
+      "归人 · 无灯步态 02",
+      "归人 · 无灯步态 03",
+      "归人 · 无灯步态 04",
+      "归人 · 无灯步态 05",
+      "归人 · 无灯步态 06",
+      "归人 · 无灯步态 07"
+    ]
+  },
+  "temple_keeper_idle": {
+    "id": "temple_keeper_idle",
+    "frames": 1,
+    "label": "归人 · 空手停步",
+    "anchor": [
+      48,
+      79
+    ],
+    "frame_size": [
+      96,
+      96
+    ],
+    "sheet_size": [
+      96,
+      96
+    ],
+    "frame_ms": [
+      0
+    ],
+    "facing": "右",
+    "cells": [
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_idle/temple_keeper_idle.png"
+    ],
+    "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_idle/temple_keeper_idle.png",
+    "parent": "assets/art/chr/player/player_idle_00.png",
+    "origin": "主角原格按 D09 转色",
+    "original_id": "keeper_idle",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ]
+    ],
+    "playback": "静态或状态保持",
+    "reuse": true,
+    "anchor_type": "足底投影",
+    "alpha_bounds_ltrb": [
+      [
+        35,
+        19,
+        60,
+        79
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            24,
+            41
+          ]
+        ]
+      }
+    ],
+    "frame_names": [
+      "归人 · 空手停步 00"
+    ]
+  },
+  "keeper_lamp_lit": {
+    "id": "keeper_lamp_lit",
+    "label": "来舟方向的远灯",
+    "frame_size": [
+      10,
+      12
+    ],
+    "sheet_size": [
+      20,
+      12
+    ],
+    "frames": 2,
+    "sheet": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png",
+    "anchor": [
+      5,
+      0
+    ],
+    "facing": "正面",
+    "frame_ms": [
+      200,
+      200
+    ],
+    "reuse": true,
+    "origin": "C 批第一章，经 3-2 复用",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        10,
+        12
+      ],
+      [
+        10,
+        0,
+        10,
+        12
+      ]
+    ],
+    "playback": "循环",
+    "cells": [
+      "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_00.png",
+      "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_01.png"
+    ],
+    "anchor_type": "远灯上沿",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        10,
+        12
+      ],
+      [
+        0,
+        0,
+        10,
+        12
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            1
+          ],
+          [
+            4,
+            5
+          ],
+          [
+            8,
+            9
+          ],
+          [
+            12,
+            13
+          ],
+          [
+            16,
+            17
+          ],
+          [
+            20,
+            21
+          ],
+          [
+            24,
+            25
+          ],
+          [
+            28,
+            29
+          ],
+          [
+            32,
+            33
+          ],
+          [
+            36,
+            37
+          ],
+          [
+            40,
+            40
+          ]
+        ]
+      },
+      {
+        "cell": 1,
+        "screen_frame_ranges_inclusive": [
+          [
+            2,
+            3
+          ],
+          [
+            6,
+            7
+          ],
+          [
+            10,
+            11
+          ],
+          [
+            14,
+            15
+          ],
+          [
+            18,
+            19
+          ],
+          [
+            22,
+            23
+          ],
+          [
+            26,
+            27
+          ],
+          [
+            30,
+            31
+          ],
+          [
+            34,
+            35
+          ],
+          [
+            38,
+            39
+          ]
+        ]
+      }
+    ],
+    "original_frame_ms": [
+      220,
+      220
+    ],
+    "frame_names": [
+      "来舟方向的远灯 00",
+      "来舟方向的远灯 01"
+    ]
+  },
+  "keeper_lamp_halo": {
+    "id": "keeper_lamp_halo",
+    "label": "远灯近晕",
+    "frame_size": [
+      84,
+      56
+    ],
+    "sheet_size": [
+      84,
+      56
+    ],
+    "frames": 1,
+    "sheet": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+    "anchor": [
+      42,
+      17
+    ],
+    "facing": "正面",
+    "frame_ms": [
+      0
+    ],
+    "reuse": true,
+    "origin": "C 批第一章，经 3-2 复用",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        84,
+        56
+      ]
+    ],
+    "playback": "静态或状态保持",
+    "cells": [
+      "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png"
+    ],
+    "anchor_type": "远灯中心",
+    "alpha_bounds_ltrb": [
+      [
+        8,
+        0,
+        77,
+        50
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            40
+          ]
+        ]
+      }
+    ],
+    "frame_names": [
+      "远灯近晕 00"
+    ]
+  },
+  "mengpo_bank_willow": {
+    "id": "mengpo_bank_willow",
+    "label": "岸边老柳",
+    "frame_size": [
+      448,
+      448
+    ],
+    "frames": 1,
+    "anchor": [
+      53,
+      441
+    ],
+    "anchor_type": "根石底心",
+    "sheet_size": [
+      448,
+      448
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/mengpo_bank_willow/mengpo_bank_willow.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/mengpo_bank_willow/mengpo_bank_willow.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "枝向右",
+    "frame_names": [
+      "柳树"
+    ],
+    "origin": "E 批 4-6",
+    "reuse": true,
+    "playback": "静态 · 岸线视差",
+    "parent": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/渡口老柳.png",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        448,
+        448
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        2,
+        5,
+        424,
+        441
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      }
+    ]
+  },
+  "terrace_valley_mist": {
+    "id": "terrace_valley_mist",
+    "label": "山脚薄雾",
+    "frame_size": [
+      720,
+      88
+    ],
+    "frames": 1,
+    "anchor": [
+      360,
+      44
+    ],
+    "anchor_type": "雾带中心",
+    "sheet_size": [
+      720,
+      88
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "侧视",
+    "frame_names": [
+      "山脚薄雾"
+    ],
+    "origin": "E 批 4-4",
+    "reuse": true,
+    "playback": "静态，按状态显示",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/山脚低雾.png",
+    "source_ltrb": [
+      [
+        0,
+        268,
+        2096,
+        524
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        720,
+        88
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        29,
+        13,
+        685,
+        72
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      }
+    ]
+  },
+  "yellow_road_shelter_reed_bank": {
+    "id": "yellow_road_shelter_reed_bank",
+    "label": "低苇丛",
+    "frame_size": [
+      128,
+      56
+    ],
+    "frames": 1,
+    "anchor": [
+      64,
+      52
+    ],
+    "sheet_size": [
+      128,
+      56
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-黄泉路四段避灯与回首-v0.0.1/分件/yellow_road_shelter_reed_bank/yellow_road_shelter_reed_bank.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-黄泉路四段避灯与回首-v0.0.1/分件/yellow_road_shelter_reed_bank/yellow_road_shelter_reed_bank.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "横向",
+    "frame_names": [
+      "静态"
+    ],
+    "origin": "E 批 4-3",
+    "reuse": true,
+    "playback": "暗处近景，压住脚下，头和袖口保持可读",
+    "parent": "docs/assets/art/源文件/E批-黄泉路四段避灯与回首-v0.0.1/生成母稿/四段暗处近景.png",
+    "source_ltrb": [
+      [
+        877,
+        137,
+        1753,
+        459
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        128,
+        56
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        7,
+        12,
+        120,
+        50
+      ]
+    ],
+    "anchor_type": "苇根",
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      }
+    ]
+  },
+  "ferry_skiff_near_rail": {
+    "id": "ferry_skiff_near_rail",
+    "label": "近侧船舷遮挡",
+    "sheet": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_skiff_near_rail/ferry_skiff_near_rail.png",
+    "frame_size": [
+      288,
+      23
+    ],
+    "sheet_size": [
+      288,
+      23
+    ],
+    "anchor": [
+      139,
+      23
+    ],
+    "anchor_type": "渡舟水线中点",
+    "frames": 1,
+    "frame_names": [
+      "近侧船舷遮挡"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "facing": "正面",
+    "origin": "1-5 C 批 ORA 原图层无损导出",
+    "playback": "静态",
+    "cells": [
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_skiff_near_rail/ferry_skiff_near_rail.png"
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        288,
+        23
+      ]
+    ],
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc05_ferry_night.ora",
+    "ora_member": "data/layer_009.png",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        288,
+        23
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      }
+    ]
+  },
+  "ferry_skiff_shadow": {
+    "id": "ferry_skiff_shadow",
+    "label": "舟影与水线",
+    "sheet": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_skiff_shadow/ferry_skiff_shadow.png",
+    "frame_size": [
+      310,
+      30
+    ],
+    "sheet_size": [
+      310,
+      30
+    ],
+    "anchor": [
+      151,
+      7
+    ],
+    "anchor_type": "渡舟水线中点",
+    "frames": 1,
+    "frame_names": [
+      "舟影与水线"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "facing": "正面",
+    "origin": "1-5 C 批 ORA 原图层无损导出",
+    "playback": "静态",
+    "cells": [
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_skiff_shadow/ferry_skiff_shadow.png"
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        310,
+        30
+      ]
+    ],
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc05_ferry_night.ora",
+    "ora_member": "data/layer_013.png",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        310,
+        30
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      }
+    ]
+  },
+  "ferry_willow_bank": {
+    "id": "ferry_willow_bank",
+    "label": "柳下土岸",
+    "frame_size": [
+      560,
+      164
+    ],
+    "anchor": [
+      464,
+      84
+    ],
+    "anchor_type": "石阶接缝",
+    "frames": 1,
+    "frame_names": [
+      "临水土岸"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      560,
+      164
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_willow_bank/ferry_willow_bank.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        560,
+        164
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_willow_bank/ferry_willow_bank.png"
+    ],
+    "origin": "F 批 5-1 新绘",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/柳下土岸.png",
+    "source_ltrb": [
+      [
+        0,
+        175,
+        2172,
+        595
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        2,
+        23,
+        548,
+        151
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      }
+    ]
+  },
+  "ferry_reed_foreground": {
+    "id": "ferry_reed_foreground",
+    "label": "近岸莎草",
+    "frame_size": [
+      448,
+      160
+    ],
+    "anchor": [
+      2,
+      157
+    ],
+    "anchor_type": "左下草根",
+    "frames": 1,
+    "frame_names": [
+      "遮岸"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      448,
+      160
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_reed_foreground/ferry_reed_foreground.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        448,
+        160
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_reed_foreground/ferry_reed_foreground.png"
+    ],
+    "origin": "F 批 5-1 新绘",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/近岸莎草.png",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        2172,
+        724
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        2,
+        10,
+        445,
+        157
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      }
+    ]
+  },
+  "keeper_return_listen": {
+    "id": "keeper_return_listen",
+    "label": "归人 · 听声与垂目",
+    "frame_size": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      79
+    ],
+    "anchor_type": "足底投影",
+    "frames": 3,
+    "frame_names": [
+      "看篙",
+      "闻父名抬头",
+      "低头看船板"
+    ],
+    "frame_ms": [
+      3200,
+      3500,
+      3500
+    ],
+    "sheet_size": [
+      288,
+      96
+    ],
+    "facing": "右",
+    "sheet": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/keeper_return_listen/keeper_return_listen_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/keeper_return_listen/keeper_return_listen_00.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/keeper_return_listen/keeper_return_listen_01.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/keeper_return_listen/keeper_return_listen_02.png"
+    ],
+    "origin": "F 批 5-1 新绘",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/归人停步与垂目.png",
+    "source_ltrb": [
+      [
+        -30,
+        -59,
+        834,
+        805
+      ],
+      [
+        648,
+        -59,
+        1512,
+        805
+      ],
+      [
+        1329,
+        -59,
+        2193,
+        805
+      ]
+    ],
+    "playback": "按场次触发，取 exposure 中的闭区间",
+    "alpha_bounds_ltrb": [
+      [
+        35,
+        19,
+        59,
+        79
+      ],
+      [
+        32,
+        18,
+        57,
+        79
+      ],
+      [
+        37,
+        20,
+        61,
+        79
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            58,
+            89
+          ]
+        ]
+      },
+      {
+        "cell": 1,
+        "screen_frame_ranges_inclusive": [
+          [
+            90,
+            124
+          ]
+        ]
+      },
+      {
+        "cell": 2,
+        "screen_frame_ranges_inclusive": [
+          [
+            125,
+            159
+          ]
+        ]
+      }
+    ]
+  },
+  "ferryman_speech_breath": {
+    "id": "ferryman_speech_breath",
+    "label": "开口 · 江上短息",
+    "frame_size": [
+      48,
+      20
+    ],
+    "anchor": [
+      45,
+      13
+    ],
+    "anchor_type": "笠下发声点",
+    "frames": 5,
+    "frame_names": [
+      "吐气",
+      "伸开",
+      "成缕",
+      "飘散",
+      "余气"
+    ],
+    "frame_ms": [
+      200,
+      200,
+      300,
+      300,
+      200
+    ],
+    "sheet_size": [
+      240,
+      20
+    ],
+    "facing": "向左散",
+    "sheet": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferryman_speech_breath/ferryman_speech_breath_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        48,
+        20
+      ],
+      [
+        48,
+        0,
+        48,
+        20
+      ],
+      [
+        96,
+        0,
+        48,
+        20
+      ],
+      [
+        144,
+        0,
+        48,
+        20
+      ],
+      [
+        192,
+        0,
+        48,
+        20
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferryman_speech_breath/ferryman_speech_breath_00.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferryman_speech_breath/ferryman_speech_breath_01.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferryman_speech_breath/ferryman_speech_breath_02.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferryman_speech_breath/ferryman_speech_breath_03.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferryman_speech_breath/ferryman_speech_breath_04.png"
+    ],
+    "origin": "F 批 5-1 新绘",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/篷下吐息五态.png",
+    "source_ltrb": [
+      [
+        -22,
+        260,
+        362,
+        420
+      ],
+      [
+        401,
+        260,
+        785,
+        420
+      ],
+      [
+        854,
+        260,
+        1238,
+        420
+      ],
+      [
+        1275,
+        260,
+        1659,
+        420
+      ],
+      [
+        1660,
+        260,
+        2044,
+        420
+      ]
+    ],
+    "playback": "按场次触发，取 exposure 中的闭区间",
+    "alpha_bounds_ltrb": [
+      [
+        38,
+        12,
+        45,
+        14
+      ],
+      [
+        17,
+        9,
+        45,
+        16
+      ],
+      [
+        4,
+        5,
+        45,
+        17
+      ],
+      [
+        8,
+        5,
+        45,
+        17
+      ],
+      [
+        20,
+        10,
+        38,
+        17
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            82,
+            83
+          ],
+          [
+            99,
+            100
+          ]
+        ]
+      },
+      {
+        "cell": 1,
+        "screen_frame_ranges_inclusive": [
+          [
+            84,
+            85
+          ],
+          [
+            101,
+            102
+          ]
+        ]
+      },
+      {
+        "cell": 2,
+        "screen_frame_ranges_inclusive": [
+          [
+            86,
+            88
+          ],
+          [
+            103,
+            105
+          ]
+        ]
+      },
+      {
+        "cell": 3,
+        "screen_frame_ranges_inclusive": [
+          [
+            89,
+            91
+          ],
+          [
+            106,
+            108
+          ]
+        ]
+      },
+      {
+        "cell": 4,
+        "screen_frame_ranges_inclusive": [
+          [
+            92,
+            93
+          ],
+          [
+            109,
+            110
+          ]
+        ]
+      }
+    ]
+  },
+  "ferry_return_wake": {
+    "id": "ferry_return_wake",
+    "label": "舟下碎水",
+    "frame_size": [
+      244,
+      14
+    ],
+    "anchor": [
+      122,
+      7
+    ],
+    "anchor_type": "水纹中点",
+    "frames": 4,
+    "frame_names": [
+      "并水",
+      "开纹",
+      "交错",
+      "渐平"
+    ],
+    "frame_ms": [
+      300,
+      300,
+      300,
+      300
+    ],
+    "sheet_size": [
+      976,
+      14
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_return_wake/ferry_return_wake_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        244,
+        14
+      ],
+      [
+        244,
+        0,
+        244,
+        14
+      ],
+      [
+        488,
+        0,
+        244,
+        14
+      ],
+      [
+        732,
+        0,
+        244,
+        14
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_return_wake/ferry_return_wake_00.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_return_wake/ferry_return_wake_01.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_return_wake/ferry_return_wake_02.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_return_wake/ferry_return_wake_03.png"
+    ],
+    "origin": "F 批 5-1 新绘",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/舟下水纹四态.png",
+    "source_ltrb": [
+      [
+        112,
+        69,
+        2064,
+        181
+      ],
+      [
+        112,
+        231,
+        2064,
+        343
+      ],
+      [
+        112,
+        400,
+        2064,
+        512
+      ],
+      [
+        112,
+        565,
+        2064,
+        677
+      ]
+    ],
+    "playback": "循环，舟下与远灯下 300 ms、岸边 400 ms、远处 500 ms 一格",
+    "alpha_bounds_ltrb": [
+      [
+        9,
+        5,
+        235,
+        9
+      ],
+      [
+        8,
+        5,
+        236,
+        9
+      ],
+      [
+        8,
+        4,
+        236,
+        10
+      ],
+      [
+        9,
+        5,
+        235,
+        9
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      },
+      {
+        "cell": 1,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      },
+      {
+        "cell": 2,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      },
+      {
+        "cell": 3,
+        "screen_frame_ranges_inclusive": [
+          [
+            0,
+            159
+          ]
+        ]
+      }
+    ],
+    "far_ripples_frame_ms": [
+      500,
+      500,
+      500,
+      500
+    ],
+    "bank_frame_ms": [
+      400,
+      400,
+      400,
+      400
+    ]
+  },
+  "faceless_ferryman_speak": {
+    "id": "faceless_ferryman_speak",
+    "label": "无脸船夫 · 停篙开口",
+    "frame_size": [
+      72,
+      96
+    ],
+    "anchor": [
+      40,
+      92
+    ],
+    "anchor_type": "足底投影",
+    "frames": 3,
+    "frame_names": [
+      "抬笠停篙",
+      "翻掌说话",
+      "指向旧板"
+    ],
+    "frame_ms": [
+      1800,
+      1800,
+      1800
+    ],
+    "sheet_size": [
+      216,
+      96
+    ],
+    "facing": "左",
+    "sheet": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/faceless_ferryman_speak/faceless_ferryman_speak_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        72,
+        96
+      ],
+      [
+        72,
+        0,
+        72,
+        96
+      ],
+      [
+        144,
+        0,
+        72,
+        96
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/faceless_ferryman_speak/faceless_ferryman_speak_00.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/faceless_ferryman_speak/faceless_ferryman_speak_01.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/faceless_ferryman_speak/faceless_ferryman_speak_02.png"
+    ],
+    "origin": "F 批 5-1 新绘",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/船夫抬笠示舟.png",
+    "source_ltrb": [
+      [
+        78,
+        -6,
+        625,
+        722
+      ],
+      [
+        783,
+        -6,
+        1330,
+        722
+      ],
+      [
+        1494,
+        -6,
+        2041,
+        722
+      ]
+    ],
+    "playback": "按场次触发，取 exposure 中的闭区间",
+    "breath_xy": [
+      [
+        39,
+        20
+      ],
+      [
+        31,
+        24
+      ],
+      [
+        33,
+        25
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        18,
+        4,
+        60,
+        92
+      ],
+      [
+        7,
+        4,
+        59,
+        92
+      ],
+      [
+        13,
+        4,
+        60,
+        92
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "screen_frame_ranges_inclusive": [
+          [
+            75,
+            92
+          ],
+          [
+            129,
+            133
+          ]
+        ]
+      },
+      {
+        "cell": 1,
+        "screen_frame_ranges_inclusive": [
+          [
+            93,
+            110
+          ]
+        ]
+      },
+      {
+        "cell": 2,
+        "screen_frame_ranges_inclusive": [
+          [
+            111,
+            128
+          ]
+        ]
+      }
+    ],
+    "return_hold_ms": 500
+  }
+}

@@ -1,0 +1,1747 @@
+{
+  "terrace_valley_mist": {
+    "id": "terrace_valley_mist",
+    "label": "山脚薄雾",
+    "frame_size": [
+      720,
+      88
+    ],
+    "frames": 1,
+    "anchor": [
+      360,
+      44
+    ],
+    "anchor_type": "雾带中心",
+    "sheet_size": [
+      720,
+      88
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "侧视",
+    "frame_names": [
+      "山脚薄雾"
+    ],
+    "origin": "4-4 起沿用的薄雾",
+    "reuse": true,
+    "playback": "静态，按状态显示",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/山脚低雾.png",
+    "source_ltrb": [
+      [
+        0,
+        268,
+        2096,
+        524
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        720,
+        88
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        29,
+        13,
+        685,
+        72
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ]
+  },
+  "keeper_cliff_walk_left": {
+    "id": "keeper_cliff_walk_left",
+    "label": "归人 · 无灯左行",
+    "frame_size": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      79
+    ],
+    "anchor_type": "足底投影",
+    "frames": 8,
+    "frame_names": [
+      "左行 00",
+      "左行 01",
+      "左行 02",
+      "左行 03",
+      "左行 04",
+      "左行 05",
+      "左行 06",
+      "左行 07"
+    ],
+    "frame_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "sheet_size": [
+      768,
+      96
+    ],
+    "facing": "左",
+    "sheet": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ],
+      [
+        384,
+        0,
+        96,
+        96
+      ],
+      [
+        480,
+        0,
+        96,
+        96
+      ],
+      [
+        576,
+        0,
+        96,
+        96
+      ],
+      [
+        672,
+        0,
+        96,
+        96
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_00.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_01.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_02.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_03.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_04.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_05.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_06.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_07.png"
+    ],
+    "origin": "5-3 崖下，无灯朝左原帧",
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_sheet.png",
+    "source_ltrb": [
+      [
+        96,
+        0,
+        0,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        192,
+        96
+      ],
+      [
+        384,
+        0,
+        288,
+        96
+      ],
+      [
+        480,
+        0,
+        384,
+        96
+      ],
+      [
+        576,
+        0,
+        480,
+        96
+      ],
+      [
+        672,
+        0,
+        576,
+        96
+      ],
+      [
+        768,
+        0,
+        672,
+        96
+      ]
+    ],
+    "playback": "10 fps 循环，F048 起收步，F056 站定。",
+    "source_flip_h": true,
+    "source_id": "temple_keeper_walk",
+    "alpha_bounds_ltrb": [
+      [
+        39,
+        18,
+        64,
+        79
+      ],
+      [
+        35,
+        18,
+        63,
+        79
+      ],
+      [
+        35,
+        18,
+        63,
+        79
+      ],
+      [
+        39,
+        18,
+        63,
+        79
+      ],
+      [
+        39,
+        18,
+        64,
+        79
+      ],
+      [
+        38,
+        18,
+        63,
+        79
+      ],
+      [
+        38,
+        18,
+        63,
+        79
+      ],
+      [
+        39,
+        18,
+        63,
+        79
+      ]
+    ],
+    "events": [
+      {
+        "cell": 4,
+        "event": "最后半步"
+      }
+    ],
+    "timeline": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          48,
+          48
+        ]
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          41,
+          41
+        ],
+        [
+          49,
+          49
+        ]
+      ],
+      [
+        [
+          2,
+          2
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          42,
+          42
+        ],
+        [
+          50,
+          51
+        ]
+      ],
+      [
+        [
+          3,
+          3
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          43,
+          43
+        ],
+        [
+          52,
+          53
+        ]
+      ],
+      [
+        [
+          4,
+          4
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          28,
+          28
+        ],
+        [
+          36,
+          36
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          54,
+          55
+        ]
+      ],
+      [
+        [
+          5,
+          5
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          45,
+          45
+        ]
+      ],
+      [
+        [
+          6,
+          6
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          38,
+          38
+        ],
+        [
+          46,
+          46
+        ]
+      ],
+      [
+        [
+          7,
+          7
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          39,
+          39
+        ],
+        [
+          47,
+          47
+        ]
+      ]
+    ]
+  },
+  "keeper_hall_idle_left": {
+    "id": "keeper_hall_idle_left",
+    "label": "归人 · 空手朝左待机",
+    "frame_size": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      79
+    ],
+    "anchor_type": "足底投影",
+    "frames": 4,
+    "frame_names": [
+      "站稳",
+      "呼吸",
+      "肩略起",
+      "肩回落"
+    ],
+    "frame_ms": [
+      333,
+      334,
+      333,
+      333
+    ],
+    "sheet_size": [
+      384,
+      96
+    ],
+    "facing": "左",
+    "sheet": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_00.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_01.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_02.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_03.png"
+    ],
+    "origin": "工程四格 player_idle，按单格转左并导出 D09",
+    "reuse": true,
+    "parent": "assets/art/chr/player/player_idle_00.png",
+    "source_ltrb": [
+      [
+        96,
+        0,
+        0,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        192,
+        96
+      ],
+      [
+        384,
+        0,
+        288,
+        96
+      ]
+    ],
+    "playback": "3 fps 循环，整毫秒取近似值。动图曝光按时序表。",
+    "original_cells": [
+      "assets/art/chr/player/player_idle_00.png",
+      "assets/art/chr/player/player_idle_01.png",
+      "assets/art/chr/player/player_idle_02.png",
+      "assets/art/chr/player/player_idle_03.png"
+    ],
+    "source_flip_h": true,
+    "fps": 3,
+    "alpha_bounds_ltrb": [
+      [
+        36,
+        19,
+        61,
+        79
+      ],
+      [
+        37,
+        19,
+        62,
+        79
+      ],
+      [
+        38,
+        18,
+        63,
+        79
+      ],
+      [
+        37,
+        19,
+        62,
+        79
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          59,
+          63
+        ]
+      ],
+      [
+        [
+          56,
+          58
+        ]
+      ],
+      [],
+      []
+    ]
+  },
+  "hall_courtyard_reeds": {
+    "id": "hall_courtyard_reeds",
+    "label": "近景 · 秋草风过",
+    "frame_size": [
+      116,
+      94
+    ],
+    "anchor": [
+      58,
+      89
+    ],
+    "anchor_type": "石根底线",
+    "frames": 4,
+    "frame_names": [
+      "静立",
+      "轻偏",
+      "风过",
+      "回正"
+    ],
+    "frame_ms": [
+      900,
+      400,
+      500,
+      600
+    ],
+    "sheet_size": [
+      464,
+      94
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_reeds/hall_courtyard_reeds_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        116,
+        94
+      ],
+      [
+        116,
+        0,
+        116,
+        94
+      ],
+      [
+        232,
+        0,
+        116,
+        94
+      ],
+      [
+        348,
+        0,
+        116,
+        94
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_reeds/hall_courtyard_reeds_00.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_reeds/hall_courtyard_reeds_01.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_reeds/hall_courtyard_reeds_02.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_reeds/hall_courtyard_reeds_03.png"
+    ],
+    "origin": "F 批 5-4 祠堂",
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/生成母稿/阶外秋草四态.png",
+    "source_ltrb": [
+      [
+        42,
+        190,
+        506,
+        566
+      ],
+      [
+        585,
+        190,
+        1049,
+        566
+      ],
+      [
+        1128,
+        190,
+        1592,
+        566
+      ],
+      [
+        1671,
+        190,
+        2135,
+        566
+      ]
+    ],
+    "playback": "间歇循环，石头位置固定，风过后归位",
+    "alpha_bounds_ltrb": [
+      [
+        19,
+        5,
+        101,
+        89
+      ],
+      [
+        15,
+        5,
+        102,
+        89
+      ],
+      [
+        8,
+        6,
+        104,
+        89
+      ],
+      [
+        19,
+        5,
+        102,
+        89
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          9
+        ],
+        [
+          23,
+          25
+        ],
+        [
+          27,
+          36
+        ],
+        [
+          43,
+          52
+        ],
+        [
+          54,
+          63
+        ],
+        [
+          70,
+          79
+        ],
+        [
+          81,
+          90
+        ],
+        [
+          97,
+          106
+        ],
+        [
+          108,
+          117
+        ],
+        [
+          124,
+          133
+        ],
+        [
+          135,
+          139
+        ]
+      ],
+      [
+        [
+          10,
+          14
+        ],
+        [
+          26,
+          30
+        ],
+        [
+          37,
+          41
+        ],
+        [
+          53,
+          57
+        ],
+        [
+          64,
+          68
+        ],
+        [
+          80,
+          84
+        ],
+        [
+          91,
+          95
+        ],
+        [
+          107,
+          111
+        ],
+        [
+          118,
+          122
+        ],
+        [
+          134,
+          138
+        ]
+      ],
+      [
+        [
+          15,
+          19
+        ],
+        [
+          31,
+          35
+        ],
+        [
+          42,
+          46
+        ],
+        [
+          58,
+          62
+        ],
+        [
+          69,
+          73
+        ],
+        [
+          85,
+          89
+        ],
+        [
+          96,
+          100
+        ],
+        [
+          112,
+          116
+        ],
+        [
+          123,
+          127
+        ],
+        [
+          139,
+          139
+        ]
+      ],
+      [
+        [
+          20,
+          26
+        ],
+        [
+          36,
+          42
+        ],
+        [
+          47,
+          53
+        ],
+        [
+          63,
+          69
+        ],
+        [
+          74,
+          80
+        ],
+        [
+          90,
+          96
+        ],
+        [
+          101,
+          107
+        ],
+        [
+          117,
+          123
+        ],
+        [
+          128,
+          134
+        ]
+      ]
+    ]
+  },
+  "offering_table": {
+    "id": "offering_table",
+    "label": "墓地旧供桌",
+    "frame_size": [
+      110,
+      46
+    ],
+    "sheet_size": [
+      110,
+      46
+    ],
+    "anchor": [
+      55,
+      46
+    ],
+    "anchor_type": "底线中心",
+    "frames": 1,
+    "frame_names": [
+      "墓地旧供桌"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_table/offering_table.png",
+    "cells": [
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_table/offering_table.png"
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        110,
+        46
+      ]
+    ],
+    "facing": "正面",
+    "playback": "静态",
+    "reuse": true,
+    "origin": "工程旧供桌原件，按字节原样随样板交付。",
+    "parent": "assets/art/cemetery/offering_table.png",
+    "original_sha256": "0730b4bb2bd8828258f01b3627196b7729a906cba1f876a13e27d16488ea9670",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        110,
+        46
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ],
+    "events": []
+  },
+  "offering_plate_dawn": {
+    "id": "offering_plate_dawn",
+    "label": "旧供碟与三枚素包",
+    "frame_size": [
+      64,
+      36
+    ],
+    "sheet_size": [
+      64,
+      36
+    ],
+    "anchor": [
+      32,
+      33
+    ],
+    "anchor_type": "盘底中央",
+    "frames": 1,
+    "frame_names": [
+      "旧供碟与三枚素包"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/offering_plate_dawn/offering_plate_dawn.png",
+    "cells": [
+      "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/offering_plate_dawn/offering_plate_dawn.png"
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        64,
+        36
+      ]
+    ],
+    "facing": "正面",
+    "playback": "静态",
+    "reuse": true,
+    "origin": "从墓地供桌与供碟既有母稿取同一碟素包，按本镜头尺寸重新导出",
+    "parent": "docs/assets/art/源文件/两图关键地标-v0.0.1/原画/offering_master.png",
+    "original_sha256": "a3650712d11e7ed3b2aa2a4984b7d8ac5a8cf5bed052963f51737336c24e7446",
+    "alpha_bounds_ltrb": [
+      [
+        4,
+        4,
+        60,
+        33
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ],
+    "events": []
+  },
+  "offering_sophora_path": {
+    "id": "offering_sophora_path",
+    "label": "中景 · 老槐与墓道",
+    "frame_size": [
+      1152,
+      504
+    ],
+    "anchor": [
+      0,
+      424
+    ],
+    "anchor_type": "平路脚线左端",
+    "frames": 1,
+    "frame_names": [
+      "树下横道"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      1152,
+      504
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_sophora_path/offering_sophora_path.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        1152,
+        504
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_sophora_path/offering_sophora_path.png"
+    ],
+    "origin": "F 批 5-5 供桌",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/生成母稿/老槐与墓道.png",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        1825,
+        862
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        1152,
+        504
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ],
+    "events": []
+  },
+  "offering_grave_verge": {
+    "id": "offering_grave_verge",
+    "label": "近景 · 道旁石草",
+    "frame_size": [
+      1216,
+      130
+    ],
+    "anchor": [
+      0,
+      130
+    ],
+    "anchor_type": "画幅底边左端",
+    "frames": 1,
+    "frame_names": [
+      "墓道下沿"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      1216,
+      130
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_grave_verge/offering_grave_verge.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        1216,
+        130
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_grave_verge/offering_grave_verge.png"
+    ],
+    "origin": "F 批 5-5 供桌",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/生成母稿/前景碎石与衰草.png",
+    "source_ltrb": [
+      [
+        0,
+        155,
+        2172,
+        724
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        6,
+        1216,
+        130
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ],
+    "events": []
+  },
+  "offering_return_contact": {
+    "id": "offering_return_contact",
+    "label": "归人 · 脚影",
+    "frame_size": [
+      60,
+      11
+    ],
+    "anchor": [
+      29,
+      5
+    ],
+    "anchor_type": "双脚落点",
+    "frames": 1,
+    "frame_names": [
+      "停步脚影"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      60,
+      11
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_return_contact/offering_return_contact.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        60,
+        11
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_return_contact/offering_return_contact.png"
+    ],
+    "origin": "原供桌分层，保留停步脚影",
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分层/ch05_sc05_offering_table.ora",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        60,
+        11
+      ]
+    ],
+    "playback": "静态",
+    "source_layer": "停步脚影",
+    "alpha_bounds_ltrb": [
+      [
+        1,
+        0,
+        59,
+        11
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ],
+    "events": []
+  },
+  "keeper_offering_gaze": {
+    "id": "keeper_offering_gaze",
+    "label": "归人 · 停步后垂目",
+    "frame_size": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      79
+    ],
+    "anchor_type": "足底投影",
+    "frames": 8,
+    "frame_names": [
+      "视线放低",
+      "合眼一瞬",
+      "下颌微收",
+      "发髻前倾",
+      "目光落在素供",
+      "松肩停望",
+      "轻吸气",
+      "再眨眼"
+    ],
+    "frame_ms": [
+      400,
+      200,
+      300,
+      400,
+      400,
+      1600,
+      500,
+      200
+    ],
+    "sheet_size": [
+      768,
+      96
+    ],
+    "sheet": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ],
+      [
+        384,
+        0,
+        96,
+        96
+      ],
+      [
+        480,
+        0,
+        96,
+        96
+      ],
+      [
+        576,
+        0,
+        96,
+        96
+      ],
+      [
+        672,
+        0,
+        96,
+        96
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_00.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_01.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_02.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_03.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_04.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_05.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_06.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_07.png"
+    ],
+    "origin": "复用祠堂空手待机，以原 5-5 垂目为姿态参考。独立控制发髻、颈肩、眼睑与发带。",
+    "parent": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_00.png",
+    "reference": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/player_return_look_down/player_return_look_down.png",
+    "playback": "一次垂目后保持，呼吸与眨眼短暂交替。以逐帧曝光表为准。",
+    "facing": "左",
+    "reuse": false,
+    "events": [
+      {
+        "cell": 1,
+        "event": "首次眨眼"
+      },
+      {
+        "cell": 4,
+        "event": "视线落到供碟"
+      },
+      {
+        "cell": 7,
+        "event": "望着素供再眨眼"
+      }
+    ],
+    "neck_xy": [
+      46,
+      39
+    ],
+    "turn_degrees": [
+      0,
+      2,
+      7,
+      13,
+      19,
+      17,
+      16,
+      18
+    ],
+    "eye_xy": [
+      [
+        40,
+        33
+      ],
+      [
+        40,
+        33
+      ],
+      [
+        39,
+        34
+      ],
+      [
+        38,
+        35
+      ],
+      [
+        36,
+        36
+      ],
+      [
+        37,
+        36
+      ],
+      [
+        37,
+        35
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        36,
+        19,
+        61,
+        79
+      ],
+      [
+        36,
+        19,
+        61,
+        79
+      ],
+      [
+        35,
+        18,
+        60,
+        79
+      ],
+      [
+        33,
+        18,
+        58,
+        79
+      ],
+      [
+        31,
+        19,
+        58,
+        79
+      ],
+      [
+        31,
+        19,
+        58,
+        79
+      ],
+      [
+        32,
+        18,
+        58,
+        79
+      ],
+      [
+        32,
+        19,
+        58,
+        79
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          64,
+          67
+        ]
+      ],
+      [
+        [
+          68,
+          69
+        ]
+      ],
+      [
+        [
+          70,
+          72
+        ]
+      ],
+      [
+        [
+          73,
+          76
+        ]
+      ],
+      [
+        [
+          77,
+          80
+        ]
+      ],
+      [
+        [
+          81,
+          96
+        ],
+        [
+          102,
+          105
+        ],
+        [
+          108,
+          125
+        ],
+        [
+          131,
+          139
+        ]
+      ],
+      [
+        [
+          97,
+          101
+        ],
+        [
+          126,
+          130
+        ]
+      ],
+      [
+        [
+          106,
+          107
+        ]
+      ]
+    ]
+  },
+  "offering_porcelain_light": {
+    "id": "offering_porcelain_light",
+    "label": "素供 · 晨光与瓷沿",
+    "frame_size": [
+      64,
+      36
+    ],
+    "anchor": [
+      32,
+      33
+    ],
+    "anchor_type": "供碟底部中央",
+    "frames": 4,
+    "frame_names": [
+      "树下灰光",
+      "包褶先亮",
+      "瓷沿接光",
+      "朝光停住"
+    ],
+    "frame_ms": [
+      3700,
+      2000,
+      2000,
+      6300
+    ],
+    "sheet_size": [
+      256,
+      36
+    ],
+    "sheet": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_porcelain_light/offering_porcelain_light_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        64,
+        36
+      ],
+      [
+        64,
+        0,
+        64,
+        36
+      ],
+      [
+        128,
+        0,
+        64,
+        36
+      ],
+      [
+        192,
+        0,
+        64,
+        36
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_porcelain_light/offering_porcelain_light_00.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_porcelain_light/offering_porcelain_light_01.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_porcelain_light/offering_porcelain_light_02.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_porcelain_light/offering_porcelain_light_03.png"
+    ],
+    "origin": "与旧供碟同格，折痕与瓷沿分段受光。",
+    "parent": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/offering_plate_dawn/offering_plate_dawn.png",
+    "playback": "一次，末格保持，不闪烁。",
+    "facing": "正面",
+    "reuse": false,
+    "events": [
+      {
+        "cell": 3,
+        "event": "三枚素包均受光，瓷沿连成一线"
+      }
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        8,
+        5,
+        56,
+        27
+      ],
+      [
+        8,
+        5,
+        56,
+        27
+      ],
+      [
+        8,
+        4,
+        56,
+        27
+      ],
+      [
+        8,
+        4,
+        56,
+        27
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          36
+        ]
+      ],
+      [
+        [
+          37,
+          56
+        ]
+      ],
+      [
+        [
+          57,
+          76
+        ]
+      ],
+      [
+        [
+          77,
+          139
+        ]
+      ]
+    ]
+  },
+  "offering_table_ground": {
+    "id": "offering_table_ground",
+    "label": "供桌 · 桌底与双足落影",
+    "frame_size": [
+      236,
+      23
+    ],
+    "anchor": [
+      118,
+      12
+    ],
+    "anchor_type": "两只桌足底线中心",
+    "frames": 1,
+    "frame_names": [
+      "桌足接地"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      236,
+      23
+    ],
+    "sheet": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_table_ground/offering_table_ground.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        236,
+        23
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_table_ground/offering_table_ground.png"
+    ],
+    "origin": "沿用原分层的桌下与两侧桌足阴影。",
+    "parent": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分层/ch05_sc05_offering_table.ora",
+    "source_layers": [
+      "桌下阴影",
+      "左侧桌足落影",
+      "右侧桌足落影"
+    ],
+    "facing": "正面",
+    "reuse": true,
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        1,
+        0,
+        232,
+        23
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ],
+    "events": []
+  }
+}

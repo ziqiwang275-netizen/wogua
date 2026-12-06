@@ -1,0 +1,78 @@
+{
+  "scene_id": "ch04_sc02_ghost_gate",
+  "size_A": [
+    1800,
+    540
+  ],
+  "size_W": [
+    3600,
+    1080
+  ],
+  "viewport_px": [
+    960,
+    540
+  ],
+  "window_A": [
+    768,
+    432
+  ],
+  "camera_top_A": 94,
+  "zoom": 1.25,
+  "ground": {
+    "A": 470,
+    "W": 940,
+    "screen": 470
+  },
+  "ratio_W_A": 2,
+  "xy_to_world": "W = (1.6*x, 188+1.6*y)",
+  "background": {
+    "file": "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/环境/ch04_sc02_ghost_gate_night.png",
+    "size_A": [
+      1800,
+      540
+    ],
+    "anchor_A": [
+      0,
+      0
+    ],
+    "frames": 1,
+    "parallax": 0.73,
+    "crop_top": 118,
+    "crop_left": "round(4 + (camera_x - 260) * 0.73)"
+  },
+  "parallax": {
+    "gate_clerk_soul_stones": 1,
+    "bough": 1.12,
+    "grasses": 1.14
+  },
+  "anchors_A": {
+    "gate": [
+      806.4,
+      470
+    ],
+    "soul_presents": [
+      774.4,
+      470
+    ],
+    "clerk": [
+      835.2,
+      470
+    ],
+    "soul_looks_back": [
+      992,
+      470
+    ],
+    "trail_right": [
+      976,
+      470
+    ],
+    "old_marker": [
+      588,
+      460.4
+    ]
+  },
+  "threshold": "沿用 3-4 石街，1.25 倍后取左侧 (0, 6, 386, 96)，门基外缘衰减。",
+  "curtain": "门外默认墨黑，右侧 x=1010 至 1217 平滑压暗，过关后不再显示前方纹理。",
+  "overview": "docs/assets/art/设计稿/E批-鬼门关验引与回首-v0.0.1/ch04_sc02_ghost_gate_scroll.png",
+  "timeline": "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/时序/ch04_sc02_ghost_gate.json"
+}

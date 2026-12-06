@@ -1,0 +1,138 @@
+{
+  "cliff_pass_predawn": {
+    "id": "cliff_pass_predawn",
+    "label": "山隘与旧路 · 破晓前",
+    "frame_size": [
+      960,
+      540
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "anchor_type": "原镜头左上",
+    "frames": 1,
+    "frame_names": [
+      "山隘初醒"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      960,
+      540
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/环境/cliff_pass_predawn.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        960,
+        540
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/环境/cliff_pass_predawn.png"
+    ],
+    "origin": "F 批 5-3 崖下",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch01_sc04_cliff_night.ora",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        960,
+        540
+      ]
+    ],
+    "playback": "静态",
+    "source_layer": "山隘与旧路",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        960,
+        540
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/时序/ch05_sc03_cliff_dawn.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          159
+        ]
+      ]
+    ],
+    "events": []
+  },
+  "cliff_pass_morning": {
+    "id": "cliff_pass_morning",
+    "label": "山隘与旧路 · 晨色",
+    "frame_size": [
+      960,
+      540
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "anchor_type": "原镜头左上",
+    "frames": 1,
+    "frame_names": [
+      "山隘天明"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      960,
+      540
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/环境/cliff_pass_morning.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        960,
+        540
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/环境/cliff_pass_morning.png"
+    ],
+    "origin": "F 批 5-3 崖下",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch05_sc03_cliff_dawn.ora",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        960,
+        540
+      ]
+    ],
+    "playback": "静态",
+    "source_layer": "山隘与旧路",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        960,
+        540
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/时序/ch05_sc03_cliff_dawn.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          159
+        ]
+      ]
+    ],
+    "events": []
+  }
+}

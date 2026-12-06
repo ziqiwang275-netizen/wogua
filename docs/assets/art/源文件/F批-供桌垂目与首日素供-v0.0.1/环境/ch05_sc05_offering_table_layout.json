@@ -1,0 +1,77 @@
+{
+  "scene": "ch05_sc05_offering_table",
+  "projection": "正侧视横版卷轴。镜头仅沿 X 平移。",
+  "canvas": [
+    960,
+    540
+  ],
+  "world": [
+    1152,
+    540
+  ],
+  "coordinate_space": "左上角原点，向右与向下为正。锚点以原格计。右下界不计入矩形。",
+  "basis": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/manifest.json",
+  "actor_ref": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/parts.json",
+  "layers_bottom_to_top": [
+    "01 远岫与晨云",
+    "02 山脚薄雾",
+    "03 老槐与墓道",
+    "04 首日供桌",
+    "05 供碟与三枚素包",
+    "06 空手归人",
+    "07 近处石草"
+  ],
+  "dish_anchor": [
+    437,
+    368
+  ],
+  "table_anchor": [
+    442,
+    424
+  ],
+  "table_visible_xywh": [
+    354,
+    366,
+    176,
+    58
+  ],
+  "dish_frame_xywh": [
+    397,
+    327,
+    80,
+    45
+  ],
+  "player_on_ground": [
+    567,
+    424
+  ],
+  "actor_display_px": [
+    172,
+    172
+  ],
+  "actor_height": [
+    108,
+    110
+  ],
+  "old_anchors": {
+    "plate": [
+      437,
+      352
+    ],
+    "table": [
+      442,
+      422
+    ],
+    "player": [
+      580,
+      424
+    ]
+  },
+  "camera": "x=192 向左至 0。远山 0.27，薄雾 0.39–0.40，墓道、桌、人 1.0，石草 1.26。横卷导览的远景以展开宽度显示。",
+  "detail_crop": [
+    256,
+    208,
+    736,
+    478
+  ]
+}

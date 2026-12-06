@@ -1,0 +1,240 @@
+{
+  "resolution": [
+    960,
+    540
+  ],
+  "projected_scroll": [
+    1200,
+    540
+  ],
+  "door_layer": [
+    1080,
+    540
+  ],
+  "camera_px": [
+    240,
+    114
+  ],
+  "world_per_screen_px": 1.6,
+  "normal_zoom": 1.25,
+  "floor_W": 940,
+  "floor_screen": 432,
+  "walk_px": [
+    1035,
+    805
+  ],
+  "stop_screen_px": [
+    691,
+    432
+  ],
+  "stop_W": [
+    1288.0,
+    940
+  ],
+  "back_parallax": 0.5,
+  "front_parallax": 1,
+  "stage_plates": {
+    "magistrate_candle_gallery": {
+      "id": "magistrate_candle_gallery",
+      "label": "群烛、朱柱和暗廊",
+      "frame_size": [
+        1080,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "anchor_type": "左上",
+      "sheet_size": [
+        1080,
+        540
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/环境/magistrate_candle_gallery.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/环境/magistrate_candle_gallery.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "群烛、朱柱和暗廊"
+      ],
+      "origin": "E 批 4-5",
+      "reuse": false,
+      "playback": "静态，按状态显示",
+      "parent": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/判官厅长廊.png",
+      "source_ltrb": [
+        [
+          0,
+          0,
+          1942,
+          809
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          1080,
+          540
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          1080,
+          540
+        ]
+      ]
+    },
+    "magistrate_register_desktop": {
+      "id": "magistrate_register_desktop",
+      "label": "主案 · 烛照木纹",
+      "frame_size": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "anchor_type": "左上",
+      "sheet_size": [
+        960,
+        540
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/环境/magistrate_register_desktop.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/环境/magistrate_register_desktop.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "主案 · 烛照木纹"
+      ],
+      "origin": "E 批 4-5",
+      "reuse": false,
+      "playback": "静态，按状态显示",
+      "parent": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/明暗双案面.png",
+      "source_ltrb": [
+        [
+          0,
+          0,
+          1254,
+          626
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ]
+    },
+    "soul_fengdu_desktop": {
+      "id": "soul_fengdu_desktop",
+      "label": "侧案 · 冷窗投影",
+      "frame_size": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "anchor_type": "左上",
+      "sheet_size": [
+        960,
+        540
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/环境/soul_fengdu_desktop.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/环境/soul_fengdu_desktop.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "侧案 · 冷窗投影"
+      ],
+      "origin": "E 批 4-5",
+      "reuse": false,
+      "playback": "静态，按状态显示",
+      "parent": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/明暗双案面.png",
+      "source_ltrb": [
+        [
+          0,
+          629,
+          1254,
+          1254
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ]
+    }
+  },
+  "events": {
+    "judge_withdraw": 77,
+    "soul_grip": 95,
+    "stamp": 118,
+    "lift": 127,
+    "mark_uncovered": 134
+  },
+  "register": {
+    "cancel_center": [
+      698,
+      282
+    ],
+    "blank_name": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/父名/父名与勾销位置.json",
+    "svg": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/父名/register_father_name.svg"
+  },
+  "hand_contact": {
+    "wide": [
+      669,
+      408
+    ],
+    "detail": [
+      632,
+      365
+    ],
+    "pass_contact_xy": [
+      71.5,
+      14.5
+    ],
+    "force_direction": "竖直向下，判官手与印无接触"
+  },
+  "art_only": true
+}

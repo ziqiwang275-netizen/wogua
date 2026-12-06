@@ -1,0 +1,4047 @@
+{
+  "mengpo_brick_hearth": {
+    "id": "mengpo_brick_hearth",
+    "label": "青砖灶与铁锅",
+    "frame_size": [
+      176,
+      104
+    ],
+    "anchor": [
+      88,
+      98
+    ],
+    "anchor_type": "砖灶底边中点",
+    "frames": 1,
+    "sheet_size": [
+      176,
+      104
+    ],
+    "cells": [
+      "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_brick_hearth/mengpo_brick_hearth.png"
+    ],
+    "sheet": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_brick_hearth/mengpo_brick_hearth.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "正侧立面",
+    "frame_names": [
+      "青砖灶与铁锅"
+    ],
+    "origin": "4-6 孟婆庄原件",
+    "reuse": true,
+    "playback": "静态",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        176,
+        104
+      ]
+    ],
+    "parent": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_brick_hearth/mengpo_brick_hearth_master.png",
+    "alpha_bounds_ltrb": [
+      [
+        6,
+        5,
+        170,
+        98
+      ]
+    ],
+    "exposure": {
+      "mengpo_brick_hearth": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ]
+    },
+    "active": true,
+    "events": "灶沿定位，锅汽与炉膛分层",
+    "pot_surface_xy": [
+      88,
+      40
+    ]
+  },
+  "mengpo_soup_bowl": {
+    "id": "mengpo_soup_bowl",
+    "label": "汤碗 · 灰釉深腹",
+    "frame_size": [
+      32,
+      24
+    ],
+    "anchor": [
+      16,
+      19
+    ],
+    "anchor_type": "圈足承托点",
+    "frames": 1,
+    "sheet_size": [
+      32,
+      24
+    ],
+    "cells": [
+      "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_soup_bowl/mengpo_soup_bowl.png"
+    ],
+    "sheet": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_soup_bowl/mengpo_soup_bowl.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "正侧立面",
+    "frame_names": [
+      "汤碗 · 灰釉深腹"
+    ],
+    "origin": "4-6 孟婆庄原件",
+    "reuse": true,
+    "playback": "静态",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        32,
+        24
+      ]
+    ],
+    "parent": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_soup_bowl/mengpo_soup_bowl_master.png",
+    "alpha_bounds_ltrb": [
+      [
+        4,
+        5,
+        28,
+        20
+      ]
+    ],
+    "exposure": {
+      "mengpo_soup_bowl": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ]
+    },
+    "active": true,
+    "events": "跟随孟婆手点，全程一只碗",
+    "rim_xy": [
+      16,
+      5
+    ]
+  },
+  "hearth_soup_steam": {
+    "id": "hearth_soup_steam",
+    "label": "锅沿 · 细汽",
+    "frame_size": [
+      40,
+      48
+    ],
+    "anchor": [
+      31,
+      42
+    ],
+    "anchor_type": "锅口起气点",
+    "frames": 1,
+    "sheet_size": [
+      40,
+      48
+    ],
+    "cells": [
+      "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/hearth_soup_steam/hearth_soup_steam.png"
+    ],
+    "sheet": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/hearth_soup_steam/hearth_soup_steam.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "正侧立面",
+    "frame_names": [
+      "锅沿 · 细汽"
+    ],
+    "origin": "4-6 孟婆庄原件",
+    "reuse": true,
+    "playback": "静态",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        40,
+        48
+      ]
+    ],
+    "parent": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/hearth_soup_steam/hearth_soup_steam_master.png",
+    "alpha_bounds_ltrb": [
+      [
+        6,
+        4,
+        32,
+        43
+      ]
+    ],
+    "exposure": {
+      "hearth_soup_steam": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ]
+    },
+    "active": true,
+    "events": "原锅口边汽保持，另挂六态蒸汽"
+  },
+  "offering_table": {
+    "id": "offering_table",
+    "label": "备餐案",
+    "frame_size": [
+      110,
+      46
+    ],
+    "anchor": [
+      55,
+      46
+    ],
+    "anchor_type": "桌脚底边中点",
+    "frames": 1,
+    "sheet_size": [
+      110,
+      46
+    ],
+    "cells": [
+      "assets/art/cemetery/offering_table.png"
+    ],
+    "sheet": "assets/art/cemetery/offering_table.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "正侧立面",
+    "frame_names": [
+      "备餐案"
+    ],
+    "origin": "墓地旧供桌",
+    "reuse": true,
+    "playback": "静态",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        110,
+        46
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        110,
+        46
+      ]
+    ],
+    "exposure": {
+      "offering_table": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ]
+    },
+    "active": true,
+    "events": "静态，跟随对应视差层"
+  },
+  "mengpo_offer_bowl": {
+    "id": "mengpo_offer_bowl",
+    "label": "孟婆 · 带碗三格备选",
+    "frame_size": [
+      96,
+      112
+    ],
+    "anchor": [
+      60,
+      104
+    ],
+    "anchor_type": "每格两鞋底中点",
+    "frames": 3,
+    "sheet_size": [
+      288,
+      112
+    ],
+    "cells": [
+      "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_00.png",
+      "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_01.png",
+      "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_02.png"
+    ],
+    "sheet": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_sheet.png",
+    "frame_ms": [
+      280,
+      200,
+      0
+    ],
+    "facing": "向左",
+    "frame_names": [
+      "收捧",
+      "抬碗",
+      "递出待答"
+    ],
+    "origin": "4-6 孟婆庄原件",
+    "reuse": true,
+    "playback": "单次，末格等候",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        112
+      ],
+      [
+        96,
+        0,
+        96,
+        112
+      ],
+      [
+        192,
+        0,
+        96,
+        112
+      ]
+    ],
+    "hand_xy": [
+      [
+        48,
+        57
+      ],
+      [
+        41,
+        46
+      ],
+      [
+        27,
+        45
+      ]
+    ],
+    "example_bowl_rects": [
+      [
+        36,
+        43,
+        24,
+        18
+      ],
+      [
+        29,
+        32,
+        24,
+        18
+      ],
+      [
+        15,
+        31,
+        24,
+        18
+      ]
+    ],
+    "sample_ms": [
+      280,
+      200,
+      1200
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        39,
+        11,
+        75,
+        104
+      ],
+      [
+        32,
+        12,
+        76,
+        104
+      ],
+      [
+        18,
+        14,
+        78,
+        104
+      ]
+    ],
+    "exposure": {},
+    "active": false,
+    "events": "仅供替换。用此表须关闭独立碗与无碗身体，避免重叠。"
+  },
+  "mengpo_offer_bowl_body": {
+    "id": "mengpo_offer_bowl_body",
+    "label": "孟婆 · 逐格托手",
+    "frame_size": [
+      96,
+      112
+    ],
+    "anchor": [
+      60,
+      104
+    ],
+    "anchor_type": "每格两鞋底中点",
+    "frames": 3,
+    "sheet_size": [
+      288,
+      112
+    ],
+    "cells": [
+      "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_00.png",
+      "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_01.png",
+      "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_02.png"
+    ],
+    "sheet": "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_offer_bowl/mengpo_offer_bowl_body_sheet.png",
+    "frame_ms": [
+      280,
+      200,
+      0
+    ],
+    "facing": "向左",
+    "frame_names": [
+      "收捧",
+      "抬碗",
+      "递出待答"
+    ],
+    "origin": "4-6 孟婆庄原件",
+    "reuse": true,
+    "playback": "00 等候来人。038 起按原帧时播放，02 持续到段落结束。",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        112
+      ],
+      [
+        96,
+        0,
+        96,
+        112
+      ],
+      [
+        192,
+        0,
+        96,
+        112
+      ]
+    ],
+    "hand_xy": [
+      [
+        48,
+        57
+      ],
+      [
+        41,
+        46
+      ],
+      [
+        27,
+        45
+      ]
+    ],
+    "example_bowl_rects": [
+      [
+        36,
+        43,
+        24,
+        18
+      ],
+      [
+        29,
+        32,
+        24,
+        18
+      ],
+      [
+        15,
+        31,
+        24,
+        18
+      ]
+    ],
+    "sample_ms": [
+      280,
+      200,
+      1200
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        44,
+        11,
+        75,
+        104
+      ],
+      [
+        36,
+        12,
+        76,
+        104
+      ],
+      [
+        22,
+        14,
+        78,
+        104
+      ]
+    ],
+    "exposure": {
+      "mengpo_offer_bowl_body": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 40,
+          "ms": 4080
+        },
+        {
+          "cell": 1,
+          "first": 41,
+          "last": 42,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 43,
+          "last": 115,
+          "ms": 7300
+        }
+      ]
+    },
+    "active": true,
+    "events": "038 收捧，041 抬碗，043 递出并停在末格"
+  },
+  "keeper_walk_unlit": {
+    "id": "keeper_walk_unlit",
+    "frames": 8,
+    "frame_size": [
+      96,
+      96
+    ],
+    "sheet_size": [
+      768,
+      96
+    ],
+    "label": "无灯魂身 · 仍向前走",
+    "anchor": [
+      48,
+      79
+    ],
+    "sheet": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_sheet.png",
+    "cells": [
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_00.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_01.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_02.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_03.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_04.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_05.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_06.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_07.png"
+    ],
+    "frame_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "facing": "右",
+    "origin": "3-5 无灯步态",
+    "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_sheet.png",
+    "playback": "步态循环，无灯光池",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ],
+      [
+        384,
+        0,
+        96,
+        96
+      ],
+      [
+        480,
+        0,
+        96,
+        96
+      ],
+      [
+        576,
+        0,
+        96,
+        96
+      ],
+      [
+        672,
+        0,
+        96,
+        96
+      ]
+    ],
+    "reuse": true,
+    "alpha_bounds_ltrb": [
+      [
+        32,
+        18,
+        57,
+        79
+      ],
+      [
+        33,
+        18,
+        61,
+        79
+      ],
+      [
+        33,
+        18,
+        61,
+        79
+      ],
+      [
+        33,
+        18,
+        57,
+        79
+      ],
+      [
+        32,
+        18,
+        57,
+        79
+      ],
+      [
+        33,
+        18,
+        58,
+        79
+      ],
+      [
+        33,
+        18,
+        58,
+        79
+      ],
+      [
+        33,
+        18,
+        57,
+        79
+      ]
+    ],
+    "visible_height_range": [
+      61,
+      61
+    ],
+    "anchor_type": "足底投影",
+    "exposure": {
+      "soul": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 0,
+          "ms": 100
+        },
+        {
+          "cell": 1,
+          "first": 1,
+          "last": 1,
+          "ms": 100
+        },
+        {
+          "cell": 2,
+          "first": 2,
+          "last": 2,
+          "ms": 100
+        },
+        {
+          "cell": 3,
+          "first": 3,
+          "last": 3,
+          "ms": 100
+        },
+        {
+          "cell": 4,
+          "first": 4,
+          "last": 4,
+          "ms": 100
+        },
+        {
+          "cell": 5,
+          "first": 5,
+          "last": 5,
+          "ms": 100
+        },
+        {
+          "cell": 6,
+          "first": 6,
+          "last": 6,
+          "ms": 100
+        },
+        {
+          "cell": 7,
+          "first": 7,
+          "last": 7,
+          "ms": 100
+        },
+        {
+          "cell": 0,
+          "first": 8,
+          "last": 8,
+          "ms": 100
+        },
+        {
+          "cell": 1,
+          "first": 9,
+          "last": 9,
+          "ms": 100
+        },
+        {
+          "cell": 2,
+          "first": 10,
+          "last": 10,
+          "ms": 100
+        },
+        {
+          "cell": 3,
+          "first": 11,
+          "last": 11,
+          "ms": 100
+        },
+        {
+          "cell": 4,
+          "first": 12,
+          "last": 12,
+          "ms": 100
+        },
+        {
+          "cell": 5,
+          "first": 13,
+          "last": 13,
+          "ms": 100
+        },
+        {
+          "cell": 6,
+          "first": 14,
+          "last": 14,
+          "ms": 100
+        },
+        {
+          "cell": 7,
+          "first": 15,
+          "last": 15,
+          "ms": 100
+        },
+        {
+          "cell": 0,
+          "first": 16,
+          "last": 16,
+          "ms": 100
+        },
+        {
+          "cell": 1,
+          "first": 17,
+          "last": 17,
+          "ms": 100
+        },
+        {
+          "cell": 2,
+          "first": 18,
+          "last": 18,
+          "ms": 100
+        },
+        {
+          "cell": 3,
+          "first": 19,
+          "last": 19,
+          "ms": 100
+        },
+        {
+          "cell": 4,
+          "first": 20,
+          "last": 20,
+          "ms": 100
+        },
+        {
+          "cell": 5,
+          "first": 21,
+          "last": 21,
+          "ms": 100
+        },
+        {
+          "cell": 6,
+          "first": 22,
+          "last": 22,
+          "ms": 100
+        },
+        {
+          "cell": 7,
+          "first": 23,
+          "last": 23,
+          "ms": 100
+        },
+        {
+          "cell": 0,
+          "first": 24,
+          "last": 24,
+          "ms": 100
+        },
+        {
+          "cell": 1,
+          "first": 25,
+          "last": 25,
+          "ms": 100
+        },
+        {
+          "cell": 2,
+          "first": 26,
+          "last": 26,
+          "ms": 100
+        },
+        {
+          "cell": 3,
+          "first": 27,
+          "last": 27,
+          "ms": 100
+        },
+        {
+          "cell": 4,
+          "first": 28,
+          "last": 28,
+          "ms": 100
+        },
+        {
+          "cell": 5,
+          "first": 29,
+          "last": 29,
+          "ms": 100
+        },
+        {
+          "cell": 6,
+          "first": 30,
+          "last": 30,
+          "ms": 100
+        },
+        {
+          "cell": 7,
+          "first": 31,
+          "last": 31,
+          "ms": 100
+        }
+      ]
+    },
+    "active": true,
+    "events": "000–031 向右行走，循环四次"
+  },
+  "soul_present_pass": {
+    "id": "soul_present_pass",
+    "label": "无灯魂身 · 呈引与转肩",
+    "frame_size": [
+      96,
+      96
+    ],
+    "frames": 4,
+    "anchor": [
+      48,
+      79
+    ],
+    "sheet_size": [
+      384,
+      96
+    ],
+    "sheet": "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_sheet.png",
+    "cells": [
+      "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_00.png",
+      "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_01.png",
+      "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_02.png",
+      "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_03.png"
+    ],
+    "frame_ms": [
+      700,
+      1200,
+      3600,
+      400
+    ],
+    "facing": "右，第 4 格转肩向左",
+    "frame_names": [
+      "收在腰前",
+      "双手呈接",
+      "垂手等候",
+      "转肩回望"
+    ],
+    "origin": "4-2 鬼门关 · 等候与转肩",
+    "parent": "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/生成母稿/魂身呈引与转肩四姿.png",
+    "source_ltrb": [
+      [
+        99,
+        13,
+        569,
+        693
+      ],
+      [
+        582,
+        13,
+        1052,
+        693
+      ],
+      [
+        1138,
+        13,
+        1608,
+        693
+      ],
+      [
+        1682,
+        13,
+        2152,
+        693
+      ]
+    ],
+    "playback": "按交接和回首状态切换",
+    "reuse": true,
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        32,
+        18,
+        56,
+        79
+      ],
+      [
+        36,
+        19,
+        70,
+        79
+      ],
+      [
+        37,
+        19,
+        61,
+        79
+      ],
+      [
+        36,
+        19,
+        66,
+        79
+      ]
+    ],
+    "visible_height_range": [
+      60,
+      61
+    ],
+    "anchor_type": "足底投影",
+    "exposure": {
+      "soul": [
+        {
+          "cell": 2,
+          "first": 32,
+          "last": 35,
+          "ms": 400
+        }
+      ]
+    },
+    "active": true,
+    "events": "032–035 只取 02 垂手格"
+  },
+  "player_soul_look_back": {
+    "id": "player_soul_look_back",
+    "label": "主角魂身 · 受灯牵引与回首",
+    "frames": 2,
+    "frame_size": [
+      96,
+      96
+    ],
+    "sheet_size": [
+      192,
+      96
+    ],
+    "anchor": [
+      48,
+      79
+    ],
+    "frame_ms": [
+      0,
+      0
+    ],
+    "sheet": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_sheet.png",
+    "cells": [
+      "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+      "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png"
+    ],
+    "playback": "按状态保持",
+    "facing": "身向右，第 1 格望右、第 2 格回望左",
+    "origin": "4-1 无灯魂身",
+    "reuse": true,
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        36,
+        19,
+        71,
+        79
+      ],
+      [
+        32,
+        20,
+        68,
+        79
+      ]
+    ],
+    "visible_height_range": [
+      59,
+      60
+    ],
+    "anchor_type": "足底投影",
+    "exposure": {
+      "soul": [
+        {
+          "cell": 1,
+          "first": 82,
+          "last": 84,
+          "ms": 300
+        }
+      ]
+    },
+    "active": true,
+    "events": "082–084 只取 01 格水平镜像，作为转肩过渡",
+    "empty_hand_xy": [
+      null,
+      [
+        [
+          35,
+          53
+        ],
+        [
+          55,
+          54
+        ]
+      ]
+    ]
+  },
+  "temple_street_paving": {
+    "id": "temple_street_paving",
+    "frames": 1,
+    "label": "青石街面 · 水平镜像接续",
+    "anchor": [
+      0,
+      32
+    ],
+    "frame_size": [
+      768,
+      104
+    ],
+    "sheet_size": [
+      768,
+      104
+    ],
+    "frame_ms": [
+      0
+    ],
+    "facing": "正侧立面",
+    "cells": [
+      "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_paving/temple_street_paving.png"
+    ],
+    "sheet": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_paving/temple_street_paving.png",
+    "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/生成母稿/横向青石街面.png",
+    "source_ltrb": [
+      0,
+      219,
+      2172,
+      503
+    ],
+    "origin": "3-4 横卷分层",
+    "repeat_x_a": 768,
+    "mirror_repeat": true,
+    "rects_xywh": [
+      [
+        0,
+        0,
+        768,
+        104
+      ]
+    ],
+    "playback": "静态或状态保持",
+    "reuse": true,
+    "anchor_type": "左侧路面定位点",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        3,
+        768,
+        101
+      ]
+    ],
+    "exposure": {
+      "temple_street_paving": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ]
+    },
+    "active": true,
+    "events": "静态，跟随对应视差层"
+  },
+  "terrace_valley_mist": {
+    "id": "terrace_valley_mist",
+    "label": "山脚薄雾",
+    "frame_size": [
+      720,
+      88
+    ],
+    "frames": 1,
+    "anchor": [
+      360,
+      44
+    ],
+    "anchor_type": "雾带中心",
+    "sheet_size": [
+      720,
+      88
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "侧视",
+    "frame_names": [
+      "山脚薄雾"
+    ],
+    "origin": "E 批 4-4",
+    "reuse": true,
+    "playback": "静态，按状态显示",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/山脚低雾.png",
+    "source_ltrb": [
+      [
+        0,
+        268,
+        2096,
+        524
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        720,
+        88
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        29,
+        13,
+        685,
+        72
+      ]
+    ],
+    "exposure": {
+      "mist_east": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ],
+      "mist_far": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ],
+      "river_mist": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ]
+    },
+    "active": true,
+    "events": "静态，跟随对应视差层"
+  },
+  "yellow_road_shelter_reed_bank": {
+    "id": "yellow_road_shelter_reed_bank",
+    "label": "低苇丛",
+    "frame_size": [
+      128,
+      56
+    ],
+    "frames": 1,
+    "anchor": [
+      64,
+      52
+    ],
+    "sheet_size": [
+      128,
+      56
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-黄泉路四段避灯与回首-v0.0.1/分件/yellow_road_shelter_reed_bank/yellow_road_shelter_reed_bank.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-黄泉路四段避灯与回首-v0.0.1/分件/yellow_road_shelter_reed_bank/yellow_road_shelter_reed_bank.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "横向",
+    "frame_names": [
+      "静态"
+    ],
+    "origin": "E 批 4-3",
+    "reuse": true,
+    "playback": "暗处近景，压住脚下，头和袖口保持可读",
+    "parent": "docs/assets/art/源文件/E批-黄泉路四段避灯与回首-v0.0.1/生成母稿/四段暗处近景.png",
+    "source_ltrb": [
+      [
+        877,
+        137,
+        1753,
+        459
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        128,
+        56
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        7,
+        12,
+        120,
+        50
+      ]
+    ],
+    "anchor_type": "芦苇根部",
+    "exposure": {
+      "bank_inner": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ],
+      "bank_left": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ],
+      "bank_right": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ],
+      "fg_reed_left": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ],
+      "fg_reed_middle": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ],
+      "fg_reed_right": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ]
+    },
+    "active": true,
+    "events": "静态，跟随对应视差层"
+  },
+  "hall_candle_flicker": {
+    "id": "hall_candle_flicker",
+    "label": "余烬 · 错相微焰",
+    "frame_size": [
+      12,
+      20
+    ],
+    "frames": 4,
+    "anchor": [
+      6,
+      18
+    ],
+    "anchor_type": "焰根",
+    "sheet_size": [
+      48,
+      20
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/hall_candle_flicker/hall_candle_flicker_00.png",
+      "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/hall_candle_flicker/hall_candle_flicker_01.png",
+      "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/hall_candle_flicker/hall_candle_flicker_02.png",
+      "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/hall_candle_flicker/hall_candle_flicker_03.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/hall_candle_flicker/hall_candle_flicker_sheet.png",
+    "frame_ms": [
+      200,
+      300,
+      200,
+      200
+    ],
+    "facing": "焰根固定",
+    "frame_names": [
+      "偏左",
+      "直立",
+      "偏右",
+      "收低"
+    ],
+    "origin": "E 批 4-5",
+    "reuse": true,
+    "playback": "循环，错开相位",
+    "parent": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/烛芯四态.png",
+    "source_ltrb": [
+      [
+        152,
+        121,
+        440,
+        601
+      ],
+      [
+        674,
+        121,
+        962,
+        601
+      ],
+      [
+        1194,
+        121,
+        1482,
+        601
+      ],
+      [
+        1742,
+        121,
+        2030,
+        601
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        12,
+        20
+      ],
+      [
+        12,
+        0,
+        12,
+        20
+      ],
+      [
+        24,
+        0,
+        12,
+        20
+      ],
+      [
+        36,
+        0,
+        12,
+        20
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        3,
+        3,
+        9,
+        17
+      ],
+      [
+        3,
+        3,
+        9,
+        18
+      ],
+      [
+        3,
+        3,
+        9,
+        17
+      ],
+      [
+        3,
+        6,
+        9,
+        18
+      ]
+    ],
+    "exposure": {
+      "central_ember": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 1,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 2,
+          "last": 3,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 4,
+          "last": 5,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 6,
+          "last": 7,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 8,
+          "last": 9,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 10,
+          "last": 11,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 12,
+          "last": 13,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 14,
+          "last": 15,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 16,
+          "last": 17,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 18,
+          "last": 19,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 20,
+          "last": 21,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 22,
+          "last": 23,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 24,
+          "last": 25,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 26,
+          "last": 27,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 28,
+          "last": 29,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 30,
+          "last": 31,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 32,
+          "last": 33,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 34,
+          "last": 35,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 36,
+          "last": 37,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 38,
+          "last": 39,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 40,
+          "last": 41,
+          "ms": 180
+        },
+        {
+          "cell": 1,
+          "first": 42,
+          "last": 43,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 44,
+          "last": 45,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 46,
+          "last": 47,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 48,
+          "last": 49,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 50,
+          "last": 51,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 52,
+          "last": 53,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 54,
+          "last": 55,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 56,
+          "last": 57,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 58,
+          "last": 59,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 60,
+          "last": 61,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 62,
+          "last": 63,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 64,
+          "last": 65,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 66,
+          "last": 67,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 68,
+          "last": 69,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 70,
+          "last": 71,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 72,
+          "last": 73,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 74,
+          "last": 75,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 76,
+          "last": 77,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 78,
+          "last": 79,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 80,
+          "last": 81,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 82,
+          "last": 83,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 84,
+          "last": 85,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 86,
+          "last": 87,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 88,
+          "last": 89,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 90,
+          "last": 91,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 92,
+          "last": 93,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 94,
+          "last": 95,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 96,
+          "last": 97,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 98,
+          "last": 99,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 100,
+          "last": 101,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 102,
+          "last": 103,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 104,
+          "last": 105,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 106,
+          "last": 107,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 108,
+          "last": 109,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 110,
+          "last": 111,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 112,
+          "last": 113,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 114,
+          "last": 115,
+          "ms": 200
+        }
+      ],
+      "ember_side": [
+        {
+          "cell": 1,
+          "first": 0,
+          "last": 0,
+          "ms": 100
+        },
+        {
+          "cell": 2,
+          "first": 1,
+          "last": 2,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 3,
+          "last": 4,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 5,
+          "last": 6,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 7,
+          "last": 8,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 9,
+          "last": 10,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 11,
+          "last": 12,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 13,
+          "last": 14,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 15,
+          "last": 16,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 17,
+          "last": 18,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 19,
+          "last": 20,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 21,
+          "last": 22,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 23,
+          "last": 24,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 25,
+          "last": 26,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 27,
+          "last": 28,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 29,
+          "last": 30,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 31,
+          "last": 32,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 33,
+          "last": 34,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 35,
+          "last": 36,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 37,
+          "last": 38,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 39,
+          "last": 40,
+          "ms": 180
+        },
+        {
+          "cell": 2,
+          "first": 41,
+          "last": 42,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 43,
+          "last": 44,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 45,
+          "last": 46,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 47,
+          "last": 48,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 49,
+          "last": 50,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 51,
+          "last": 52,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 53,
+          "last": 54,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 55,
+          "last": 56,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 57,
+          "last": 58,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 59,
+          "last": 60,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 61,
+          "last": 62,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 63,
+          "last": 64,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 65,
+          "last": 66,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 67,
+          "last": 68,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 69,
+          "last": 70,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 71,
+          "last": 72,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 73,
+          "last": 74,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 75,
+          "last": 76,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 77,
+          "last": 78,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 79,
+          "last": 80,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 81,
+          "last": 82,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 83,
+          "last": 84,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 85,
+          "last": 86,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 87,
+          "last": 88,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 89,
+          "last": 90,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 91,
+          "last": 92,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 93,
+          "last": 94,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 95,
+          "last": 96,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 97,
+          "last": 98,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 99,
+          "last": 100,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 101,
+          "last": 102,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 103,
+          "last": 104,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 105,
+          "last": 106,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 107,
+          "last": 108,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 109,
+          "last": 110,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 111,
+          "last": 112,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 113,
+          "last": 114,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 115,
+          "last": 115,
+          "ms": 100
+        }
+      ]
+    },
+    "active": true,
+    "events": "炉内两股错相，与锅汽分别播放"
+  },
+  "elder_guide_light_pool": {
+    "id": "elder_guide_light_pool",
+    "label": "炉前余光",
+    "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_pool/v0.0.1/elder_guide_light_pool.png",
+    "cells": [
+      "docs/assets/art/源文件/全篇共用分件/elder_guide_light_pool/v0.0.1/elder_guide_light_pool.png"
+    ],
+    "frame_size": [
+      150,
+      22
+    ],
+    "sheet_size": [
+      150,
+      22
+    ],
+    "frames": 1,
+    "anchor": [
+      75,
+      11
+    ],
+    "facing": "无方向",
+    "frame_ms": [
+      0
+    ],
+    "parent": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+    "alpha": "连续透明光效；场景合成量化至 D09",
+    "origin": "3-4 庙前街",
+    "reuse": true,
+    "rects_xywh": [
+      [
+        0,
+        0,
+        150,
+        22
+      ]
+    ],
+    "playback": "静态或状态保持",
+    "alpha_bounds_ltrb": [
+      [
+        2,
+        1,
+        149,
+        22
+      ]
+    ],
+    "anchor_type": "炉前地面受光中心",
+    "exposure": {
+      "elder_guide_light_pool": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ]
+    },
+    "active": true,
+    "events": "仅灶前"
+  },
+  "elder_guide_light_halo": {
+    "id": "elder_guide_light_halo",
+    "label": "炉膛暖晕",
+    "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_halo/v0.0.1/elder_guide_light_halo.png",
+    "cells": [
+      "docs/assets/art/源文件/全篇共用分件/elder_guide_light_halo/v0.0.1/elder_guide_light_halo.png"
+    ],
+    "frame_size": [
+      54,
+      58
+    ],
+    "sheet_size": [
+      54,
+      58
+    ],
+    "frames": 1,
+    "anchor": [
+      27,
+      29
+    ],
+    "facing": "无方向",
+    "frame_ms": [
+      0
+    ],
+    "parent": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+    "alpha": "连续透明光效；场景合成量化至 D09",
+    "origin": "3-4 庙前街",
+    "reuse": true,
+    "rects_xywh": [
+      [
+        0,
+        0,
+        54,
+        58
+      ]
+    ],
+    "playback": "静态或状态保持",
+    "alpha_bounds_ltrb": [
+      [
+        1,
+        1,
+        54,
+        58
+      ]
+    ],
+    "anchor_type": "炉口余烬中心",
+    "exposure": {
+      "elder_guide_light_halo": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ]
+    },
+    "active": true,
+    "events": "仅炉口"
+  },
+  "mengpo_river_kitchen": {
+    "id": "mengpo_river_kitchen",
+    "label": "青瓦灶棚 · 河侧敞开",
+    "frame_size": [
+      896,
+      384
+    ],
+    "frames": 1,
+    "anchor": [
+      76,
+      368
+    ],
+    "anchor_type": "左柱石础底心",
+    "sheet_size": [
+      896,
+      384
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/mengpo_river_kitchen/mengpo_river_kitchen.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/mengpo_river_kitchen/mengpo_river_kitchen.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "正侧立面",
+    "frame_names": [
+      "棚屋"
+    ],
+    "origin": "E 批 4-6",
+    "reuse": false,
+    "playback": "静态",
+    "parent": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/河岸灶棚.png",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        1920,
+        816
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        896,
+        384
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        8,
+        7,
+        882,
+        369
+      ]
+    ],
+    "exposure": {
+      "mengpo_river_kitchen": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ]
+    },
+    "active": true,
+    "events": "静态，跟随对应视差层"
+  },
+  "mengpo_bank_willow": {
+    "id": "mengpo_bank_willow",
+    "label": "岸边老柳",
+    "frame_size": [
+      448,
+      448
+    ],
+    "frames": 1,
+    "anchor": [
+      53,
+      441
+    ],
+    "anchor_type": "根石底心",
+    "sheet_size": [
+      448,
+      448
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/mengpo_bank_willow/mengpo_bank_willow.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/mengpo_bank_willow/mengpo_bank_willow.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "枝向右",
+    "frame_names": [
+      "柳树"
+    ],
+    "origin": "E 批 4-6",
+    "reuse": false,
+    "playback": "静态 · 岸线视差",
+    "parent": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/渡口老柳.png",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        1254,
+        1254
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        448,
+        448
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        2,
+        5,
+        424,
+        441
+      ]
+    ],
+    "exposure": {
+      "mengpo_bank_willow": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ]
+    },
+    "active": true,
+    "events": "静态，跟随对应视差层"
+  },
+  "mengpo_ladle_basket": {
+    "id": "mengpo_ladle_basket",
+    "label": "竹箩与木勺",
+    "frame_size": [
+      72,
+      36
+    ],
+    "frames": 1,
+    "anchor": [
+      36,
+      31
+    ],
+    "anchor_type": "箩底中点",
+    "sheet_size": [
+      72,
+      36
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/mengpo_ladle_basket/mengpo_ladle_basket.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/mengpo_ladle_basket/mengpo_ladle_basket.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "勺柄向右",
+    "frame_names": [
+      "备餐"
+    ],
+    "origin": "E 批 4-6",
+    "reuse": false,
+    "playback": "静态",
+    "parent": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/灶边竹箩.png",
+    "source_ltrb": [
+      [
+        123,
+        197,
+        1523,
+        897
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        72,
+        36
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        6,
+        4,
+        69,
+        31
+      ]
+    ],
+    "exposure": {
+      "mengpo_ladle_basket": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 115,
+          "ms": 11580
+        }
+      ]
+    },
+    "active": true,
+    "events": "静态，跟随对应视差层"
+  },
+  "soul_empty_hands_wait": {
+    "id": "soul_empty_hands_wait",
+    "label": "无灯魂身 · 双手垂空",
+    "frame_size": [
+      96,
+      96
+    ],
+    "frames": 4,
+    "anchor": [
+      48,
+      79
+    ],
+    "anchor_type": "足底投影",
+    "sheet_size": [
+      384,
+      96
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/soul_empty_hands_wait/soul_empty_hands_wait_00.png",
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/soul_empty_hands_wait/soul_empty_hands_wait_01.png",
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/soul_empty_hands_wait/soul_empty_hands_wait_02.png",
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/soul_empty_hands_wait/soul_empty_hands_wait_03.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/soul_empty_hands_wait/soul_empty_hands_wait_sheet.png",
+    "frame_ms": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "facing": "头朝右，末格身向左转",
+    "frame_names": [
+      "并脚望碗",
+      "略垂目",
+      "低头停住",
+      "转肩看碗"
+    ],
+    "origin": "E 批 4-6",
+    "reuse": false,
+    "playback": "按状态保持",
+    "parent": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/魂身空手四姿.png",
+    "source_ltrb": [
+      [
+        -68,
+        14,
+        652,
+        734
+      ],
+      [
+        431,
+        14,
+        1151,
+        734
+      ],
+      [
+        935,
+        14,
+        1655,
+        734
+      ],
+      [
+        1451,
+        14,
+        2171,
+        734
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        32,
+        18,
+        56,
+        79
+      ],
+      [
+        33,
+        18,
+        56,
+        79
+      ],
+      [
+        34,
+        18,
+        58,
+        79
+      ],
+      [
+        35,
+        18,
+        59,
+        79
+      ]
+    ],
+    "exposure": {
+      "soul": [
+        {
+          "cell": 0,
+          "first": 36,
+          "last": 47,
+          "ms": 1180
+        },
+        {
+          "cell": 1,
+          "first": 48,
+          "last": 52,
+          "ms": 500
+        },
+        {
+          "cell": 2,
+          "first": 53,
+          "last": 75,
+          "ms": 2300
+        },
+        {
+          "cell": 1,
+          "first": 76,
+          "last": 81,
+          "ms": 600
+        },
+        {
+          "cell": 3,
+          "first": 85,
+          "last": 115,
+          "ms": 3100
+        }
+      ]
+    },
+    "active": true,
+    "events": "036 并脚，048 垂眼，053 低头，076 抬眼，085 转肩后定住",
+    "empty_hand_xy": [
+      [
+        [
+          45,
+          57
+        ],
+        [
+          54,
+          56
+        ]
+      ],
+      [
+        [
+          43,
+          57
+        ],
+        [
+          53,
+          56
+        ]
+      ],
+      [
+        [
+          43,
+          57
+        ],
+        [
+          53,
+          56
+        ]
+      ],
+      [
+        [
+          41,
+          54
+        ],
+        [
+          56,
+          56
+        ]
+      ]
+    ]
+  },
+  "hearth_steam_rise": {
+    "id": "hearth_steam_rise",
+    "label": "锅口蒸汽 · 六态",
+    "frame_size": [
+      48,
+      80
+    ],
+    "frames": 6,
+    "anchor": [
+      24,
+      72
+    ],
+    "anchor_type": "蒸汽起点",
+    "sheet_size": [
+      288,
+      80
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/hearth_steam_rise/hearth_steam_rise_00.png",
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/hearth_steam_rise/hearth_steam_rise_01.png",
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/hearth_steam_rise/hearth_steam_rise_02.png",
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/hearth_steam_rise/hearth_steam_rise_03.png",
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/hearth_steam_rise/hearth_steam_rise_04.png",
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/hearth_steam_rise/hearth_steam_rise_05.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/hearth_steam_rise/hearth_steam_rise_sheet.png",
+    "frame_ms": [
+      200,
+      200,
+      200,
+      200,
+      200,
+      200
+    ],
+    "facing": "向上，尾部偏左",
+    "frame_names": [
+      "起汽",
+      "绕起",
+      "上伸",
+      "回折",
+      "断开",
+      "散去"
+    ],
+    "origin": "E 批 4-6",
+    "reuse": false,
+    "playback": "六格循环，错开两股",
+    "parent": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/炉气六态.png",
+    "source_ltrb": [
+      [
+        25,
+        93,
+        349,
+        633
+      ],
+      [
+        385,
+        93,
+        709,
+        633
+      ],
+      [
+        747,
+        93,
+        1071,
+        633
+      ],
+      [
+        1108,
+        93,
+        1432,
+        633
+      ],
+      [
+        1474,
+        93,
+        1798,
+        633
+      ],
+      [
+        1830,
+        93,
+        2154,
+        633
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        48,
+        80
+      ],
+      [
+        48,
+        0,
+        48,
+        80
+      ],
+      [
+        96,
+        0,
+        48,
+        80
+      ],
+      [
+        144,
+        0,
+        48,
+        80
+      ],
+      [
+        192,
+        0,
+        48,
+        80
+      ],
+      [
+        240,
+        0,
+        48,
+        80
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        12,
+        22,
+        35,
+        72
+      ],
+      [
+        13,
+        15,
+        36,
+        72
+      ],
+      [
+        10,
+        8,
+        36,
+        72
+      ],
+      [
+        10,
+        6,
+        35,
+        72
+      ],
+      [
+        8,
+        6,
+        32,
+        72
+      ],
+      [
+        11,
+        11,
+        33,
+        72
+      ]
+    ],
+    "exposure": {
+      "bowl_vapor": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 0,
+          "ms": 100
+        },
+        {
+          "cell": 1,
+          "first": 1,
+          "last": 3,
+          "ms": 300
+        },
+        {
+          "cell": 2,
+          "first": 4,
+          "last": 6,
+          "ms": 300
+        },
+        {
+          "cell": 3,
+          "first": 7,
+          "last": 9,
+          "ms": 300
+        },
+        {
+          "cell": 4,
+          "first": 10,
+          "last": 12,
+          "ms": 300
+        },
+        {
+          "cell": 5,
+          "first": 13,
+          "last": 15,
+          "ms": 300
+        },
+        {
+          "cell": 0,
+          "first": 16,
+          "last": 18,
+          "ms": 300
+        },
+        {
+          "cell": 1,
+          "first": 19,
+          "last": 21,
+          "ms": 300
+        },
+        {
+          "cell": 2,
+          "first": 22,
+          "last": 24,
+          "ms": 300
+        },
+        {
+          "cell": 3,
+          "first": 25,
+          "last": 27,
+          "ms": 300
+        },
+        {
+          "cell": 4,
+          "first": 28,
+          "last": 30,
+          "ms": 300
+        },
+        {
+          "cell": 5,
+          "first": 31,
+          "last": 33,
+          "ms": 300
+        },
+        {
+          "cell": 0,
+          "first": 34,
+          "last": 36,
+          "ms": 300
+        },
+        {
+          "cell": 1,
+          "first": 37,
+          "last": 39,
+          "ms": 300
+        },
+        {
+          "cell": 2,
+          "first": 40,
+          "last": 42,
+          "ms": 280
+        },
+        {
+          "cell": 3,
+          "first": 43,
+          "last": 45,
+          "ms": 300
+        },
+        {
+          "cell": 4,
+          "first": 46,
+          "last": 48,
+          "ms": 300
+        },
+        {
+          "cell": 5,
+          "first": 49,
+          "last": 51,
+          "ms": 300
+        },
+        {
+          "cell": 0,
+          "first": 52,
+          "last": 54,
+          "ms": 300
+        },
+        {
+          "cell": 1,
+          "first": 55,
+          "last": 57,
+          "ms": 300
+        },
+        {
+          "cell": 2,
+          "first": 58,
+          "last": 60,
+          "ms": 300
+        },
+        {
+          "cell": 3,
+          "first": 61,
+          "last": 63,
+          "ms": 300
+        },
+        {
+          "cell": 4,
+          "first": 64,
+          "last": 66,
+          "ms": 300
+        },
+        {
+          "cell": 5,
+          "first": 67,
+          "last": 69,
+          "ms": 300
+        },
+        {
+          "cell": 0,
+          "first": 70,
+          "last": 72,
+          "ms": 300
+        },
+        {
+          "cell": 1,
+          "first": 73,
+          "last": 75,
+          "ms": 300
+        },
+        {
+          "cell": 2,
+          "first": 76,
+          "last": 78,
+          "ms": 300
+        },
+        {
+          "cell": 3,
+          "first": 79,
+          "last": 81,
+          "ms": 300
+        },
+        {
+          "cell": 4,
+          "first": 82,
+          "last": 84,
+          "ms": 300
+        },
+        {
+          "cell": 5,
+          "first": 85,
+          "last": 87,
+          "ms": 300
+        },
+        {
+          "cell": 0,
+          "first": 88,
+          "last": 90,
+          "ms": 300
+        },
+        {
+          "cell": 1,
+          "first": 91,
+          "last": 93,
+          "ms": 300
+        },
+        {
+          "cell": 2,
+          "first": 94,
+          "last": 96,
+          "ms": 300
+        },
+        {
+          "cell": 3,
+          "first": 97,
+          "last": 99,
+          "ms": 300
+        },
+        {
+          "cell": 4,
+          "first": 100,
+          "last": 102,
+          "ms": 300
+        },
+        {
+          "cell": 5,
+          "first": 103,
+          "last": 105,
+          "ms": 300
+        },
+        {
+          "cell": 0,
+          "first": 106,
+          "last": 108,
+          "ms": 300
+        },
+        {
+          "cell": 1,
+          "first": 109,
+          "last": 111,
+          "ms": 300
+        },
+        {
+          "cell": 2,
+          "first": 112,
+          "last": 114,
+          "ms": 300
+        },
+        {
+          "cell": 3,
+          "first": 115,
+          "last": 115,
+          "ms": 100
+        }
+      ],
+      "pot_far": [
+        {
+          "cell": 1,
+          "first": 0,
+          "last": 1,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 2,
+          "last": 4,
+          "ms": 300
+        },
+        {
+          "cell": 3,
+          "first": 5,
+          "last": 7,
+          "ms": 300
+        },
+        {
+          "cell": 4,
+          "first": 8,
+          "last": 10,
+          "ms": 300
+        },
+        {
+          "cell": 5,
+          "first": 11,
+          "last": 13,
+          "ms": 300
+        },
+        {
+          "cell": 0,
+          "first": 14,
+          "last": 16,
+          "ms": 300
+        },
+        {
+          "cell": 1,
+          "first": 17,
+          "last": 19,
+          "ms": 300
+        },
+        {
+          "cell": 2,
+          "first": 20,
+          "last": 22,
+          "ms": 300
+        },
+        {
+          "cell": 3,
+          "first": 23,
+          "last": 25,
+          "ms": 300
+        },
+        {
+          "cell": 4,
+          "first": 26,
+          "last": 28,
+          "ms": 300
+        },
+        {
+          "cell": 5,
+          "first": 29,
+          "last": 31,
+          "ms": 300
+        },
+        {
+          "cell": 0,
+          "first": 32,
+          "last": 34,
+          "ms": 300
+        },
+        {
+          "cell": 1,
+          "first": 35,
+          "last": 37,
+          "ms": 300
+        },
+        {
+          "cell": 2,
+          "first": 38,
+          "last": 40,
+          "ms": 280
+        },
+        {
+          "cell": 3,
+          "first": 41,
+          "last": 43,
+          "ms": 300
+        },
+        {
+          "cell": 4,
+          "first": 44,
+          "last": 46,
+          "ms": 300
+        },
+        {
+          "cell": 5,
+          "first": 47,
+          "last": 49,
+          "ms": 300
+        },
+        {
+          "cell": 0,
+          "first": 50,
+          "last": 52,
+          "ms": 300
+        },
+        {
+          "cell": 1,
+          "first": 53,
+          "last": 55,
+          "ms": 300
+        },
+        {
+          "cell": 2,
+          "first": 56,
+          "last": 58,
+          "ms": 300
+        },
+        {
+          "cell": 3,
+          "first": 59,
+          "last": 61,
+          "ms": 300
+        },
+        {
+          "cell": 4,
+          "first": 62,
+          "last": 64,
+          "ms": 300
+        },
+        {
+          "cell": 5,
+          "first": 65,
+          "last": 67,
+          "ms": 300
+        },
+        {
+          "cell": 0,
+          "first": 68,
+          "last": 70,
+          "ms": 300
+        },
+        {
+          "cell": 1,
+          "first": 71,
+          "last": 73,
+          "ms": 300
+        },
+        {
+          "cell": 2,
+          "first": 74,
+          "last": 76,
+          "ms": 300
+        },
+        {
+          "cell": 3,
+          "first": 77,
+          "last": 79,
+          "ms": 300
+        },
+        {
+          "cell": 4,
+          "first": 80,
+          "last": 82,
+          "ms": 300
+        },
+        {
+          "cell": 5,
+          "first": 83,
+          "last": 85,
+          "ms": 300
+        },
+        {
+          "cell": 0,
+          "first": 86,
+          "last": 88,
+          "ms": 300
+        },
+        {
+          "cell": 1,
+          "first": 89,
+          "last": 91,
+          "ms": 300
+        },
+        {
+          "cell": 2,
+          "first": 92,
+          "last": 94,
+          "ms": 300
+        },
+        {
+          "cell": 3,
+          "first": 95,
+          "last": 97,
+          "ms": 300
+        },
+        {
+          "cell": 4,
+          "first": 98,
+          "last": 100,
+          "ms": 300
+        },
+        {
+          "cell": 5,
+          "first": 101,
+          "last": 103,
+          "ms": 300
+        },
+        {
+          "cell": 0,
+          "first": 104,
+          "last": 106,
+          "ms": 300
+        },
+        {
+          "cell": 1,
+          "first": 107,
+          "last": 109,
+          "ms": 300
+        },
+        {
+          "cell": 2,
+          "first": 110,
+          "last": 112,
+          "ms": 300
+        },
+        {
+          "cell": 3,
+          "first": 113,
+          "last": 115,
+          "ms": 300
+        }
+      ],
+      "pot_near": [
+        {
+          "cell": 0,
+          "first": 0,
+          "last": 1,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 2,
+          "last": 3,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 4,
+          "last": 5,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 6,
+          "last": 7,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 8,
+          "last": 9,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 10,
+          "last": 11,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 12,
+          "last": 13,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 14,
+          "last": 15,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 16,
+          "last": 17,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 18,
+          "last": 19,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 20,
+          "last": 21,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 22,
+          "last": 23,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 24,
+          "last": 25,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 26,
+          "last": 27,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 28,
+          "last": 29,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 30,
+          "last": 31,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 32,
+          "last": 33,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 34,
+          "last": 35,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 36,
+          "last": 37,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 38,
+          "last": 39,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 40,
+          "last": 41,
+          "ms": 180
+        },
+        {
+          "cell": 3,
+          "first": 42,
+          "last": 43,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 44,
+          "last": 45,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 46,
+          "last": 47,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 48,
+          "last": 49,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 50,
+          "last": 51,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 52,
+          "last": 53,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 54,
+          "last": 55,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 56,
+          "last": 57,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 58,
+          "last": 59,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 60,
+          "last": 61,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 62,
+          "last": 63,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 64,
+          "last": 65,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 66,
+          "last": 67,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 68,
+          "last": 69,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 70,
+          "last": 71,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 72,
+          "last": 73,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 74,
+          "last": 75,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 76,
+          "last": 77,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 78,
+          "last": 79,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 80,
+          "last": 81,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 82,
+          "last": 83,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 84,
+          "last": 85,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 86,
+          "last": 87,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 88,
+          "last": 89,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 90,
+          "last": 91,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 92,
+          "last": 93,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 94,
+          "last": 95,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 96,
+          "last": 97,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 98,
+          "last": 99,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 100,
+          "last": 101,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 102,
+          "last": 103,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 104,
+          "last": 105,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 106,
+          "last": 107,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 108,
+          "last": 109,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 110,
+          "last": 111,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 112,
+          "last": 113,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 114,
+          "last": 115,
+          "ms": 200
+        }
+      ],
+      "pot_thin": [
+        {
+          "cell": 3,
+          "first": 0,
+          "last": 0,
+          "ms": 100
+        },
+        {
+          "cell": 4,
+          "first": 1,
+          "last": 2,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 3,
+          "last": 4,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 5,
+          "last": 6,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 7,
+          "last": 8,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 9,
+          "last": 10,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 11,
+          "last": 12,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 13,
+          "last": 14,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 15,
+          "last": 16,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 17,
+          "last": 18,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 19,
+          "last": 20,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 21,
+          "last": 22,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 23,
+          "last": 24,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 25,
+          "last": 26,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 27,
+          "last": 28,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 29,
+          "last": 30,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 31,
+          "last": 32,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 33,
+          "last": 34,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 35,
+          "last": 36,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 37,
+          "last": 38,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 39,
+          "last": 40,
+          "ms": 180
+        },
+        {
+          "cell": 0,
+          "first": 41,
+          "last": 42,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 43,
+          "last": 44,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 45,
+          "last": 46,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 47,
+          "last": 48,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 49,
+          "last": 50,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 51,
+          "last": 52,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 53,
+          "last": 54,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 55,
+          "last": 56,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 57,
+          "last": 58,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 59,
+          "last": 60,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 61,
+          "last": 62,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 63,
+          "last": 64,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 65,
+          "last": 66,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 67,
+          "last": 68,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 69,
+          "last": 70,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 71,
+          "last": 72,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 73,
+          "last": 74,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 75,
+          "last": 76,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 77,
+          "last": 78,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 79,
+          "last": 80,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 81,
+          "last": 82,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 83,
+          "last": 84,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 85,
+          "last": 86,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 87,
+          "last": 88,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 89,
+          "last": 90,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 91,
+          "last": 92,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 93,
+          "last": 94,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 95,
+          "last": 96,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 97,
+          "last": 98,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 99,
+          "last": 100,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 101,
+          "last": 102,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 103,
+          "last": 104,
+          "ms": 200
+        },
+        {
+          "cell": 2,
+          "first": 105,
+          "last": 106,
+          "ms": 200
+        },
+        {
+          "cell": 3,
+          "first": 107,
+          "last": 108,
+          "ms": 200
+        },
+        {
+          "cell": 4,
+          "first": 109,
+          "last": 110,
+          "ms": 200
+        },
+        {
+          "cell": 5,
+          "first": 111,
+          "last": 112,
+          "ms": 200
+        },
+        {
+          "cell": 0,
+          "first": 113,
+          "last": 114,
+          "ms": 200
+        },
+        {
+          "cell": 1,
+          "first": 115,
+          "last": 115,
+          "ms": 100
+        }
+      ]
+    },
+    "active": true,
+    "events": "锅口三股错相，碗口缩小跟随。间隔为 2 或 3 个采样帧。"
+  }
+}

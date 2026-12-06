@@ -1,0 +1,172 @@
+{
+  "resolution": [
+    960,
+    540
+  ],
+  "projected_scroll": [
+    1200,
+    540
+  ],
+  "camera_px": [
+    0,
+    170
+  ],
+  "parallax": {
+    "far": 0.5,
+    "mist": [
+      0.6,
+      0.65
+    ],
+    "bank": 0.89,
+    "gameplay": 1,
+    "foreground": 1.12
+  },
+  "river_origin_px": [
+    -85,
+    0
+  ],
+  "river_overview": {
+    "size": [
+      1200,
+      540
+    ],
+    "origin": [
+      0,
+      0
+    ]
+  },
+  "world_per_screen_px": 1.6,
+  "normal_zoom": 1.25,
+  "floor_W": 940,
+  "floor_screen": 432,
+  "walk_px": [
+    310,
+    620
+  ],
+  "stop_screen_px": [
+    450,
+    432
+  ],
+  "stop_W": [
+    992.0,
+    940
+  ],
+  "npc_screen_px": [
+    552,
+    432
+  ],
+  "npc_scale": 1.18,
+  "soul_scale": 1.5,
+  "bowl_screen_size": [
+    28,
+    21
+  ],
+  "palm_local": [
+    [
+      48,
+      57
+    ],
+    [
+      41,
+      46
+    ],
+    [
+      27,
+      45
+    ]
+  ],
+  "palm_screen": [
+    [
+      537,
+      376
+    ],
+    [
+      529,
+      363
+    ],
+    [
+      513,
+      362
+    ]
+  ],
+  "bowl_anchor": [
+    16,
+    19
+  ],
+  "hand_rule": "孟婆托持。压在掌上，无灯魂身不接、不喝。",
+  "events": {
+    "still": 31,
+    "offer_begin": 38,
+    "lift": 41,
+    "extend": 43,
+    "look_down": 53,
+    "turn": 82,
+    "hold": 85
+  },
+  "steam_ids": [
+    "pot_far",
+    "pot_near",
+    "pot_thin",
+    "bowl_vapor"
+  ],
+  "plate": {
+    "mengpo_moon_river": {
+      "id": "mengpo_moon_river",
+      "label": "残月、远山与冷河",
+      "frame_size": [
+        1170,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "anchor_type": "左上",
+      "sheet_size": [
+        1170,
+        540
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/环境/mengpo_moon_river.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/环境/mengpo_moon_river.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "侧视",
+      "frame_names": [
+        "空景"
+      ],
+      "origin": "E 批 4-6",
+      "reuse": false,
+      "playback": "静态 · 视差 0.5",
+      "parent": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/月下河湾.png",
+      "source_ltrb": [
+        [
+          0,
+          0,
+          1817,
+          866
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          1170,
+          540
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          1170,
+          540
+        ]
+      ]
+    }
+  },
+  "art_only": true
+}

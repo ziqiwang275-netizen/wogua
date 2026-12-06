@@ -1,0 +1,68 @@
+{
+  "midriver_water_plate": {
+    "id": "midriver_water_plate",
+    "label": "江心 · 空水与远山",
+    "frame_size": [
+      1008,
+      540
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "anchor_type": "画面左上",
+    "frames": 1,
+    "frame_names": [
+      "远岸与江水"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      1008,
+      540
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/环境/midriver_water_plate.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        1008,
+        540
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/环境/midriver_water_plate.png"
+    ],
+    "origin": "F 批 5-2 船内近景",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/江心薄雾与水面.png",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        1672,
+        941
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        1008,
+        540
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/时序/ch05_sc02_midriver.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          95
+        ]
+      ]
+    ]
+  }
+}

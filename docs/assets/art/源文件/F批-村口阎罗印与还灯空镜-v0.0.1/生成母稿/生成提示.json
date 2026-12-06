@@ -1,0 +1,68 @@
+{
+  "coffer56": {
+    "master": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/生成母稿/旧印盒敞盖.png",
+    "size": [
+      1536,
+      1024
+    ],
+    "refs": [
+      "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/旧印盒-16x11.png",
+      "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/fengdu_seal_detail/fengdu_seal_detail.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: original game sprite, transparent object cutout. Image 1 is our very small original 16x11 pixel game icon: the open brown wooden heirloom stamp case seen from the front, faded cinnabar lining, simple raised lid, a golden clasp. Paint the enlarged, detail-shot version of JUST THIS OPEN EMPTY CASE as one object. Image 2 sets the retro pixel art style only; do not include the seal yet. A lived-in old Chinese rectangular dark walnut seal box, hinged lid open just past upright, interior of the lid lined with a single worn panel of faded reddish brown cloth, no writing. Show the lower box slightly from above so that the EMPTY deep muted brick-red silk cushion inside is a wide uninterrupted plane, inviting a stamp to be placed on the center in compositing. Strictly straight-on facing the viewer and centered; symmetrical, horizontal FRONT edge parallel to the bottom. Bottom box is two and a half times as wide as it is deep. Visible top surface and inner back lid, no side profile. Raw patinated iron-bronze corners with two rivets each, one small timeworn brass clasp at front center, rim worn pale brown, no finery. Shadowy cool slate blue from left, small sliver of oatmeal dawn light at upper edge, a handful of distinctive broken pixels. Excellent handcrafted retro pixel sprite with broad deliberate chunky clusters and very dark broken outlines, no noise. Dark almost-black blue #171e27, #2f262a, #47393c, #6d5349, #866c64, #763744, #3c1f32. Restrained value range, aged and intimate. Landscape 3:2 canvas tightly fit flat object with all four corners visible, small transparent margin. TRUE TRANSPARENT background. No cast shadow, no setting, no seal, no stamp, no paper, no jewelry, no feet, nothing inside, no designs or legible marks, ABSOLUTELY NO LETTERING, symbols or captions.",
+    "generator": "imagegen"
+  },
+  "seal56": {
+    "master": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/生成母稿/阎罗印兽钮.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "refs": [
+      "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/fengdu_seal_detail/fengdu_seal_detail.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: game art, isolated transparent cutout. Use the attached image of a different earlier bronze seal as a style and scale reference for our retro Chinese folklore adventure. Draw another more solemn square bronze name seal of the realm of the dead. Single stout object, straight-on horizontal front view seen from very slightly above, square 1:1 canvas, centered and surrounded by a slim transparent margin. A heavy wide old squared bronze stamp block, upper half surmounted by the sculpted knob in the form of a reclined single-horned xiezhi (a Chinese justice beast), dignified and extremely still, shown in perfect left-facing profile. One curved horn, leonine low brow, paws folded low over the base, traditional Chinese cloud-scroll curve cut into the haunch. The lower half is a solid tall dark cuboid block of aged bronze, front face perfectly straight-on and rectangular, much wider than the beast. Keep this block's flat wide frontal panel ABSOLUTELY BLANK AND DARK for our pixel inscription to be added later. Just one thin broken bevel on its border. Old cinnabar traces along its bottom edge. Worn muted ochre from upper left with only the brow and shoulder edge catching light. Desaturated brown bronze, umber, cool slate shadows, traces grey blue green patina. Traditional hand clustered retro 16-bit pixel art. Graphic fine stepped block contours, broad color zones, strong small silhouette, dark pixel outline. Restrain surface details. Genuinely transparent empty background. No cast shadow, NO HALO, NO LIGHT outside shape, no floor, no box, no plinth beneath the square block, no paper, no accessories, no legible or invented lettering, no border.",
+    "generator": "imagegen"
+  },
+  "lantern56": {
+    "master": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/生成母稿/向门裂灯.png",
+    "size": [
+      941,
+      1672
+    ],
+    "refs": [
+      "assets/art/common/lantern_body.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: a SINGLE front-facing game sprite of our old handheld lantern, on a truly transparent background. Reinterpret the attached very small 10x12 sprite as the same lantern with a distinctive vertical crack for its final cutscene. A simple traditional rural Chinese square box lantern, one tall rigid upside-down U-shaped dark bamboo bail at top, flat projecting narrow walnut cap, flat bottom wood rail, slightly chipped dark brown frame. MUST be square warm amber paper body, narrow vertical wood stiles on both sides, simple thin dark edges, ONE conspicuous short jagged stepped dark split in the oiled paper on the LEFT third, small warm cream light inside it and a single pale golden center. The left-facing crack runs downwards from the top paper edge. Warm, subdued lit paper is the only light in the scene. View straight-on, upright elevation, flat front face, no perspective. Match the silhouette: width 27, height 48 including the whole EMPTY tall handle, handle is about 40 percent of total height, paper lantern and cap and base about 60 percent. The base must be flat so two hands could lift it from below. No tassel, no stand, no pole, no wall, no strings, no additional hook, no separate pieces, no decoration or characters or text. Large chunky pixel clusters, angular stepped corners, selective thin dark ink outline, crafted Chinese folklore 2D side-scroller pixel art. Exact color family: #2f262a, #47393c, #684835, #b67c54, #e4b677, #f8e9bf. No outer glow, no painted ground shadow. Vertically oriented tight portrait composition with full tip of handle and base visible.",
+    "generator": "imagegen"
+  },
+  "earth56": {
+    "master": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/生成母稿/门枕石下.png",
+    "size": [
+      1672,
+      941
+    ],
+    "refs": [
+      "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/5-6-终章村口.ora"
+    ],
+    "transparent_background": false,
+    "prompt": "Use case: close-up background plate for our pixel art story game. Refer to the attached original scene for the palette, architecture and location ONLY. Move camera right down to an intimate close insert of an EMPTY patch of weathered cool blue-grey paving just INSIDE this gate's stone footing in the early morning. Orthographic side view with the eye angled down about 20 degrees. The floor fills the entire 16:9 picture, running edge to edge. Keep the middle 65% of the frame a quiet broad dark empty horizontal slab to place a separate open seal case there later. Subdued, gentle natural light from upper left, still in cool shade under the roof. A corner of the carved bluish square stone column foot with a faded plum flower relief just cropped by top RIGHT, a small glimpse of worn grass tufts in far left corner, two or three fallen ochre leaves off center, old cracks at the far edges. Traditional southern Chinese village. Deliberate broad blocks of stepped pixel colors with restrained details at the edges, low contrast, authentic old adventure game with clustered hand-pixel shapes. Cool dark ink #171e27 #1e2e43 #2d405c #334662, restrained light planes #475b77. No horizon, no sky, no full gate in view, no vista, no focal object, no seal, no lantern, no box, no paper or symbols or text, no people, no vignette, no UI, no rays of light, no high contrast. Full bleed 16:9 horizontal image.",
+    "generator": "imagegen"
+  },
+  "field56": {
+    "master": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/生成母稿/村口晨景净底.png",
+    "size": [
+      1672,
+      941
+    ],
+    "refs": [
+      "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/5-6-终章村口.ora"
+    ],
+    "transparent_background": false,
+    "prompt": "Use case: background extraction, remove foreground object on my own game art. Edit the provided wide 16:9 image with EXTREMELY strict registration. Remove only the whole tiled gate, its wall and posts, and the empty hook at the left. Inpaint the gap with a continuation of the same distant Chinese village fields, the tree and shrubs just behind the gate, the misty blue mountain ridge, at the same horizon, and the continuous flat path at y=86% height. Keep the very same foreground grass across the bottom, tree hanging over the top right, every distant house, hills and light placement, sizes, the camera angle, time of day and color grade unchanged. No new landmarks. The entire frame is a clean environment to put UNDERNEATH our original gate sprite in a side scrolling game. Quiet cloudy daybreak, blue slate and restrained muted warm grey palette. Pixel art, no text or HUD. No structures other than the existing distant traditional village, no gate, posts, wall, lamp, characters or procession.",
+    "generator": "imagegen"
+  }
+}

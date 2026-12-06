@@ -1,0 +1,46 @@
+{
+  "court": {
+    "master": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/生成母稿/朝晨石院横卷.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分层/ch05_sc04_closed_hall.ora",
+      "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/场景/ch05_sc04_closed_hall.png"
+    ],
+    "reference_layer": "晨色石院",
+    "transparent_background": true,
+    "prompt": "Create a production-ready 2D side-scrolling environment terrain layer for our original traditional Chinese folklore pixel game. Direct reference: images 1 and 2 show the exact location, texture, color palette and view. Deliver ONLY a very wide and shallow isolated transparent pavement strip, derived from the bottom part of image 1. It is the quiet outdoor courtyard of an old Chinese ancestral hall at cold blue dawn. Across the entire width from left edge to right edge, a flat WALKABLE PLATFORM of time-worn, fairly large irregular rectangular Chinese bluestone flagstones, a mixture of slate indigo and cool desaturated muted stone. Dirt and sparse moss between some pavers. Several rows of pavers in VERY shallow perspective, no vanishing point. Broad horizontal composition as in the source. The top edge of this strip is a slightly irregular thin ridge of low dark dry grasses in silhouette mixed with occasional small stones, as at the grassy far edge of the empty stone courtyard in image 1. Behind the grasses there must be ONLY transparency. The horizontal upper outline of the paving and the raised grass edge must connect perfectly across the entire wide image. Everything above it entirely transparent. Paving itself solid/opaque all the way to left, right and bottom frame edges. Keep the pavement as a horizontal ribbon 6 times as wide as it is tall, a few very low pale gold touches of morning light on left slab edges. Clear restrained retro pixel art, blocky clusters, subdued hairline seams, no grit or bright speckling. Closest colors #334662, #3a4e6c, #475b77, #283a54, #1e2e43 and #171e27. No background; NO character, house, temple, pine tree, mountains, sky, steps, wall, large rocks, foreground boulders, text, logos or UI. Do not vignette or round the ends. This should be the long continuous level ground plate for horizontal movement. Wide landscape asset.",
+    "generator": "imagegen"
+  },
+  "grass": {
+    "master": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/生成母稿/阶外秋草四态.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分层/ch05_sc04_closed_hall.ora"
+    ],
+    "reference_layer": "晨色石院",
+    "transparent_background": true,
+    "prompt": "Create a single horizontal 4-frame animation sprite sheet for an original Chinese folklore side-scrolling pixel game. Use ONLY the restrained cold dusk blue and gray tones of the grass and small rocks in the bottom-left corner of image 1. This is a small foreground sprite to animate just a breath of wind in the quiet courtyard. Transparent background, aspect ratio as wide as possible, preferably 4:1. Exactly FOUR isolated, small complete clumps of autumn Chinese silvergrass anchored on the SAME tiny grounded pair of blue-black angular field stones. Four equal cells side by side in ONE straight horizontal row, each silhouette has clear transparent margins, with distinct wide transparent gaps between frames. No touching. Each clump fits a square frame. Keep the two chunky low slate stones IDENTICAL in each frame, same shape, position, scale and horizontal baseline. Behind the low stones, a few narrow curved dull blue foliage blades, with two long fine arched stems carrying small bowed seed heads, sparse muted gray-beige glints on tips. The same clump leans left gently across four keyframes. Frame 1 stems curve slightly left. Frame 2 breeze bends tips a little farther to the left. Frame 3 slightly farther again. Frame 4 coming back toward the still pose. No growth. Constant size and position. Crisp handcrafted retro game pixel clusters; a very legible clean silhouette and limited palette. Shadow navy #0d1117 #171e27 #1e2e43, lit facets #334662 #475b77, seed tips dusty slate #798590 and a couple muted umber #866c64 highlights. Do not add background objects, scenery, hills, decorative props, larger rock or platform, frames, labels or shadows, absolutely NO text or numbers.",
+    "generator": "imagegen"
+  },
+  "rim": {
+    "master": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/生成母稿/院前石丛与蕨影.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分层/ch05_sc04_closed_hall.ora",
+      "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/场景/ch05_sc04_closed_hall.png"
+    ],
+    "reference_layer": "晨色石院",
+    "transparent_background": true,
+    "prompt": "A transparent FOREGROUND FRAMING sprite for the original Chinese folklore side-view pixel art game in the references. Match only the very bottom dark edge of these pictures, as if slicing off the very nearest strip of wild, mossy stone overlooking this silent ancestral courtyard. Extreme wide landscape canvas about 3:1. Place the entire art as a very low horizon at the VERY BOTTOM edge with TRUE TRANSPARENCY above it. The art is a dark indigo cluster of weathered irregular rough stone outcrops and sparse arched blue-gray grass blades on the bottom left and a second different low cluster of rocks on bottom right, spread along the very bottom. Thin low uneven connecting line of broken blue-black rock and silhouette of grass at the very bottom between the two; mostly negative space. No rocks sticking up in the middle. Both left and right must extend off the sides and the dark bases must be cropped by the bottom of the canvas, like the frame of the reference scene. Asymmetric. Left foreground includes one large split boulder with an irregular chiseled upper edge. Right foreground is lower with fronds of shadowed bracken, no branches overhead. Top rims are touched by cold slate blue edge light. Muted navy #0d1117, #171e27, #1e2e43, #22354c, #2d405c, tiny touches #475b77 on the topmost edges. Hand-placed clusters of pixels, angular steps, clear silhouettes with limited detail. No orange. No mountains, courtyard, architecture, characters, props, water, ground paving, text, banner, border, sky, backdrop or shadow. Only the two very near groups of cold stones with sparse weeds forming the lower corners of a side-scroller screen, isolated on transparent alpha.",
+    "generator": "imagegen"
+  }
+}

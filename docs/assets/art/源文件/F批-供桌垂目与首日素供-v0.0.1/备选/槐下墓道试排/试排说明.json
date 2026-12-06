@@ -1,0 +1,120 @@
+{
+  "reason": "原石丛单独横移时，路沿出现直线。正式版保留完整墓道，另做一层边缘高、中间低的透明碎石。",
+  "early_layout": [
+    {
+      "label": "中景 · 老槐与墓道",
+      "frame_size": [
+        1152,
+        464
+      ],
+      "anchor": [
+        0,
+        424
+      ],
+      "anchor_type": "平路脚线左端",
+      "frames": 1,
+      "frame_names": [
+        "树下横道"
+      ],
+      "frame_ms": [
+        0
+      ],
+      "sheet_size": [
+        1152,
+        464
+      ],
+      "facing": "横向",
+      "sheet": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/备选/槐下墓道试排/offering_sophora_path_trial.png",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          1152,
+          464
+        ]
+      ],
+      "cells": [
+        "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/备选/槐下墓道试排/offering_sophora_path_trial.png"
+      ],
+      "origin": "F 批 5-5 供桌",
+      "reuse": false,
+      "parent": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/生成母稿/老槐与墓道.png",
+      "source_ltrb": [
+        [
+          0,
+          0,
+          1825,
+          796
+        ]
+      ],
+      "playback": "静态",
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          1152,
+          464
+        ]
+      ],
+      "trial_code": "offering_sophora_path_trial"
+    },
+    {
+      "label": "近景 · 道旁石草",
+      "frame_size": [
+        1216,
+        89
+      ],
+      "anchor": [
+        0,
+        89
+      ],
+      "anchor_type": "画幅底边左端",
+      "frames": 1,
+      "frame_names": [
+        "墓道下沿"
+      ],
+      "frame_ms": [
+        0
+      ],
+      "sheet_size": [
+        1216,
+        89
+      ],
+      "facing": "横向",
+      "sheet": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/备选/槐下墓道试排/offering_grave_verge_trial.png",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          1216,
+          89
+        ]
+      ],
+      "cells": [
+        "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/备选/槐下墓道试排/offering_grave_verge_trial.png"
+      ],
+      "origin": "F 批 5-5 供桌",
+      "reuse": false,
+      "parent": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/生成母稿/老槐与墓道.png",
+      "source_ltrb": [
+        [
+          0,
+          773,
+          1825,
+          862
+        ]
+      ],
+      "playback": "静态",
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          1216,
+          89
+        ]
+      ],
+      "trial_code": "offering_grave_verge_trial"
+    }
+  ],
+  "second": "石丛降高前.png 的近景较重，正式稿降低石丛并加厚瓷沿一行，让半幅仍看得清。"
+}

@@ -1,0 +1,1164 @@
+{
+  "method": "使用原场景像素计数。前手含前袖，铃含系绳与铃舌。表内数值为两个透明蒙版相交的像素数。手掌离开后检查前后两手。",
+  "hook_xy": [
+    386,
+    279
+  ],
+  "seated": 119,
+  "relax": 125,
+  "let_go": 128,
+  "frames": [
+    {
+      "frame": 88,
+      "pose": 0,
+      "handle_xy": [
+        379,
+        363
+      ],
+      "palm_xy": [
+        384,
+        409
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 28,
+      "body_overlap": 48,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 89,
+      "pose": 0,
+      "handle_xy": [
+        379,
+        363
+      ],
+      "palm_xy": [
+        384,
+        409
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 28,
+      "body_overlap": 48,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 90,
+      "pose": 0,
+      "handle_xy": [
+        379,
+        363
+      ],
+      "palm_xy": [
+        384,
+        409
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 28,
+      "body_overlap": 48,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 91,
+      "pose": 0,
+      "handle_xy": [
+        379,
+        363
+      ],
+      "palm_xy": [
+        384,
+        409
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 28,
+      "body_overlap": 48,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 92,
+      "pose": 0,
+      "handle_xy": [
+        379,
+        363
+      ],
+      "palm_xy": [
+        384,
+        409
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 28,
+      "body_overlap": 48,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 93,
+      "pose": 1,
+      "handle_xy": [
+        378,
+        359
+      ],
+      "palm_xy": [
+        382,
+        405
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 34,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 94,
+      "pose": 1,
+      "handle_xy": [
+        378,
+        359
+      ],
+      "palm_xy": [
+        382,
+        405
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 34,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 95,
+      "pose": 1,
+      "handle_xy": [
+        378,
+        359
+      ],
+      "palm_xy": [
+        382,
+        405
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 34,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 96,
+      "pose": 2,
+      "handle_xy": [
+        378,
+        350
+      ],
+      "palm_xy": [
+        382,
+        397
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 25,
+      "body_overlap": 28,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 97,
+      "pose": 2,
+      "handle_xy": [
+        378,
+        350
+      ],
+      "palm_xy": [
+        382,
+        397
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 25,
+      "body_overlap": 28,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 98,
+      "pose": 2,
+      "handle_xy": [
+        378,
+        350
+      ],
+      "palm_xy": [
+        382,
+        397
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 25,
+      "body_overlap": 28,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 99,
+      "pose": 3,
+      "handle_xy": [
+        377,
+        338
+      ],
+      "palm_xy": [
+        382,
+        385
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 8,
+      "body_overlap": 28,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 100,
+      "pose": 3,
+      "handle_xy": [
+        377,
+        338
+      ],
+      "palm_xy": [
+        382,
+        385
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 8,
+      "body_overlap": 28,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 101,
+      "pose": 3,
+      "handle_xy": [
+        377,
+        338
+      ],
+      "palm_xy": [
+        382,
+        385
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 8,
+      "body_overlap": 28,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 102,
+      "pose": 4,
+      "handle_xy": [
+        377,
+        323
+      ],
+      "palm_xy": [
+        382,
+        369
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 16,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 103,
+      "pose": 4,
+      "handle_xy": [
+        377,
+        323
+      ],
+      "palm_xy": [
+        382,
+        369
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 16,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 104,
+      "pose": 4,
+      "handle_xy": [
+        377,
+        323
+      ],
+      "palm_xy": [
+        382,
+        369
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 16,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 105,
+      "pose": 5,
+      "handle_xy": [
+        378,
+        310
+      ],
+      "palm_xy": [
+        382,
+        357
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 11,
+      "body_overlap": 28,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 106,
+      "pose": 5,
+      "handle_xy": [
+        378,
+        310
+      ],
+      "palm_xy": [
+        382,
+        357
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 11,
+      "body_overlap": 28,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 107,
+      "pose": 5,
+      "handle_xy": [
+        378,
+        310
+      ],
+      "palm_xy": [
+        382,
+        357
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 11,
+      "body_overlap": 28,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 108,
+      "pose": 6,
+      "handle_xy": [
+        380,
+        297
+      ],
+      "palm_xy": [
+        384,
+        343
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 20,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 109,
+      "pose": 6,
+      "handle_xy": [
+        380,
+        297
+      ],
+      "palm_xy": [
+        384,
+        343
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 20,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 110,
+      "pose": 6,
+      "handle_xy": [
+        380,
+        297
+      ],
+      "palm_xy": [
+        384,
+        343
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 20,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 111,
+      "pose": 7,
+      "handle_xy": [
+        387,
+        285
+      ],
+      "palm_xy": [
+        392,
+        331
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 16,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 112,
+      "pose": 7,
+      "handle_xy": [
+        387,
+        285
+      ],
+      "palm_xy": [
+        392,
+        331
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 16,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 113,
+      "pose": 7,
+      "handle_xy": [
+        387,
+        285
+      ],
+      "palm_xy": [
+        392,
+        331
+      ],
+      "foot_y": 467,
+      "hook_overlap": 0,
+      "front_hand_overlap": 16,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 114,
+      "pose": 8,
+      "handle_xy": [
+        387,
+        275
+      ],
+      "palm_xy": [
+        392,
+        321
+      ],
+      "foot_y": 467,
+      "hook_overlap": 13,
+      "front_hand_overlap": 16,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 115,
+      "pose": 8,
+      "handle_xy": [
+        387,
+        275
+      ],
+      "palm_xy": [
+        392,
+        321
+      ],
+      "foot_y": 467,
+      "hook_overlap": 13,
+      "front_hand_overlap": 16,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 116,
+      "pose": 8,
+      "handle_xy": [
+        387,
+        275
+      ],
+      "palm_xy": [
+        392,
+        321
+      ],
+      "foot_y": 467,
+      "hook_overlap": 13,
+      "front_hand_overlap": 16,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 117,
+      "pose": 9,
+      "handle_xy": [
+        386,
+        277
+      ],
+      "palm_xy": [
+        390,
+        323
+      ],
+      "foot_y": 467,
+      "hook_overlap": 18,
+      "front_hand_overlap": 20,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 118,
+      "pose": 9,
+      "handle_xy": [
+        386,
+        277
+      ],
+      "palm_xy": [
+        390,
+        323
+      ],
+      "foot_y": 467,
+      "hook_overlap": 18,
+      "front_hand_overlap": 20,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 119,
+      "pose": 10,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        390,
+        325
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 20,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 120,
+      "pose": 10,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        390,
+        325
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 20,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 121,
+      "pose": 10,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        390,
+        325
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 20,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 122,
+      "pose": 10,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        390,
+        325
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 20,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 123,
+      "pose": 10,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        390,
+        325
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 20,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 124,
+      "pose": 10,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        390,
+        325
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 20,
+      "body_overlap": 40,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 125,
+      "pose": 11,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        392,
+        329
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 4,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 126,
+      "pose": 11,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        392,
+        329
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 4,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 127,
+      "pose": 11,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        392,
+        329
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 4,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 128,
+      "pose": 12,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        390,
+        337
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 129,
+      "pose": 12,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        390,
+        337
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 130,
+      "pose": 12,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        390,
+        337
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 131,
+      "pose": 13,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        386,
+        351
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 132,
+      "pose": 13,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        386,
+        351
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 133,
+      "pose": 13,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        386,
+        351
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 134,
+      "pose": 14,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        384,
+        369
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 135,
+      "pose": 14,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        384,
+        369
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 136,
+      "pose": 14,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        384,
+        369
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 137,
+      "pose": 15,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        388,
+        389
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 138,
+      "pose": 15,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        388,
+        389
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 139,
+      "pose": 15,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        388,
+        389
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 140,
+      "pose": 16,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        398,
+        405
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 141,
+      "pose": 16,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        398,
+        405
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 142,
+      "pose": 16,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        398,
+        405
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 143,
+      "pose": 17,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        402,
+        417
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 144,
+      "pose": 17,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        402,
+        417
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 145,
+      "pose": 17,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        402,
+        417
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 146,
+      "pose": 17,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        402,
+        417
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 147,
+      "pose": 18,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        406,
+        421
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 148,
+      "pose": 18,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        406,
+        421
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 149,
+      "pose": 18,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        406,
+        421
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 150,
+      "pose": 18,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        406,
+        421
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    },
+    {
+      "frame": 151,
+      "pose": 18,
+      "handle_xy": [
+        386,
+        279
+      ],
+      "palm_xy": [
+        406,
+        421
+      ],
+      "foot_y": 467,
+      "hook_overlap": 14,
+      "front_hand_overlap": 0,
+      "body_overlap": 0,
+      "bell_overlap": 0,
+      "crack_outside": 0
+    }
+  ]
+}

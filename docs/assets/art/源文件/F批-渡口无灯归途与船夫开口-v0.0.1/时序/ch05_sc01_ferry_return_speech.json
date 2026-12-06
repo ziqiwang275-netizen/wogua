@@ -1,0 +1,33 @@
+{
+  "scene_id": "ch05_sc01_ferry_return",
+  "speaker_id": "faceless_ferryman_speak",
+  "speaker": "无脸船夫",
+  "trigger": "第五章首次开口",
+  "text": "你爹也坐过这条船。",
+  "locale": "zh-CN",
+  "game_overlay": false,
+  "audio": false,
+  "review_overlay": true,
+  "frame_inclusive": [
+    82,
+    124
+  ],
+  "words": [
+    {
+      "frames": [
+        82,
+        93
+      ],
+      "fragment": "你爹"
+    },
+    {
+      "frames": [
+        99,
+        110
+      ],
+      "fragment": "也坐过这条船。"
+    }
+  ],
+  "source": "docs/design/完整游戏框架-v0.2.md",
+  "comment": "仅审图边栏。船夫始终无脸，正片没有对白框、字幕或配音。"
+}

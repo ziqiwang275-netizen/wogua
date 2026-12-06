@@ -1,0 +1,98 @@
+{
+  "water": {
+    "master": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/江心薄雾与水面.png",
+    "size": [
+      1672,
+      941
+    ],
+    "refs": [
+      "docs/assets/art/源文件/两次渡口与江心-v0.0.1/生成母稿/ch05_sc02_midriver.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Production asset for our own original Chinese folklore side-scrolling pixel adventure. Image 1 is our approved 5-2 composition. Preserve the exact costume, shapes, pixel cluster style, and restrained night tones of this picture. DIRECT EDIT of the first reference. Give me only its EMPTY LANDSCAPE BACKGROUND plate, 16:9 wide, full bleed. Remove the seated man, remove his face and its reflection completely, remove all traces of the wooden boat extending off bottom and left edge, replace with seamless unoccupied deep indigo river water. Continue subdued horizontal pixel strokes of different lengths into the space. Distant blue silhouettes of blue-black mountain ridges, a faint low mist at their bases and treetops are a shallow band of ONLY THE TOP 10% of frame. Fill 90 percent with the gentle lightly moving water. The lowest third has hardly any glints. Same calm human-scale view from inside a small boat passing through a vast dark river just before dawn. A few restrained horizontal ripples like the reference, no sun, no moon, no star, no bright spots. Keep the water blue #1e2e43 through #283a54, occasional dim glimmers #334662. No land on the left, no human shapes, no boat, spirits, no water circles, no shapes on the surface, no new objects. Sharp deliberate stepped edges, flat native retro pixel clusters, sparse wooden texture, no blurred edges, no oil painting or 3D. No text, numbers, labels, captions, outlines of boxes, logos, or UI. ",
+    "generator": "imagegen"
+  },
+  "boat": {
+    "master": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/旧舟船舷与双绳补板.png",
+    "size": [
+      1672,
+      941
+    ],
+    "refs": [
+      "docs/assets/art/源文件/两次渡口与江心-v0.0.1/生成母稿/ch05_sc02_midriver.png",
+      "docs/assets/art/源文件/全篇共用分件/ferry_skiff_hull/v0.0.1/ferry_skiff_hull.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Production asset for our own original Chinese folklore side-scrolling pixel adventure. Image 1 is our approved 5-2 composition. Preserve the exact costume, shapes, pixel cluster style, and restrained night tones of this picture. DIRECT EDIT. Output the complete OLD WOODEN BOAT INTERIOR foreground from the first image as a single contiguous cutout with genuine transparency. Erase everything except the wooden boat. ABSOLUTELY NO CHARACTER or person. Remove man, clothing, bag, hand, face reflection, river and mountains. Restore the worn wood behind the deleted man, especially the uninterrupted gunwale, inner boards and the little plank seat. Preserve exact camera, framing, palette and boat graphic. 16:9 landscape. Keep the boat side touching the ENTIRE bottom and left frame edges as in the reference. Top left prow post with old dark red knotted rope at x 3%, y 37%; gunwale runs down from here to x 39% y 70%, then x 56% y 80%, and cuts the bottom at rightmost edge just as in reference. Keep specific distinctive double dark rope lashings over the small pale repair on inside face of rail below center, old deep blue ash and dark bronze wood. Keep low bench in lower left. No sail, no oars, no humans or parts of humans, no scenery, no scribbles, no painted alpha grid, just OPEN TRANSPARENCY above the gunwale, let us insert our own actor later. Ref 2 is the skiff seen from shore for continuity only. DO NOT draw the full boat in profile. Sharp deliberate stepped edges, flat native retro pixel clusters, sparse wooden texture, no blurred edges, no oil painting or 3D. No text, numbers, labels, captions, outlines of boxes, logos, or UI. ",
+    "generator": "imagegen"
+  },
+  "body": {
+    "master": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/归人坐身与搭舷手.png",
+    "size": [
+      1402,
+      1122
+    ],
+    "refs": [
+      "docs/assets/art/源文件/两次渡口与江心-v0.0.1/生成母稿/ch05_sc02_midriver.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/keeper_return_listen/keeper_return_listen_sheet.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Production asset for our own original Chinese folklore side-scrolling pixel adventure. Image 1 is our approved 5-2 composition. Preserve the exact costume, shapes, pixel cluster style, and restrained night tones of this picture. Produce an isolated SEATED COSTUME BODY sprite for a modular 2D pixel game character. Remove absolutely all surrounding items and all background from reference 1. Just ONE adult figure body seated as in ref 1 in EXACTLY the same 3/4 REAR view facing RIGHT, body cropped by bottom edge as in reference, in exactly the original pose, proportions and costume. The separate interchangeable head and all hair will be drawn in a separate asset later, therefore leave just the plain folded pale beige collar at the top of this body sprite, no neck, no head or hair, like a garment on an invisible mannequin. Keep the faintly highlighted cuff and the visible relaxed right human hand, natural empty fingers suspended over an imaginary rail on the RIGHT. The brown patched back in center-left, simple dark sash & little drawstring purse, near arm at the side, fabric and knee raised in front, dark breeches and leg bindings. Anatomically faithful copy. No extra hands or people. No equipment. Restore only the fabric of the tunic and pants behind the removed low bench. Make just the clothed body, crop at lower legs as reference. Do NOT paint a wooden seat, boat, gunwale or anything underneath the model. Keep the shoulder, entire back outline, pouch and fingertips fully in frame with comfortable transparent margins around top, left and right. True transparent RGBA everywhere outside this clothing and hand sprite. Landscape 5:4 or close to square, fill frame. The right facing pixel man in ref 2 is the same actor for costume reference. Sharp deliberate stepped edges, flat native retro pixel clusters, sparse wooden texture, no blurred edges, no oil painting or 3D. No text, numbers, labels, captions, outlines of boxes, logos, or UI. ",
+    "generator": "imagegen"
+  },
+  "head": {
+    "master": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/归人垂首四态.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/两次渡口与江心-v0.0.1/生成母稿/ch05_sc02_midriver.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/keeper_return_listen/keeper_return_listen_sheet.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Production asset for our own original Chinese folklore side-scrolling pixel adventure. Image 1 is our approved 5-2 composition. Preserve the exact costume, shapes, pixel cluster style, and restrained night tones of this picture. Using the head in ref 1 as the exact identity, make ONE horizontal production sprite sheet of FOUR separate drawings of ONLY THE SAME head, including the neck plug for mounting in our existing collar. 4:1 very wide strip. Four isolated adult MALE head assets in one straight evenly spaced row, facing to the RIGHT, 3/4 REAR PROFILE, same scale, immediately recognizable as the same model, leading the gaze from right horizontally to DOWN-right. In all four views we see mostly his BACK HAIR, one EAR, and a thin sliver of warm muted cheek in shadow, never a frontal face. Simple black bun with a frayed faded grey-beige cloth tie and its two short ragged tails pointing out LEFT. No ornaments. Reuse the same dark wispy short pointed fringe, dull warm tan skin. Neck ends in short squared-off mounting stub. Keep a little space between each thick dark silhouette. All neck bases on the same baseline. Show a SINGLE graceful progression of lowered gaze, each drawing is different. In the first cell he holds his head UP, looking right across the river almost horizontal, upright. In the second his gaze drops slightly. In the third the chin is tipped down further, the ear moves forward. In the final fourth cell the neck is bowed as in the FIRST reference looking STEEPLY DOWN into the water at a marked angle. Tail of the tie follows the bow. Simple bold clusters with restrained dark outline. Four entire head sprites, hair to base of neck, all isolated against TRUE transparent background. Same size, common footline, each bun and ribbon fully within its cell with plenty of transparent space on top, bottom and between. NO clothes, NO collar or shoulders, NO torso, no boat, absolutely nothing else. Reference 2 is a previous miniature sprite of this same young man, use reference 1's bigger character design and art fidelity. Sharp deliberate stepped edges, flat native retro pixel clusters, sparse wooden texture, no blurred edges, no oil painting or 3D. No text, numbers, labels, captions, outlines of boxes, logos, or UI. ",
+    "generator": "imagegen"
+  },
+  "shade": {
+    "master": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/水中暗影四态.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/归人垂首四态.png",
+      "docs/assets/art/源文件/两次渡口与江心-v0.0.1/生成母稿/ch05_sc02_midriver.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Using image 1 as the exact input SPRITE STRIP from our own game, produce its parallel WATER REFLECTION animation pass, same landscape 3:1 format. Keep all FOUR faces RIGHT-facing in the same upright orientation as the original, same heads and their four different angles, same order and same size and positioning. We will orient the sprites to face downwards into the water in our engine. Make ONLY the four WATER ECHOES of these faces, ribbon and topknots, each on real alpha transparency, no water plane. Style model for the color/darkness of the reflection is the small dim partial silhouette in the water at the center of image 2. Significantly darker, dusk blue and ink-indigo pixelated shapes, topknots and black hair almost black #0d1117 to #171e27, faded muted blue-grey headband #475b77, only the thin edges of his cheek and ear may still catch a little of the very subdued dull chestnut #6d5349. No light contours. Make the shapes look interrupted by very thin water ripples, dissolve the silhouettes using VERY FINE widely-spaced 1-3 px horizontal cut-through transparent gaps and left-right staggered horizontal pixel streaks. Keep them 80 percent coherent, quiet and instantly recognisable, NOT a digital glitch effect, no extra highlights. Isolated full silhouettes, clear transparent margins between all four. Absolutely no additional pictures, no frame markers, no sea or background, no border, no lettering. Transparent background.",
+    "generator": "imagegen"
+  },
+  "wave": {
+    "master": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/掠影水纹四态.png",
+    "size": [
+      1774,
+      887
+    ],
+    "refs": [
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/江心薄雾与水面.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Original production VFX for our side scrolling Chinese pixel-art game. True RGBA transparent background. Create a 2:1 wide sheet containing exactly FOUR separate groups of water ripplelets in a vertical column. Each of the four rows is a shallow, broken, horizontal ripple shape with wide transparent breathing room around it. Centers of rows at 1/8,3/8,5/8,7/8 of the height. Each row is an animated phase of the SAME tiny current crossing the reflection of a face on a calm dark river. Output ONLY the isolated water marks. Dim muted cool river-blue #283a54 #334662 and #3a4e6c long flat thin horizontal stepped broken lines interleaved with a few slightly brighter grey-blue #475b77 edges. Crisp, restrained sparse deliberate elongated pixel clusters, 1 to 4 pixels thick. Four narrow shallow groups arranged one below another, do NOT draw the surface, do NOT draw the reflection, the head or anything else. The first starts narrow at center, second spreads further, third elongated broken streaks, fourth breaks into thinning fragments. Thin and flat, subtle like the dark horizontal glints across the center of reference water plate, not white, NO rings, no drops or splashes, no perspective, no sparkles. Negative space completely transparent. No reference background, no boxes, no words or symbols.",
+    "generator": "imagegen"
+  },
+  "seat": {
+    "master": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/旧舟近侧木凳.png",
+    "size": [
+      1774,
+      887
+    ],
+    "refs": [
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/旧舟船舷与双绳补板.png",
+      "docs/assets/art/源文件/两次渡口与江心-v0.0.1/生成母稿/ch05_sc02_midriver.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Clean cutout edit of the reference image from our own Chinese pixel game. Extract just the LOW, WARM BROWN WOODEN BENCH in the very bottom LEFT corner, below the red rope at the bow. It is the separate low plank the passenger sits BEHIND, just the old horizontal seat plank with passing diagonal plank joins, and its short front timber leg. Only this single flat solid timber bench, going diagonally from the top left toward lower right, with its left end flush cropped at the LEFT picture edge and bottom support cropped by lower edge as in reference. Match exact graphic of that foreground plank, charcoal violet shadows and subdued brown, a few straw colored pixels for wear. No person, no other floor, no gunwale, no rope, no background, no water, no boat body, no more wood. Keep exactly its viewing angle and perspective as the original, from inside the boat. It needs to fit back on this exact position over a seated figure as separate foreground. Pixel art game prop, enlarged sprite reference filling the center, isolated on TRUE transparent background. No text signage markers or additional objects.",
+    "generator": "imagegen"
+  }
+}

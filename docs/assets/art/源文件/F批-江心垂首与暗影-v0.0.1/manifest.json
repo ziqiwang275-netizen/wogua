@@ -1,0 +1,110 @@
+{
+  "id": "ch05_sc02_midriver",
+  "level": "5-2 江心",
+  "batch": "F批-江心垂首与暗影-v0.0.1",
+  "version": "0.0.1",
+  "date": "2026-12-06",
+  "stage": "F 批船内动作样板，待人工审，未接入游戏",
+  "canvas": [
+    960,
+    540
+  ],
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "palette_name": "D09 夜路32色 v0.0.7",
+  "parts": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/parts.json",
+  "environment": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/环境/plates.json",
+  "layout": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/环境/ch05_sc02_midriver_layout.json",
+  "timing": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/时序/ch05_sc02_midriver.json",
+  "luma": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/时序/ch05_sc02_midriver_light.json",
+  "layers": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分层/ch05_sc02_midriver.ora",
+  "merged": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/合成母稿/ch05_sc02_midriver.png",
+  "prompts": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/生成提示.json",
+  "notes": "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/分件与动作说明.md",
+  "full": "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/ch05_sc02_midriver.png",
+  "frames": 96,
+  "duration_ms": 9600,
+  "keys": [
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/ch05_sc02_midriver_before.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/关键帧/ch05_sc02_midriver_008.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/关键帧/ch05_sc02_midriver_013.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/关键帧/ch05_sc02_midriver_017.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/关键帧/ch05_sc02_midriver_021.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/关键帧/ch05_sc02_midriver_026.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/ch05_sc02_midriver.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/关键帧/ch05_sc02_midriver_044.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/关键帧/ch05_sc02_midriver_049.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/ch05_sc02_midriver_ripple.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/关键帧/ch05_sc02_midriver_060.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/关键帧/ch05_sc02_midriver_067.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/关键帧/ch05_sc02_midriver_076.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/关键帧/ch05_sc02_midriver_085.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/ch05_sc02_midriver_after.png"
+  ],
+  "boards": [
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/ch05_sc02_midriver_transition.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/ch05_sc02_midriver_beats.png"
+  ],
+  "previews": [
+    {
+      "file": "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/ch05_sc02_midriver.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 96,
+      "ms_per_frame": 100
+    },
+    {
+      "file": "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/ch05_sc02_midriver_from_ferry.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 112,
+      "ms_per_frame": 100
+    },
+    {
+      "file": "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/ch05_sc02_midriver_reflection.gif",
+      "size": [
+        960,
+        760
+      ],
+      "frames": 96,
+      "ms_per_frame": 100
+    }
+  ],
+  "refs": [
+    "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc02_midriver.png",
+    "docs/assets/art/设计稿/F批-渡口无灯归途与船夫开口-v0.0.1/ch05_sc01_ferry_return_after.png",
+    "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/时序/ch05_sc01_ferry_return.json",
+    "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch05_sc03_cliff_dawn.png"
+  ],
+  "new_parts": [
+    "midriver_skiff_interior",
+    "keeper_midriver_seated",
+    "keeper_midriver_bow",
+    "midriver_water_reflection",
+    "midriver_ripple_crossing",
+    "midriver_bench_front"
+  ],
+  "reused_parts": [
+    "ferry_return_wake",
+    "terrace_valley_mist"
+  ],
+  "entry_reuse": [
+    "ferry_skiff_hull",
+    "keeper_return_listen",
+    "ferry_return_wake"
+  ],
+  "next": "5-3 崖下",
+  "atmosphere": "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/氛围样板/ch05_sc02_midriver_氛围全幅_舟静水动.png",
+  "atmosphere_frame": 90,
+  "blocking_tests": [
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/备选/ch05_sc02_midriver_试排_远望对位.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/备选/ch05_sc02_midriver_试排_垂首对位.png"
+  ],
+  "review_crops": [
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/审图/ch05_sc02_midriver_审查_720p_局部.png",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/审图/ch05_sc02_midriver_审查_1080p_局部.png"
+  ]
+}

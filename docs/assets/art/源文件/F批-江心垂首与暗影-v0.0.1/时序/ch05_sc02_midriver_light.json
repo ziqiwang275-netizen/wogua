@@ -1,0 +1,1547 @@
+{
+  "method": "每帧导出 D09 画面，在头部和水影各自有效蒙版（Alpha > 32，扣除坐身及船舷遮挡）内统计 Y′ = 0.2126 R + 0.7152 G + 0.0722 B，水影包含掠过的波纹。ratio 为倒影均值除以头部均值。",
+  "summary": {
+    "min": 0.7331,
+    "max": 0.8456,
+    "mean": 0.7668,
+    "at_036": 0.7477
+  },
+  "frames": [
+    {
+      "frame": 0,
+      "head": {
+        "pixels": 17039,
+        "mean": 51.719,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6554,
+        "mean": 40.591,
+        "p90": 50.621
+      },
+      "ratio": 0.7848,
+      "neck_overlap_pixels": 483,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 1,
+      "head": {
+        "pixels": 17039,
+        "mean": 51.719,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6556,
+        "mean": 40.573,
+        "p90": 50.621
+      },
+      "ratio": 0.7845,
+      "neck_overlap_pixels": 483,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 2,
+      "head": {
+        "pixels": 17039,
+        "mean": 51.719,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6563,
+        "mean": 41.937,
+        "p90": 60.193
+      },
+      "ratio": 0.8109,
+      "neck_overlap_pixels": 483,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 3,
+      "head": {
+        "pixels": 17039,
+        "mean": 51.719,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6566,
+        "mean": 42.13,
+        "p90": 60.193
+      },
+      "ratio": 0.8146,
+      "neck_overlap_pixels": 483,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 4,
+      "head": {
+        "pixels": 17039,
+        "mean": 51.719,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6284,
+        "mean": 41.947,
+        "p90": 60.193
+      },
+      "ratio": 0.8111,
+      "neck_overlap_pixels": 483,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 5,
+      "head": {
+        "pixels": 17039,
+        "mean": 51.719,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6285,
+        "mean": 41.974,
+        "p90": 60.193
+      },
+      "ratio": 0.8116,
+      "neck_overlap_pixels": 483,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 6,
+      "head": {
+        "pixels": 17083,
+        "mean": 51.814,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6286,
+        "mean": 42.162,
+        "p90": 60.193
+      },
+      "ratio": 0.8137,
+      "neck_overlap_pixels": 439,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 7,
+      "head": {
+        "pixels": 17083,
+        "mean": 51.814,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6287,
+        "mean": 42.141,
+        "p90": 60.193
+      },
+      "ratio": 0.8133,
+      "neck_overlap_pixels": 439,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 8,
+      "head": {
+        "pixels": 17083,
+        "mean": 51.814,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6287,
+        "mean": 42.177,
+        "p90": 60.193
+      },
+      "ratio": 0.814,
+      "neck_overlap_pixels": 439,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 9,
+      "head": {
+        "pixels": 17083,
+        "mean": 51.814,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6289,
+        "mean": 42.184,
+        "p90": 60.193
+      },
+      "ratio": 0.8141,
+      "neck_overlap_pixels": 439,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 10,
+      "head": {
+        "pixels": 17083,
+        "mean": 51.814,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6295,
+        "mean": 42.098,
+        "p90": 60.193
+      },
+      "ratio": 0.8125,
+      "neck_overlap_pixels": 439,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 11,
+      "head": {
+        "pixels": 17083,
+        "mean": 51.814,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6298,
+        "mean": 42.085,
+        "p90": 60.193
+      },
+      "ratio": 0.8122,
+      "neck_overlap_pixels": 439,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 12,
+      "head": {
+        "pixels": 17083,
+        "mean": 51.814,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6298,
+        "mean": 42.058,
+        "p90": 60.193
+      },
+      "ratio": 0.8117,
+      "neck_overlap_pixels": 439,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 13,
+      "head": {
+        "pixels": 17008,
+        "mean": 51.851,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6273,
+        "mean": 41.877,
+        "p90": 60.193
+      },
+      "ratio": 0.8076,
+      "neck_overlap_pixels": 401,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 14,
+      "head": {
+        "pixels": 17008,
+        "mean": 51.851,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6275,
+        "mean": 42.048,
+        "p90": 60.193
+      },
+      "ratio": 0.8109,
+      "neck_overlap_pixels": 401,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 15,
+      "head": {
+        "pixels": 17008,
+        "mean": 51.851,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6587,
+        "mean": 42.061,
+        "p90": 60.193
+      },
+      "ratio": 0.8112,
+      "neck_overlap_pixels": 401,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 16,
+      "head": {
+        "pixels": 16987,
+        "mean": 51.793,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6589,
+        "mean": 42.059,
+        "p90": 60.193
+      },
+      "ratio": 0.8121,
+      "neck_overlap_pixels": 422,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 17,
+      "head": {
+        "pixels": 17311,
+        "mean": 52.164,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6743,
+        "mean": 42.043,
+        "p90": 60.193
+      },
+      "ratio": 0.806,
+      "neck_overlap_pixels": 389,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 18,
+      "head": {
+        "pixels": 17328,
+        "mean": 52.209,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6745,
+        "mean": 41.745,
+        "p90": 60.193
+      },
+      "ratio": 0.7996,
+      "neck_overlap_pixels": 372,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 19,
+      "head": {
+        "pixels": 17328,
+        "mean": 52.209,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6752,
+        "mean": 38.814,
+        "p90": 60.193
+      },
+      "ratio": 0.7434,
+      "neck_overlap_pixels": 372,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 20,
+      "head": {
+        "pixels": 17292,
+        "mean": 52.109,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6753,
+        "mean": 38.736,
+        "p90": 60.193
+      },
+      "ratio": 0.7434,
+      "neck_overlap_pixels": 408,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 21,
+      "head": {
+        "pixels": 17943,
+        "mean": 51.718,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 38.578,
+        "p90": 60.193
+      },
+      "ratio": 0.7459,
+      "neck_overlap_pixels": 374,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 22,
+      "head": {
+        "pixels": 17910,
+        "mean": 51.629,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 38.536,
+        "p90": 60.193
+      },
+      "ratio": 0.7464,
+      "neck_overlap_pixels": 407,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 23,
+      "head": {
+        "pixels": 17910,
+        "mean": 51.629,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 38.021,
+        "p90": 60.193
+      },
+      "ratio": 0.7364,
+      "neck_overlap_pixels": 407,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 24,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 37.986,
+        "p90": 60.193
+      },
+      "ratio": 0.737,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 25,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 37.886,
+        "p90": 60.193
+      },
+      "ratio": 0.7351,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 26,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 37.87,
+        "p90": 60.193
+      },
+      "ratio": 0.7348,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 27,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 37.783,
+        "p90": 60.193
+      },
+      "ratio": 0.7331,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 28,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.018,
+        "p90": 60.193
+      },
+      "ratio": 0.7376,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 29,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.055,
+        "p90": 60.193
+      },
+      "ratio": 0.7383,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 30,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.362,
+        "p90": 60.193
+      },
+      "ratio": 0.7443,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 31,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.4,
+        "p90": 60.193
+      },
+      "ratio": 0.745,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 32,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.417,
+        "p90": 60.193
+      },
+      "ratio": 0.7454,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 33,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.41,
+        "p90": 60.193
+      },
+      "ratio": 0.7452,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 34,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.382,
+        "p90": 60.193
+      },
+      "ratio": 0.7459,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 35,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.441,
+        "p90": 60.193
+      },
+      "ratio": 0.747,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 36,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.474,
+        "p90": 60.193
+      },
+      "ratio": 0.7477,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 37,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.494,
+        "p90": 60.193
+      },
+      "ratio": 0.7481,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 38,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.525,
+        "p90": 60.193
+      },
+      "ratio": 0.7487,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 39,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 38.45,
+        "p90": 60.193
+      },
+      "ratio": 0.7472,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 40,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 38.458,
+        "p90": 60.193
+      },
+      "ratio": 0.7474,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 41,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 38.472,
+        "p90": 60.193
+      },
+      "ratio": 0.7476,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 42,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 37.916,
+        "p90": 60.193
+      },
+      "ratio": 0.7368,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 43,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 37.96,
+        "p90": 60.193
+      },
+      "ratio": 0.7377,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 44,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 38.086,
+        "p90": 60.193
+      },
+      "ratio": 0.7401,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 45,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6859,
+        "mean": 38.035,
+        "p90": 60.193
+      },
+      "ratio": 0.7391,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 46,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6783,
+        "mean": 38.208,
+        "p90": 60.193
+      },
+      "ratio": 0.7425,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 47,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6785,
+        "mean": 38.679,
+        "p90": 60.193
+      },
+      "ratio": 0.7517,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 48,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6659,
+        "mean": 38.393,
+        "p90": 56.05
+      },
+      "ratio": 0.7461,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 49,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6748,
+        "mean": 39.741,
+        "p90": 60.193
+      },
+      "ratio": 0.7723,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 50,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6596,
+        "mean": 40.461,
+        "p90": 60.193
+      },
+      "ratio": 0.7863,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 51,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6706,
+        "mean": 42.846,
+        "p90": 60.193
+      },
+      "ratio": 0.8313,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 52,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6222,
+        "mean": 42.977,
+        "p90": 60.193
+      },
+      "ratio": 0.8338,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 53,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6388,
+        "mean": 43.232,
+        "p90": 60.193
+      },
+      "ratio": 0.8388,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 54,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6195,
+        "mean": 43.371,
+        "p90": 60.193
+      },
+      "ratio": 0.8415,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 55,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6369,
+        "mean": 43.406,
+        "p90": 60.193
+      },
+      "ratio": 0.8422,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 56,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6371,
+        "mean": 43.585,
+        "p90": 60.193
+      },
+      "ratio": 0.8456,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 57,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6377,
+        "mean": 41.264,
+        "p90": 60.193
+      },
+      "ratio": 0.8006,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 58,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6166,
+        "mean": 41.058,
+        "p90": 60.193
+      },
+      "ratio": 0.7966,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 59,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6363,
+        "mean": 40.884,
+        "p90": 60.193
+      },
+      "ratio": 0.7932,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 60,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6148,
+        "mean": 40.315,
+        "p90": 60.193
+      },
+      "ratio": 0.7822,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 61,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6377,
+        "mean": 40.609,
+        "p90": 60.193
+      },
+      "ratio": 0.7879,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 62,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6182,
+        "mean": 40.42,
+        "p90": 60.193
+      },
+      "ratio": 0.7842,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 63,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6671,
+        "mean": 39.953,
+        "p90": 60.193
+      },
+      "ratio": 0.7752,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 64,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6457,
+        "mean": 39.716,
+        "p90": 60.193
+      },
+      "ratio": 0.7706,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 65,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6671,
+        "mean": 39.427,
+        "p90": 60.193
+      },
+      "ratio": 0.765,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 66,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6500,
+        "mean": 38.814,
+        "p90": 60.193
+      },
+      "ratio": 0.7531,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 67,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6712,
+        "mean": 38.9,
+        "p90": 60.193
+      },
+      "ratio": 0.7547,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 68,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6637,
+        "mean": 38.755,
+        "p90": 60.193
+      },
+      "ratio": 0.7519,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 69,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6780,
+        "mean": 38.632,
+        "p90": 60.193
+      },
+      "ratio": 0.7495,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 70,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6705,
+        "mean": 38.643,
+        "p90": 60.193
+      },
+      "ratio": 0.7498,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 71,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6788,
+        "mean": 38.431,
+        "p90": 60.193
+      },
+      "ratio": 0.7456,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 72,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6692,
+        "mean": 38.352,
+        "p90": 60.193
+      },
+      "ratio": 0.7441,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 73,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6780,
+        "mean": 38.178,
+        "p90": 60.193
+      },
+      "ratio": 0.7407,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 74,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6704,
+        "mean": 38.243,
+        "p90": 60.193
+      },
+      "ratio": 0.742,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 75,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6799,
+        "mean": 37.995,
+        "p90": 60.193
+      },
+      "ratio": 0.7372,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 76,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6474,
+        "mean": 38.096,
+        "p90": 60.193
+      },
+      "ratio": 0.7403,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 77,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6569,
+        "mean": 38.076,
+        "p90": 60.193
+      },
+      "ratio": 0.7399,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 78,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.352,
+        "p90": 60.193
+      },
+      "ratio": 0.7453,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 79,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.345,
+        "p90": 60.193
+      },
+      "ratio": 0.7452,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 80,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.341,
+        "p90": 60.193
+      },
+      "ratio": 0.7451,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 81,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.347,
+        "p90": 60.193
+      },
+      "ratio": 0.7452,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 82,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.314,
+        "p90": 60.193
+      },
+      "ratio": 0.7446,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 83,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.312,
+        "p90": 60.193
+      },
+      "ratio": 0.7445,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 84,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.637,
+        "p90": 60.193
+      },
+      "ratio": 0.7508,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 85,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.611,
+        "p90": 60.193
+      },
+      "ratio": 0.7503,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 86,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6579,
+        "mean": 38.481,
+        "p90": 60.193
+      },
+      "ratio": 0.7478,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 87,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 38.315,
+        "p90": 60.193
+      },
+      "ratio": 0.7446,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 88,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 38.311,
+        "p90": 60.193
+      },
+      "ratio": 0.7445,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 89,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 38.275,
+        "p90": 60.193
+      },
+      "ratio": 0.7438,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 90,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 37.973,
+        "p90": 60.193
+      },
+      "ratio": 0.7379,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 91,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 38.009,
+        "p90": 60.193
+      },
+      "ratio": 0.7386,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 92,
+      "head": {
+        "pixels": 17840,
+        "mean": 51.458,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 37.965,
+        "p90": 60.193
+      },
+      "ratio": 0.7378,
+      "neck_overlap_pixels": 477,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 93,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 37.971,
+        "p90": 60.193
+      },
+      "ratio": 0.7367,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 94,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 37.963,
+        "p90": 60.193
+      },
+      "ratio": 0.7366,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    },
+    {
+      "frame": 95,
+      "head": {
+        "pixels": 17877,
+        "mean": 51.541,
+        "p90": 112.95
+      },
+      "reflection": {
+        "pixels": 6873,
+        "mean": 37.948,
+        "p90": 60.193
+      },
+      "ratio": 0.7363,
+      "neck_overlap_pixels": 440,
+      "fingers_over_rail_pixels": 661
+    }
+  ]
+}

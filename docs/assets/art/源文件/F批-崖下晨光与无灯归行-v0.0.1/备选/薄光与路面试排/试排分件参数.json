@@ -1,0 +1,447 @@
+{
+  "cliff_dawn_near_slab": {
+    "id": "cliff_dawn_near_slab",
+    "label": "近景岩台 · 背光石身",
+    "frame_size": [
+      448,
+      120
+    ],
+    "anchor": [
+      214,
+      112
+    ],
+    "anchor_type": "岩脚",
+    "frames": 1,
+    "frame_names": [
+      "背光面"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      448,
+      120
+    ],
+    "facing": "横向",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        448,
+        120
+      ]
+    ],
+    "origin": "F 批 5-3 崖下",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/近景岩台与草叶.png",
+    "source_ltrb": [
+      [
+        0,
+        159,
+        2172,
+        724
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        8,
+        7,
+        446,
+        117
+      ]
+    ],
+    "sheet": "cliff_dawn_near_slab.png",
+    "cells": [
+      "cliff_dawn_near_slab.png"
+    ]
+  },
+  "cliff_dawn_foot_rocks": {
+    "id": "cliff_dawn_foot_rocks",
+    "label": "崖脚叠石 · 背光石身",
+    "frame_size": [
+      206,
+      80
+    ],
+    "anchor": [
+      100,
+      76
+    ],
+    "anchor_type": "岩脚",
+    "frames": 1,
+    "frame_names": [
+      "背光面"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      206,
+      80
+    ],
+    "facing": "横向",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        206,
+        80
+      ]
+    ],
+    "origin": "F 批 5-3 崖下",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/崖脚叠石与蕨.png",
+    "source_ltrb": [
+      [
+        26,
+        2,
+        1997,
+        770
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        5,
+        5,
+        201,
+        77
+      ]
+    ],
+    "sheet": "cliff_dawn_foot_rocks.png",
+    "cells": [
+      "cliff_dawn_foot_rocks.png"
+    ]
+  },
+  "cliff_dawn_slab_light": {
+    "id": "cliff_dawn_slab_light",
+    "label": "近景岩台 · 晨光",
+    "frame_size": [
+      448,
+      120
+    ],
+    "anchor": [
+      214,
+      112
+    ],
+    "anchor_type": "与岩脚同位",
+    "frames": 4,
+    "frame_names": [
+      "薄光",
+      "掠边",
+      "铺开",
+      "停留"
+    ],
+    "frame_ms": [
+      700,
+      700,
+      800,
+      12600
+    ],
+    "sheet_size": [
+      1792,
+      120
+    ],
+    "facing": "横向",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        448,
+        120
+      ],
+      [
+        448,
+        0,
+        448,
+        120
+      ],
+      [
+        896,
+        0,
+        448,
+        120
+      ],
+      [
+        1344,
+        0,
+        448,
+        120
+      ]
+    ],
+    "origin": "F 批 5-3 崖下",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/近景岩台与草叶.png",
+    "source_ltrb": [
+      [
+        0,
+        159,
+        2172,
+        724
+      ],
+      [
+        0,
+        159,
+        2172,
+        724
+      ],
+      [
+        0,
+        159,
+        2172,
+        724
+      ],
+      [
+        0,
+        159,
+        2172,
+        724
+      ]
+    ],
+    "playback": "单次，末格持续到切镜，起始淡入",
+    "bind": "cliff_dawn_near_slab",
+    "source_clip_right": [
+      260,
+      480,
+      662,
+      2172
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "初光"
+      },
+      {
+        "cell": 3,
+        "event": "受光面稳定"
+      }
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        8,
+        41,
+        54,
+        55
+      ],
+      [
+        8,
+        28,
+        99,
+        55
+      ],
+      [
+        8,
+        18,
+        137,
+        68
+      ],
+      [
+        8,
+        18,
+        179,
+        68
+      ]
+    ],
+    "sheet": "cliff_dawn_slab_light_sheet.png",
+    "cells": [
+      "cliff_dawn_slab_light_00.png",
+      "cliff_dawn_slab_light_01.png",
+      "cliff_dawn_slab_light_02.png",
+      "cliff_dawn_slab_light_03.png"
+    ]
+  },
+  "cliff_dawn_foot_light": {
+    "id": "cliff_dawn_foot_light",
+    "label": "崖脚叠石 · 晨光",
+    "frame_size": [
+      206,
+      80
+    ],
+    "anchor": [
+      100,
+      76
+    ],
+    "anchor_type": "与岩脚同位",
+    "frames": 4,
+    "frame_names": [
+      "薄光",
+      "掠边",
+      "铺开",
+      "停留"
+    ],
+    "frame_ms": [
+      800,
+      900,
+      1000,
+      9100
+    ],
+    "sheet_size": [
+      824,
+      80
+    ],
+    "facing": "横向",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        206,
+        80
+      ],
+      [
+        206,
+        0,
+        206,
+        80
+      ],
+      [
+        412,
+        0,
+        206,
+        80
+      ],
+      [
+        618,
+        0,
+        206,
+        80
+      ]
+    ],
+    "origin": "F 批 5-3 崖下",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/崖脚叠石与蕨.png",
+    "source_ltrb": [
+      [
+        26,
+        2,
+        1997,
+        770
+      ],
+      [
+        26,
+        2,
+        1997,
+        770
+      ],
+      [
+        26,
+        2,
+        1997,
+        770
+      ],
+      [
+        26,
+        2,
+        1997,
+        770
+      ]
+    ],
+    "playback": "单次，末格持续到切镜，起始淡入",
+    "bind": "cliff_dawn_foot_rocks",
+    "source_clip_right": [
+      430,
+      670,
+      950,
+      1997
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "初光"
+      },
+      {
+        "cell": 3,
+        "event": "受光面稳定"
+      }
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        16,
+        62,
+        42,
+        72
+      ],
+      [
+        16,
+        51,
+        67,
+        72
+      ],
+      [
+        16,
+        40,
+        97,
+        72
+      ],
+      [
+        16,
+        25,
+        139,
+        72
+      ]
+    ],
+    "sheet": "cliff_dawn_foot_light_sheet.png",
+    "cells": [
+      "cliff_dawn_foot_light_00.png",
+      "cliff_dawn_foot_light_01.png",
+      "cliff_dawn_foot_light_02.png",
+      "cliff_dawn_foot_light_03.png"
+    ]
+  },
+  "cliff_old_road_right": {
+    "id": "cliff_old_road_right",
+    "label": "崖右接段 · 旧石路",
+    "frame_size": [
+      544,
+      52
+    ],
+    "anchor": [
+      272,
+      14
+    ],
+    "anchor_type": "路面脚线",
+    "frames": 1,
+    "frame_names": [
+      "平路"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      544,
+      52
+    ],
+    "facing": "横向",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        544,
+        52
+      ]
+    ],
+    "origin": "F 批 5-3 崖下",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/右段旧石路.png",
+    "source_ltrb": [
+      [
+        0,
+        303,
+        2172,
+        419
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        4,
+        544,
+        47
+      ]
+    ],
+    "sheet": "cliff_old_road_right.png",
+    "cells": [
+      "cliff_old_road_right.png"
+    ]
+  }
+}

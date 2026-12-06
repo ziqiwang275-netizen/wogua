@@ -1,0 +1,1613 @@
+{
+  "method": "从最终 D09 预览读取 R≥110 且 R−B≥42 的暖色像素。近岩和叠石只统计可见石身并扣除主角、脚影。天际同机位取同一矩形。",
+  "sky_rect_ltrb": [
+    35,
+    120,
+    220,
+    255
+  ],
+  "sky_before": 2090,
+  "sky_after": 0,
+  "frames": [
+    {
+      "frame": 0,
+      "camera_x": 192,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 0,
+      "same_camera": false
+    },
+    {
+      "frame": 1,
+      "camera_x": 189,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 1,
+      "same_camera": false
+    },
+    {
+      "frame": 2,
+      "camera_x": 186,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 2,
+      "same_camera": false
+    },
+    {
+      "frame": 3,
+      "camera_x": 182,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 3,
+      "same_camera": false
+    },
+    {
+      "frame": 4,
+      "camera_x": 179,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 4,
+      "same_camera": false
+    },
+    {
+      "frame": 5,
+      "camera_x": 176,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 5,
+      "same_camera": false
+    },
+    {
+      "frame": 6,
+      "camera_x": 173,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 6,
+      "same_camera": false
+    },
+    {
+      "frame": 7,
+      "camera_x": 170,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 7,
+      "same_camera": false
+    },
+    {
+      "frame": 8,
+      "camera_x": 166,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 0,
+      "same_camera": false
+    },
+    {
+      "frame": 9,
+      "camera_x": 163,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 1,
+      "same_camera": false
+    },
+    {
+      "frame": 10,
+      "camera_x": 160,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 2,
+      "same_camera": false
+    },
+    {
+      "frame": 11,
+      "camera_x": 157,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 3,
+      "same_camera": false
+    },
+    {
+      "frame": 12,
+      "camera_x": 154,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 4,
+      "same_camera": false
+    },
+    {
+      "frame": 13,
+      "camera_x": 150,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 5,
+      "same_camera": false
+    },
+    {
+      "frame": 14,
+      "camera_x": 147,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 6,
+      "same_camera": false
+    },
+    {
+      "frame": 15,
+      "camera_x": 144,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 7,
+      "same_camera": false
+    },
+    {
+      "frame": 16,
+      "camera_x": 141,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 0,
+      "same_camera": false
+    },
+    {
+      "frame": 17,
+      "camera_x": 138,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 1,
+      "same_camera": false
+    },
+    {
+      "frame": 18,
+      "camera_x": 134,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 2,
+      "same_camera": false
+    },
+    {
+      "frame": 19,
+      "camera_x": 131,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 3,
+      "same_camera": false
+    },
+    {
+      "frame": 20,
+      "camera_x": 128,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 4,
+      "same_camera": false
+    },
+    {
+      "frame": 21,
+      "camera_x": 125,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 5,
+      "same_camera": false
+    },
+    {
+      "frame": 22,
+      "camera_x": 122,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 6,
+      "same_camera": false
+    },
+    {
+      "frame": 23,
+      "camera_x": 118,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 7,
+      "same_camera": false
+    },
+    {
+      "frame": 24,
+      "camera_x": 115,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 0,
+      "same_camera": false
+    },
+    {
+      "frame": 25,
+      "camera_x": 112,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 1,
+      "same_camera": false
+    },
+    {
+      "frame": 26,
+      "camera_x": 109,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 2,
+      "same_camera": false
+    },
+    {
+      "frame": 27,
+      "camera_x": 106,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 3,
+      "same_camera": false
+    },
+    {
+      "frame": 28,
+      "camera_x": 102,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 726,
+      "foot_rock_warm": 0,
+      "player_source_frame": 4,
+      "same_camera": false
+    },
+    {
+      "frame": 29,
+      "camera_x": 99,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 0,
+      "foot_rock_warm": 0,
+      "player_source_frame": 5,
+      "same_camera": false
+    },
+    {
+      "frame": 30,
+      "camera_x": 96,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 726,
+      "foot_rock_warm": 0,
+      "player_source_frame": 6,
+      "same_camera": false
+    },
+    {
+      "frame": 31,
+      "camera_x": 93,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 1134,
+      "foot_rock_warm": 0,
+      "player_source_frame": 7,
+      "same_camera": false
+    },
+    {
+      "frame": 32,
+      "camera_x": 90,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 1134,
+      "foot_rock_warm": 0,
+      "player_source_frame": 0,
+      "same_camera": false
+    },
+    {
+      "frame": 33,
+      "camera_x": 86,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 1134,
+      "foot_rock_warm": 0,
+      "player_source_frame": 1,
+      "same_camera": false
+    },
+    {
+      "frame": 34,
+      "camera_x": 83,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 1968,
+      "foot_rock_warm": 0,
+      "player_source_frame": 2,
+      "same_camera": false
+    },
+    {
+      "frame": 35,
+      "camera_x": 80,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 2243,
+      "foot_rock_warm": 0,
+      "player_source_frame": 3,
+      "same_camera": false
+    },
+    {
+      "frame": 36,
+      "camera_x": 77,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 2243,
+      "foot_rock_warm": 0,
+      "player_source_frame": 4,
+      "same_camera": false
+    },
+    {
+      "frame": 37,
+      "camera_x": 74,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 2243,
+      "foot_rock_warm": 0,
+      "player_source_frame": 5,
+      "same_camera": false
+    },
+    {
+      "frame": 38,
+      "camera_x": 70,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 2266,
+      "foot_rock_warm": 0,
+      "player_source_frame": 6,
+      "same_camera": false
+    },
+    {
+      "frame": 39,
+      "camera_x": 67,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 7,
+      "same_camera": false
+    },
+    {
+      "frame": 40,
+      "camera_x": 64,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 0,
+      "same_camera": false
+    },
+    {
+      "frame": 41,
+      "camera_x": 61,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 1,
+      "same_camera": false
+    },
+    {
+      "frame": 42,
+      "camera_x": 58,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 2,
+      "same_camera": false
+    },
+    {
+      "frame": 43,
+      "camera_x": 54,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 3,
+      "same_camera": false
+    },
+    {
+      "frame": 44,
+      "camera_x": 51,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 4,
+      "same_camera": false
+    },
+    {
+      "frame": 45,
+      "camera_x": 48,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 5,
+      "same_camera": false
+    },
+    {
+      "frame": 46,
+      "camera_x": 45,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 6,
+      "same_camera": false
+    },
+    {
+      "frame": 47,
+      "camera_x": 42,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 7,
+      "same_camera": false
+    },
+    {
+      "frame": 48,
+      "camera_x": 38,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 0,
+      "same_camera": false
+    },
+    {
+      "frame": 49,
+      "camera_x": 35,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 1,
+      "same_camera": false
+    },
+    {
+      "frame": 50,
+      "camera_x": 32,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 2,
+      "same_camera": false
+    },
+    {
+      "frame": 51,
+      "camera_x": 29,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 3,
+      "same_camera": false
+    },
+    {
+      "frame": 52,
+      "camera_x": 26,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 4,
+      "same_camera": false
+    },
+    {
+      "frame": 53,
+      "camera_x": 22,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 5,
+      "same_camera": false
+    },
+    {
+      "frame": 54,
+      "camera_x": 19,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 6,
+      "same_camera": false
+    },
+    {
+      "frame": 55,
+      "camera_x": 16,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 7,
+      "same_camera": false
+    },
+    {
+      "frame": 56,
+      "camera_x": 13,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 0,
+      "same_camera": false
+    },
+    {
+      "frame": 57,
+      "camera_x": 11,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 1,
+      "same_camera": false
+    },
+    {
+      "frame": 58,
+      "camera_x": 9,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 2,
+      "same_camera": false
+    },
+    {
+      "frame": 59,
+      "camera_x": 7,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 0,
+      "player_source_frame": 3,
+      "same_camera": false
+    },
+    {
+      "frame": 60,
+      "camera_x": 5,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 203,
+      "player_source_frame": 4,
+      "same_camera": false
+    },
+    {
+      "frame": 61,
+      "camera_x": 3,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 203,
+      "player_source_frame": 5,
+      "same_camera": false
+    },
+    {
+      "frame": 62,
+      "camera_x": 2,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 203,
+      "player_source_frame": 6,
+      "same_camera": false
+    },
+    {
+      "frame": 63,
+      "camera_x": 1,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 203,
+      "player_source_frame": 7,
+      "same_camera": false
+    },
+    {
+      "frame": 64,
+      "camera_x": 1,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 259,
+      "player_source_frame": 0,
+      "same_camera": false
+    },
+    {
+      "frame": 65,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 259,
+      "player_source_frame": 1,
+      "same_camera": true
+    },
+    {
+      "frame": 66,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 259,
+      "player_source_frame": 2,
+      "same_camera": true
+    },
+    {
+      "frame": 67,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 590,
+      "player_source_frame": 3,
+      "same_camera": true
+    },
+    {
+      "frame": 68,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 590,
+      "player_source_frame": 4,
+      "same_camera": true
+    },
+    {
+      "frame": 69,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 649,
+      "player_source_frame": 5,
+      "same_camera": true
+    },
+    {
+      "frame": 70,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 649,
+      "player_source_frame": 6,
+      "same_camera": true
+    },
+    {
+      "frame": 71,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 649,
+      "player_source_frame": 7,
+      "same_camera": true
+    },
+    {
+      "frame": 72,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 649,
+      "player_source_frame": 0,
+      "same_camera": true
+    },
+    {
+      "frame": 73,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 694,
+      "player_source_frame": 1,
+      "same_camera": true
+    },
+    {
+      "frame": 74,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 2,
+      "same_camera": true
+    },
+    {
+      "frame": 75,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 3,
+      "same_camera": true
+    },
+    {
+      "frame": 76,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 4,
+      "same_camera": true
+    },
+    {
+      "frame": 77,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 5,
+      "same_camera": true
+    },
+    {
+      "frame": 78,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 6,
+      "same_camera": true
+    },
+    {
+      "frame": 79,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 7,
+      "same_camera": true
+    },
+    {
+      "frame": 80,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 0,
+      "same_camera": true
+    },
+    {
+      "frame": 81,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 1,
+      "same_camera": true
+    },
+    {
+      "frame": 82,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 2,
+      "same_camera": true
+    },
+    {
+      "frame": 83,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 3,
+      "same_camera": true
+    },
+    {
+      "frame": 84,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 4,
+      "same_camera": true
+    },
+    {
+      "frame": 85,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 5,
+      "same_camera": true
+    },
+    {
+      "frame": 86,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 6,
+      "same_camera": true
+    },
+    {
+      "frame": 87,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 7,
+      "same_camera": true
+    },
+    {
+      "frame": 88,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 0,
+      "same_camera": true
+    },
+    {
+      "frame": 89,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 1,
+      "same_camera": true
+    },
+    {
+      "frame": 90,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 2,
+      "same_camera": true
+    },
+    {
+      "frame": 91,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 3,
+      "same_camera": true
+    },
+    {
+      "frame": 92,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 4,
+      "same_camera": true
+    },
+    {
+      "frame": 93,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 5,
+      "same_camera": true
+    },
+    {
+      "frame": 94,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 6,
+      "same_camera": true
+    },
+    {
+      "frame": 95,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 7,
+      "same_camera": true
+    },
+    {
+      "frame": 96,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 0,
+      "same_camera": true
+    },
+    {
+      "frame": 97,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 1,
+      "same_camera": true
+    },
+    {
+      "frame": 98,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 2,
+      "same_camera": true
+    },
+    {
+      "frame": 99,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 3,
+      "same_camera": true
+    },
+    {
+      "frame": 100,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 4,
+      "same_camera": true
+    },
+    {
+      "frame": 101,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 5,
+      "same_camera": true
+    },
+    {
+      "frame": 102,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 6,
+      "same_camera": true
+    },
+    {
+      "frame": 103,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 7,
+      "same_camera": true
+    },
+    {
+      "frame": 104,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 0,
+      "same_camera": true
+    },
+    {
+      "frame": 105,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 1,
+      "same_camera": true
+    },
+    {
+      "frame": 106,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 2,
+      "same_camera": true
+    },
+    {
+      "frame": 107,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 3,
+      "same_camera": true
+    },
+    {
+      "frame": 108,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 4,
+      "same_camera": true
+    },
+    {
+      "frame": 109,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 5,
+      "same_camera": true
+    },
+    {
+      "frame": 110,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 6,
+      "same_camera": true
+    },
+    {
+      "frame": 111,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 7,
+      "same_camera": true
+    },
+    {
+      "frame": 112,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 0,
+      "same_camera": true
+    },
+    {
+      "frame": 113,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 778,
+      "player_source_frame": 1,
+      "same_camera": true
+    },
+    {
+      "frame": 114,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 720,
+      "player_source_frame": 2,
+      "same_camera": true
+    },
+    {
+      "frame": 115,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 679,
+      "player_source_frame": 3,
+      "same_camera": true
+    },
+    {
+      "frame": 116,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 663,
+      "player_source_frame": 4,
+      "same_camera": true
+    },
+    {
+      "frame": 117,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 654,
+      "player_source_frame": 5,
+      "same_camera": true
+    },
+    {
+      "frame": 118,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 647,
+      "player_source_frame": 6,
+      "same_camera": true
+    },
+    {
+      "frame": 119,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 669,
+      "player_source_frame": 7,
+      "same_camera": true
+    },
+    {
+      "frame": 120,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 666,
+      "player_source_frame": 0,
+      "same_camera": true
+    },
+    {
+      "frame": 121,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 673,
+      "player_source_frame": 1,
+      "same_camera": true
+    },
+    {
+      "frame": 122,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 679,
+      "player_source_frame": 2,
+      "same_camera": true
+    },
+    {
+      "frame": 123,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 682,
+      "player_source_frame": 3,
+      "same_camera": true
+    },
+    {
+      "frame": 124,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 704,
+      "player_source_frame": 4,
+      "same_camera": true
+    },
+    {
+      "frame": 125,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 725,
+      "player_source_frame": 5,
+      "same_camera": true
+    },
+    {
+      "frame": 126,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 719,
+      "player_source_frame": 6,
+      "same_camera": true
+    },
+    {
+      "frame": 127,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 707,
+      "player_source_frame": 7,
+      "same_camera": true
+    },
+    {
+      "frame": 128,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 705,
+      "player_source_frame": 0,
+      "same_camera": true
+    },
+    {
+      "frame": 129,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 716,
+      "player_source_frame": 1,
+      "same_camera": true
+    },
+    {
+      "frame": 130,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 715,
+      "player_source_frame": 2,
+      "same_camera": true
+    },
+    {
+      "frame": 131,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 715,
+      "player_source_frame": 3,
+      "same_camera": true
+    },
+    {
+      "frame": 132,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 698,
+      "player_source_frame": 4,
+      "same_camera": true
+    },
+    {
+      "frame": 133,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 712,
+      "player_source_frame": 5,
+      "same_camera": true
+    },
+    {
+      "frame": 134,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 708,
+      "player_source_frame": 6,
+      "same_camera": true
+    },
+    {
+      "frame": 135,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 718,
+      "player_source_frame": 7,
+      "same_camera": true
+    },
+    {
+      "frame": 136,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 710,
+      "player_source_frame": 0,
+      "same_camera": true
+    },
+    {
+      "frame": 137,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 700,
+      "player_source_frame": 1,
+      "same_camera": true
+    },
+    {
+      "frame": 138,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 693,
+      "player_source_frame": 2,
+      "same_camera": true
+    },
+    {
+      "frame": 139,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 680,
+      "player_source_frame": 3,
+      "same_camera": true
+    },
+    {
+      "frame": 140,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 679,
+      "player_source_frame": 4,
+      "same_camera": true
+    },
+    {
+      "frame": 141,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 684,
+      "player_source_frame": 5,
+      "same_camera": true
+    },
+    {
+      "frame": 142,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 697,
+      "player_source_frame": 6,
+      "same_camera": true
+    },
+    {
+      "frame": 143,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 714,
+      "player_source_frame": 7,
+      "same_camera": true
+    },
+    {
+      "frame": 144,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 720,
+      "player_source_frame": 0,
+      "same_camera": true
+    },
+    {
+      "frame": 145,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 726,
+      "player_source_frame": 1,
+      "same_camera": true
+    },
+    {
+      "frame": 146,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 740,
+      "player_source_frame": 2,
+      "same_camera": true
+    },
+    {
+      "frame": 147,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 756,
+      "player_source_frame": 3,
+      "same_camera": true
+    },
+    {
+      "frame": 148,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 774,
+      "player_source_frame": 4,
+      "same_camera": true
+    },
+    {
+      "frame": 149,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 790,
+      "player_source_frame": 5,
+      "same_camera": true
+    },
+    {
+      "frame": 150,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 794,
+      "player_source_frame": 6,
+      "same_camera": true
+    },
+    {
+      "frame": 151,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 7,
+      "same_camera": true
+    },
+    {
+      "frame": 152,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 0,
+      "same_camera": true
+    },
+    {
+      "frame": 153,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 1,
+      "same_camera": true
+    },
+    {
+      "frame": 154,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 2,
+      "same_camera": true
+    },
+    {
+      "frame": 155,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 3,
+      "same_camera": true
+    },
+    {
+      "frame": 156,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 4,
+      "same_camera": true
+    },
+    {
+      "frame": 157,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 5,
+      "same_camera": true
+    },
+    {
+      "frame": 158,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 6,
+      "same_camera": true
+    },
+    {
+      "frame": 159,
+      "camera_x": 0,
+      "foot_y": 420,
+      "visible_height": 77,
+      "slab_warm": 3109,
+      "foot_rock_warm": 798,
+      "player_source_frame": 7,
+      "same_camera": true
+    }
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "size_px": [
+    960,
+    540
+  ],
+  "scale": 1.25,
+  "section_size_A": [
+    960,
+    540
+  ],
+  "stage_projected": [
+    1200,
+    540
+  ],
+  "native_window_A": [
+    768,
+    432
+  ],
+  "floor_W": 940,
+  "floor_screen": 432,
+  "world_coordinates": "W = (1.6 × (1200 × 段序 + x), 940 + 1.6 × (y - 432))，段序从 0 起。",
+  "art_only": true,
+  "scene_order": [
+    "stone_bend",
+    "reed_bank",
+    "culvert",
+    "terrace_foot"
+  ],
+  "parallax": {
+    "plate": 1,
+    "road": 1,
+    "figures": 1,
+    "shelter": 1.09
+  },
+  "zones": [
+    {
+      "id": "ch04_sc03_yellow_springs_01_stone_bend",
+      "source_y_A": 445,
+      "plate_y_px": -124,
+      "hero_stop_x": 678,
+      "camera_stop_x": 128,
+      "original_road_rect": [
+        42,
+        366,
+        506,
+        106
+      ],
+      "lamp_direction": "左",
+      "souls": 0
+    },
+    {
+      "id": "ch04_sc03_yellow_springs_02_reed_bank",
+      "source_y_A": 450,
+      "plate_y_px": -130,
+      "hero_stop_x": 656,
+      "camera_stop_x": 131,
+      "original_road_rect": [
+        0,
+        376,
+        533,
+        105
+      ],
+      "lamp_direction": "左",
+      "souls": 0
+    },
+    {
+      "id": "ch04_sc03_yellow_springs",
+      "source_y_A": 379,
+      "plate_y_px": -42,
+      "hero_stop_x": 788,
+      "camera_stop_x": 168,
+      "original_road_rect": [
+        0,
+        335,
+        626,
+        82
+      ],
+      "lamp_direction": "右",
+      "souls": 3
+    },
+    {
+      "id": "ch04_sc03_yellow_springs_04_terrace_foot",
+      "source_y_A": 450,
+      "plate_y_px": -130,
+      "hero_stop_x": 835,
+      "camera_stop_x": 185,
+      "original_road_rect": [
+        0,
+        397,
+        664,
+        95
+      ],
+      "lamp_direction": "左",
+      "souls": 0
+    }
+  ]
+}

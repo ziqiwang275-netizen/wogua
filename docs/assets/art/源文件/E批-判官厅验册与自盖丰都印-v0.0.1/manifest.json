@@ -1,0 +1,3918 @@
+{
+  "batch": "E批-判官厅验册与自盖丰都印-v0.0.1",
+  "scene_id": "ch04_sc05_magistrate_hall",
+  "name": "判官厅",
+  "status": "动作样板已导出，待人工审图与正式场景接入",
+  "date": "2026-12-06",
+  "basis": "D06 v0.4.12 · D07 v0.8 §4 及 §5 第四章 · D09 v0.0.7",
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "origin": [
+    "docs/assets/art/源文件/第四章判官厅-v0.0.1/manifest.json",
+    "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/parts.json"
+  ],
+  "master": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/合成母稿/ch04_sc05_magistrate_hall.png",
+  "source_refs": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/生成提示.json",
+  "layered_source": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分层/ch04_sc05_magistrate_hall.ora",
+  "frame_size": [
+    960,
+    540
+  ],
+  "frame_count": 168,
+  "frame_ms": 100,
+  "duration_ms": 16800,
+  "loop": "审图循环，剧情单次",
+  "timeline": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/时序/ch04_sc05_magistrate_hall.json",
+  "side_timeline": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/时序/ch04_sc05_magistrate_hall_side.json",
+  "layout": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/环境/ch04_sc05_magistrate_hall_layout.json",
+  "parts_index": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/parts.json",
+  "parts": {
+    "keeper_walk_unlit": {
+      "id": "keeper_walk_unlit",
+      "frames": 8,
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        768,
+        96
+      ],
+      "label": "无灯魂身 · 仍向前走",
+      "anchor": [
+        48,
+        79
+      ],
+      "sheet": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_00.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_01.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_02.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_03.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_04.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_05.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_06.png",
+        "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_07.png"
+      ],
+      "frame_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "facing": "右",
+      "origin": "3-5 无灯步态",
+      "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_sheet.png",
+      "playback": "步态循环，无灯光池",
+      "origin_note": "主角走路原格按 D09 冷色分阶",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ],
+        [
+          96,
+          0,
+          96,
+          96
+        ],
+        [
+          192,
+          0,
+          96,
+          96
+        ],
+        [
+          288,
+          0,
+          96,
+          96
+        ],
+        [
+          384,
+          0,
+          96,
+          96
+        ],
+        [
+          480,
+          0,
+          96,
+          96
+        ],
+        [
+          576,
+          0,
+          96,
+          96
+        ],
+        [
+          672,
+          0,
+          96,
+          96
+        ]
+      ],
+      "reuse": true,
+      "alpha_bounds_ltrb": [
+        [
+          32,
+          18,
+          57,
+          79
+        ],
+        [
+          33,
+          18,
+          61,
+          79
+        ],
+        [
+          33,
+          18,
+          61,
+          79
+        ],
+        [
+          33,
+          18,
+          57,
+          79
+        ],
+        [
+          32,
+          18,
+          57,
+          79
+        ],
+        [
+          33,
+          18,
+          58,
+          79
+        ],
+        [
+          33,
+          18,
+          58,
+          79
+        ],
+        [
+          33,
+          18,
+          57,
+          79
+        ]
+      ],
+      "visible_height_range": [
+        61,
+        61
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 0,
+            "ms": 100
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 1,
+            "last": 1,
+            "ms": 100
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 2,
+            "last": 2,
+            "ms": 100
+          },
+          {
+            "cells": [
+              3
+            ],
+            "first": 3,
+            "last": 3,
+            "ms": 100
+          },
+          {
+            "cells": [
+              4
+            ],
+            "first": 4,
+            "last": 4,
+            "ms": 100
+          },
+          {
+            "cells": [
+              5
+            ],
+            "first": 5,
+            "last": 5,
+            "ms": 100
+          },
+          {
+            "cells": [
+              6
+            ],
+            "first": 6,
+            "last": 6,
+            "ms": 100
+          },
+          {
+            "cells": [
+              7
+            ],
+            "first": 7,
+            "last": 7,
+            "ms": 100
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 8,
+            "last": 8,
+            "ms": 100
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 9,
+            "last": 9,
+            "ms": 100
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 10,
+            "last": 10,
+            "ms": 100
+          },
+          {
+            "cells": [
+              3
+            ],
+            "first": 11,
+            "last": 11,
+            "ms": 100
+          },
+          {
+            "cells": [
+              4
+            ],
+            "first": 12,
+            "last": 12,
+            "ms": 100
+          },
+          {
+            "cells": [
+              5
+            ],
+            "first": 13,
+            "last": 13,
+            "ms": 100
+          },
+          {
+            "cells": [
+              6
+            ],
+            "first": 14,
+            "last": 14,
+            "ms": 100
+          },
+          {
+            "cells": [
+              7
+            ],
+            "first": 15,
+            "last": 15,
+            "ms": 100
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 16,
+            "last": 16,
+            "ms": 100
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 17,
+            "last": 17,
+            "ms": 100
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 18,
+            "last": 18,
+            "ms": 100
+          },
+          {
+            "cells": [
+              3
+            ],
+            "first": 19,
+            "last": 19,
+            "ms": 100
+          },
+          {
+            "cells": [
+              4
+            ],
+            "first": 20,
+            "last": 20,
+            "ms": 100
+          },
+          {
+            "cells": [
+              5
+            ],
+            "first": 21,
+            "last": 21,
+            "ms": 100
+          },
+          {
+            "cells": [
+              6
+            ],
+            "first": 22,
+            "last": 22,
+            "ms": 100
+          },
+          {
+            "cells": [
+              7
+            ],
+            "first": 23,
+            "last": 23,
+            "ms": 100
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 0,
+            "ms": 100
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 1,
+            "last": 1,
+            "ms": 100
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 2,
+            "last": 2,
+            "ms": 100
+          },
+          {
+            "cells": [
+              3
+            ],
+            "first": 3,
+            "last": 3,
+            "ms": 100
+          },
+          {
+            "cells": [
+              4
+            ],
+            "first": 4,
+            "last": 4,
+            "ms": 100
+          },
+          {
+            "cells": [
+              5
+            ],
+            "first": 5,
+            "last": 5,
+            "ms": 100
+          },
+          {
+            "cells": [
+              6
+            ],
+            "first": 6,
+            "last": 6,
+            "ms": 100
+          },
+          {
+            "cells": [
+              7
+            ],
+            "first": 7,
+            "last": 7,
+            "ms": 100
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 8,
+            "last": 8,
+            "ms": 100
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 9,
+            "last": 9,
+            "ms": 100
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 10,
+            "last": 10,
+            "ms": 100
+          },
+          {
+            "cells": [
+              3
+            ],
+            "first": 11,
+            "last": 11,
+            "ms": 100
+          },
+          {
+            "cells": [
+              4
+            ],
+            "first": 12,
+            "last": 12,
+            "ms": 100
+          },
+          {
+            "cells": [
+              5
+            ],
+            "first": 13,
+            "last": 13,
+            "ms": 100
+          },
+          {
+            "cells": [
+              6
+            ],
+            "first": 14,
+            "last": 14,
+            "ms": 100
+          },
+          {
+            "cells": [
+              7
+            ],
+            "first": 15,
+            "last": 15,
+            "ms": 100
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 16,
+            "last": 16,
+            "ms": 100
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 17,
+            "last": 17,
+            "ms": 100
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 18,
+            "last": 18,
+            "ms": 100
+          },
+          {
+            "cells": [
+              3
+            ],
+            "first": 19,
+            "last": 19,
+            "ms": 100
+          },
+          {
+            "cells": [
+              4
+            ],
+            "first": 20,
+            "last": 20,
+            "ms": 100
+          },
+          {
+            "cells": [
+              5
+            ],
+            "first": 21,
+            "last": 21,
+            "ms": 100
+          },
+          {
+            "cells": [
+              6
+            ],
+            "first": 22,
+            "last": 22,
+            "ms": 100
+          },
+          {
+            "cells": [
+              7
+            ],
+            "first": 23,
+            "last": 23,
+            "ms": 100
+          }
+        ]
+      },
+      "events": "000–023 镜像向左，8 格循环 3 次",
+      "anchor_type": "足底投影"
+    },
+    "soul_present_pass": {
+      "id": "soul_present_pass",
+      "label": "无灯魂身 · 呈引与转肩",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "anchor": [
+        48,
+        79
+      ],
+      "sheet_size": [
+        384,
+        96
+      ],
+      "sheet": "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_00.png",
+        "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_01.png",
+        "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_02.png",
+        "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_03.png"
+      ],
+      "frame_ms": [
+        700,
+        1200,
+        3600,
+        400
+      ],
+      "facing": "右，第 4 格转肩向左",
+      "frame_names": [
+        "收在腰前",
+        "双手呈接",
+        "垂手等候",
+        "转肩回望"
+      ],
+      "origin": "4-2 鬼门关 · 等候与转肩",
+      "parent": "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/生成母稿/魂身呈引与转肩四姿.png",
+      "source_ltrb": [
+        [
+          99,
+          13,
+          569,
+          693
+        ],
+        [
+          582,
+          13,
+          1052,
+          693
+        ],
+        [
+          1138,
+          13,
+          1608,
+          693
+        ],
+        [
+          1682,
+          13,
+          2152,
+          693
+        ]
+      ],
+      "playback": "按交接和回首状态切换",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ],
+        [
+          96,
+          0,
+          96,
+          96
+        ],
+        [
+          192,
+          0,
+          96,
+          96
+        ],
+        [
+          288,
+          0,
+          96,
+          96
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          32,
+          18,
+          56,
+          79
+        ],
+        [
+          36,
+          19,
+          70,
+          79
+        ],
+        [
+          37,
+          19,
+          61,
+          79
+        ],
+        [
+          36,
+          19,
+          66,
+          79
+        ]
+      ],
+      "visible_height_range": [
+        60,
+        61
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              3
+            ],
+            "first": 24,
+            "last": 31,
+            "ms": 800
+          },
+          {
+            "cells": [
+              3
+            ],
+            "first": 67,
+            "last": 85,
+            "ms": 1900
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              3
+            ],
+            "first": 24,
+            "last": 85,
+            "ms": 6200
+          }
+        ]
+      },
+      "events": "024–085 只取转肩格，未持路引或灯",
+      "anchor_type": "足底投影"
+    },
+    "player_soul_look_back": {
+      "id": "player_soul_look_back",
+      "label": "主角魂身 · 受灯牵引与回首",
+      "frames": 2,
+      "frame_size": [
+        96,
+        96
+      ],
+      "sheet_size": [
+        192,
+        96
+      ],
+      "anchor": [
+        48,
+        79
+      ],
+      "frame_ms": [
+        0,
+        0
+      ],
+      "sheet": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_sheet.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+        "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png"
+      ],
+      "playback": "按状态保持",
+      "facing": "身向右，第 1 格望右、第 2 格回望左",
+      "origin": "4-1 无灯魂身",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ],
+        [
+          96,
+          0,
+          96,
+          96
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          36,
+          19,
+          71,
+          79
+        ],
+        [
+          32,
+          20,
+          68,
+          79
+        ]
+      ],
+      "visible_height_range": [
+        59,
+        60
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 90,
+            "last": 90,
+            "ms": 100
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 90,
+            "last": 94,
+            "ms": 500
+          }
+        ]
+      },
+      "events": "090–094 镜像第 1 格",
+      "anchor_type": "足底投影"
+    },
+    "soul_terrace_reach": {
+      "id": "soul_terrace_reach",
+      "label": "无灯魂身 · 欲行又止",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 3,
+      "anchor": [
+        48,
+        79
+      ],
+      "anchor_type": "足底投影",
+      "sheet_size": [
+        288,
+        96
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/soul_terrace_reach/soul_terrace_reach_00.png",
+        "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/soul_terrace_reach/soul_terrace_reach_01.png",
+        "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/soul_terrace_reach/soul_terrace_reach_02.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/soul_terrace_reach/soul_terrace_reach_sheet.png",
+      "frame_ms": [
+        300,
+        900,
+        0
+      ],
+      "facing": "脚尖向右，回头看左",
+      "frame_names": [
+        "空手抬起",
+        "向她伸手",
+        "垂手停留"
+      ],
+      "origin": "E 批 4-4",
+      "reuse": true,
+      "playback": "单次，0 为状态保持",
+      "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/无灯魂身止步三姿.png",
+      "source_ltrb": [
+        [
+          38,
+          22,
+          710,
+          694
+        ],
+        [
+          764,
+          22,
+          1436,
+          694
+        ],
+        [
+          1489,
+          22,
+          2161,
+          694
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ],
+        [
+          96,
+          0,
+          96,
+          96
+        ],
+        [
+          192,
+          0,
+          96,
+          96
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          29,
+          18,
+          65,
+          79
+        ],
+        [
+          21,
+          18,
+          65,
+          79
+        ],
+        [
+          27,
+          20,
+          62,
+          79
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 86,
+            "last": 89,
+            "ms": 400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 86,
+            "last": 89,
+            "ms": 400
+          }
+        ]
+      },
+      "events": "086–089 只取抬空手格"
+    },
+    "elder_guide_light_halo": {
+      "id": "elder_guide_light_halo",
+      "label": "旧灯纸罩近光",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_halo/v0.0.1/elder_guide_light_halo.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_light_halo/v0.0.1/elder_guide_light_halo.png"
+      ],
+      "frame_size": [
+        54,
+        58
+      ],
+      "sheet_size": [
+        54,
+        58
+      ],
+      "frames": 1,
+      "anchor": [
+        27,
+        29
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          54,
+          58
+        ]
+      ],
+      "playback": "静态或状态保持",
+      "alpha_bounds_ltrb": [
+        [
+          1,
+          1,
+          54,
+          58
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 31,
+            "ms": 3200
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 67,
+            "last": 90,
+            "ms": 2400
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 144,
+            "last": 167,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 167,
+            "ms": 16800
+          }
+        ]
+      },
+      "events": "按逐帧表及所属图层取用",
+      "anchor_type": "烛焰中心"
+    },
+    "elder_guide_light_pool": {
+      "id": "elder_guide_light_pool",
+      "label": "旧灯地面光池",
+      "sheet": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_pool/v0.0.1/elder_guide_light_pool.png",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/elder_guide_light_pool/v0.0.1/elder_guide_light_pool.png"
+      ],
+      "frame_size": [
+        150,
+        22
+      ],
+      "sheet_size": [
+        150,
+        22
+      ],
+      "frames": 1,
+      "anchor": [
+        75,
+        11
+      ],
+      "facing": "无方向",
+      "frame_ms": [
+        0
+      ],
+      "parent": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+      "alpha": "连续透明光效；场景合成量化至 D09",
+      "origin": "3-4 庙前街",
+      "reuse": true,
+      "rects_xywh": [
+        [
+          0,
+          0,
+          150,
+          22
+        ]
+      ],
+      "playback": "静态或状态保持",
+      "alpha_bounds_ltrb": [
+        [
+          2,
+          1,
+          149,
+          22
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 31,
+            "ms": 3200
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 67,
+            "last": 90,
+            "ms": 2400
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 144,
+            "last": 167,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 167,
+            "ms": 16800
+          }
+        ]
+      },
+      "events": "按逐帧表及所属图层取用",
+      "anchor_type": "烛座下方的光斑中心"
+    },
+    "city_god_seal_dais": {
+      "id": "city_god_seal_dais",
+      "label": "八角印案",
+      "frame_size": [
+        176,
+        80
+      ],
+      "frames": 1,
+      "anchor": [
+        88,
+        75
+      ],
+      "anchor_type": "案脚底边中点",
+      "cells": [
+        "docs/assets/art/源文件/全篇共用分件/city_god_seal_dais/v0.0.1/city_god_seal_dais.png"
+      ],
+      "sheet_size": [
+        176,
+        80
+      ],
+      "sheet": "docs/assets/art/源文件/全篇共用分件/city_god_seal_dais/v0.0.1/city_god_seal_dais.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "八角印案"
+      ],
+      "origin": "4-5 原稿及共用件",
+      "reuse": true,
+      "playback": "按状态保持",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          176,
+          80
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          6,
+          5,
+          169,
+          75
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 31,
+            "ms": 3200
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 67,
+            "last": 90,
+            "ms": 2400
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 144,
+            "last": 167,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 167,
+            "ms": 16800
+          }
+        ]
+      },
+      "events": "按逐帧表及所属图层取用"
+    },
+    "shrine_table": {
+      "id": "shrine_table",
+      "label": "暗角侧案",
+      "frame_size": [
+        58,
+        26
+      ],
+      "frames": 1,
+      "anchor": [
+        28,
+        0
+      ],
+      "anchor_type": "案面上沿 · D06 原锚点",
+      "cells": [
+        "assets/art/village/shrine_table.png"
+      ],
+      "sheet_size": [
+        58,
+        26
+      ],
+      "sheet": "assets/art/village/shrine_table.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "暗角侧案"
+      ],
+      "origin": "4-5 原稿及共用件",
+      "reuse": true,
+      "playback": "按状态保持",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          58,
+          26
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          58,
+          26
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 31,
+            "ms": 3200
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 67,
+            "last": 90,
+            "ms": 2400
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 144,
+            "last": 167,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 167,
+            "ms": 16800
+          }
+        ]
+      },
+      "events": "按逐帧表及所属图层取用"
+    },
+    "candle_altar": {
+      "id": "candle_altar",
+      "label": "石烛座",
+      "frame_size": [
+        46,
+        80
+      ],
+      "frames": 1,
+      "anchor": [
+        23,
+        80
+      ],
+      "anchor_type": "石座底边中点",
+      "cells": [
+        "assets/art/village/candle_altar.png"
+      ],
+      "sheet_size": [
+        46,
+        80
+      ],
+      "sheet": "assets/art/village/candle_altar.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "石烛座"
+      ],
+      "origin": "4-5 原稿及共用件",
+      "reuse": true,
+      "playback": "按状态保持",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          46,
+          80
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          6,
+          34,
+          40,
+          80
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 31,
+            "ms": 3200
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 67,
+            "last": 90,
+            "ms": 2400
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 144,
+            "last": 167,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 167,
+            "ms": 16800
+          }
+        ]
+      },
+      "events": "按逐帧表及所属图层取用"
+    },
+    "red_candle_pickup": {
+      "id": "red_candle_pickup",
+      "label": "红烛",
+      "frame_size": [
+        8,
+        30
+      ],
+      "frames": 1,
+      "anchor": [
+        4,
+        30
+      ],
+      "anchor_type": "红烛底边中点",
+      "cells": [
+        "assets/art/village/red_candle_pickup.png"
+      ],
+      "sheet_size": [
+        8,
+        30
+      ],
+      "sheet": "assets/art/village/red_candle_pickup.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "红烛"
+      ],
+      "origin": "4-5 原稿及共用件",
+      "reuse": true,
+      "playback": "按状态保持",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          8,
+          30
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          8,
+          30
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 31,
+            "ms": 3200
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 67,
+            "last": 90,
+            "ms": 2400
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 144,
+            "last": 167,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 167,
+            "ms": 16800
+          }
+        ]
+      },
+      "events": "按逐帧表及所属图层取用"
+    },
+    "candle_hall_flame": {
+      "id": "candle_hall_flame",
+      "label": "烛芯",
+      "frame_size": [
+        8,
+        12
+      ],
+      "frames": 1,
+      "anchor": [
+        4,
+        10
+      ],
+      "anchor_type": "焰根与烛芯对齐",
+      "cells": [
+        "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/candle_hall_flame/candle_hall_flame.png"
+      ],
+      "sheet_size": [
+        8,
+        12
+      ],
+      "sheet": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/candle_hall_flame/candle_hall_flame.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "烛芯"
+      ],
+      "origin": "4-5 原稿及共用件",
+      "reuse": true,
+      "playback": "按状态保持",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          8,
+          12
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          2,
+          5,
+          5,
+          10
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 31,
+            "ms": 3200
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 67,
+            "last": 90,
+            "ms": 2400
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 144,
+            "last": 167,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 167,
+            "ms": 16800
+          }
+        ]
+      },
+      "events": "按逐帧表及所属图层取用"
+    },
+    "magistrate_check_register": {
+      "id": "magistrate_check_register",
+      "label": "判官 · 执笔验册",
+      "frame_size": [
+        96,
+        136
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        128
+      ],
+      "anchor_type": "靴底中点",
+      "cells": [
+        "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_check_register/magistrate_check_register.png"
+      ],
+      "sheet_size": [
+        96,
+        136
+      ],
+      "sheet": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_check_register/magistrate_check_register.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "右",
+      "frame_names": [
+        "判官 · 执笔验册"
+      ],
+      "origin": "4-5 原稿及共用件",
+      "reuse": true,
+      "playback": "按状态保持",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          136
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          5,
+          8,
+          90,
+          128
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 23,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 23,
+            "ms": 2400
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 49,
+            "last": 58,
+            "ms": 1000
+          }
+        ]
+      },
+      "events": "初读及 049–058 悬笔核对"
+    },
+    "magistrate_name_register": {
+      "id": "magistrate_name_register",
+      "label": "摊开的名册",
+      "frame_size": [
+        96,
+        36
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        31
+      ],
+      "anchor_type": "书脊近端",
+      "cells": [
+        "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_name_register/magistrate_name_register.png"
+      ],
+      "sheet_size": [
+        96,
+        36
+      ],
+      "sheet": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_name_register/magistrate_name_register.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "摊开的名册"
+      ],
+      "origin": "4-5 原稿及共用件",
+      "reuse": true,
+      "playback": "按状态保持",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          36
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          4,
+          4,
+          92,
+          32
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 31,
+            "ms": 3200
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 67,
+            "last": 90,
+            "ms": 2400
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 144,
+            "last": 167,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 167,
+            "ms": 16800
+          }
+        ]
+      },
+      "events": "按逐帧表及所属图层取用"
+    },
+    "register_cancel_mark": {
+      "id": "register_cancel_mark",
+      "label": "原有勾销线",
+      "frame_size": [
+        96,
+        36
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        31
+      ],
+      "anchor_type": "与名册对齐，透明叠加层",
+      "cells": [
+        "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/register_cancel_mark/register_cancel_mark.png"
+      ],
+      "sheet_size": [
+        96,
+        36
+      ],
+      "sheet": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/register_cancel_mark/register_cancel_mark.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "原有勾销线"
+      ],
+      "origin": "4-5 原稿及共用件",
+      "reuse": true,
+      "playback": "按状态保持",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          36
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          58,
+          6,
+          70,
+          25
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 39,
+            "last": 90,
+            "ms": 5200
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 144,
+            "last": 167,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 39,
+            "last": 167,
+            "ms": 12900
+          }
+        ]
+      },
+      "events": "039 翻页后露出旧线，没有新增勾销"
+    },
+    "fengdu_seal": {
+      "id": "fengdu_seal",
+      "label": "丰都印 · 伏兽铜钮",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 1,
+      "anchor": [
+        24,
+        42
+      ],
+      "anchor_type": "印底接触面中点",
+      "cells": [
+        "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/fengdu_seal/fengdu_seal.png"
+      ],
+      "sheet_size": [
+        48,
+        48
+      ],
+      "sheet": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/fengdu_seal/fengdu_seal.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "丰都印 · 伏兽铜钮"
+      ],
+      "origin": "4-5 原稿及共用件",
+      "reuse": true,
+      "playback": "按状态保持",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          48,
+          48
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          3,
+          7,
+          45,
+          42
+        ]
+      ],
+      "grip_xy": [
+        [
+          24,
+          16
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 31,
+            "ms": 3200
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 67,
+            "last": 90,
+            "ms": 2400
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 144,
+            "last": 167,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 167,
+            "ms": 16800
+          }
+        ]
+      },
+      "events": "095 归主角握持，118 触纸，127 提印"
+    },
+    "fengdu_seal_imprint": {
+      "id": "fengdu_seal_imprint",
+      "label": "丰都印文",
+      "frame_size": [
+        48,
+        48
+      ],
+      "frames": 1,
+      "anchor": [
+        24,
+        24
+      ],
+      "anchor_type": "朱印中心",
+      "cells": [
+        "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/fengdu_seal_imprint/fengdu_seal_imprint.png"
+      ],
+      "sheet_size": [
+        48,
+        48
+      ],
+      "sheet": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/fengdu_seal_imprint/fengdu_seal_imprint.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "丰都印文"
+      ],
+      "origin": "4-5 原稿及共用件",
+      "reuse": true,
+      "playback": "按状态保持",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          48,
+          48
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          3,
+          4,
+          45,
+          44
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 127,
+            "last": 143,
+            "ms": 1700
+          }
+        ]
+      },
+      "events": "127 仅近景叠在未盖新印的旧引母稿上"
+    },
+    "road_pass_fengdu": {
+      "id": "road_pass_fengdu",
+      "label": "路引 · 落印前后",
+      "frame_size": [
+        96,
+        28
+      ],
+      "frames": 2,
+      "anchor": [
+        48,
+        22
+      ],
+      "anchor_type": "每格纸张近缘中点",
+      "cells": [
+        "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/road_pass_fengdu/road_pass_fengdu_00.png",
+        "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/road_pass_fengdu/road_pass_fengdu_01.png"
+      ],
+      "sheet_size": [
+        192,
+        28
+      ],
+      "sheet": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/road_pass_fengdu/road_pass_fengdu_sheet.png",
+      "frame_ms": [
+        0,
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "盖印前",
+        "盖印后"
+      ],
+      "origin": "4-5 原稿及共用件",
+      "reuse": true,
+      "playback": "按状态保持",
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          28
+        ],
+        [
+          96,
+          0,
+          96,
+          28
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          5,
+          5,
+          90,
+          23
+        ],
+        [
+          5,
+          5,
+          90,
+          23
+        ]
+      ],
+      "imprint_xy": [
+        71.5,
+        14.5
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 31,
+            "ms": 3200
+          },
+          {
+            "cells": [
+              0
+            ],
+            "first": 67,
+            "last": 90,
+            "ms": 2400
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 144,
+            "last": 167,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 0,
+            "last": 126,
+            "ms": 12700
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 127,
+            "last": 167,
+            "ms": 4100
+          }
+        ]
+      },
+      "events": "127 从 00 切到 01，已含朱迹，不再叠印文"
+    },
+    "magistrate_register_review": {
+      "id": "magistrate_register_review",
+      "label": "判官 · 翻验收手",
+      "frame_size": [
+        96,
+        136
+      ],
+      "frames": 3,
+      "anchor": [
+        48,
+        128
+      ],
+      "anchor_type": "靴底",
+      "sheet_size": [
+        288,
+        136
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/magistrate_register_review/magistrate_register_review_00.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/magistrate_register_review/magistrate_register_review_01.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/magistrate_register_review/magistrate_register_review_02.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/magistrate_register_review/magistrate_register_review_sheet.png",
+      "frame_ms": [
+        0,
+        0,
+        0
+      ],
+      "facing": "向右",
+      "frame_names": [
+        "拈页",
+        "指认已勾销的名栏",
+        "收手抬眼"
+      ],
+      "origin": "E 批 4-5",
+      "reuse": false,
+      "playback": "依动作事件选格，逐格时长见 exposure",
+      "parent": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/判官拈页指名收手.png",
+      "source_ltrb": [
+        [
+          77,
+          -54,
+          653,
+          762
+        ],
+        [
+          801,
+          -54,
+          1377,
+          762
+        ],
+        [
+          1525,
+          -54,
+          2101,
+          762
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          136
+        ],
+        [
+          96,
+          0,
+          96,
+          136
+        ],
+        [
+          192,
+          0,
+          96,
+          136
+        ]
+      ],
+      "tip_xy": [
+        [
+          86,
+          77
+        ],
+        [
+          86,
+          91
+        ],
+        null
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          7,
+          14,
+          93,
+          128
+        ],
+        [
+          7,
+          18,
+          88,
+          128
+        ],
+        [
+          7,
+          11,
+          81,
+          128
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 24,
+            "last": 31,
+            "ms": 800
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 67,
+            "last": 76,
+            "ms": 1000
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 77,
+            "last": 90,
+            "ms": 1400
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 144,
+            "last": 167,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 24,
+            "last": 48,
+            "ms": 2500
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 59,
+            "last": 76,
+            "ms": 1800
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 77,
+            "last": 167,
+            "ms": 9100
+          }
+        ]
+      },
+      "events": "024 拈页，059 指认，077 收手"
+    },
+    "soul_fengdu_stamp": {
+      "id": "soul_fengdu_stamp",
+      "label": "魂身 · 执印下压",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "anchor": [
+        48,
+        79
+      ],
+      "anchor_type": "脚底",
+      "sheet_size": [
+        384,
+        96
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/soul_fengdu_stamp/soul_fengdu_stamp_00.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/soul_fengdu_stamp/soul_fengdu_stamp_01.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/soul_fengdu_stamp/soul_fengdu_stamp_02.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/soul_fengdu_stamp/soul_fengdu_stamp_03.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/soul_fengdu_stamp/soul_fengdu_stamp_sheet.png",
+      "frame_ms": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "facing": "向左",
+      "frame_names": [
+        "取印",
+        "举印对准",
+        "俯身压实",
+        "提起看印"
+      ],
+      "origin": "E 批 4-5",
+      "reuse": false,
+      "playback": "依动作事件选格，逐格时长见 exposure",
+      "parent": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/魂身执印四姿.png",
+      "source_ltrb": [
+        [
+          -117,
+          -41,
+          719,
+          795
+        ],
+        [
+          425,
+          -41,
+          1261,
+          795
+        ],
+        [
+          967,
+          -41,
+          1803,
+          795
+        ],
+        [
+          1493,
+          -41,
+          2329,
+          795
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          96,
+          96
+        ],
+        [
+          96,
+          0,
+          96,
+          96
+        ],
+        [
+          192,
+          0,
+          96,
+          96
+        ],
+        [
+          288,
+          0,
+          96,
+          96
+        ]
+      ],
+      "grip_xy": [
+        [
+          32,
+          52
+        ],
+        [
+          32,
+          40
+        ],
+        [
+          33,
+          54
+        ],
+        [
+          33,
+          47
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          29,
+          18,
+          62,
+          79
+        ],
+        [
+          29,
+          18,
+          62,
+          79
+        ],
+        [
+          30,
+          25,
+          59,
+          79
+        ],
+        [
+          30,
+          19,
+          58,
+          79
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              3
+            ],
+            "first": 144,
+            "last": 153,
+            "ms": 1000
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 154,
+            "last": 167,
+            "ms": 1400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 95,
+            "last": 99,
+            "ms": 500
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 100,
+            "last": 117,
+            "ms": 1800
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 118,
+            "last": 126,
+            "ms": 900
+          },
+          {
+            "cells": [
+              3
+            ],
+            "first": 127,
+            "last": 153,
+            "ms": 2700
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 154,
+            "last": 167,
+            "ms": 1400
+          }
+        ]
+      },
+      "events": "095 取印，100 抬起，118 压实，127 提起，154 举印看引"
+    },
+    "soul_fengdu_grip": {
+      "id": "soul_fengdu_grip",
+      "label": "魂手 · 扣住伏兽钮",
+      "frame_size": [
+        184,
+        120
+      ],
+      "frames": 3,
+      "anchor": [
+        48,
+        84
+      ],
+      "anchor_type": "首格指掌下方，每格另记扣钮点",
+      "sheet_size": [
+        552,
+        120
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/soul_fengdu_grip/soul_fengdu_grip_00.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/soul_fengdu_grip/soul_fengdu_grip_01.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/soul_fengdu_grip/soul_fengdu_grip_02.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/soul_fengdu_grip/soul_fengdu_grip_sheet.png",
+      "frame_ms": [
+        0,
+        0,
+        0
+      ],
+      "facing": "从右向左",
+      "frame_names": [
+        "伸手",
+        "握钮",
+        "掌心下压"
+      ],
+      "origin": "E 批 4-5",
+      "reuse": false,
+      "playback": "依动作事件选格，逐格时长见 exposure",
+      "parent": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/压印手势.png",
+      "source_ltrb": [
+        [
+          0,
+          127,
+          724,
+          607
+        ],
+        [
+          724,
+          127,
+          1448,
+          607
+        ],
+        [
+          1448,
+          127,
+          2172,
+          607
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          184,
+          120
+        ],
+        [
+          184,
+          0,
+          184,
+          120
+        ],
+        [
+          368,
+          0,
+          184,
+          120
+        ]
+      ],
+      "grip_xy": [
+        [
+          48,
+          84
+        ],
+        [
+          57,
+          78
+        ],
+        [
+          49,
+          91
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          15,
+          27,
+          180,
+          99
+        ],
+        [
+          22,
+          27,
+          180,
+          105
+        ],
+        [
+          20,
+          9,
+          171,
+          109
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 91,
+            "last": 94,
+            "ms": 400
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 95,
+            "last": 115,
+            "ms": 2100
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 116,
+            "last": 128,
+            "ms": 1300
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 129,
+            "last": 143,
+            "ms": 1500
+          }
+        ]
+      },
+      "events": "091 伸手，095 握钮，116 压下，129 转回握姿"
+    },
+    "magistrate_register_hand": {
+      "id": "magistrate_register_hand",
+      "label": "判官手 · 验册近景",
+      "frame_size": [
+        264,
+        110
+      ],
+      "frames": 3,
+      "anchor": [
+        0,
+        55
+      ],
+      "anchor_type": "左侧袖口中点",
+      "sheet_size": [
+        792,
+        110
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/magistrate_register_hand/magistrate_register_hand_00.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/magistrate_register_hand/magistrate_register_hand_01.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/magistrate_register_hand/magistrate_register_hand_02.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/magistrate_register_hand/magistrate_register_hand_sheet.png",
+      "frame_ms": [
+        0,
+        0,
+        0
+      ],
+      "facing": "从左向右",
+      "frame_names": [
+        "拈页",
+        "悬笔核对",
+        "指认旧线"
+      ],
+      "origin": "E 批 4-5",
+      "reuse": false,
+      "playback": "依动作事件选格，逐格时长见 exposure",
+      "parent": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/验册手势.png",
+      "source_ltrb": [
+        [
+          0,
+          6,
+          1056,
+          446
+        ],
+        [
+          0,
+          450,
+          1056,
+          890
+        ],
+        [
+          0,
+          891,
+          1056,
+          1331
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          264,
+          110
+        ],
+        [
+          264,
+          0,
+          264,
+          110
+        ],
+        [
+          528,
+          0,
+          264,
+          110
+        ]
+      ],
+      "tip_xy": [
+        [
+          222,
+          46
+        ],
+        [
+          244,
+          92
+        ],
+        [
+          233,
+          80
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          5,
+          224,
+          105
+        ],
+        [
+          0,
+          5,
+          245,
+          104
+        ],
+        [
+          0,
+          5,
+          234,
+          106
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 32,
+            "last": 47,
+            "ms": 1600
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 49,
+            "last": 58,
+            "ms": 1000
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 59,
+            "last": 66,
+            "ms": 800
+          }
+        ]
+      },
+      "events": "拈页、悬笔、指认，不书写"
+    },
+    "register_leaf_turn": {
+      "id": "register_leaf_turn",
+      "label": "名册 · 翻页",
+      "frame_size": [
+        216,
+        96
+      ],
+      "frames": 3,
+      "anchor": [
+        108,
+        84
+      ],
+      "anchor_type": "装订中缝近端",
+      "sheet_size": [
+        648,
+        96
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/register_leaf_turn/register_leaf_turn_00.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/register_leaf_turn/register_leaf_turn_01.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/register_leaf_turn/register_leaf_turn_02.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/register_leaf_turn/register_leaf_turn_sheet.png",
+      "frame_ms": [
+        300,
+        300,
+        300
+      ],
+      "facing": "右翻左",
+      "frame_names": [
+        "掀起右页",
+        "过书脊",
+        "落向左页"
+      ],
+      "origin": "E 批 4-5",
+      "reuse": false,
+      "playback": "先拈起右页停留，再过脊、落左，时长见 exposure",
+      "parent": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/册页过脊.png",
+      "source_ltrb": [
+        [
+          -795,
+          -27,
+          933,
+          741
+        ],
+        [
+          178,
+          -27,
+          1906,
+          741
+        ],
+        [
+          1225,
+          -27,
+          2953,
+          741
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          216,
+          96
+        ],
+        [
+          216,
+          0,
+          216,
+          96
+        ],
+        [
+          432,
+          0,
+          216,
+          96
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          106,
+          29,
+          199,
+          84
+        ],
+        [
+          96,
+          10,
+          130,
+          88
+        ],
+        [
+          20,
+          25,
+          113,
+          84
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 24,
+            "last": 38,
+            "ms": 1500
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 39,
+            "last": 41,
+            "ms": 300
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 42,
+            "last": 44,
+            "ms": 300
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 24,
+            "last": 38,
+            "ms": 1500
+          },
+          {
+            "cells": [
+              1
+            ],
+            "first": 39,
+            "last": 41,
+            "ms": 300
+          },
+          {
+            "cells": [
+              2
+            ],
+            "first": 42,
+            "last": 44,
+            "ms": 300
+          }
+        ]
+      },
+      "events": "039 过脊，042 左落，045 移除"
+    },
+    "hall_candle_flicker": {
+      "id": "hall_candle_flicker",
+      "label": "烛焰 · 风过四态",
+      "frame_size": [
+        12,
+        20
+      ],
+      "frames": 4,
+      "anchor": [
+        6,
+        18
+      ],
+      "anchor_type": "焰根",
+      "sheet_size": [
+        48,
+        20
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/hall_candle_flicker/hall_candle_flicker_00.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/hall_candle_flicker/hall_candle_flicker_01.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/hall_candle_flicker/hall_candle_flicker_02.png",
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/hall_candle_flicker/hall_candle_flicker_03.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/hall_candle_flicker/hall_candle_flicker_sheet.png",
+      "frame_ms": [
+        200,
+        300,
+        200,
+        200
+      ],
+      "facing": "焰根固定",
+      "frame_names": [
+        "偏左",
+        "直立",
+        "偏右",
+        "收低"
+      ],
+      "origin": "E 批 4-5",
+      "reuse": false,
+      "playback": "循环，错开相位",
+      "parent": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/烛芯四态.png",
+      "source_ltrb": [
+        [
+          152,
+          121,
+          440,
+          601
+        ],
+        [
+          674,
+          121,
+          962,
+          601
+        ],
+        [
+          1194,
+          121,
+          1482,
+          601
+        ],
+        [
+          1742,
+          121,
+          2030,
+          601
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          12,
+          20
+        ],
+        [
+          12,
+          0,
+          12,
+          20
+        ],
+        [
+          24,
+          0,
+          12,
+          20
+        ],
+        [
+          36,
+          0,
+          12,
+          20
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          3,
+          3,
+          9,
+          17
+        ],
+        [
+          3,
+          3,
+          9,
+          18
+        ],
+        [
+          3,
+          3,
+          9,
+          17
+        ],
+        [
+          3,
+          6,
+          9,
+          18
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "first": 0,
+            "last": 31,
+            "ms": 3200
+          },
+          {
+            "cells": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "first": 67,
+            "last": 90,
+            "ms": 2400
+          },
+          {
+            "cells": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "first": 144,
+            "last": 167,
+            "ms": 2400
+          }
+        ],
+        "side": [
+          {
+            "cells": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "first": 0,
+            "last": 167,
+            "ms": 16800
+          }
+        ]
+      },
+      "events": "与烛芯对位，按组错相循环"
+    },
+    "magistrate_register_detail": {
+      "id": "magistrate_register_detail",
+      "label": "名册 · 案面近景",
+      "frame_size": [
+        288,
+        120
+      ],
+      "frames": 1,
+      "anchor": [
+        144,
+        101
+      ],
+      "anchor_type": "书脊近端",
+      "sheet_size": [
+        288,
+        120
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/magistrate_register_detail/magistrate_register_detail.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/magistrate_register_detail/magistrate_register_detail.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "名册 · 案面近景"
+      ],
+      "origin": "原母稿重导",
+      "reuse": false,
+      "playback": "静态，按状态显示",
+      "parent": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_name_register/magistrate_name_register_master.png",
+      "source_ltrb": [
+        [
+          0,
+          0,
+          1942,
+          809
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          288,
+          120
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          5,
+          17,
+          283,
+          103
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 32,
+            "last": 66,
+            "ms": 3500
+          }
+        ]
+      },
+      "events": "按逐帧表及所属图层取用"
+    },
+    "fengdu_seal_detail": {
+      "id": "fengdu_seal_detail",
+      "label": "丰都印 · 案面近景",
+      "frame_size": [
+        160,
+        160
+      ],
+      "frames": 1,
+      "anchor": [
+        80,
+        122
+      ],
+      "anchor_type": "印底中心",
+      "sheet_size": [
+        160,
+        160
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/fengdu_seal_detail/fengdu_seal_detail.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/fengdu_seal_detail/fengdu_seal_detail.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "丰都印 · 案面近景"
+      ],
+      "origin": "原母稿重导",
+      "reuse": false,
+      "playback": "静态，按状态显示",
+      "parent": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/fengdu_seal/fengdu_seal_master.png",
+      "source_ltrb": [
+        [
+          0,
+          0,
+          1254,
+          1254
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          160,
+          160
+        ]
+      ],
+      "grip_xy": [
+        [
+          80,
+          56
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          29,
+          39,
+          131,
+          123
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 91,
+            "last": 143,
+            "ms": 5300
+          }
+        ]
+      },
+      "events": "118 接触，127 提印"
+    },
+    "road_pass_fengdu_detail": {
+      "id": "road_pass_fengdu_detail",
+      "label": "路引 · 案面近景",
+      "frame_size": [
+        288,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        144,
+        72
+      ],
+      "anchor_type": "近缘中点",
+      "sheet_size": [
+        288,
+        96
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/road_pass_fengdu_detail/road_pass_fengdu_detail.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/分件/road_pass_fengdu_detail/road_pass_fengdu_detail.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "路引 · 案面近景"
+      ],
+      "origin": "原母稿重导",
+      "reuse": false,
+      "playback": "静态，按状态显示",
+      "parent": "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/road_pass_fengdu/road_pass_fengdu_master.png",
+      "source_ltrb": [
+        [
+          0,
+          0,
+          2172,
+          724
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          288,
+          96
+        ]
+      ],
+      "imprint_xy": [
+        214,
+        49
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          15,
+          22,
+          268,
+          73
+        ]
+      ],
+      "exposure": {
+        "main": [
+          {
+            "cells": [
+              0
+            ],
+            "first": 91,
+            "last": 143,
+            "ms": 5300
+          }
+        ]
+      },
+      "events": "按逐帧表及所属图层取用"
+    }
+  },
+  "plates": {
+    "magistrate_candle_gallery": {
+      "id": "magistrate_candle_gallery",
+      "label": "群烛、朱柱和暗廊",
+      "frame_size": [
+        1080,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "anchor_type": "左上",
+      "sheet_size": [
+        1080,
+        540
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/环境/magistrate_candle_gallery.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/环境/magistrate_candle_gallery.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "群烛、朱柱和暗廊"
+      ],
+      "origin": "E 批 4-5",
+      "reuse": false,
+      "playback": "静态，按状态显示",
+      "parent": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/判官厅长廊.png",
+      "source_ltrb": [
+        [
+          0,
+          0,
+          1942,
+          809
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          1080,
+          540
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          1080,
+          540
+        ]
+      ]
+    },
+    "magistrate_register_desktop": {
+      "id": "magistrate_register_desktop",
+      "label": "主案 · 烛照木纹",
+      "frame_size": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "anchor_type": "左上",
+      "sheet_size": [
+        960,
+        540
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/环境/magistrate_register_desktop.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/环境/magistrate_register_desktop.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "主案 · 烛照木纹"
+      ],
+      "origin": "E 批 4-5",
+      "reuse": false,
+      "playback": "静态，按状态显示",
+      "parent": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/明暗双案面.png",
+      "source_ltrb": [
+        [
+          0,
+          0,
+          1254,
+          626
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ]
+    },
+    "soul_fengdu_desktop": {
+      "id": "soul_fengdu_desktop",
+      "label": "侧案 · 冷窗投影",
+      "frame_size": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "anchor_type": "左上",
+      "sheet_size": [
+        960,
+        540
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/环境/soul_fengdu_desktop.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/环境/soul_fengdu_desktop.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "正面",
+      "frame_names": [
+        "侧案 · 冷窗投影"
+      ],
+      "origin": "E 批 4-5",
+      "reuse": false,
+      "playback": "静态，按状态显示",
+      "parent": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/明暗双案面.png",
+      "source_ltrb": [
+        [
+          0,
+          629,
+          1254,
+          1254
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ]
+    }
+  },
+  "notes": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/分件与动作说明.md",
+  "name_layer": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/父名/register_father_name.svg",
+  "keyframes": [
+    {
+      "ora_index": 0,
+      "frame": 0,
+      "start_ms": 0,
+      "version": "main",
+      "shot": "hall",
+      "label": "无灯魂身从右入厅",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_000.png"
+    },
+    {
+      "ora_index": 13,
+      "frame": 13,
+      "start_ms": 1300,
+      "version": "main",
+      "shot": "hall",
+      "label": "无灯魂身从右入厅",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_013.png"
+    },
+    {
+      "ora_index": 24,
+      "frame": 24,
+      "start_ms": 2400,
+      "version": "main",
+      "shot": "hall",
+      "label": "停在侧案 · 判官拈页",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/ch04_sc05_magistrate_hall_arrival.png"
+    },
+    {
+      "ora_index": 30,
+      "frame": 30,
+      "start_ms": 3000,
+      "version": "main",
+      "shot": "hall",
+      "label": "停在侧案 · 判官拈页",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_030.png"
+    },
+    {
+      "ora_index": 33,
+      "frame": 33,
+      "start_ms": 3300,
+      "version": "main",
+      "shot": "register",
+      "label": "拈住旧页",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_033.png"
+    },
+    {
+      "ora_index": 40,
+      "frame": 40,
+      "start_ms": 4000,
+      "version": "main",
+      "shot": "register",
+      "label": "过书脊",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_040.png"
+    },
+    {
+      "ora_index": 1040,
+      "frame": 40,
+      "start_ms": 4000,
+      "version": "side",
+      "shot": "hall",
+      "label": "原机位 · 过书脊",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_side_040.png"
+    },
+    {
+      "ora_index": 43,
+      "frame": 43,
+      "start_ms": 4300,
+      "version": "main",
+      "shot": "register",
+      "label": "页落向左",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_043.png"
+    },
+    {
+      "ora_index": 47,
+      "frame": 47,
+      "start_ms": 4700,
+      "version": "main",
+      "shot": "register",
+      "label": "父亲一栏早已勾销",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_047.png"
+    },
+    {
+      "ora_index": 55,
+      "frame": 55,
+      "start_ms": 5500,
+      "version": "main",
+      "shot": "register",
+      "label": "判官悬笔核对",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_055.png"
+    },
+    {
+      "ora_index": 1056,
+      "frame": 56,
+      "start_ms": 5600,
+      "version": "side",
+      "shot": "hall",
+      "label": "原机位 · 判官悬笔核对",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_side_056.png"
+    },
+    {
+      "ora_index": 62,
+      "frame": 62,
+      "start_ms": 6200,
+      "version": "main",
+      "shot": "register",
+      "label": "指认旧线",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/ch04_sc05_magistrate_hall_register.png"
+    },
+    {
+      "ora_index": 1062,
+      "frame": 62,
+      "start_ms": 6200,
+      "version": "side",
+      "shot": "hall",
+      "label": "原机位 · 指认旧线",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_side_062.png"
+    },
+    {
+      "ora_index": 71,
+      "frame": 71,
+      "start_ms": 7100,
+      "version": "main",
+      "shot": "hall",
+      "label": "验册完毕",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_071.png"
+    },
+    {
+      "ora_index": 81,
+      "frame": 81,
+      "start_ms": 8100,
+      "version": "main",
+      "shot": "hall",
+      "label": "判官收手抬眼",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_081.png"
+    },
+    {
+      "ora_index": 87,
+      "frame": 87,
+      "start_ms": 8700,
+      "version": "main",
+      "shot": "hall",
+      "label": "魂身伸出空手",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_087.png"
+    },
+    {
+      "ora_index": 92,
+      "frame": 92,
+      "start_ms": 9200,
+      "version": "main",
+      "shot": "stamp",
+      "label": "魂身伸出空手",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_092.png"
+    },
+    {
+      "ora_index": 1092,
+      "frame": 92,
+      "start_ms": 9200,
+      "version": "side",
+      "shot": "hall",
+      "label": "原机位 · 魂身伸出空手",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_side_092.png"
+    },
+    {
+      "ora_index": 96,
+      "frame": 96,
+      "start_ms": 9600,
+      "version": "main",
+      "shot": "stamp",
+      "label": "扣住伏兽钮",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_096.png"
+    },
+    {
+      "ora_index": 1096,
+      "frame": 96,
+      "start_ms": 9600,
+      "version": "side",
+      "shot": "hall",
+      "label": "原机位 · 扣住伏兽钮",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_side_096.png"
+    },
+    {
+      "ora_index": 107,
+      "frame": 107,
+      "start_ms": 10700,
+      "version": "main",
+      "shot": "stamp",
+      "label": "对准路引空处",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_107.png"
+    },
+    {
+      "ora_index": 1107,
+      "frame": 107,
+      "start_ms": 10700,
+      "version": "side",
+      "shot": "hall",
+      "label": "原机位 · 对准路引空处",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_side_107.png"
+    },
+    {
+      "ora_index": 115,
+      "frame": 115,
+      "start_ms": 11500,
+      "version": "main",
+      "shot": "stamp",
+      "label": "向下压印",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_115.png"
+    },
+    {
+      "ora_index": 121,
+      "frame": 121,
+      "start_ms": 12100,
+      "version": "main",
+      "shot": "stamp",
+      "label": "印底贴纸",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/ch04_sc05_magistrate_hall_press.png"
+    },
+    {
+      "ora_index": 1121,
+      "frame": 121,
+      "start_ms": 12100,
+      "version": "side",
+      "shot": "hall",
+      "label": "原机位 · 印底贴纸",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/ch04_sc05_magistrate_hall.png"
+    },
+    {
+      "ora_index": 129,
+      "frame": 129,
+      "start_ms": 12900,
+      "version": "main",
+      "shot": "stamp",
+      "label": "提印露朱",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_129.png"
+    },
+    {
+      "ora_index": 140,
+      "frame": 140,
+      "start_ms": 14000,
+      "version": "main",
+      "shot": "stamp",
+      "label": "丰都朱迹显全",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/ch04_sc05_magistrate_hall_reveal.png"
+    },
+    {
+      "ora_index": 1140,
+      "frame": 140,
+      "start_ms": 14000,
+      "version": "side",
+      "shot": "hall",
+      "label": "原机位 · 丰都朱迹显全",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_side_140.png"
+    },
+    {
+      "ora_index": 148,
+      "frame": 148,
+      "start_ms": 14800,
+      "version": "main",
+      "shot": "hall",
+      "label": "回到原机位",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/关键帧/ch04_sc05_magistrate_hall_148.png"
+    },
+    {
+      "ora_index": 161,
+      "frame": 161,
+      "start_ms": 16100,
+      "version": "main",
+      "shot": "hall",
+      "label": "主角持印看引",
+      "png": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/ch04_sc05_magistrate_hall_after.png"
+    }
+  ],
+  "cues": [
+    {
+      "first": 0,
+      "last": 23,
+      "label": "无灯魂身从右入厅"
+    },
+    {
+      "first": 24,
+      "last": 31,
+      "label": "停在侧案 · 判官拈页"
+    },
+    {
+      "first": 32,
+      "last": 38,
+      "label": "拈住旧页"
+    },
+    {
+      "first": 39,
+      "last": 41,
+      "label": "过书脊"
+    },
+    {
+      "first": 42,
+      "last": 44,
+      "label": "页落向左"
+    },
+    {
+      "first": 45,
+      "last": 51,
+      "label": "父亲一栏早已勾销"
+    },
+    {
+      "first": 52,
+      "last": 58,
+      "label": "判官悬笔核对"
+    },
+    {
+      "first": 59,
+      "last": 66,
+      "label": "指认旧线"
+    },
+    {
+      "first": 67,
+      "last": 76,
+      "label": "验册完毕"
+    },
+    {
+      "first": 77,
+      "last": 85,
+      "label": "判官收手抬眼"
+    },
+    {
+      "first": 86,
+      "last": 94,
+      "label": "魂身伸出空手"
+    },
+    {
+      "first": 95,
+      "last": 99,
+      "label": "扣住伏兽钮"
+    },
+    {
+      "first": 100,
+      "last": 104,
+      "label": "提印"
+    },
+    {
+      "first": 105,
+      "last": 111,
+      "label": "对准路引空处"
+    },
+    {
+      "first": 112,
+      "last": 117,
+      "label": "向下压印"
+    },
+    {
+      "first": 118,
+      "last": 126,
+      "label": "印底贴纸"
+    },
+    {
+      "first": 127,
+      "last": 134,
+      "label": "提印露朱"
+    },
+    {
+      "first": 135,
+      "last": 143,
+      "label": "丰都朱迹显全"
+    },
+    {
+      "first": 144,
+      "last": 153,
+      "label": "回到原机位"
+    },
+    {
+      "first": 154,
+      "last": 167,
+      "label": "主角持印看引"
+    }
+  ],
+  "review": {
+    "main": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/ch04_sc05_magistrate_hall.gif",
+    "side": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/ch04_sc05_magistrate_hall_side.gif",
+    "still": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/ch04_sc05_magistrate_hall.png",
+    "after": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/ch04_sc05_magistrate_hall_after.png",
+    "beats": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/ch04_sc05_magistrate_hall_beats.png",
+    "scroll": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/ch04_sc05_magistrate_hall_scroll.png",
+    "actions": "docs/assets/art/设计稿/E批-判官厅验册与自盖丰都印-v0.0.1/ch04_sc05_magistrate_hall_actions.gif",
+    "action_size": [
+      1064,
+      424
+    ],
+    "action_frame_ms": 100,
+    "action_frames": 88,
+    "action_source_frames": [
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59,
+      60,
+      61,
+      62,
+      63,
+      64,
+      65,
+      66,
+      91,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109,
+      110,
+      111,
+      112,
+      113,
+      114,
+      115,
+      116,
+      117,
+      118,
+      119,
+      120,
+      121,
+      122,
+      123,
+      124,
+      125,
+      126,
+      127,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143
+    ]
+  }
+}

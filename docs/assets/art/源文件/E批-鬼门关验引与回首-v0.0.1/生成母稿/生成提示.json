@@ -1,0 +1,70 @@
+{
+  "plate": {
+    "refs": [
+      "docs/assets/art/设计稿/第四章门内侧与鬼门关-v0.0.1/场景/ch04_sc02_ghost_gate.png"
+    ],
+    "alpha": false,
+    "p": "Transform the provided original Chinese ghost checkpoint game frame into an EMPTY panoramic BACKGROUND PLATE for a horizontal scrolling 2D pixel game. Landscape ultrawide 3:1 aspect ratio or as wide as possible. Remove the gate, pillar, reader, person, headstone, path of stone slabs and all light sources, since separate sprite layers will be placed later. Keep the beautiful crooked, half-dead old Chinese scholar tree with blue mist behind its branches, windswept finger-like tips and small clumps of night leaves; move its exposed roots and trunk to the LEFT third (x=28%), roots at y=82%. It arches up and along the upper edge over the scene. Behind its roots the silhouette of a low crumbling old Chinese rammed-earth wall with a few missing black glazed cap tiles and thin stands of dry silvergrass appears briefly and fades to ink. Farther left are dim successive ridge silhouettes and barely seen ribbons of ground fog. The center toward the right is empty, dark navy blue negative space for a checkpoint on a black night. In the rightmost 30 percent let all detail fade away completely into the darkness. STRICT FLAT SIDE VIEW like the side elevation of a stage. A thin, absolutely level dirt embankment runs horizontally left to right at 86 percent of the image height. Only dark charcoal earth below. NO road receding into distance, no curving paths, no bright path, no vanishing point. Quiet, melancholy, antique Chinese zhiguai. Expert pixel clusters, selective tiny square-pixel highlights in the bark, restrained dither. Black and 6 desaturated ink-blue values, moonless, near black #0d1117, dark indigo #172332 #1e2e43 #283a54, very sparse steel blue edges #475b77. NO bloom, no moon, no stars, no characters or silhouettes of people, no text, no lanterns, no gate. Full bleed.",
+    "file": "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/生成母稿/ch04_sc02_ghost_gate.png",
+    "size": [
+      2172,
+      724
+    ],
+    "tool": "ImageGen"
+  },
+  "clerk": {
+    "refs": [
+      "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/checkpoint_pass_reader/checkpoint_pass_reader_master.png",
+      "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/checkpoint_pass_reader/checkpoint_pass_reader.png"
+    ],
+    "alpha": true,
+    "p": "Use the two references of the SAME original game character (enlarged source and 1x) to make an animation SPRITE STRIP, with transparency. Four full-length poses of this same thin Chinese ghost customs clerk in a row from left to right, all perfectly LEFT-FACING SIDE PROFILE, uniform height from head to toe, same thin old face and tiny grey goatee, same navy cloth cap with tail, voluminous faded blue-black scholar robe with plain grey cuffs, brown sash, black shoes. Strict orthographic retro pixel art. WIDE image 2.6:1. Four EQUAL WIDTH columns side by side with each figure centered in its own column, heads aligned at 9%, soles aligned at 91%, generous gaps between sleeves, no overlap. All shoes stay put. Draw hands clearly. Remove the paper ENTIRELY in all four poses. The pass is a separate game object to be added later. Pose 1 waits straight with both empty hands tucked together at belt level inside sleeves. Pose 2 leans a little left with both empty palms extended FAR forward toward the LEFT, almost horizontal, receiving a sheet at chest height. Pose 3 bends his neck and stoops over his two empty open hands raised just below his beard and separated one palm width, as if examining an invisible small paper document. Pose 4 nods, looks up, extending just one empty arm outward to the left at chest height palm up to return the pass, trailing sleeve hanging down, other hand held low against his robe. Exact same costume, face, and character size every frame. His hands must be EMPTY in every pose, absolutely no paper, no held props, no lights, no effects. No letters, numbers, labels, borders, ground or shadows. Fully transparent background and padding on all sides, isolated sprites.",
+    "file": "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/生成母稿/验引吏四姿.png",
+    "size": [
+      2022,
+      778
+    ],
+    "tool": "ImageGen"
+  },
+  "soul": {
+    "refs": [
+      "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_master.png",
+      "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_sheet.png"
+    ],
+    "alpha": true,
+    "p": "Use both supplied references of the same ORIGINAL Chinese game protagonist's no-lantern spirit form. Draw a production pixel art sprite strip in 4 equal adjacent columns on a completely TRANSPARENT background. Match exactly his small topknot with tied trailing ribbons, young pale profile, dark ink-blue short hanfu, wrist wraps, small sash satchel at rear hip, baggy cropped pants, cloth leg wraps, dark shoes. Full figure, muted blue-grey values, same height in all poses, feet steady and aligned, hard pixel-art clusters, side-scrolling 2D game. All poses stand on the same spot. Four equally spaced full-body sprites in ONE ROW with transparent gutters, head around y=10%, shoes y=89%, centers at 12.5%, 37.5%, 62.5%, 87.5%. Aspect about 3:1. From left: (1) right-facing profile, standing upright, hands near his belt, respectful, gaze to the right; (2) facing right leans respectfully forward and extends both empty hands toward the right with cupped upturned palms at chest height to present a paper; (3) still facing RIGHT arms now lowered with chin bowed in a short respectful nod, one hand close to his chest, waiting. (4) both feet remain facing RIGHT and rooted, body turns a quarter away from the camera and now we see the BACK of the head and shoulder, ribbons starting to lift toward the right, midway through looking back over his LEFT shoulder. Both hands lowered in the last pose. This is a solemn quiet ancient Chinese folktale. Hands are EMPTY because the paper will be placed as a separable game item. No accessories added, no paper, no lantern, no background, ground, outlines box, glow, shadow, separators, text or numbers. Keep full unclipped sprites separated, exactly 4 figures.",
+    "file": "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/生成母稿/魂身呈引与转肩四姿.png",
+    "size": [
+      2172,
+      724
+    ],
+    "tool": "ImageGen"
+  },
+  "path": {
+    "refs": [
+      "docs/assets/art/设计稿/第四章门内侧与鬼门关-v0.0.1/场景/ch04_sc02_ghost_gate.png"
+    ],
+    "alpha": true,
+    "p": "Using the old left hand road in this supplied game frame only as reference for its desaturated indigo stone textures and pixel style, make a SEPARATE transparent tileable artwork for a side-scrolling game. Just ONE very wide thin HORIZONTAL STRIP of worn, cold, ancient Chinese rectangular flagstones and broken flattish stone slabs of different lengths with cracked edges, and a few isolated tiny dry weeds pushing through cracks along their back edges. Left-to-right perfectly horizontal and parallel upper and lower edges with tiny local chips, absolutely constant thickness across. Slight top surfaces visible with short drop and shadowed fronts, rendered as two staggered courses, an unbroken run of road. No scenery or other objects. Use 4:1 ultrawide transparent canvas. Strip centered vertically in middle third, completely covers the width to the left and right edges with same level both ends. Leave rest above and below strip TRANSPARENT. The tones of the slabs are very dark #172332 #1e2e43 #283a54 with sparse silvery grey and slate blue #5d728c chips along top seams, no warm colors. Faithful 16-bit hand-pixelled clusters and details, eerie quiet Chinese folktale at midnight. NO receding road into distance, no slant, no curve, no vanishing point, no tree, no archway, no characters, no text, no markers, no glow. Transparent backdrop. Single side-view walkway sprite.",
+    "file": "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/生成母稿/关前石沿.png",
+    "size": [
+      2172,
+      724
+    ],
+    "tool": "ImageGen"
+  },
+  "paper": {
+    "refs": [
+      "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/road_pass_fengdu/road_pass_fengdu_00.png",
+      "docs/assets/art/源文件/第四章门内侧与鬼门关-v0.0.1/分件/checkpoint_pass_reader/checkpoint_pass_reader_master.png"
+    ],
+    "alpha": true,
+    "p": "Make a transparent production game item sprite sheet. The first reference is our existing tiny folded old Chinese paper travel document (a long ivory pass with a crease at the middle). The second reference shows our checkpoint clerk for scale and palette ONLY; do not draw him or his hands. Draw ONLY this one ancient Chinese paper pass in THREE states of unfolding, one horizontal row of three evenly separated objects. Same document, straight-on side view with its face visible, level lower edges, center-creased accordion paper. Wide canvas 3:1, each state centered exactly inside its own equal 1/3 width cell. First a compact pale yellow-grey folded document, rectangular, body as wide as tall. Second the same document with one folded leaf opened so half extends to the left showing two panels with a single short top notch. Third opened horizontally with a shallow worn zig-zag upper and lower edge and three creased panels extending across, total width 3.3 times the height, with faint short vertical brush-stroke columns. All three at SAME HEIGHT and same color. A few aged edges, pale linen paper with muted warm ochre creases, dark sepia micro-strokes, small charcoal corners. Clearly readable small-scale, graphic silhouette edged in cool dark muted brown. Original pixel RPG item art, chunky square pixel clusters, few shades, no smooth gradients. NO red marks, no seals whatsoever, no stamps, no added legible words or calligraphy, no text outside the paper, no decorative borders, no hands or people. Generous gutters and transparent padding all around. No background, no shadow.",
+    "file": "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/生成母稿/路引折展三态.png",
+    "size": [
+      2172,
+      724
+    ],
+    "tool": "ImageGen"
+  }
+}

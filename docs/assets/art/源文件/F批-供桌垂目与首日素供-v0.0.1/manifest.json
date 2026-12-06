@@ -1,0 +1,100 @@
+{
+  "id": "ch05_sc05_offering_table",
+  "level": "5-5 供桌",
+  "batch": "F批-供桌垂目与首日素供-v0.0.1",
+  "version": "0.0.1",
+  "date": "2026-12-06",
+  "stage": "F 批横版动作样板，待人工审图，未接入游戏",
+  "canvas": [
+    960,
+    540
+  ],
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "palette_name": "D09 夜路32色 v0.0.7",
+  "parts": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/parts.json",
+  "environment": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/环境/plates.json",
+  "layout": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/环境/ch05_sc05_offering_table_layout.json",
+  "timing": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+  "gaze_and_values": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table_gaze.json",
+  "layers": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分层/ch05_sc05_offering_table.ora",
+  "pose_layers": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分层/keeper_offering_gaze.ora",
+  "plate_layers": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分层/offering_porcelain_light.ora",
+  "merged": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/合成母稿/ch05_sc05_offering_table.png",
+  "prompts": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/生成母稿/生成提示.json",
+  "notes": "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/分件与动作说明.md",
+  "full": "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/ch05_sc05_offering_table.png",
+  "frames": 140,
+  "duration_ms": 14000,
+  "keys": [
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/ch05_sc05_offering_table_before.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/关键帧/ch05_sc05_offering_table_014.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/关键帧/ch05_sc05_offering_table_032.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/关键帧/ch05_sc05_offering_table_046.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/关键帧/ch05_sc05_offering_table_051.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/关键帧/ch05_sc05_offering_table_056.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/关键帧/ch05_sc05_offering_table_064.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/关键帧/ch05_sc05_offering_table_068.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/关键帧/ch05_sc05_offering_table_072.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/关键帧/ch05_sc05_offering_table_075.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/关键帧/ch05_sc05_offering_table_079.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/关键帧/ch05_sc05_offering_table_084.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/ch05_sc05_offering_table.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/关键帧/ch05_sc05_offering_table_111.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/ch05_sc05_offering_table_after.png"
+  ],
+  "boards": [
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/ch05_sc05_offering_table_compare.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/ch05_sc05_offering_table_beats.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/ch05_sc05_offering_table_transition.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/ch05_sc05_offering_table_scroll.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/审图/ch05_sc05_offering_table_480x270.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/审图/ch05_sc05_offering_table_480x270_compare.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/审图/ch05_sc05_offering_table_审查_720p_垂目局部.png",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/审图/ch05_sc05_offering_table_审查_1080p_垂目局部.png"
+  ],
+  "previews": [
+    {
+      "file": "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/ch05_sc05_offering_table.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 140,
+      "ms_per_frame": 100
+    },
+    {
+      "file": "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/ch05_sc05_offering_table_actions.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 96,
+      "ms_per_frame": 100
+    }
+  ],
+  "refs": [
+    "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/场景/ch05_sc05_offering_table.png",
+    "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分层/ch05_sc05_offering_table.ora",
+    "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/manifest.json",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/ch05_sc04_closed_hall_after.png",
+    "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/5-6-终章村口.png"
+  ],
+  "new_parts": [
+    "offering_sophora_path",
+    "offering_grave_verge",
+    "keeper_offering_gaze",
+    "offering_porcelain_light"
+  ],
+  "reused_parts": [
+    "terrace_valley_mist",
+    "keeper_cliff_walk_left",
+    "keeper_hall_idle_left",
+    "hall_courtyard_reeds",
+    "offering_table",
+    "offering_plate_dawn",
+    "offering_return_contact",
+    "offering_table_ground"
+  ],
+  "next": "5-6 村口",
+  "atmosphere": "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/氛围样板/ch05_sc05_offering_table_氛围全幅_首日素供.png"
+}

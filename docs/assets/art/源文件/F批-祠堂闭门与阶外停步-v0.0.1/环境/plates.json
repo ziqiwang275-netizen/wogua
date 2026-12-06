@@ -1,0 +1,70 @@
+{
+  "hall_courtyard_dawn": {
+    "id": "hall_courtyard_dawn",
+    "label": "远山与院松 · 晨色石院",
+    "frame_size": [
+      960,
+      540
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "anchor_type": "左上角",
+    "frames": 1,
+    "frame_names": [
+      "院松与山隘"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      960,
+      540
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/环境/hall_courtyard_dawn.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        960,
+        540
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/环境/hall_courtyard_dawn.png"
+    ],
+    "origin": "F 批 5-4 祠堂",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分层/ch05_sc04_closed_hall.ora",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        960,
+        540
+      ]
+    ],
+    "playback": "静态",
+    "source_layer": "晨色石院",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        960,
+        540
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ],
+    "events": []
+  }
+}

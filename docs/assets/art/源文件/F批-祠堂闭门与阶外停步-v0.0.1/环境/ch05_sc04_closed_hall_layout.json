@@ -1,0 +1,63 @@
+{
+  "scene": "ch05_sc04_closed_hall",
+  "projection": "正侧视横向卷轴，祠堂正立面复用",
+  "canvas": [
+    960,
+    540
+  ],
+  "world": [
+    1152,
+    540
+  ],
+  "coordinate_space": "左上原点，右、下为正。脚线为鞋底下边界。单格锚点按原图像素计。",
+  "basis": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/manifest.json",
+  "actor_ref": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/parts.json",
+  "layers_bottom_to_top": [
+    "01 远山与院松",
+    "02 山脚低雾",
+    "03 院地与屋基",
+    "04 祠堂闭门",
+    "05 空手归人",
+    "07 院前秋草"
+  ],
+  "hall_source": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/ancestral_hall_closed/ancestral_hall_closed.png",
+  "facade_xywh": [
+    147,
+    69,
+    400,
+    336
+  ],
+  "foundation_xy": [
+    347,
+    401
+  ],
+  "step_edge_exclusive_xy": [
+    429,
+    401
+  ],
+  "standing_xy": [
+    450,
+    401
+  ],
+  "actor_reference_old": [
+    597,
+    420
+  ],
+  "actor_display_px": [
+    150,
+    150
+  ],
+  "actor_height": [
+    93,
+    95
+  ],
+  "camera": "由世界 x=192 向左跟随，F070 起固定在 0，立面与原稿重合。远景 0.25，山雾 0.33 / 0.38，院地 1.0，近石 1.27。横卷展开时远山按全宽取景。",
+  "walk_to_stand": 80,
+  "secondary_preview_lane_y": 505,
+  "detail_crop": [
+    166,
+    178,
+    646,
+    448
+  ]
+}

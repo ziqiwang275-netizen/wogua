@@ -1,0 +1,1070 @@
+{
+  "ferry_return_wake": {
+    "id": "ferry_return_wake",
+    "label": "舟下碎水",
+    "frame_size": [
+      244,
+      14
+    ],
+    "anchor": [
+      122,
+      7
+    ],
+    "anchor_type": "水纹中点",
+    "frames": 4,
+    "frame_names": [
+      "并水",
+      "开纹",
+      "交错",
+      "渐平"
+    ],
+    "frame_ms": [
+      400,
+      400,
+      400,
+      400
+    ],
+    "sheet_size": [
+      976,
+      14
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_return_wake/ferry_return_wake_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        244,
+        14
+      ],
+      [
+        244,
+        0,
+        244,
+        14
+      ],
+      [
+        488,
+        0,
+        244,
+        14
+      ],
+      [
+        732,
+        0,
+        244,
+        14
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_return_wake/ferry_return_wake_00.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_return_wake/ferry_return_wake_01.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_return_wake/ferry_return_wake_02.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分件/ferry_return_wake/ferry_return_wake_03.png"
+    ],
+    "origin": "5-1 渡口的舟下碎水",
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/舟下水纹四态.png",
+    "source_ltrb": [
+      [
+        112,
+        69,
+        2064,
+        181
+      ],
+      [
+        112,
+        231,
+        2064,
+        343
+      ],
+      [
+        112,
+        400,
+        2064,
+        512
+      ],
+      [
+        112,
+        565,
+        2064,
+        677
+      ]
+    ],
+    "playback": "慢水 400 至 700 ms 一格，按镜头实例错开",
+    "alpha_bounds_ltrb": [
+      [
+        9,
+        5,
+        235,
+        9
+      ],
+      [
+        8,
+        5,
+        236,
+        9
+      ],
+      [
+        8,
+        4,
+        236,
+        10
+      ],
+      [
+        9,
+        5,
+        235,
+        9
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/时序/ch05_sc02_midriver.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          3
+        ],
+        [
+          7,
+          19
+        ],
+        [
+          32,
+          41
+        ],
+        [
+          48,
+          51
+        ],
+        [
+          55,
+          69
+        ],
+        [
+          75,
+          89
+        ],
+        [
+          91,
+          95
+        ]
+      ],
+      [
+        [
+          0,
+          7
+        ],
+        [
+          14,
+          24
+        ],
+        [
+          36,
+          48
+        ],
+        [
+          52,
+          55
+        ],
+        [
+          60,
+          64
+        ],
+        [
+          66,
+          76
+        ],
+        [
+          80,
+          87
+        ],
+        [
+          90,
+          95
+        ]
+      ],
+      [
+        [
+          0,
+          11
+        ],
+        [
+          21,
+          29
+        ],
+        [
+          40,
+          43
+        ],
+        [
+          45,
+          59
+        ],
+        [
+          65,
+          69
+        ],
+        [
+          72,
+          83
+        ],
+        [
+          85,
+          91
+        ]
+      ],
+      [
+        [
+          0,
+          15
+        ],
+        [
+          28,
+          35
+        ],
+        [
+          44,
+          47
+        ],
+        [
+          50,
+          63
+        ],
+        [
+          70,
+          74
+        ],
+        [
+          76,
+          95
+        ]
+      ]
+    ]
+  },
+  "terrace_valley_mist": {
+    "id": "terrace_valley_mist",
+    "label": "山脚薄雾",
+    "frame_size": [
+      720,
+      88
+    ],
+    "frames": 1,
+    "anchor": [
+      360,
+      44
+    ],
+    "anchor_type": "雾带中心",
+    "sheet_size": [
+      720,
+      88
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "侧视",
+    "frame_names": [
+      "山脚薄雾"
+    ],
+    "origin": "4-4 望乡台及 5-1 渡口低雾",
+    "reuse": true,
+    "playback": "静态，按状态显示",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/山脚低雾.png",
+    "source_ltrb": [
+      [
+        0,
+        268,
+        2096,
+        524
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        720,
+        88
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        29,
+        13,
+        685,
+        72
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/时序/ch05_sc02_midriver.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          95
+        ]
+      ]
+    ]
+  },
+  "midriver_skiff_interior": {
+    "id": "midriver_skiff_interior",
+    "label": "旧渡舟 · 船首旧绳与双绳补板",
+    "frame_size": [
+      960,
+      352
+    ],
+    "anchor": [
+      0,
+      352
+    ],
+    "anchor_type": "船内切镜左下",
+    "frames": 1,
+    "frame_names": [
+      "内舷"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      960,
+      352
+    ],
+    "facing": "船首朝左",
+    "sheet": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_skiff_interior/midriver_skiff_interior.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        960,
+        352
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_skiff_interior/midriver_skiff_interior.png"
+    ],
+    "origin": "F 批 5-2 船内近景",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/旧舟船舷与双绳补板.png",
+    "source_ltrb": [
+      [
+        0,
+        328,
+        1672,
+        941
+      ]
+    ],
+    "playback": "静态",
+    "lashings_xy": [
+      [
+        473,
+        256
+      ],
+      [
+        550,
+        274
+      ]
+    ],
+    "wrist_xy": [
+      344,
+      187
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        7,
+        960,
+        352
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/时序/ch05_sc02_midriver.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          95
+        ]
+      ]
+    ]
+  },
+  "keeper_midriver_seated": {
+    "id": "keeper_midriver_seated",
+    "label": "归人 · 搭舷坐身",
+    "frame_size": [
+      352,
+      336
+    ],
+    "anchor": [
+      305,
+      159
+    ],
+    "anchor_type": "掌根与舷顶接触点",
+    "frames": 1,
+    "frame_names": [
+      "坐身与松指"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      352,
+      336
+    ],
+    "facing": "右",
+    "sheet": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/keeper_midriver_seated/keeper_midriver_seated.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        352,
+        336
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/keeper_midriver_seated/keeper_midriver_seated.png"
+    ],
+    "origin": "F 批 5-2 船内近景",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/归人坐身与搭舷手.png",
+    "source_ltrb": [
+      [
+        202,
+        174,
+        1187,
+        1122
+      ]
+    ],
+    "playback": "静态",
+    "neck_xy": [
+      181,
+      41
+    ],
+    "fingertip_xy": [
+      336,
+      182
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        21,
+        19,
+        342,
+        336
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/时序/ch05_sc02_midriver.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          95
+        ]
+      ]
+    ]
+  },
+  "keeper_midriver_bow": {
+    "id": "keeper_midriver_bow",
+    "label": "归人 · 离岸垂首",
+    "frame_size": [
+      240,
+      208
+    ],
+    "anchor": [
+      112,
+      182
+    ],
+    "anchor_type": "后颈入领",
+    "frames": 4,
+    "frame_names": [
+      "远眺",
+      "收视",
+      "低头",
+      "望入水中"
+    ],
+    "frame_ms": [
+      1300,
+      400,
+      400,
+      7500
+    ],
+    "sheet_size": [
+      960,
+      208
+    ],
+    "facing": "右下",
+    "sheet": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/keeper_midriver_bow/keeper_midriver_bow_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        240,
+        208
+      ],
+      [
+        240,
+        0,
+        240,
+        208
+      ],
+      [
+        480,
+        0,
+        240,
+        208
+      ],
+      [
+        720,
+        0,
+        240,
+        208
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/keeper_midriver_bow/keeper_midriver_bow_00.png",
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/keeper_midriver_bow/keeper_midriver_bow_01.png",
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/keeper_midriver_bow/keeper_midriver_bow_02.png",
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/keeper_midriver_bow/keeper_midriver_bow_03.png"
+    ],
+    "origin": "F 批 5-2 船内近景",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/归人垂首四态.png",
+    "source_ltrb": [
+      [
+        33,
+        112,
+        597,
+        607
+      ],
+      [
+        553,
+        112,
+        1117,
+        607
+      ],
+      [
+        1072,
+        112,
+        1636,
+        607
+      ],
+      [
+        1580,
+        112,
+        2144,
+        607
+      ]
+    ],
+    "playback": "逐态切换，按时序曝光",
+    "alpha_bounds_ltrb": [
+      [
+        16,
+        12,
+        194,
+        183
+      ],
+      [
+        22,
+        13,
+        203,
+        183
+      ],
+      [
+        31,
+        15,
+        213,
+        183
+      ],
+      [
+        41,
+        17,
+        225,
+        190
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/时序/ch05_sc02_midriver.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          12
+        ]
+      ],
+      [
+        [
+          13,
+          16
+        ]
+      ],
+      [
+        [
+          17,
+          20
+        ]
+      ],
+      [
+        [
+          21,
+          95
+        ]
+      ]
+    ]
+  },
+  "midriver_water_reflection": {
+    "id": "midriver_water_reflection",
+    "label": "倒影 · 水下四姿",
+    "frame_size": [
+      160,
+      120
+    ],
+    "anchor": [
+      75,
+      11
+    ],
+    "anchor_type": "水中领口投影",
+    "frames": 4,
+    "frame_names": [
+      "远望淡影",
+      "目光回落",
+      "低头将定",
+      "倒映发髻"
+    ],
+    "frame_ms": [
+      1300,
+      400,
+      400,
+      7500
+    ],
+    "sheet_size": [
+      640,
+      120
+    ],
+    "facing": "朝右，纵向镜像已计入",
+    "sheet": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_water_reflection/midriver_water_reflection_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        160,
+        120
+      ],
+      [
+        160,
+        0,
+        160,
+        120
+      ],
+      [
+        320,
+        0,
+        160,
+        120
+      ],
+      [
+        480,
+        0,
+        160,
+        120
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_water_reflection/midriver_water_reflection_00.png",
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_water_reflection/midriver_water_reflection_01.png",
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_water_reflection/midriver_water_reflection_02.png",
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_water_reflection/midriver_water_reflection_03.png"
+    ],
+    "origin": "F 批 5-2 船内近景",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/水中暗影四态.png",
+    "source_ltrb": [
+      [
+        29,
+        591,
+        597,
+        82
+      ],
+      [
+        549,
+        591,
+        1117,
+        82
+      ],
+      [
+        1068,
+        591,
+        1636,
+        82
+      ],
+      [
+        1576,
+        591,
+        2144,
+        82
+      ]
+    ],
+    "playback": "逐态切换，按时序曝光",
+    "reflection_of": "keeper_midriver_bow",
+    "source_y_reversed": true,
+    "alpha_bounds_ltrb": [
+      [
+        11,
+        10,
+        129,
+        106
+      ],
+      [
+        15,
+        10,
+        136,
+        105
+      ],
+      [
+        20,
+        10,
+        142,
+        104
+      ],
+      [
+        29,
+        6,
+        149,
+        103
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/时序/ch05_sc02_midriver.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          12
+        ]
+      ],
+      [
+        [
+          13,
+          16
+        ]
+      ],
+      [
+        [
+          17,
+          20
+        ]
+      ],
+      [
+        [
+          21,
+          95
+        ]
+      ]
+    ]
+  },
+  "midriver_ripple_crossing": {
+    "id": "midriver_ripple_crossing",
+    "label": "掠过脸影的横纹",
+    "frame_size": [
+      240,
+      20
+    ],
+    "anchor": [
+      120,
+      10
+    ],
+    "anchor_type": "水纹中心",
+    "frames": 4,
+    "frame_names": [
+      "初聚",
+      "拉开",
+      "最宽",
+      "散开"
+    ],
+    "frame_ms": [
+      600,
+      800,
+      1200,
+      1000
+    ],
+    "sheet_size": [
+      960,
+      20
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_ripple_crossing/midriver_ripple_crossing_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        240,
+        20
+      ],
+      [
+        240,
+        0,
+        240,
+        20
+      ],
+      [
+        480,
+        0,
+        240,
+        20
+      ],
+      [
+        720,
+        0,
+        240,
+        20
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_ripple_crossing/midriver_ripple_crossing_00.png",
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_ripple_crossing/midriver_ripple_crossing_01.png",
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_ripple_crossing/midriver_ripple_crossing_02.png",
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_ripple_crossing/midriver_ripple_crossing_03.png"
+    ],
+    "origin": "F 批 5-2 船内近景",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/掠影水纹四态.png",
+    "source_ltrb": [
+      [
+        162,
+        73,
+        1614,
+        191
+      ],
+      [
+        162,
+        278,
+        1614,
+        396
+      ],
+      [
+        162,
+        489,
+        1614,
+        607
+      ],
+      [
+        162,
+        698,
+        1614,
+        816
+      ]
+    ],
+    "playback": "主波过影，常驻浅波各自 600 或 700 ms 错开",
+    "alpha_bounds_ltrb": [
+      [
+        84,
+        7,
+        156,
+        13
+      ],
+      [
+        55,
+        6,
+        185,
+        14
+      ],
+      [
+        20,
+        5,
+        220,
+        15
+      ],
+      [
+        21,
+        6,
+        217,
+        14
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/时序/ch05_sc02_midriver.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          5
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          21,
+          29
+        ],
+        [
+          35,
+          41
+        ],
+        [
+          43,
+          55
+        ],
+        [
+          60,
+          69
+        ],
+        [
+          72,
+          89
+        ],
+        [
+          91,
+          95
+        ]
+      ],
+      [
+        [
+          0,
+          11
+        ],
+        [
+          14,
+          23
+        ],
+        [
+          28,
+          35
+        ],
+        [
+          42,
+          62
+        ],
+        [
+          66,
+          76
+        ],
+        [
+          78,
+          95
+        ]
+      ],
+      [
+        [
+          0,
+          5
+        ],
+        [
+          7,
+          17
+        ],
+        [
+          21,
+          29
+        ],
+        [
+          35,
+          41
+        ],
+        [
+          48,
+          55
+        ],
+        [
+          57,
+          69
+        ],
+        [
+          72,
+          89
+        ],
+        [
+          91,
+          95
+        ]
+      ],
+      [
+        [
+          0,
+          11
+        ],
+        [
+          14,
+          23
+        ],
+        [
+          28,
+          35
+        ],
+        [
+          42,
+          48
+        ],
+        [
+          54,
+          62
+        ],
+        [
+          66,
+          95
+        ]
+      ]
+    ]
+  },
+  "midriver_bench_front": {
+    "id": "midriver_bench_front",
+    "label": "近侧旧船凳",
+    "frame_size": [
+      200,
+      112
+    ],
+    "anchor": [
+      0,
+      112
+    ],
+    "anchor_type": "左下接画边",
+    "frames": 1,
+    "frame_names": [
+      "凳面遮膝"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      200,
+      112
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_bench_front/midriver_bench_front.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        200,
+        112
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/分件/midriver_bench_front/midriver_bench_front.png"
+    ],
+    "origin": "F 批 5-2 船内近景",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/生成母稿/旧舟近侧木凳.png",
+    "source_ltrb": [
+      [
+        76,
+        -12,
+        1651,
+        888
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        3,
+        194,
+        112
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/时序/ch05_sc02_midriver.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          95
+        ]
+      ]
+    ]
+  }
+}

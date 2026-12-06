@@ -1,0 +1,85 @@
+{
+  "river": {
+    "master": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/月下河湾.png",
+    "size": [
+      1817,
+      866
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/第四章孟婆庄-v0.0.1/场景/ch04_sc06_mengpo_house.png",
+      "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc01_ferry_return.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Use case: original retro pixel art background plate for our own side-scrolling Chinese ghost-tale game. Image 1 is a reference for the night colour and period at Meng Po's riverside soup house. Image 2 is the ferry scene that this river will lead to. Repaint only the empty distant landscape behind the house as an independent, 2.1:1 ultra wide horizontal full bleed parallax layer, unbroken left to right. Night, a few moments before dawn, poetic and extraordinarily quiet. Banded indigo sky with one small faded pale pewter moon half behind a slender ink cloud at x=27%, y=29%, moon diameter just 6% of picture height, thin broken dim reflection on water directly below it. Elegant asymmetrical ink-wash mountain silhouettes, broad layers in far mist, low rounded Chinese river hills with a little low saddle on the left. Bands of horizontal cool mist at the feet of the mountains. A tiny distant line of sleeping traditional roof silhouettes on the far left bank, barely visible. Horizon / far shore at 55% height. Bottom 45% ENTIRELY broad dark calm blue river, flat fine slightly broken horizontal ripples, especially dark and simple near bottom. Colours tightly limited to deep navy ink #0D1117 #171E27 #1e2e43 #283a54 #2d405c #3a4e6c #475b77 #5d728c, muted moon #798590. Keep the saturated midnight calm and shapes simple. Hand-placed pixel clusters, stepped edges, intentional dark shapes, minimal selective dithering, authentic 16-bit side-on panoramic game backdrop, no digital painting brushwork. No foreground, no near shore or plants, NO tree framing the view, NO building in front, no interior or roof overhang, no people, no animals, no fire or lit windows, no boat, no props, no light beams, no text or logo, no borders.",
+    "generator": "imagegen"
+  },
+  "porch": {
+    "master": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/河岸灶棚.png",
+    "size": [
+      1921,
+      819
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/第四章孟婆庄-v0.0.1/场景/ch04_sc06_mengpo_house.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: precise object edit for a side-view pixel game environment. Image 1 is the exact architectural style reference from our own game. Extract and rebuild ONLY the riverside soup-hut architecture as one clean transparent cutout against true alpha. Wide landscape canvas aspect 2.35:1. Show a full traditional rural Chinese open-front winter kitchen shelter from straight across in orthographic elevation, basically like the structure at upper right in image 1. Across the whole top is a low sweeping weathered blue-gray clay tile roof with subtly upturned tips and a scatter of dry golden straw caught between the tiles, long almost horizontal eave, humble dark mortise joints. Shadowed rafters with three restrained cloud-shaped bracket silhouettes. ONE dark narrow support post on a small stone pedestal at the extreme LEFT (6% from edge); a SECOND post and a plain aged clay plaster kitchen back wall occupy only the RIGHTMOST 34%, one little rectangular bamboo roll blind and a pair of unlit brown bottle gourds very high near the right. Soft muted, amber low reflected light against bottom of the wall from the stove which WILL BE ADDED SEPARATELY. Wide empty transparent opening from x=9% to x=65% below the eaves ALL THE WAY DOWN THROUGH the bottom. The entire middle and left must be an empty transparent gap with NO supports or cross bars below the roof. Leave air, a vast hollow bay for the scene assembly. All feet at one horizontal bottom line. The roof occupies just the top 32% of the image height. NO FLOOR OR GROUND. No fire itself, stove, cauldron, table, chair, railing, mist, light source, lamp, landscape, sky, characters, text, UI, or cast shadow. Sprite with clean pixel-edged silhouette, fully in frame with margins, no logos. A restrained 16-bit pixel art tile asset with clean contiguous clusters. Night ink navy #0D1117 #171e27 #1e2e43 #283a54, aged wood #2f262a #47393c #6d5349 and muted ember #b67c54 on the right only. Deep quiet shadows. Match the reference, avoid ornate temple embellishment, avoid busy details.",
+    "generator": "imagegen"
+  },
+  "idle": {
+    "master": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/魂身空手四姿.png",
+    "size": [
+      2079,
+      756
+    ],
+    "refs": [
+      "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_sheet.png",
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/soul_terrace_reach/soul_terrace_reach_sheet.png",
+      "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_sheet.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: transparent character sprite sheet for our side-scrolling Chinese ghost story game. Edit image 1, our quiet blue ghost protagonist in the THIRD position, keeping exact character identity and scale and pixel-art style. Image 2 and 3 are the same hero and references for proportion, costume, color and clean edges. Generate a single isolated horizontal sprite sheet on TRANSPARENT alpha. EXACTLY FOUR full-body drawings, side by side in one row in a wide 2.75:1 image, equal spacing in four equal invisible cells. Same person in all four, first center at 12.5%, second at 37.5%, third at 62.5%, fourth at 87.5%. No overlap, matching ground line, head size, height and planted boots. Slim young adult male small blue-gray spirit in historical Chinese dark indigo crossover robe with medium gray-blue sleeve bands, dark belt, long split hem, cloth-wrapped boots, black topknot with ribbon tails blowing gently to the LEFT and pale blue profile face. Subtle melancholy. Faces RIGHT in the first three drawings. Both arms MUST hang down, near and far hand visibly SEPARATE on left and right OUTSIDE the body silhouette, pale empty hands BELOW the dark belt at thigh height with a small clear notch of transparent air by the hip. No hand or forearm lifted at all. Frame 1 feet come to rest, chin forward; frame 2 head dips a little, shoulders soften, loose fingers show, both hands down. Frame 3 lowers his gaze towards a bowl at his waist to the right, shoulders bow, arms remain trailing straight down and empty. Frame 4 shoulders and legs turn a little away toward LEFT but head turns back over right shoulder to look to the right, wrists kept low. Quiet body acting. Retro 2D game sprites from a 96x96 grid, flat strict side elevation. Very readable, precise angular pixel clusters, no gradients, no glow, no aura, no shadows, no ground. ONLY the four figures. Limited nocturnal palette #0d1117 #171e27 #1e2e43 #283a54 #2d405c #3a4e6c #475b77 #5d728c #798590 #b0bfca #dae5eb. No objects, no bowl, no light source, no text, no numbers, no dividers, no borders.",
+    "generator": "imagegen"
+  },
+  "steam": {
+    "master": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/炉气六态.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/hearth_soup_steam/hearth_soup_steam.png",
+      "docs/assets/art/源文件/第四章孟婆庄-v0.0.1/分件/mengpo_brick_hearth/mengpo_brick_hearth.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: game VFX sprite sheet edit. Image 1 is our existing single wisp of soup steam, image 2 the stove it rises from. Make a clean transparent horizontal sprite strip with precisely SIX evenly spaced individual drawings of one gently rising wisp of hot-water vapour for a 2D retro pixel art game. 3:1 landscape. ALL SIX CELLS IN ONE ROW with equal empty margins. Each has a narrow gently bending S-shaped open tendril rising from the BOTTOM CENTER of its invisible frame to near the top, leans a little left, tapers to a few loose wisps. Keep each tendril slender and separate with organic negative space. Six phases of the same continuous looping boil, hand animate the shapes in succession, the first small curl travels upwards with the second curl forming below it, tip dissolves leaving the next curl, final stage loops into first. NOT identical repetition. A minimal traditional Chinese brushstroke cloud shape transcribed into restrained 16-bit pixel clusters, softly broken edge steps and 2 small detached flecks at most at the top. Only use cool pale slate #798590 #b0bfca #5d728c, no dark outline, no warm colours, no bright white. No shaded object, no flames, no cartoon puffs, no vessel, no exhaust, no stove, no water, no ground, no arrows or numbers. Absolutely transparent background with empty transparent gutters, no borders or drop shadow.",
+    "generator": "imagegen"
+  },
+  "willow": {
+    "master": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/渡口老柳.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc01_ferry_return.png",
+      "docs/assets/art/设计稿/第四章孟婆庄-v0.0.1/场景/ch04_sc06_mengpo_house.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: edit the framing willow in reference 1 from the next ferry scene of our game, match the coloring and visual economy of reference 2, a moonlit Chinese night house scene. Deliver a single isolated PNG cutout sprite with genuine alpha. A beautiful aged Chinese winter willow at the left edge of a horizontal side-scroller, black-blue ink silhouette with restrained slate blue broken rim light; a crooked weathered trunk growing from a very small river rock and three little groups of sedge at bottom left, trunk goes UP THE LEFT MARGIN, then twists and reaches RIGHT as a sparse high archway framing the top edge. A few gracefully tapered hanging clusters of long thin willow leaves like ink calligraphy. A single L-shaped composition. The bottom right THREE QUARTERS is fully transparent air for the river, leave a big open transparent bay across the middle to see a moon added separately. Very dark, clustered pixels, natural gestural contours, clean flat side view. Clear silhouette for a 340 px wide in-game sprite, limited value steps, matte navy ink #0d1117 #171e27 #1e2e43 #283a54 #2d405c, no warm hues. Quiet traditional Chinese zhiguai game, not high fantasy. Tree only. Transparent background, no sky, water, moon, halo, mist, snow, buildings, lanterns, pots, characters, scenery through gaps or text. Square artboard, full object visible.",
+    "generator": "imagegen"
+  },
+  "basket": {
+    "master": "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/生成母稿/灶边竹箩.png",
+    "size": [
+      1654,
+      951
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/第四章孟婆庄-v0.0.1/场景/ch04_sc06_mengpo_house.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: precise asset extraction from image 1, a side scrolling ancient Chinese pixel game. Repaint ONLY the little dark brown woven kitchen basket on the left of the low table right of the elderly woman. Deliver one isolated very simple retro 16-bit pixel-art prop for a Chinese riverside soup kitchen on a winter night. A shallow weathered oval wicker provision basket, dark inside with a single old wooden rice paddle resting diagonally across its far rim, handle pointing right, NO second bowl. Low profile, no carrying handle. Only a couple of chunky horizontal bands and vertical woven strokes, restrained coppery lighting on right rim, deep cool shadows on left, NO details smaller than a pixel at 66x38 resolution. Straight side elevation, just able to see narrow top ellipse. Large centered, entire basket visible. Dark blue-black, aged umber, light sienna edge on right, desaturated #171e27 #2f262a #47393c #6d5349 #866c64. No floor, no table, no smoke, no people, no writing, no HUD, no sparkles, no detached props, no background, no ground shadow; true transparent alpha.",
+    "generator": "imagegen"
+  }
+}

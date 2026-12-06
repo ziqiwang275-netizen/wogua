@@ -1,0 +1,43 @@
+{
+  "scene": "ch05_sc02_midriver",
+  "projection": "固定船内近景，横向构图，右向视线",
+  "canvas": [
+    960,
+    540
+  ],
+  "anchor": "左上为原点，向右向下递增，底边允许 y=高度",
+  "plate": "docs/assets/art/源文件/F批-江心垂首与暗影-v0.0.1/环境/plates.json",
+  "boat_and_seated_at_rest": {
+    "midriver_skiff_interior": [
+      0,
+      540
+    ],
+    "keeper_midriver_seated": [
+      344,
+      375
+    ],
+    "midriver_bench_front": [
+      0,
+      540
+    ]
+  },
+  "head_neck_anchor": "后颈随船身升沉，垂首向右下小移",
+  "ripples": "按 water_strips_y_h_dx 逐行取样，未列出的行为空。",
+  "layers_bottom_to_top": [
+    "01 江天",
+    "02 贴岸薄雾",
+    "03 江流",
+    "04 水中暗影",
+    "05 浮纹",
+    "06 旧渡舟",
+    "07 归人",
+    "08 近凳"
+  ],
+  "focus_crop_ltrb": [
+    90,
+    52,
+    570,
+    432
+  ],
+  "reference": "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc02_midriver.png"
+}

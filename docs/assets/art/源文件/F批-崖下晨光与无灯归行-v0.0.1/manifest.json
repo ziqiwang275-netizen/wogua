@@ -1,0 +1,111 @@
+{
+  "id": "ch05_sc03_cliff_dawn",
+  "level": "5-3 崖下",
+  "batch": "F批-崖下晨光与无灯归行-v0.0.1",
+  "version": "0.0.1",
+  "date": "2026-12-06",
+  "stage": "F 批横版卷轴动作样板，待人工审，未接入游戏",
+  "canvas": [
+    960,
+    540
+  ],
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "palette_name": "D09 夜路32色 v0.0.7",
+  "parts": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/parts.json",
+  "environment": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/环境/plates.json",
+  "layout": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/环境/ch05_sc03_cliff_dawn_layout.json",
+  "timing": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/时序/ch05_sc03_cliff_dawn.json",
+  "luma": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/时序/ch05_sc03_cliff_dawn_light.json",
+  "layers": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分层/ch05_sc03_cliff_dawn.ora",
+  "merged": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/合成母稿/ch05_sc03_cliff_dawn.png",
+  "prompts": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/生成提示.json",
+  "notes": "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/分件与动作说明.md",
+  "full": "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/ch05_sc03_cliff_dawn.png",
+  "frames": 160,
+  "duration_ms": 16000,
+  "keys": [
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/ch05_sc03_cliff_dawn_before.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/关键帧/ch05_sc03_cliff_dawn_012.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/关键帧/ch05_sc03_cliff_dawn_019.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/关键帧/ch05_sc03_cliff_dawn_026.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/关键帧/ch05_sc03_cliff_dawn_034.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/关键帧/ch05_sc03_cliff_dawn_042.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/关键帧/ch05_sc03_cliff_dawn_050.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/关键帧/ch05_sc03_cliff_dawn_059.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/关键帧/ch05_sc03_cliff_dawn_066.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/关键帧/ch05_sc03_cliff_dawn_069.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/关键帧/ch05_sc03_cliff_dawn_081.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/ch05_sc03_cliff_dawn.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/关键帧/ch05_sc03_cliff_dawn_116.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/关键帧/ch05_sc03_cliff_dawn_136.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/ch05_sc03_cliff_dawn_after.png"
+  ],
+  "boards": [
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/ch05_sc03_cliff_dawn_compare.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/ch05_sc03_cliff_dawn_beats.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/ch05_sc03_cliff_dawn_transition.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/ch05_sc03_cliff_dawn_scroll.png"
+  ],
+  "previews": [
+    {
+      "file": "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/ch05_sc03_cliff_dawn.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 160,
+      "ms_per_frame": 100
+    },
+    {
+      "file": "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/ch05_sc03_cliff_dawn_side.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 160,
+      "ms_per_frame": 100
+    },
+    {
+      "file": "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/ch05_sc03_cliff_dawn_actions.gif",
+      "size": [
+        960,
+        504
+      ],
+      "frames": 160,
+      "ms_per_frame": 100
+    }
+  ],
+  "refs": [
+    "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch05_sc03_cliff_dawn.png",
+    "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc04_cliff_night/ch01_sc04_cliff_night_02.png",
+    "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch01_sc04_cliff_night.ora",
+    "docs/assets/art/源文件/两次崖下-v0.0.1/分层/ch05_sc03_cliff_dawn.ora",
+    "docs/assets/art/设计稿/F批-江心垂首与暗影-v0.0.1/ch05_sc02_midriver_after.png",
+    "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/manifest.json",
+    "docs/assets/art/源文件/两次崖下-v0.0.1/manifest.json",
+    "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/场景/ch05_sc04_closed_hall.png"
+  ],
+  "new_parts": [
+    "cliff_passage_right",
+    "cliff_dawn_near_slab",
+    "cliff_dawn_slab_light",
+    "cliff_dawn_foot_rocks",
+    "cliff_dawn_foot_light"
+  ],
+  "reused_parts": [
+    "terrace_valley_mist",
+    "cliff_overhang_strata",
+    "keeper_cliff_walk_left",
+    "cliff_return_contact"
+  ],
+  "next": "5-4 祠堂",
+  "atmosphere": "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/氛围样板/ch05_sc03_cliff_dawn_氛围全幅_晨光落岩.png",
+  "atmosphere_frame": 87,
+  "review_crops": [
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/审图/ch05_sc03_cliff_dawn_审查_720p_同点局部.png",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/审图/ch05_sc03_cliff_dawn_审查_1080p_同点局部.png"
+  ],
+  "trial_path": "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/备选",
+  "trial_assets": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/备选/薄光与路面试排/试排分件参数.json",
+  "rejected_master_note": "旧石路试拼留档，正式版本用原路接边。两块岩石先试薄光，终稿取晨光版。"
+}

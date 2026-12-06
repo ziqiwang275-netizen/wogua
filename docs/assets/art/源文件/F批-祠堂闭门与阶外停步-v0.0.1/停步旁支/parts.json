@@ -1,0 +1,850 @@
+{
+  "young_guide_walk": {
+    "id": "young_guide_walk",
+    "label": "年轻人迈步",
+    "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_sheet.png",
+    "cells": [
+      "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_00.png",
+      "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_01.png",
+      "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_02.png",
+      "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_03.png"
+    ],
+    "frame_size": [
+      88,
+      112
+    ],
+    "sheet_size": [
+      352,
+      112
+    ],
+    "frames": 4,
+    "anchor": [
+      44,
+      106
+    ],
+    "facing": "左",
+    "frame_ms": [
+      150,
+      145,
+      150,
+      145
+    ],
+    "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人走停.png",
+    "lantern_grip": [
+      [
+        22,
+        48
+      ],
+      [
+        24,
+        48
+      ],
+      [
+        24,
+        50
+      ],
+      [
+        24,
+        48
+      ]
+    ],
+    "origin": "3-1 官道",
+    "reuse": true,
+    "rects_xywh": [
+      [
+        0,
+        0,
+        88,
+        112
+      ],
+      [
+        88,
+        0,
+        88,
+        112
+      ],
+      [
+        176,
+        0,
+        88,
+        112
+      ],
+      [
+        264,
+        0,
+        88,
+        112
+      ]
+    ],
+    "playback": "循环",
+    "anchor_type": "双脚之间",
+    "alpha_bounds_ltrb": [
+      [
+        13,
+        10,
+        66,
+        106
+      ],
+      [
+        21,
+        10,
+        59,
+        106
+      ],
+      [
+        16,
+        10,
+        72,
+        106
+      ],
+      [
+        21,
+        10,
+        59,
+        106
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall_passing.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          98,
+          99
+        ],
+        [
+          104,
+          105
+        ],
+        [
+          110,
+          111
+        ],
+        [
+          116,
+          117
+        ],
+        [
+          122,
+          123
+        ],
+        [
+          128,
+          129
+        ],
+        [
+          134,
+          135
+        ],
+        [
+          140,
+          141
+        ],
+        [
+          146,
+          147
+        ],
+        [
+          152,
+          153
+        ],
+        [
+          158,
+          159
+        ],
+        [
+          164,
+          165
+        ],
+        [
+          170,
+          171
+        ],
+        [
+          176,
+          177
+        ],
+        [
+          182,
+          183
+        ],
+        [
+          188,
+          189
+        ],
+        [
+          194,
+          195
+        ]
+      ],
+      [
+        [
+          100,
+          100
+        ],
+        [
+          106,
+          106
+        ],
+        [
+          112,
+          112
+        ],
+        [
+          118,
+          118
+        ],
+        [
+          124,
+          124
+        ],
+        [
+          130,
+          130
+        ],
+        [
+          136,
+          136
+        ],
+        [
+          142,
+          142
+        ],
+        [
+          148,
+          148
+        ],
+        [
+          154,
+          154
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          166,
+          166
+        ],
+        [
+          172,
+          172
+        ],
+        [
+          178,
+          178
+        ],
+        [
+          184,
+          184
+        ],
+        [
+          190,
+          190
+        ],
+        [
+          196,
+          196
+        ]
+      ],
+      [
+        [
+          101,
+          102
+        ],
+        [
+          107,
+          108
+        ],
+        [
+          113,
+          114
+        ],
+        [
+          119,
+          120
+        ],
+        [
+          125,
+          126
+        ],
+        [
+          131,
+          132
+        ],
+        [
+          137,
+          138
+        ],
+        [
+          143,
+          144
+        ],
+        [
+          149,
+          150
+        ],
+        [
+          155,
+          156
+        ],
+        [
+          161,
+          162
+        ],
+        [
+          167,
+          168
+        ],
+        [
+          173,
+          174
+        ],
+        [
+          179,
+          180
+        ],
+        [
+          185,
+          186
+        ],
+        [
+          191,
+          192
+        ],
+        [
+          197,
+          198
+        ]
+      ],
+      [
+        [
+          103,
+          103
+        ],
+        [
+          109,
+          109
+        ],
+        [
+          115,
+          115
+        ],
+        [
+          121,
+          121
+        ],
+        [
+          127,
+          127
+        ],
+        [
+          133,
+          133
+        ],
+        [
+          139,
+          139
+        ],
+        [
+          145,
+          145
+        ],
+        [
+          151,
+          151
+        ],
+        [
+          157,
+          157
+        ],
+        [
+          163,
+          163
+        ],
+        [
+          169,
+          169
+        ],
+        [
+          175,
+          175
+        ],
+        [
+          181,
+          181
+        ],
+        [
+          187,
+          187
+        ],
+        [
+          193,
+          193
+        ]
+      ]
+    ],
+    "frame_names": [
+      "年轻人迈步 00",
+      "年轻人迈步 01",
+      "年轻人迈步 02",
+      "年轻人迈步 03"
+    ]
+  },
+  "young_paper_lantern": {
+    "id": "young_paper_lantern",
+    "label": "年轻人新六角灯",
+    "sheet": "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_sheet.png",
+    "cells": [
+      "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_00.png",
+      "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_01.png",
+      "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_02.png"
+    ],
+    "frame_size": [
+      28,
+      36
+    ],
+    "sheet_size": [
+      84,
+      36
+    ],
+    "frames": 3,
+    "anchor": [
+      14,
+      3
+    ],
+    "facing": "正侧",
+    "frame_ms": [
+      270,
+      300,
+      0
+    ],
+    "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/两灯与竹铃.png",
+    "frame_names": [
+      "点亮",
+      "火芯微动",
+      "熄灯留壳"
+    ],
+    "origin": "3-1 官道",
+    "reuse": true,
+    "rects_xywh": [
+      [
+        0,
+        0,
+        28,
+        36
+      ],
+      [
+        28,
+        0,
+        28,
+        36
+      ],
+      [
+        56,
+        0,
+        28,
+        36
+      ]
+    ],
+    "playback": "亮灯两格循环，第 02 格熄灯保持，本镜未用",
+    "anchor_type": "灯柄与手心",
+    "alpha_bounds_ltrb": [
+      [
+        5,
+        3,
+        24,
+        32
+      ],
+      [
+        5,
+        3,
+        24,
+        32
+      ],
+      [
+        5,
+        3,
+        24,
+        32
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall_passing.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          98,
+          100
+        ],
+        [
+          104,
+          106
+        ],
+        [
+          110,
+          112
+        ],
+        [
+          116,
+          118
+        ],
+        [
+          122,
+          124
+        ],
+        [
+          128,
+          130
+        ],
+        [
+          134,
+          136
+        ],
+        [
+          140,
+          142
+        ],
+        [
+          146,
+          148
+        ],
+        [
+          152,
+          154
+        ],
+        [
+          158,
+          160
+        ],
+        [
+          164,
+          166
+        ],
+        [
+          170,
+          172
+        ],
+        [
+          176,
+          178
+        ],
+        [
+          182,
+          184
+        ],
+        [
+          188,
+          190
+        ],
+        [
+          194,
+          195
+        ]
+      ],
+      [
+        [
+          101,
+          103
+        ],
+        [
+          107,
+          109
+        ],
+        [
+          113,
+          115
+        ],
+        [
+          119,
+          121
+        ],
+        [
+          125,
+          127
+        ],
+        [
+          131,
+          133
+        ],
+        [
+          137,
+          139
+        ],
+        [
+          143,
+          145
+        ],
+        [
+          149,
+          151
+        ],
+        [
+          155,
+          157
+        ],
+        [
+          161,
+          163
+        ],
+        [
+          167,
+          169
+        ],
+        [
+          173,
+          175
+        ],
+        [
+          179,
+          181
+        ],
+        [
+          185,
+          187
+        ],
+        [
+          191,
+          193
+        ]
+      ],
+      []
+    ]
+  },
+  "young_guide_light_halo": {
+    "id": "young_guide_light_halo",
+    "label": "新灯纸罩近光",
+    "sheet": "docs/assets/art/源文件/全篇共用分件/young_guide_light_halo/v0.0.1/young_guide_light_halo.png",
+    "cells": [
+      "docs/assets/art/源文件/全篇共用分件/young_guide_light_halo/v0.0.1/young_guide_light_halo.png"
+    ],
+    "frame_size": [
+      68,
+      74
+    ],
+    "sheet_size": [
+      68,
+      74
+    ],
+    "frames": 1,
+    "anchor": [
+      34,
+      37
+    ],
+    "facing": "无方向",
+    "frame_ms": [
+      0
+    ],
+    "parent": "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_sheet.png",
+    "alpha": "连续透明光效；场景合成量化至 D09",
+    "origin": "3-1 官道",
+    "reuse": true,
+    "rects_xywh": [
+      [
+        0,
+        0,
+        68,
+        74
+      ]
+    ],
+    "playback": "静态或状态保持",
+    "anchor_type": "灯罩中心",
+    "alpha_bounds_ltrb": [
+      [
+        1,
+        1,
+        68,
+        74
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall_passing.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          96,
+          197
+        ]
+      ]
+    ],
+    "frame_names": [
+      "新灯纸罩近光 00"
+    ]
+  },
+  "road_soul_headwrap": {
+    "id": "road_soul_headwrap",
+    "label": "包头布魂",
+    "sheet": "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_sheet.png",
+    "cells": [
+      "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_00.png",
+      "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_01.png"
+    ],
+    "frame_size": [
+      64,
+      88
+    ],
+    "sheet_size": [
+      128,
+      88
+    ],
+    "frames": 2,
+    "anchor": [
+      32,
+      81
+    ],
+    "facing": "左",
+    "frame_ms": [
+      320,
+      370
+    ],
+    "parent": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/生成母稿/年轻人魂队.png",
+    "origin": "3-1 官道",
+    "reuse": true,
+    "rects_xywh": [
+      [
+        0,
+        0,
+        64,
+        88
+      ],
+      [
+        64,
+        0,
+        64,
+        88
+      ]
+    ],
+    "playback": "循环",
+    "anchor_type": "魂底投影",
+    "alpha_bounds_ltrb": [
+      [
+        20,
+        9,
+        44,
+        81
+      ],
+      [
+        20,
+        9,
+        44,
+        81
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall_passing.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          111,
+          111
+        ],
+        [
+          116,
+          119
+        ],
+        [
+          124,
+          127
+        ],
+        [
+          132,
+          135
+        ],
+        [
+          140,
+          143
+        ],
+        [
+          148,
+          151
+        ],
+        [
+          156,
+          159
+        ],
+        [
+          164,
+          167
+        ],
+        [
+          172,
+          175
+        ],
+        [
+          180,
+          183
+        ],
+        [
+          188,
+          191
+        ],
+        [
+          196,
+          199
+        ],
+        [
+          204,
+          207
+        ]
+      ],
+      [
+        [
+          112,
+          115
+        ],
+        [
+          120,
+          123
+        ],
+        [
+          128,
+          131
+        ],
+        [
+          136,
+          139
+        ],
+        [
+          144,
+          147
+        ],
+        [
+          152,
+          155
+        ],
+        [
+          160,
+          163
+        ],
+        [
+          168,
+          171
+        ],
+        [
+          176,
+          179
+        ],
+        [
+          184,
+          187
+        ],
+        [
+          192,
+          195
+        ],
+        [
+          200,
+          203
+        ],
+        [
+          208,
+          208
+        ]
+      ]
+    ],
+    "frame_names": [
+      "包头布魂 00",
+      "包头布魂 01"
+    ]
+  }
+}

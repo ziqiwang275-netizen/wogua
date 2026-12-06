@@ -1,0 +1,1483 @@
+{
+  "terrace_valley_mist": {
+    "id": "terrace_valley_mist",
+    "label": "山脚薄雾",
+    "frame_size": [
+      720,
+      88
+    ],
+    "frames": 1,
+    "anchor": [
+      360,
+      44
+    ],
+    "anchor_type": "雾带中心",
+    "sheet_size": [
+      720,
+      88
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "侧视",
+    "frame_names": [
+      "山脚薄雾"
+    ],
+    "origin": "4-4 起沿用的薄雾",
+    "reuse": true,
+    "playback": "静态，按状态显示",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/山脚低雾.png",
+    "source_ltrb": [
+      [
+        0,
+        268,
+        2096,
+        524
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        720,
+        88
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        29,
+        13,
+        685,
+        72
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ]
+  },
+  "keeper_cliff_walk_left": {
+    "id": "keeper_cliff_walk_left",
+    "label": "归人 · 无灯左行",
+    "frame_size": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      79
+    ],
+    "anchor_type": "足底投影",
+    "frames": 8,
+    "frame_names": [
+      "左行 00",
+      "左行 01",
+      "左行 02",
+      "左行 03",
+      "左行 04",
+      "左行 05",
+      "左行 06",
+      "左行 07"
+    ],
+    "frame_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "sheet_size": [
+      768,
+      96
+    ],
+    "facing": "左",
+    "sheet": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ],
+      [
+        384,
+        0,
+        96,
+        96
+      ],
+      [
+        480,
+        0,
+        96,
+        96
+      ],
+      [
+        576,
+        0,
+        96,
+        96
+      ],
+      [
+        672,
+        0,
+        96,
+        96
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_00.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_01.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_02.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_03.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_04.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_05.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_06.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_07.png"
+    ],
+    "origin": "5-3 崖下，无灯朝左原帧",
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_sheet.png",
+    "source_ltrb": [
+      [
+        96,
+        0,
+        0,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        192,
+        96
+      ],
+      [
+        384,
+        0,
+        288,
+        96
+      ],
+      [
+        480,
+        0,
+        384,
+        96
+      ],
+      [
+        576,
+        0,
+        480,
+        96
+      ],
+      [
+        672,
+        0,
+        576,
+        96
+      ],
+      [
+        768,
+        0,
+        672,
+        96
+      ]
+    ],
+    "playback": "步行循环，末步减速，脚点不越过台阶",
+    "source_flip_h": true,
+    "source_id": "temple_keeper_walk",
+    "alpha_bounds_ltrb": [
+      [
+        39,
+        18,
+        64,
+        79
+      ],
+      [
+        35,
+        18,
+        63,
+        79
+      ],
+      [
+        35,
+        18,
+        63,
+        79
+      ],
+      [
+        39,
+        18,
+        63,
+        79
+      ],
+      [
+        39,
+        18,
+        64,
+        79
+      ],
+      [
+        38,
+        18,
+        63,
+        79
+      ],
+      [
+        38,
+        18,
+        63,
+        79
+      ],
+      [
+        39,
+        18,
+        63,
+        79
+      ]
+    ],
+    "events": [
+      {
+        "cell": 0,
+        "event": "步态起点"
+      },
+      {
+        "cell": 4,
+        "event": "减速时回收步距"
+      }
+    ],
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          32,
+          32
+        ],
+        [
+          40,
+          40
+        ],
+        [
+          48,
+          48
+        ],
+        [
+          56,
+          56
+        ],
+        [
+          64,
+          64
+        ],
+        [
+          72,
+          72
+        ]
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          33,
+          33
+        ],
+        [
+          41,
+          41
+        ],
+        [
+          49,
+          49
+        ],
+        [
+          57,
+          57
+        ],
+        [
+          65,
+          65
+        ],
+        [
+          73,
+          73
+        ]
+      ],
+      [
+        [
+          2,
+          2
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          34,
+          34
+        ],
+        [
+          42,
+          42
+        ],
+        [
+          50,
+          50
+        ],
+        [
+          58,
+          58
+        ],
+        [
+          66,
+          66
+        ],
+        [
+          74,
+          75
+        ]
+      ],
+      [
+        [
+          3,
+          3
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          35,
+          35
+        ],
+        [
+          43,
+          43
+        ],
+        [
+          51,
+          51
+        ],
+        [
+          59,
+          59
+        ],
+        [
+          67,
+          67
+        ],
+        [
+          76,
+          77
+        ]
+      ],
+      [
+        [
+          4,
+          4
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          28,
+          28
+        ],
+        [
+          36,
+          36
+        ],
+        [
+          44,
+          44
+        ],
+        [
+          52,
+          52
+        ],
+        [
+          60,
+          60
+        ],
+        [
+          68,
+          68
+        ],
+        [
+          78,
+          79
+        ]
+      ],
+      [
+        [
+          5,
+          5
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          37,
+          37
+        ],
+        [
+          45,
+          45
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          61,
+          61
+        ],
+        [
+          69,
+          69
+        ]
+      ],
+      [
+        [
+          6,
+          6
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          38,
+          38
+        ],
+        [
+          46,
+          46
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          62,
+          62
+        ],
+        [
+          70,
+          70
+        ]
+      ],
+      [
+        [
+          7,
+          7
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          39,
+          39
+        ],
+        [
+          47,
+          47
+        ],
+        [
+          55,
+          55
+        ],
+        [
+          63,
+          63
+        ],
+        [
+          71,
+          71
+        ]
+      ]
+    ]
+  },
+  "ancestral_hall_closed": {
+    "id": "ancestral_hall_closed",
+    "label": "祠堂 · 闭门立面与台阶",
+    "frame_size": [
+      400,
+      336
+    ],
+    "sheet_size": [
+      400,
+      336
+    ],
+    "anchor": [
+      200,
+      332
+    ],
+    "anchor_type": "阶下台基底线中心",
+    "frames": 1,
+    "frame_names": [
+      "门扇闭合"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/ancestral_hall_closed/ancestral_hall_closed.png",
+    "cells": [
+      "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/ancestral_hall_closed/ancestral_hall_closed.png"
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        400,
+        336
+      ]
+    ],
+    "facing": "正面",
+    "playback": "静态",
+    "reuse": true,
+    "origin": "5-4 闭门立面原件",
+    "alpha_bounds_ltrb": [
+      [
+        5,
+        4,
+        395,
+        332
+      ]
+    ],
+    "parent": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/ancestral_hall_closed/ancestral_hall_closed_master.png",
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ],
+    "events": []
+  },
+  "hall_courtyard_stones": {
+    "id": "hall_courtyard_stones",
+    "label": "石院 · 横向石板路",
+    "frame_size": [
+      1152,
+      258
+    ],
+    "anchor": [
+      0,
+      119
+    ],
+    "anchor_type": "地面左侧脚线",
+    "frames": 1,
+    "frame_names": [
+      "旧院石板"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      1152,
+      258
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_stones/hall_courtyard_stones.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        1152,
+        258
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_stones/hall_courtyard_stones.png"
+    ],
+    "origin": "F 批 5-4 祠堂",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/生成母稿/朝晨石院横卷.png",
+    "source_ltrb": [
+      [
+        0,
+        502,
+        2172,
+        724
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        11,
+        1152,
+        258
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ],
+    "events": []
+  },
+  "hall_courtyard_rocks": {
+    "id": "hall_courtyard_rocks",
+    "label": "前景 · 岩石与蕨影",
+    "frame_size": [
+      1216,
+      120
+    ],
+    "anchor": [
+      0,
+      120
+    ],
+    "anchor_type": "贴近画面左下",
+    "frames": 1,
+    "frame_names": [
+      "前沿低石"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      1216,
+      120
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_rocks/hall_courtyard_rocks.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        1216,
+        120
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_rocks/hall_courtyard_rocks.png"
+    ],
+    "origin": "F 批 5-4 祠堂",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/生成母稿/院前石丛与蕨影.png",
+    "source_ltrb": [
+      [
+        0,
+        430,
+        2172,
+        724
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        11,
+        1216,
+        120
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ],
+    "events": []
+  },
+  "hall_courtyard_reeds": {
+    "id": "hall_courtyard_reeds",
+    "label": "近景 · 秋草风过",
+    "frame_size": [
+      116,
+      94
+    ],
+    "anchor": [
+      58,
+      89
+    ],
+    "anchor_type": "石根底线",
+    "frames": 4,
+    "frame_names": [
+      "静立",
+      "轻偏",
+      "风过",
+      "回正"
+    ],
+    "frame_ms": [
+      900,
+      400,
+      500,
+      600
+    ],
+    "sheet_size": [
+      464,
+      94
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_reeds/hall_courtyard_reeds_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        116,
+        94
+      ],
+      [
+        116,
+        0,
+        116,
+        94
+      ],
+      [
+        232,
+        0,
+        116,
+        94
+      ],
+      [
+        348,
+        0,
+        116,
+        94
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_reeds/hall_courtyard_reeds_00.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_reeds/hall_courtyard_reeds_01.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_reeds/hall_courtyard_reeds_02.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_courtyard_reeds/hall_courtyard_reeds_03.png"
+    ],
+    "origin": "F 批 5-4 祠堂",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/生成母稿/阶外秋草四态.png",
+    "source_ltrb": [
+      [
+        42,
+        190,
+        506,
+        566
+      ],
+      [
+        585,
+        190,
+        1049,
+        566
+      ],
+      [
+        1128,
+        190,
+        1592,
+        566
+      ],
+      [
+        1671,
+        190,
+        2135,
+        566
+      ]
+    ],
+    "playback": "间歇循环，石头位置固定，风过后归位",
+    "events": [
+      {
+        "cell": 2,
+        "event": "草梢最左"
+      }
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        19,
+        5,
+        101,
+        89
+      ],
+      [
+        15,
+        5,
+        102,
+        89
+      ],
+      [
+        8,
+        6,
+        104,
+        89
+      ],
+      [
+        19,
+        5,
+        102,
+        89
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          8
+        ],
+        [
+          12,
+          32
+        ],
+        [
+          36,
+          44
+        ],
+        [
+          48,
+          56
+        ],
+        [
+          60,
+          68
+        ],
+        [
+          72,
+          80
+        ],
+        [
+          84,
+          92
+        ],
+        [
+          96,
+          104
+        ],
+        [
+          108,
+          116
+        ],
+        [
+          120,
+          128
+        ],
+        [
+          132,
+          139
+        ]
+      ],
+      [
+        [
+          1,
+          4
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          21,
+          28
+        ],
+        [
+          33,
+          36
+        ],
+        [
+          45,
+          48
+        ],
+        [
+          57,
+          60
+        ],
+        [
+          69,
+          72
+        ],
+        [
+          81,
+          84
+        ],
+        [
+          93,
+          96
+        ],
+        [
+          105,
+          108
+        ],
+        [
+          117,
+          120
+        ],
+        [
+          129,
+          132
+        ]
+      ],
+      [
+        [
+          4,
+          9
+        ],
+        [
+          13,
+          17
+        ],
+        [
+          25,
+          33
+        ],
+        [
+          37,
+          41
+        ],
+        [
+          49,
+          53
+        ],
+        [
+          61,
+          65
+        ],
+        [
+          73,
+          77
+        ],
+        [
+          85,
+          89
+        ],
+        [
+          97,
+          101
+        ],
+        [
+          109,
+          113
+        ],
+        [
+          121,
+          125
+        ],
+        [
+          133,
+          137
+        ]
+      ],
+      [
+        [
+          7,
+          15
+        ],
+        [
+          18,
+          23
+        ],
+        [
+          30,
+          35
+        ],
+        [
+          42,
+          47
+        ],
+        [
+          54,
+          59
+        ],
+        [
+          66,
+          71
+        ],
+        [
+          78,
+          83
+        ],
+        [
+          90,
+          95
+        ],
+        [
+          102,
+          107
+        ],
+        [
+          114,
+          119
+        ],
+        [
+          126,
+          131
+        ],
+        [
+          138,
+          139
+        ]
+      ]
+    ]
+  },
+  "hall_return_foot_shadow": {
+    "id": "hall_return_foot_shadow",
+    "label": "归人 · 脚下暗影",
+    "frame_size": [
+      62,
+      12
+    ],
+    "anchor": [
+      31,
+      7
+    ],
+    "anchor_type": "足底",
+    "frames": 1,
+    "frame_names": [
+      "脚影"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      62,
+      12
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_return_foot_shadow/hall_return_foot_shadow.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        62,
+        12
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_return_foot_shadow/hall_return_foot_shadow.png"
+    ],
+    "origin": "5-4 原分层导出，保留原始 Alpha",
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分层/ch05_sc04_closed_hall.ora",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        62,
+        12
+      ]
+    ],
+    "playback": "静态",
+    "source_layer": "阶前脚影",
+    "alpha_bounds_ltrb": [
+      [
+        1,
+        0,
+        61,
+        12
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ],
+    "events": []
+  },
+  "hall_foundation_shadow": {
+    "id": "hall_foundation_shadow",
+    "label": "祠堂 · 屋基落影",
+    "frame_size": [
+      440,
+      45
+    ],
+    "anchor": [
+      213,
+      25
+    ],
+    "anchor_type": "台基底线中心",
+    "frames": 1,
+    "frame_names": [
+      "屋基落影"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      440,
+      45
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_foundation_shadow/hall_foundation_shadow.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        440,
+        45
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/hall_foundation_shadow/hall_foundation_shadow.png"
+    ],
+    "origin": "5-4 原分层导出，保留原始 Alpha",
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分层/ch05_sc04_closed_hall.ora",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        440,
+        45
+      ]
+    ],
+    "playback": "静态",
+    "source_layer": "屋基落影",
+    "alpha_bounds_ltrb": [
+      [
+        6,
+        1,
+        434,
+        44
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ],
+    "events": []
+  },
+  "keeper_hall_idle_left": {
+    "id": "keeper_hall_idle_left",
+    "label": "归人 · 空手朝左待机",
+    "frame_size": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      79
+    ],
+    "anchor_type": "足底投影",
+    "frames": 4,
+    "frame_names": [
+      "站稳",
+      "呼吸",
+      "肩略起",
+      "肩回落"
+    ],
+    "frame_ms": [
+      333,
+      334,
+      333,
+      333
+    ],
+    "sheet_size": [
+      384,
+      96
+    ],
+    "facing": "左",
+    "sheet": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_00.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_01.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_02.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_03.png"
+    ],
+    "origin": "工程四格 player_idle，按单格转左并导出 D09",
+    "reuse": true,
+    "parent": "assets/art/chr/player/player_idle_00.png",
+    "source_ltrb": [
+      [
+        96,
+        0,
+        0,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        192,
+        96
+      ],
+      [
+        384,
+        0,
+        288,
+        96
+      ]
+    ],
+    "playback": "3 fps 循环，整毫秒取近似值。动图曝光按时序表。",
+    "original_cells": [
+      "assets/art/chr/player/player_idle_00.png",
+      "assets/art/chr/player/player_idle_01.png",
+      "assets/art/chr/player/player_idle_02.png",
+      "assets/art/chr/player/player_idle_03.png"
+    ],
+    "source_flip_h": true,
+    "fps": 3,
+    "events": [
+      {
+        "cell": 0,
+        "event": "站定，持续空手"
+      }
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        36,
+        19,
+        61,
+        79
+      ],
+      [
+        37,
+        19,
+        62,
+        79
+      ],
+      [
+        38,
+        18,
+        63,
+        79
+      ],
+      [
+        37,
+        19,
+        62,
+        79
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          80,
+          82
+        ],
+        [
+          93,
+          96
+        ],
+        [
+          107,
+          109
+        ],
+        [
+          120,
+          122
+        ],
+        [
+          133,
+          136
+        ]
+      ],
+      [
+        [
+          83,
+          86
+        ],
+        [
+          97,
+          99
+        ],
+        [
+          110,
+          112
+        ],
+        [
+          123,
+          126
+        ],
+        [
+          137,
+          139
+        ]
+      ],
+      [
+        [
+          87,
+          89
+        ],
+        [
+          100,
+          102
+        ],
+        [
+          113,
+          116
+        ],
+        [
+          127,
+          129
+        ]
+      ],
+      [
+        [
+          90,
+          92
+        ],
+        [
+          103,
+          106
+        ],
+        [
+          117,
+          119
+        ],
+        [
+          130,
+          132
+        ]
+      ]
+    ]
+  }
+}

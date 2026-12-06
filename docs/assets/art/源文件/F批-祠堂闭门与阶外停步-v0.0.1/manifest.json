@@ -1,0 +1,112 @@
+{
+  "id": "ch05_sc04_closed_hall",
+  "level": "5-4 祠堂",
+  "batch": "F批-祠堂闭门与阶外停步-v0.0.1",
+  "version": "0.0.1",
+  "date": "2026-12-06",
+  "stage": "F 批横版卷轴动作样板，待人工审，未接入游戏",
+  "canvas": [
+    960,
+    540
+  ],
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "palette_name": "D09 夜路32色 v0.0.7",
+  "parts": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/parts.json",
+  "environment": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/环境/plates.json",
+  "layout": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/环境/ch05_sc04_closed_hall_layout.json",
+  "timing": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall.json",
+  "footing": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall_footing.json",
+  "layers": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分层/ch05_sc04_closed_hall.ora",
+  "merged": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/合成母稿/ch05_sc04_closed_hall.png",
+  "prompts": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/生成母稿/生成提示.json",
+  "notes": "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/分件与动作说明.md",
+  "full": "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/ch05_sc04_closed_hall.png",
+  "frames": 140,
+  "duration_ms": 14000,
+  "keys": [
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/ch05_sc04_closed_hall_before.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/关键帧/ch05_sc04_closed_hall_014.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/关键帧/ch05_sc04_closed_hall_028.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/关键帧/ch05_sc04_closed_hall_046.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/关键帧/ch05_sc04_closed_hall_055.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/关键帧/ch05_sc04_closed_hall_064.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/关键帧/ch05_sc04_closed_hall_070.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/关键帧/ch05_sc04_closed_hall_072.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/关键帧/ch05_sc04_closed_hall_074.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/关键帧/ch05_sc04_closed_hall_077.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/关键帧/ch05_sc04_closed_hall_080.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/关键帧/ch05_sc04_closed_hall_086.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/ch05_sc04_closed_hall.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/关键帧/ch05_sc04_closed_hall_112.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/ch05_sc04_closed_hall_after.png"
+  ],
+  "boards": [
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/ch05_sc04_closed_hall_compare.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/ch05_sc04_closed_hall_beats.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/ch05_sc04_closed_hall_transition.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/ch05_sc04_closed_hall_scroll.png"
+  ],
+  "previews": [
+    {
+      "file": "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/ch05_sc04_closed_hall.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 140,
+      "ms_per_frame": 100
+    },
+    {
+      "file": "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/ch05_sc04_closed_hall_actions.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 92,
+      "ms_per_frame": 100
+    },
+    {
+      "file": "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/ch05_sc04_closed_hall_passing.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 162,
+      "ms_per_frame": 100
+    }
+  ],
+  "refs": [
+    "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/场景/ch05_sc04_closed_hall.png",
+    "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分层/ch05_sc04_closed_hall.ora",
+    "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/manifest.json",
+    "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/ch05_sc03_cliff_dawn_after.png",
+    "docs/assets/art/设计稿/第五章祠堂与供桌-v0.0.1/场景/ch05_sc05_offering_table.png"
+  ],
+  "new_parts": [
+    "hall_courtyard_stones",
+    "hall_courtyard_rocks",
+    "hall_courtyard_reeds"
+  ],
+  "reused_parts": [
+    "terrace_valley_mist",
+    "keeper_cliff_walk_left",
+    "ancestral_hall_closed",
+    "hall_return_foot_shadow",
+    "hall_foundation_shadow",
+    "keeper_hall_idle_left"
+  ],
+  "next": "5-5 供桌",
+  "atmosphere": "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/氛围样板/ch05_sc04_closed_hall_氛围全幅_门前停步.png",
+  "atmosphere_frame": 107,
+  "review_crops": [
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/审图/ch05_sc04_closed_hall_审查_720p_阶外局部.png",
+    "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/审图/ch05_sc04_closed_hall_审查_1080p_阶外局部.png"
+  ],
+  "trial_path": "docs/assets/art/设计稿/F批-祠堂闭门与阶外停步-v0.0.1/备选",
+  "additional_rehearsal": {
+    "parts": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/停步旁支/parts.json",
+    "timeline": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/时序/ch05_sc04_closed_hall_passing.json",
+    "layers": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分层/ch05_sc04_closed_hall_passing.ora",
+    "role": "仅供测试停步条件，通行者造型暂借第三章共用件"
+  }
+}

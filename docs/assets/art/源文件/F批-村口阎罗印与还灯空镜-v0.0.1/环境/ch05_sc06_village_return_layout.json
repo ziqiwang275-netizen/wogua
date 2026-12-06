@@ -1,0 +1,81 @@
+{
+  "scene": "ch05_sc06_village_return",
+  "projection": "正侧视横版卷轴。旧盒切镜后回到同一横轴。",
+  "canvas": [
+    960,
+    540
+  ],
+  "world": [
+    960,
+    540
+  ],
+  "coordinate_space": "原点在左上，向右向下为正。锚点在原格内。矩形右下不含。",
+  "basis": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/拼板与样板参数.json",
+  "opening": "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc01_village_depart/ch01_sc01_village_depart_00.png",
+  "original": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/5-6-终章村口.ora",
+  "start_view": [
+    96,
+    153,
+    736,
+    513
+  ],
+  "hand_view": [
+    150,
+    223,
+    630,
+    493
+  ],
+  "final_view": [
+    0,
+    0,
+    960,
+    540
+  ],
+  "gate_origin": [
+    0,
+    112
+  ],
+  "gate_anchor": [
+    324,
+    458
+  ],
+  "hook_anchor": [
+    386,
+    279
+  ],
+  "bell_anchor": [
+    371,
+    279
+  ],
+  "box_anchor": [
+    254,
+    458
+  ],
+  "player_on_ground": [
+    418,
+    467
+  ],
+  "actor_display_scale": 2,
+  "pose_origin": [
+    322,
+    239
+  ],
+  "layers_bottom_to_top": [
+    "01 晨间村口",
+    "02 远岭山脚",
+    "03 门框与石础",
+    "04 檐下印盒",
+    "05 原铜铃与檐绳",
+    "06 灯纸微光",
+    "07 归人背手与衣身",
+    "08 裂灯与提梁",
+    "09 原钩在提梁前",
+    "10 前袖与指尖"
+  ],
+  "detail_crop": [
+    236,
+    242,
+    556,
+    422
+  ]
+}

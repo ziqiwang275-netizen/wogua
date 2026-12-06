@@ -1,0 +1,3151 @@
+{
+  "keeper_cliff_walk_left": {
+    "id": "keeper_cliff_walk_left",
+    "label": "归人 · 无灯左行",
+    "frame_size": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      79
+    ],
+    "anchor_type": "足底投影",
+    "frames": 8,
+    "frame_names": [
+      "左行 00",
+      "左行 01",
+      "左行 02",
+      "左行 03",
+      "左行 04",
+      "左行 05",
+      "左行 06",
+      "左行 07"
+    ],
+    "frame_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "sheet_size": [
+      768,
+      96
+    ],
+    "facing": "左",
+    "sheet": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ],
+      [
+        384,
+        0,
+        96,
+        96
+      ],
+      [
+        480,
+        0,
+        96,
+        96
+      ],
+      [
+        576,
+        0,
+        96,
+        96
+      ],
+      [
+        672,
+        0,
+        96,
+        96
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_00.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_01.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_02.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_03.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_04.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_05.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_06.png",
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/分件/keeper_cliff_walk_left/keeper_cliff_walk_left_07.png"
+    ],
+    "origin": "沿用 5-5 供桌的归人 · 无灯左行",
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_sheet.png",
+    "source_ltrb": [
+      [
+        96,
+        0,
+        0,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        192,
+        96
+      ],
+      [
+        384,
+        0,
+        288,
+        96
+      ],
+      [
+        480,
+        0,
+        384,
+        96
+      ],
+      [
+        576,
+        0,
+        480,
+        96
+      ],
+      [
+        672,
+        0,
+        576,
+        96
+      ],
+      [
+        768,
+        0,
+        672,
+        96
+      ]
+    ],
+    "playback": "无灯左行，走近门框，松手后继续向左离开。",
+    "source_flip_h": true,
+    "source_id": "temple_keeper_walk",
+    "alpha_bounds_ltrb": [
+      [
+        39,
+        18,
+        64,
+        79
+      ],
+      [
+        35,
+        18,
+        63,
+        79
+      ],
+      [
+        35,
+        18,
+        63,
+        79
+      ],
+      [
+        39,
+        18,
+        63,
+        79
+      ],
+      [
+        39,
+        18,
+        64,
+        79
+      ],
+      [
+        38,
+        18,
+        63,
+        79
+      ],
+      [
+        38,
+        18,
+        63,
+        79
+      ],
+      [
+        39,
+        18,
+        63,
+        79
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          0
+        ],
+        [
+          8,
+          8
+        ],
+        [
+          16,
+          16
+        ],
+        [
+          24,
+          24
+        ],
+        [
+          156,
+          156
+        ],
+        [
+          164,
+          164
+        ],
+        [
+          172,
+          172
+        ],
+        [
+          180,
+          180
+        ],
+        [
+          188,
+          188
+        ],
+        [
+          196,
+          196
+        ],
+        [
+          204,
+          204
+        ]
+      ],
+      [
+        [
+          1,
+          1
+        ],
+        [
+          9,
+          9
+        ],
+        [
+          17,
+          17
+        ],
+        [
+          25,
+          25
+        ],
+        [
+          157,
+          157
+        ],
+        [
+          165,
+          165
+        ],
+        [
+          173,
+          173
+        ],
+        [
+          181,
+          181
+        ],
+        [
+          189,
+          189
+        ],
+        [
+          197,
+          197
+        ],
+        [
+          205,
+          205
+        ]
+      ],
+      [
+        [
+          2,
+          2
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          18,
+          18
+        ],
+        [
+          26,
+          26
+        ],
+        [
+          158,
+          158
+        ],
+        [
+          166,
+          166
+        ],
+        [
+          174,
+          174
+        ],
+        [
+          182,
+          182
+        ],
+        [
+          190,
+          190
+        ],
+        [
+          198,
+          198
+        ],
+        [
+          206,
+          206
+        ]
+      ],
+      [
+        [
+          3,
+          3
+        ],
+        [
+          11,
+          11
+        ],
+        [
+          19,
+          19
+        ],
+        [
+          27,
+          27
+        ],
+        [
+          159,
+          159
+        ],
+        [
+          167,
+          167
+        ],
+        [
+          175,
+          175
+        ],
+        [
+          183,
+          183
+        ],
+        [
+          191,
+          191
+        ],
+        [
+          199,
+          199
+        ],
+        [
+          207,
+          207
+        ]
+      ],
+      [
+        [
+          4,
+          4
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          20,
+          20
+        ],
+        [
+          28,
+          28
+        ],
+        [
+          160,
+          160
+        ],
+        [
+          168,
+          168
+        ],
+        [
+          176,
+          176
+        ],
+        [
+          184,
+          184
+        ],
+        [
+          192,
+          192
+        ],
+        [
+          200,
+          200
+        ],
+        [
+          208,
+          208
+        ]
+      ],
+      [
+        [
+          5,
+          5
+        ],
+        [
+          13,
+          13
+        ],
+        [
+          21,
+          21
+        ],
+        [
+          29,
+          29
+        ],
+        [
+          161,
+          161
+        ],
+        [
+          169,
+          169
+        ],
+        [
+          177,
+          177
+        ],
+        [
+          185,
+          185
+        ],
+        [
+          193,
+          193
+        ],
+        [
+          201,
+          201
+        ],
+        [
+          209,
+          209
+        ]
+      ],
+      [
+        [
+          6,
+          6
+        ],
+        [
+          14,
+          14
+        ],
+        [
+          22,
+          22
+        ],
+        [
+          30,
+          30
+        ],
+        [
+          162,
+          162
+        ],
+        [
+          170,
+          170
+        ],
+        [
+          178,
+          178
+        ],
+        [
+          186,
+          186
+        ],
+        [
+          194,
+          194
+        ],
+        [
+          202,
+          202
+        ],
+        [
+          210,
+          210
+        ]
+      ],
+      [
+        [
+          7,
+          7
+        ],
+        [
+          15,
+          15
+        ],
+        [
+          23,
+          23
+        ],
+        [
+          31,
+          31
+        ],
+        [
+          163,
+          163
+        ],
+        [
+          171,
+          171
+        ],
+        [
+          179,
+          179
+        ],
+        [
+          187,
+          187
+        ],
+        [
+          195,
+          195
+        ],
+        [
+          203,
+          203
+        ]
+      ]
+    ]
+  },
+  "keeper_hall_idle_left": {
+    "id": "keeper_hall_idle_left",
+    "label": "归人 · 空手朝左待机",
+    "frame_size": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      79
+    ],
+    "anchor_type": "足底投影",
+    "frames": 4,
+    "frame_names": [
+      "站稳",
+      "呼吸",
+      "肩略起",
+      "肩回落"
+    ],
+    "frame_ms": [
+      333,
+      334,
+      333,
+      333
+    ],
+    "sheet_size": [
+      384,
+      96
+    ],
+    "facing": "左",
+    "sheet": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_00.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_01.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_02.png",
+      "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_03.png"
+    ],
+    "origin": "沿用 5-5 供桌的归人 · 空手朝左待机",
+    "reuse": true,
+    "parent": "assets/art/chr/player/player_idle_00.png",
+    "source_ltrb": [
+      [
+        96,
+        0,
+        0,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        192,
+        96
+      ],
+      [
+        384,
+        0,
+        288,
+        96
+      ]
+    ],
+    "playback": "3 fps 循环，整毫秒取近似值。动图曝光按时序表。",
+    "original_cells": [
+      "assets/art/chr/player/player_idle_00.png",
+      "assets/art/chr/player/player_idle_01.png",
+      "assets/art/chr/player/player_idle_02.png",
+      "assets/art/chr/player/player_idle_03.png"
+    ],
+    "source_flip_h": true,
+    "fps": 3,
+    "alpha_bounds_ltrb": [
+      [
+        36,
+        19,
+        61,
+        79
+      ],
+      [
+        37,
+        19,
+        62,
+        79
+      ],
+      [
+        38,
+        18,
+        63,
+        79
+      ],
+      [
+        37,
+        19,
+        62,
+        79
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          32,
+          38
+        ],
+        [
+          152,
+          155
+        ]
+      ],
+      [],
+      [],
+      []
+    ]
+  },
+  "keeper_offering_gaze": {
+    "id": "keeper_offering_gaze",
+    "label": "归人 · 停步后垂目",
+    "frame_size": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      79
+    ],
+    "anchor_type": "足底投影",
+    "frames": 8,
+    "frame_names": [
+      "视线放低",
+      "合眼一瞬",
+      "下颌微收",
+      "发髻前倾",
+      "目光落在素供",
+      "松肩停望",
+      "轻吸气",
+      "再眨眼"
+    ],
+    "frame_ms": [
+      400,
+      200,
+      300,
+      400,
+      400,
+      1600,
+      500,
+      200
+    ],
+    "sheet_size": [
+      768,
+      96
+    ],
+    "sheet": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ],
+      [
+        384,
+        0,
+        96,
+        96
+      ],
+      [
+        480,
+        0,
+        96,
+        96
+      ],
+      [
+        576,
+        0,
+        96,
+        96
+      ],
+      [
+        672,
+        0,
+        96,
+        96
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_00.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_01.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_02.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_03.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_04.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_05.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_06.png",
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/keeper_offering_gaze/keeper_offering_gaze_07.png"
+    ],
+    "origin": "沿用 5-5 供桌的归人 · 停步后垂目",
+    "parent": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_00.png",
+    "reference": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分件/player_return_look_down/player_return_look_down.png",
+    "playback": "抽 00、02、03、05 看向门框下，逐格按本段曝光表。",
+    "facing": "左",
+    "reuse": true,
+    "neck_xy": [
+      46,
+      39
+    ],
+    "turn_degrees": [
+      0,
+      2,
+      7,
+      13,
+      19,
+      17,
+      16,
+      18
+    ],
+    "eye_xy": [
+      [
+        40,
+        33
+      ],
+      [
+        40,
+        33
+      ],
+      [
+        39,
+        34
+      ],
+      [
+        38,
+        35
+      ],
+      [
+        36,
+        36
+      ],
+      [
+        37,
+        36
+      ],
+      [
+        37,
+        35
+      ],
+      [
+        36,
+        36
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        36,
+        19,
+        61,
+        79
+      ],
+      [
+        36,
+        19,
+        61,
+        79
+      ],
+      [
+        35,
+        18,
+        60,
+        79
+      ],
+      [
+        33,
+        18,
+        58,
+        79
+      ],
+      [
+        31,
+        19,
+        58,
+        79
+      ],
+      [
+        31,
+        19,
+        58,
+        79
+      ],
+      [
+        32,
+        18,
+        58,
+        79
+      ],
+      [
+        32,
+        19,
+        58,
+        79
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          39,
+          40
+        ]
+      ],
+      [],
+      [
+        [
+          41,
+          42
+        ]
+      ],
+      [
+        [
+          43,
+          44
+        ]
+      ],
+      [],
+      [
+        [
+          45,
+          47
+        ]
+      ],
+      [],
+      []
+    ]
+  },
+  "offering_return_contact": {
+    "id": "offering_return_contact",
+    "label": "归人 · 脚影",
+    "frame_size": [
+      60,
+      11
+    ],
+    "anchor": [
+      29,
+      5
+    ],
+    "anchor_type": "双脚落点",
+    "frames": 1,
+    "frame_names": [
+      "停步脚影"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      60,
+      11
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_return_contact/offering_return_contact.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        60,
+        11
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_return_contact/offering_return_contact.png"
+    ],
+    "origin": "沿用 5-5 供桌的归人 · 脚影",
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/分层/ch05_sc05_offering_table.ora",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        60,
+        11
+      ]
+    ],
+    "playback": "静态",
+    "source_layer": "停步脚影",
+    "alpha_bounds_ltrb": [
+      [
+        1,
+        0,
+        59,
+        11
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          47
+        ],
+        [
+          88,
+          287
+        ]
+      ]
+    ]
+  },
+  "terrace_valley_mist": {
+    "id": "terrace_valley_mist",
+    "label": "山脚薄雾",
+    "frame_size": [
+      720,
+      88
+    ],
+    "frames": 1,
+    "anchor": [
+      360,
+      44
+    ],
+    "anchor_type": "雾带中心",
+    "sheet_size": [
+      720,
+      88
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "侧视",
+    "frame_names": [
+      "山脚薄雾"
+    ],
+    "origin": "沿用 5-5 供桌的山脚薄雾",
+    "reuse": true,
+    "playback": "静态，按状态显示",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/山脚低雾.png",
+    "source_ltrb": [
+      [
+        0,
+        268,
+        2096,
+        524
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        720,
+        88
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        29,
+        13,
+        685,
+        72
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          47
+        ],
+        [
+          88,
+          287
+        ]
+      ]
+    ]
+  },
+  "home_old_seal_case": {
+    "id": "home_old_seal_case",
+    "label": "门下 · 旧印盒",
+    "frame_size": [
+      16,
+      11
+    ],
+    "sheet_size": [
+      16,
+      11
+    ],
+    "frames": 1,
+    "frame_names": [
+      "门下 · 旧印盒"
+    ],
+    "sheet": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/旧印盒-16x11.png",
+    "cells": [
+      "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/旧印盒-16x11.png"
+    ],
+    "anchor": [
+      8,
+      11
+    ],
+    "anchor_type": "盒底中心",
+    "frame_ms": [
+      0
+    ],
+    "facing": "正面",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        16,
+        11
+      ]
+    ],
+    "reuse": true,
+    "origin": "原村口印盒，不重画远镜",
+    "original_sha256": "b7fa3545f69ce840898719ba15957723b717855907cf37862c1bdb78eb55fb72",
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        1,
+        15,
+        11
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          47
+        ],
+        [
+          88,
+          287
+        ]
+      ]
+    ]
+  },
+  "keeper_lamp_halo": {
+    "id": "keeper_lamp_halo",
+    "label": "灯侧 · 暖光",
+    "frame_size": [
+      84,
+      56
+    ],
+    "sheet_size": [
+      84,
+      56
+    ],
+    "frames": 1,
+    "frame_names": [
+      "灯侧 · 暖光"
+    ],
+    "sheet": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png",
+    "cells": [
+      "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png"
+    ],
+    "anchor": [
+      42,
+      17
+    ],
+    "anchor_type": "光心",
+    "frame_ms": [
+      0
+    ],
+    "facing": "正面",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        84,
+        56
+      ]
+    ],
+    "reuse": true,
+    "origin": "开场手灯原光晕",
+    "original_sha256": "b02c21b65cf07d5994ed207fa389297388c477ba561f68459337f7880a12838e",
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        8,
+        0,
+        77,
+        50
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          88,
+          287
+        ]
+      ]
+    ]
+  },
+  "yanluo_open_case": {
+    "id": "yanluo_open_case",
+    "label": "旧印盒 · 特写敞盖",
+    "frame_size": [
+      304,
+      192
+    ],
+    "anchor": [
+      152,
+      182
+    ],
+    "anchor_type": "盒底中央",
+    "frames": 1,
+    "frame_names": [
+      "朱绒内衬与铜扣"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      304,
+      192
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_open_case/yanluo_open_case.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        304,
+        192
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_open_case/yanluo_open_case.png"
+    ],
+    "origin": "F 批 5-6 村口",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/生成母稿/旧印盒敞盖.png",
+    "source_ltrb": [
+      [
+        15,
+        31,
+        1520,
+        987
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        11,
+        11,
+        293,
+        181
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          48,
+          87
+        ]
+      ]
+    ]
+  },
+  "yanluo_seal_detail": {
+    "id": "yanluo_seal_detail",
+    "label": "阎罗印 · 獬豸钮",
+    "frame_size": [
+      124,
+      136
+    ],
+    "anchor": [
+      62,
+      128
+    ],
+    "anchor_type": "印底中央",
+    "frames": 1,
+    "frame_names": [
+      "铜印正面"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      124,
+      136
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_seal_detail/yanluo_seal_detail.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        124,
+        136
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_seal_detail/yanluo_seal_detail.png"
+    ],
+    "origin": "F 批 5-6 村口",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/生成母稿/阎罗印兽钮.png",
+    "source_ltrb": [
+      [
+        120,
+        86,
+        1128,
+        1182
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        8,
+        8,
+        116,
+        127
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          48,
+          87
+        ]
+      ]
+    ]
+  },
+  "yanluo_seal_small": {
+    "id": "yanluo_seal_small",
+    "label": "阎罗印 · 盒内远镜",
+    "frame_size": [
+      8,
+      8
+    ],
+    "anchor": [
+      4,
+      8
+    ],
+    "anchor_type": "印底中央",
+    "frames": 1,
+    "frame_names": [
+      "盒中印"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      8,
+      8
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_seal_small/yanluo_seal_small.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        8,
+        8
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_seal_small/yanluo_seal_small.png"
+    ],
+    "origin": "F 批 5-6 村口",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/生成母稿/阎罗印兽钮.png",
+    "source_ltrb": [
+      [
+        80,
+        76,
+        1168,
+        1150
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        1,
+        1,
+        7,
+        8
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          47
+        ],
+        [
+          88,
+          287
+        ]
+      ]
+    ]
+  },
+  "home_cracked_lantern": {
+    "id": "home_cracked_lantern",
+    "label": "家传裂灯 · 裂纹向门",
+    "frame_size": [
+      28,
+      52
+    ],
+    "anchor": [
+      14,
+      4
+    ],
+    "anchor_type": "提梁内缘正中",
+    "frames": 1,
+    "frame_names": [
+      "左侧裂缝"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      28,
+      52
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_cracked_lantern/home_cracked_lantern.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        28,
+        52
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_cracked_lantern/home_cracked_lantern.png"
+    ],
+    "origin": "F 批 5-6 村口",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/生成母稿/向门裂灯.png",
+    "source_ltrb": [
+      [
+        -101,
+        0,
+        1042,
+        1672
+      ]
+    ],
+    "playback": "静态",
+    "reference": "assets/art/common/lantern_body.png",
+    "alpha_bounds_ltrb": [
+      [
+        4,
+        3,
+        24,
+        50
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          88,
+          287
+        ]
+      ]
+    ]
+  },
+  "home_copper_bell": {
+    "id": "home_copper_bell",
+    "label": "门边 · 铜铃",
+    "frame_size": [
+      12,
+      12
+    ],
+    "anchor": [
+      5,
+      1
+    ],
+    "anchor_type": "系绳处",
+    "frames": 1,
+    "frame_names": [
+      "原铜铃"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      12,
+      12
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_copper_bell/home_copper_bell.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        12,
+        12
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_copper_bell/home_copper_bell.png"
+    ],
+    "origin": "旧终章分层逐像素拆出，原位置不变",
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/5-6-终章村口.ora",
+    "source_ltrb": [
+      [
+        366,
+        278,
+        378,
+        290
+      ]
+    ],
+    "playback": "静态",
+    "source_layer": "还灯、铃与印盒",
+    "reference": "assets/art/common/bell.png",
+    "alpha_bounds_ltrb": [
+      [
+        1,
+        1,
+        11,
+        11
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          47
+        ],
+        [
+          88,
+          287
+        ]
+      ]
+    ]
+  },
+  "home_bell_cord": {
+    "id": "home_bell_cord",
+    "label": "铜铃 · 系绳",
+    "frame_size": [
+      3,
+      20
+    ],
+    "anchor": [
+      1,
+      0
+    ],
+    "anchor_type": "檐下绳头",
+    "frames": 1,
+    "frame_names": [
+      "垂绳"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      3,
+      20
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_bell_cord/home_bell_cord.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        3,
+        20
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_bell_cord/home_bell_cord.png"
+    ],
+    "origin": "旧终章分层逐像素拆出，原位置不变",
+    "reuse": true,
+    "parent": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/5-6-终章村口.ora",
+    "source_ltrb": [
+      [
+        370,
+        260,
+        373,
+        280
+      ]
+    ],
+    "playback": "静态",
+    "source_layer": "还灯、铃与印盒",
+    "alpha_bounds_ltrb": [
+      [
+        1,
+        0,
+        2,
+        19
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          47
+        ],
+        [
+          88,
+          287
+        ]
+      ]
+    ]
+  },
+  "home_return_gate": {
+    "id": "home_return_gate",
+    "label": "村口 · 原门框与侧墙",
+    "frame_size": [
+      424,
+      352
+    ],
+    "anchor": [
+      324,
+      346
+    ],
+    "anchor_type": "右柱石础底心",
+    "frames": 1,
+    "frame_names": [
+      "青瓦门框"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      424,
+      352
+    ],
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_return_gate/home_return_gate.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        424,
+        352
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_return_gate/home_return_gate.png"
+    ],
+    "origin": "5-6 原晨间底板按 1-1 机位套取。",
+    "parent": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/5-6-终章村口.ora",
+    "facing": "正面",
+    "reuse": true,
+    "playback": "固定",
+    "source_xy": [
+      0,
+      112
+    ],
+    "source_layer": "晨间底板",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        4,
+        420,
+        350
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          47
+        ],
+        [
+          88,
+          287
+        ]
+      ]
+    ]
+  },
+  "home_lantern_hook": {
+    "id": "home_lantern_hook",
+    "label": "原檐下 · 铁门钩",
+    "frame_size": [
+      14,
+      24
+    ],
+    "anchor": [
+      7,
+      20
+    ],
+    "anchor_type": "提梁落座点",
+    "frames": 1,
+    "frame_names": [
+      "固定门钩"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      14,
+      24
+    ],
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_lantern_hook/home_lantern_hook.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        14,
+        24
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_lantern_hook/home_lantern_hook.png"
+    ],
+    "origin": "保留原檐下曲钩像素。",
+    "parent": "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/5-6-终章村口.ora",
+    "facing": "正面",
+    "reuse": true,
+    "playback": "固定",
+    "source_xy": [
+      379,
+      259
+    ],
+    "source_layer": "晨间底板",
+    "alpha_bounds_ltrb": [
+      [
+        1,
+        1,
+        11,
+        22
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          47
+        ],
+        [
+          88,
+          287
+        ]
+      ]
+    ]
+  },
+  "yanluo_inscription": {
+    "id": "yanluo_inscription",
+    "label": "印身阴刻 · 閻羅之印",
+    "frame_size": [
+      116,
+      50
+    ],
+    "anchor": [
+      58,
+      25
+    ],
+    "anchor_type": "印身刻面中心",
+    "frames": 1,
+    "frame_names": [
+      "閻羅之印"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      116,
+      50
+    ],
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_inscription/yanluo_inscription.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        116,
+        50
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_inscription/yanluo_inscription.png"
+    ],
+    "origin": "独立字层，阴刻把字留在印身，不盖印。",
+    "facing": "正面",
+    "reuse": false,
+    "playback": "固定",
+    "alpha_bounds_ltrb": [
+      [
+        35,
+        1,
+        82,
+        44
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          48,
+          87
+        ]
+      ]
+    ],
+    "editable": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分层/yanluo_inscription.svg"
+  },
+  "yanluo_contact_shadow": {
+    "id": "yanluo_contact_shadow",
+    "label": "旧印盒 · 接触阴影",
+    "frame_size": [
+      304,
+      36
+    ],
+    "anchor": [
+      152,
+      18
+    ],
+    "anchor_type": "接地点",
+    "frames": 1,
+    "frame_names": [
+      "接触暗面"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      304,
+      36
+    ],
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_contact_shadow/yanluo_contact_shadow.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        304,
+        36
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/yanluo_contact_shadow/yanluo_contact_shadow.png"
+    ],
+    "origin": "沿用供桌脚影做特写底影。",
+    "parent": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/分件/offering_return_contact/offering_return_contact.png",
+    "facing": "正面",
+    "reuse": true,
+    "playback": "固定",
+    "alpha_bounds_ltrb": [
+      [
+        6,
+        0,
+        299,
+        36
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          48,
+          87
+        ]
+      ]
+    ]
+  },
+  "home_return_subtitle": {
+    "id": "home_return_subtitle",
+    "label": "首尾同句 · 字幕候选",
+    "frame_size": [
+      480,
+      48
+    ],
+    "anchor": [
+      240,
+      24
+    ],
+    "anchor_type": "行心",
+    "frames": 1,
+    "frame_names": [
+      "她的鞋是我穿的"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      480,
+      48
+    ],
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_return_subtitle/home_return_subtitle.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        480,
+        48
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_return_subtitle/home_return_subtitle.png"
+    ],
+    "origin": "独立可选字幕。主版无字。",
+    "facing": "正面",
+    "reuse": false,
+    "playback": "首尾对照单独审看",
+    "alpha_bounds_ltrb": [
+      [
+        154,
+        10,
+        325,
+        32
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      []
+    ],
+    "editable": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分层/home_return_subtitle.svg"
+  },
+  "home_bell_mount": {
+    "id": "home_bell_mount",
+    "label": "铜铃 · 铃口与悬舌",
+    "frame_size": [
+      14,
+      16
+    ],
+    "anchor": [
+      7,
+      3
+    ],
+    "anchor_type": "系绳处",
+    "frames": 1,
+    "frame_names": [
+      "铃口外沿"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      14,
+      16
+    ],
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_bell_mount/home_bell_mount.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        14,
+        16
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_bell_mount/home_bell_mount.png"
+    ],
+    "origin": "衬在旧铜铃背后，补一线暗边与铜舌。",
+    "parent": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_copper_bell/home_copper_bell.png",
+    "facing": "正面",
+    "reuse": false,
+    "playback": "固定",
+    "alpha_bounds_ltrb": [
+      [
+        2,
+        1,
+        13,
+        15
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          47
+        ],
+        [
+          88,
+          287
+        ]
+      ]
+    ]
+  },
+  "home_lantern_crack": {
+    "id": "home_lantern_crack",
+    "label": "裂灯 · 纸缝与灯心",
+    "frame_size": [
+      28,
+      52
+    ],
+    "anchor": [
+      14,
+      4
+    ],
+    "anchor_type": "提梁内缘正中",
+    "frames": 3,
+    "frame_names": [
+      "微明",
+      "灯心回亮",
+      "亮边收窄"
+    ],
+    "frame_ms": [
+      600,
+      400,
+      800
+    ],
+    "sheet_size": [
+      84,
+      52
+    ],
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_lantern_crack/home_lantern_crack_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        28,
+        52
+      ],
+      [
+        28,
+        0,
+        28,
+        52
+      ],
+      [
+        56,
+        0,
+        28,
+        52
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_lantern_crack/home_lantern_crack_00.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_lantern_crack/home_lantern_crack_01.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_lantern_crack/home_lantern_crack_02.png"
+    ],
+    "origin": "裂缝朝门，亮度三态。",
+    "parent": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_cracked_lantern/home_cracked_lantern.png",
+    "facing": "正面",
+    "reuse": false,
+    "playback": "缓慢循环，裂缝固定，灯芯有微弱呼吸",
+    "alpha_bounds_ltrb": [
+      [
+        7,
+        28,
+        16,
+        40
+      ],
+      [
+        7,
+        28,
+        16,
+        40
+      ],
+      [
+        7,
+        28,
+        16,
+        40
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          90,
+          95
+        ],
+        [
+          108,
+          113
+        ],
+        [
+          126,
+          131
+        ],
+        [
+          144,
+          149
+        ],
+        [
+          162,
+          167
+        ],
+        [
+          180,
+          185
+        ],
+        [
+          198,
+          203
+        ],
+        [
+          216,
+          221
+        ],
+        [
+          234,
+          239
+        ],
+        [
+          252,
+          257
+        ],
+        [
+          270,
+          275
+        ]
+      ],
+      [
+        [
+          96,
+          99
+        ],
+        [
+          114,
+          117
+        ],
+        [
+          132,
+          135
+        ],
+        [
+          150,
+          153
+        ],
+        [
+          168,
+          171
+        ],
+        [
+          186,
+          189
+        ],
+        [
+          204,
+          207
+        ],
+        [
+          222,
+          225
+        ],
+        [
+          240,
+          243
+        ],
+        [
+          258,
+          261
+        ],
+        [
+          276,
+          279
+        ]
+      ],
+      [
+        [
+          88,
+          89
+        ],
+        [
+          100,
+          107
+        ],
+        [
+          118,
+          125
+        ],
+        [
+          136,
+          143
+        ],
+        [
+          154,
+          161
+        ],
+        [
+          172,
+          179
+        ],
+        [
+          190,
+          197
+        ],
+        [
+          208,
+          215
+        ],
+        [
+          226,
+          233
+        ],
+        [
+          244,
+          251
+        ],
+        [
+          262,
+          269
+        ],
+        [
+          280,
+          287
+        ]
+      ]
+    ]
+  },
+  "keeper_hang_lantern": {
+    "id": "keeper_hang_lantern",
+    "label": "归人 · 双手托举还灯",
+    "frame_size": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      79
+    ],
+    "anchor_type": "足底投影",
+    "frames": 19,
+    "frame_names": [
+      "双手托底",
+      "沉肘",
+      "提到胸前",
+      "抬灯过肩",
+      "仰看门钩",
+      "举过眉心",
+      "提梁向钩",
+      "对准钩口",
+      "提梁越钩",
+      "沿钩下落",
+      "提梁落座",
+      "五指张开",
+      "掌心离灯",
+      "前臂收回",
+      "目光仍在灯上",
+      "肘落肩下",
+      "双手落回",
+      "手到衣侧",
+      "垂手站稳"
+    ],
+    "frame_ms": [
+      500,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      200,
+      600,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      400,
+      500
+    ],
+    "sheet_size": [
+      1824,
+      96
+    ],
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ],
+      [
+        384,
+        0,
+        96,
+        96
+      ],
+      [
+        480,
+        0,
+        96,
+        96
+      ],
+      [
+        576,
+        0,
+        96,
+        96
+      ],
+      [
+        672,
+        0,
+        96,
+        96
+      ],
+      [
+        768,
+        0,
+        96,
+        96
+      ],
+      [
+        864,
+        0,
+        96,
+        96
+      ],
+      [
+        960,
+        0,
+        96,
+        96
+      ],
+      [
+        1056,
+        0,
+        96,
+        96
+      ],
+      [
+        1152,
+        0,
+        96,
+        96
+      ],
+      [
+        1248,
+        0,
+        96,
+        96
+      ],
+      [
+        1344,
+        0,
+        96,
+        96
+      ],
+      [
+        1440,
+        0,
+        96,
+        96
+      ],
+      [
+        1536,
+        0,
+        96,
+        96
+      ],
+      [
+        1632,
+        0,
+        96,
+        96
+      ],
+      [
+        1728,
+        0,
+        96,
+        96
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_00.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_01.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_02.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_03.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_04.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_05.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_06.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_07.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_08.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_09.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_10.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_11.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_12.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_13.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_14.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_15.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_16.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_17.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_18.png"
+    ],
+    "origin": "取自 5-4 空手待机的头、衣身、脚与布囊，按指尖和提梁接触点逐姿态重排。",
+    "parent": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_00.png",
+    "facing": "左",
+    "reuse": false,
+    "playback": "单次，身体与前袖使用相同帧号，同脚点。",
+    "events": [
+      {
+        "cell": 8,
+        "event": "提梁越过钩尖"
+      },
+      {
+        "cell": 10,
+        "event": "灯已落钩，手仍在底边"
+      },
+      {
+        "cell": 11,
+        "event": "松手"
+      },
+      {
+        "cell": 12,
+        "event": "与灯脱开"
+      },
+      {
+        "cell": 18,
+        "event": "双手落位"
+      }
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        22,
+        19,
+        61,
+        79
+      ],
+      [
+        21,
+        19,
+        61,
+        79
+      ],
+      [
+        21,
+        19,
+        61,
+        79
+      ],
+      [
+        21,
+        19,
+        62,
+        79
+      ],
+      [
+        21,
+        19,
+        63,
+        79
+      ],
+      [
+        21,
+        19,
+        62,
+        79
+      ],
+      [
+        22,
+        14,
+        65,
+        79
+      ],
+      [
+        25,
+        8,
+        64,
+        79
+      ],
+      [
+        25,
+        3,
+        62,
+        79
+      ],
+      [
+        25,
+        4,
+        63,
+        79
+      ],
+      [
+        25,
+        5,
+        63,
+        79
+      ],
+      [
+        25,
+        8,
+        63,
+        79
+      ],
+      [
+        25,
+        12,
+        64,
+        79
+      ],
+      [
+        25,
+        19,
+        64,
+        79
+      ],
+      [
+        24,
+        21,
+        63,
+        79
+      ],
+      [
+        27,
+        20,
+        63,
+        79
+      ],
+      [
+        32,
+        20,
+        62,
+        79
+      ],
+      [
+        34,
+        19,
+        62,
+        79
+      ],
+      [
+        36,
+        19,
+        61,
+        79
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          88,
+          92
+        ]
+      ],
+      [
+        [
+          93,
+          95
+        ]
+      ],
+      [
+        [
+          96,
+          98
+        ]
+      ],
+      [
+        [
+          99,
+          101
+        ]
+      ],
+      [
+        [
+          102,
+          104
+        ]
+      ],
+      [
+        [
+          105,
+          107
+        ]
+      ],
+      [
+        [
+          108,
+          110
+        ]
+      ],
+      [
+        [
+          111,
+          113
+        ]
+      ],
+      [
+        [
+          114,
+          116
+        ]
+      ],
+      [
+        [
+          117,
+          118
+        ]
+      ],
+      [
+        [
+          119,
+          124
+        ]
+      ],
+      [
+        [
+          125,
+          127
+        ]
+      ],
+      [
+        [
+          128,
+          130
+        ]
+      ],
+      [
+        [
+          131,
+          133
+        ]
+      ],
+      [
+        [
+          134,
+          136
+        ]
+      ],
+      [
+        [
+          137,
+          139
+        ]
+      ],
+      [
+        [
+          140,
+          142
+        ]
+      ],
+      [
+        [
+          143,
+          146
+        ]
+      ],
+      [
+        [
+          147,
+          151
+        ]
+      ]
+    ]
+  },
+  "keeper_release_hand": {
+    "id": "keeper_release_hand",
+    "label": "归人 · 前袖与松手",
+    "frame_size": [
+      96,
+      96
+    ],
+    "anchor": [
+      48,
+      79
+    ],
+    "anchor_type": "足底投影",
+    "frames": 19,
+    "frame_names": [
+      "双手托底",
+      "沉肘",
+      "提到胸前",
+      "抬灯过肩",
+      "仰看门钩",
+      "举过眉心",
+      "提梁向钩",
+      "对准钩口",
+      "提梁越钩",
+      "沿钩下落",
+      "提梁落座",
+      "五指张开",
+      "掌心离灯",
+      "前臂收回",
+      "目光仍在灯上",
+      "肘落肩下",
+      "双手落回",
+      "手到衣侧",
+      "垂手站稳"
+    ],
+    "frame_ms": [
+      500,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      200,
+      600,
+      300,
+      300,
+      300,
+      300,
+      300,
+      300,
+      400,
+      500
+    ],
+    "sheet_size": [
+      1824,
+      96
+    ],
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_sheet.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ],
+      [
+        384,
+        0,
+        96,
+        96
+      ],
+      [
+        480,
+        0,
+        96,
+        96
+      ],
+      [
+        576,
+        0,
+        96,
+        96
+      ],
+      [
+        672,
+        0,
+        96,
+        96
+      ],
+      [
+        768,
+        0,
+        96,
+        96
+      ],
+      [
+        864,
+        0,
+        96,
+        96
+      ],
+      [
+        960,
+        0,
+        96,
+        96
+      ],
+      [
+        1056,
+        0,
+        96,
+        96
+      ],
+      [
+        1152,
+        0,
+        96,
+        96
+      ],
+      [
+        1248,
+        0,
+        96,
+        96
+      ],
+      [
+        1344,
+        0,
+        96,
+        96
+      ],
+      [
+        1440,
+        0,
+        96,
+        96
+      ],
+      [
+        1536,
+        0,
+        96,
+        96
+      ],
+      [
+        1632,
+        0,
+        96,
+        96
+      ],
+      [
+        1728,
+        0,
+        96,
+        96
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_00.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_01.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_02.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_03.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_04.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_05.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_06.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_07.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_08.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_09.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_10.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_11.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_12.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_13.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_14.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_15.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_16.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_17.png",
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_18.png"
+    ],
+    "origin": "取自 5-4 空手待机的头、衣身、脚与布囊，按指尖和提梁接触点逐姿态重排。",
+    "parent": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_00.png",
+    "facing": "左",
+    "reuse": false,
+    "playback": "单次，身体与前袖使用相同帧号，同脚点。",
+    "events": [
+      {
+        "cell": 8,
+        "event": "提梁越过钩尖"
+      },
+      {
+        "cell": 10,
+        "event": "灯已落钩，手仍在底边"
+      },
+      {
+        "cell": 11,
+        "event": "松手"
+      },
+      {
+        "cell": 12,
+        "event": "与灯脱开"
+      },
+      {
+        "cell": 18,
+        "event": "双手落位"
+      }
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        28,
+        40,
+        52,
+        60
+      ],
+      [
+        27,
+        40,
+        52,
+        59
+      ],
+      [
+        27,
+        40,
+        52,
+        57
+      ],
+      [
+        27,
+        35,
+        52,
+        54
+      ],
+      [
+        27,
+        27,
+        52,
+        49
+      ],
+      [
+        26,
+        21,
+        51,
+        46
+      ],
+      [
+        27,
+        14,
+        51,
+        42
+      ],
+      [
+        30,
+        8,
+        50,
+        41
+      ],
+      [
+        30,
+        3,
+        49,
+        39
+      ],
+      [
+        30,
+        4,
+        49,
+        40
+      ],
+      [
+        30,
+        5,
+        49,
+        40
+      ],
+      [
+        30,
+        7,
+        49,
+        41
+      ],
+      [
+        30,
+        11,
+        50,
+        42
+      ],
+      [
+        28,
+        18,
+        51,
+        46
+      ],
+      [
+        27,
+        27,
+        52,
+        47
+      ],
+      [
+        30,
+        33,
+        52,
+        52
+      ],
+      [
+        35,
+        40,
+        52,
+        54
+      ],
+      [
+        37,
+        40,
+        52,
+        57
+      ],
+      [
+        40,
+        41,
+        49,
+        60
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          88,
+          92
+        ]
+      ],
+      [
+        [
+          93,
+          95
+        ]
+      ],
+      [
+        [
+          96,
+          98
+        ]
+      ],
+      [
+        [
+          99,
+          101
+        ]
+      ],
+      [
+        [
+          102,
+          104
+        ]
+      ],
+      [
+        [
+          105,
+          107
+        ]
+      ],
+      [
+        [
+          108,
+          110
+        ]
+      ],
+      [
+        [
+          111,
+          113
+        ]
+      ],
+      [
+        [
+          114,
+          116
+        ]
+      ],
+      [
+        [
+          117,
+          118
+        ]
+      ],
+      [
+        [
+          119,
+          124
+        ]
+      ],
+      [
+        [
+          125,
+          127
+        ]
+      ],
+      [
+        [
+          128,
+          130
+        ]
+      ],
+      [
+        [
+          131,
+          133
+        ]
+      ],
+      [
+        [
+          134,
+          136
+        ]
+      ],
+      [
+        [
+          137,
+          139
+        ]
+      ],
+      [
+        [
+          140,
+          142
+        ]
+      ],
+      [
+        [
+          143,
+          146
+        ]
+      ],
+      [
+        [
+          147,
+          151
+        ]
+      ]
+    ]
+  }
+}

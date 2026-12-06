@@ -1,0 +1,83 @@
+{
+  "ledge": {
+    "master": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/近景岩台与草叶.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch05_sc03_cliff_dawn.png",
+      "docs/assets/art/源文件/全篇共用分件/cliff_overhang_strata/v0.0.1/cliff_overhang_strata.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Generate ONE production-quality TRANSPARENT isolated pixel art sprite for the near layer of our original Chinese folklore side-scrolling game. The first reference is our stage, the second is our modular overhanging slate cliff. Use the same restrained dark indigo palette and crisp, strongly designed stair-stepped pixel clusters. No scenery, no background, no lettering, no outline around the whole sprite, no artificial drop shadow or halo. Physically believable chiseled blue-black slate. Dark faces in near-black #0d1117, charcoal blue #171e27 and deep indigo #1e2e43, with sparse cool lit facets #3a4e6c. It is just breaking day. Very low slanting dawn light comes from the LEFT. A few of the leftward upper planes and edges intercept a coherent wedge of quiet muted apricot #c48461, ocher #b67c54 and dusty beige #c4bba8. The light is ON the opaque stone faces, a few clean flat polygonal clusters with pixel steps, never floating or glowing. Do not sprinkle bright flecks everywhere. No glitter, no orange dots, no sun. Flat side elevation designed for a 2D side scroller. Traditional Chinese landscape sensibility. Leave clear alpha on every side of the finished object. The object is ONE extra wide, LOW, broken foreground stone ledge to frame the lower left corner of the screen, to be used at 322 by 106 pixels. Canvas 3:1 wide. An irregular horizontal group of three overlapping weathered slate slabs, flat broad top of the middle slab most prominent, with a sharp lip reaching to the left; distinct, readable staggered facets and two long diagonal fractures. One single tuft of five very fine dark wild grass blades growing from a fissure at far right. Top-left edges receive first light on two or three broad flat facets; the lower two-thirds remain silhouetted. Do not paint any ground plane. No foliage on top edge except that small grass.",
+    "generator": "imagegen"
+  },
+  "stone": {
+    "master": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/崖脚叠石与蕨.png",
+    "size": [
+      2021,
+      778
+    ],
+    "refs": [
+      "docs/assets/art/源文件/全篇共用分件/cliff_overhang_strata/v0.0.1/cliff_overhang_strata.png",
+      "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch05_sc03_cliff_dawn.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Generate ONE production-quality TRANSPARENT isolated pixel art sprite for the near layer of our original Chinese folklore side-scrolling game. The first reference is our stage, the second is our modular overhanging slate cliff. Use the same restrained dark indigo palette and crisp, strongly designed stair-stepped pixel clusters. No scenery, no background, no lettering, no outline around the whole sprite, no artificial drop shadow or halo. Physically believable chiseled blue-black slate. Dark faces in near-black #0d1117, charcoal blue #171e27 and deep indigo #1e2e43, with sparse cool lit facets #3a4e6c. It is just breaking day. Very low slanting dawn light comes from the LEFT. A few of the leftward upper planes and edges intercept a coherent wedge of quiet muted apricot #c48461, ocher #b67c54 and dusty beige #c4bba8. The light is ON the opaque stone faces, a few clean flat polygonal clusters with pixel steps, never floating or glowing. Do not sprinkle bright flecks everywhere. No glitter, no orange dots, no sun. Flat side elevation designed for a 2D side scroller. Traditional Chinese landscape sensibility. Leave clear alpha on every side of the finished object. The one sprite is a modest-sized group of asymmetric loose fallen angular rocks at the FOOT OF a mountain, side-on, water-eroded ancient slate like the reference. Canvas around 2.6:1. Large angular upright chunk on the RIGHT, flat stone plates staircase down to the LEFT and two small grounded chips on the left, just one unlit miniature fern at the far right edge, solid horizontal stable base with a little irregularity. No floating stones. A broad diagonal band of apricot sunlight lies across two or three upper left facets, distinctly brighter than the blue faces. Keep about 80 percent of rock dark. The silhouette should read at only 175px wide. No strip of ground, no other object, no frame.",
+    "generator": "imagegen"
+  },
+  "spur": {
+    "master": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/右段崖壁与树根.png",
+    "size": [
+      1122,
+      1402
+    ],
+    "refs": [
+      "docs/assets/art/源文件/全篇共用分件/cliff_overhang_strata/v0.0.1/cliff_overhang_strata.png",
+      "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch05_sc03_cliff_dawn.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Make a transparent PNG terrain module for our original side-scrolling Chinese folklore pixel-art adventure. This is the shaded continuation to the RIGHT of the original rock face in the first image. Use the second reference only as style and camera reference. Isolate one TALL, massive right wall of craggy Chinese blue-black mountain shale, like a dark irregular faceted vertical column / natural irregular buttress with a few stepped diagonal stratified shelves and a few twisted bare roots emerging from a fissure near ground level. The wall should fill most of a portrait 4:5 image. The left contour is almost vertical, subtly ragged and stair-stepped, with small uneven breaks in it from top to bottom. The top right should be high, the bottom is a broad, roughly horizontal grounded foot embedded in a few small broken stone chips. Absolutely no empty cave or cut-through. No sky or ground plane, no tree, no path, no character. This is the part in deep shadow and is VERY DARK. Strong side-on elevation. A few readable angular planes with the same direction of slate layers as the first image, from lower left rising to right. Muted slate shadow #0d1117, #171e27, #1e2e43, restrained sparse edge light #334662 and #3a4e6c. No warm light here. Clean pixel clusters with subtle stair-steps and very little detail. Shape exceeds top edge but keep transparent margins along left and right. No type, no borders.",
+    "generator": "imagegen"
+  },
+  "path": {
+    "master": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/右段旧石路.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/两次崖下-v0.0.1/场景/ch05_sc03_cliff_dawn.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Only the transparent sprite of a horizontal strip of country road, for the empty ground layer of the same Chinese folklore side scrolling pixel art game as this reference. The single strip looks like the narrow horizontal platform at the character's feet in the reference. Side-on orthographic view with a flat, fully continuous level walkway edge spanning the entire width edge to edge. Long extra wide aspect ratio 4:1 or wider. TOP quarter of this sprite is a narrow continuous, horizontal, level, well-worn old stone and dirt surface with a subtle slate blue top edge and a few flat irregular embedded ancient slate pavers. Small eroded seam marks, two or three tiny pebbles only. Below is a darker layer of rock that quickly disappears into a very dark blue-black flat shadow edge at the bottom. The strip is a dark shadowed side view. Dominant shades #0d1117, #171e27, #1e2e43. Upper edge steps with muted slate blue-gray #334662 and #3a4e6c. No orange. No upper scene objects. JUST ONE horizontal strip against true transparency. No steps, no cliff platform lip sticking upward, no sky, no grass, no plants, no props, no hero, no distant scene, no type. Very restrained chunky hand-placed pixel clusters; no high contrast outlines.",
+    "generator": "imagegen"
+  },
+  "ledgeB": {
+    "master": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/近景岩台与松影_晨光版.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/近景岩台与草叶.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Edit the provided transparent original game sprite, KEEP the exact silhouette, proportions, subjects, transparent background and 2D palette-based traditional Chinese mountain pixel art style. Directional LIGHTING ADJUSTMENT: more clearly defined sunrise light, through a gap in the pass, shines from very low on the LEFT onto the LEFT top-facing rock planes. Enlarge the existing tiny warm touches into a broad joined oblique band across the upper-left stone faces, covering around 15-20 percent of all rock surface in this sprite. Show visible flat golden ochre #b67c54 in penumbra, desaturated peach limestone #c48461, and smaller staggered accents #f0b58a on the very top edge, with a thin rim of straw in two spots. Keep the rest the same very dark shadowed indigo #171e27 #1e2e43 #22354c. Clearly blocked in shapes, an asymmetrical sharp border where the light stops. Absolutely no glow, no sunbeams in the air, no black background, no gold ore or crystals, no fire, no sparkles, no gritty noise, no outlines around the art, no text. This foreground slab must read as a sunlit rock ledge at a tiny 448 x 120 pixels. Keep the particular stepped and chipped pointed lip on the left and single tuft of grass on the right, broad planes, veins and strong thin horizontal silhouette. One slender diagonal shadow from a pine bough breaks the light on the big horizontal flat surface. Same side-on camera, no additional ground. Isolate the complete asset, all edges intact.",
+    "generator": "imagegen"
+  },
+  "stoneB": {
+    "master": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/崖脚叠石与蕨_晨光版.png",
+    "size": [
+      2021,
+      778
+    ],
+    "refs": [
+      "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/生成母稿/崖脚叠石与蕨.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Edit the provided transparent original game sprite, KEEP the exact silhouette, proportions, subjects, transparent background and 2D palette-based traditional Chinese mountain pixel art style. Directional LIGHTING ADJUSTMENT: more clearly defined sunrise light, through a gap in the pass, shines from very low on the LEFT onto the LEFT top-facing rock planes. Enlarge the existing tiny warm touches into a broad joined oblique band across the upper-left stone faces, covering around 15-20 percent of all rock surface in this sprite. Show visible flat golden ochre #b67c54 in penumbra, desaturated peach limestone #c48461, and smaller staggered accents #f0b58a on the very top edge, with a thin rim of straw in two spots. Keep the rest the same very dark shadowed indigo #171e27 #1e2e43 #22354c. Clearly blocked in shapes, an asymmetrical sharp border where the light stops. Absolutely no glow, no sunbeams in the air, no black background, no gold ore or crystals, no fire, no sparkles, no gritty noise, no outlines around the art, no text. The first three stone steps on the left and the upper LEFT corner of the taller boulder should now be in sunlight. Preserve a clean shadow over all of the rightmost third, including the small fern. Same side-on camera, no additional ground. Isolate the complete asset, all edges intact.",
+    "generator": "imagegen"
+  }
+}

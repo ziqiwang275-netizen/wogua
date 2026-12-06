@@ -1,0 +1,83 @@
+{
+  "scene_id": "ch05_sc01_ferry_return",
+  "camera": "side_scroll",
+  "viewport": [
+    960,
+    540
+  ],
+  "scroll_review": [
+    1200,
+    540
+  ],
+  "parallax": {
+    "远山": 0.38,
+    "雾": 0.49,
+    "引灯": 0.58,
+    "江面": 0.78,
+    "人物与岸舟": 1,
+    "柳下莎草": 1.23,
+    "汀角": 0.21,
+    "东岸莎草": 0.89
+  },
+  "fixed_camera_x": 96,
+  "projection": "屏幕 X 等于参考点 X 加 round((96-camera_x) × parallax)，江天底自左端单独偏移。横卷是横向展开审图，远景铺至 1200，右侧前草移至外沿，逐帧坐标以时序为准。",
+  "camera_track": [
+    [
+      0,
+      0
+    ],
+    [
+      24,
+      96
+    ],
+    [
+      128,
+      96
+    ],
+    [
+      159,
+      170
+    ]
+  ],
+  "reference": {
+    "frame": 41,
+    "hull": [
+      533,
+      429
+    ],
+    "landing": [
+      384,
+      430
+    ],
+    "ferryman": [
+      607,
+      400
+    ],
+    "keeper": [
+      353,
+      383
+    ]
+  },
+  "relative_to_hull": {
+    "near_rail": [
+      0,
+      0
+    ],
+    "shadow": [
+      0,
+      0
+    ],
+    "ferryman": [
+      74,
+      -29
+    ],
+    "keeper_onboard": [
+      -80,
+      -23
+    ]
+  },
+  "world_reference": "以 960×540 样板坐标为准。正式试装另对齐灰盒地线和台阶碰撞。",
+  "background": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/环境/plates.json",
+  "stack": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分层/ch05_sc01_ferry_return.ora",
+  "timeline": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/时序/ch05_sc01_ferry_return.json"
+}

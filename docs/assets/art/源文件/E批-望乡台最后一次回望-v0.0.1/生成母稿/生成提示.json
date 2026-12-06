@@ -1,0 +1,108 @@
+{
+  "kin": {
+    "master": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/空床坐母与铜铃.png",
+    "size": [
+      1774,
+      887
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/4-4-望乡台.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Adapt reference into a single wide 2:1 TRANSPARENT modular pixel art sprite atlas for its bedroom memory. EXACTLY 3 fully isolated sprites with generous gaps separated by transparent air; all are complete, not cropped. 1) LEFT HALF, between x=2% and 50%: a humble low old dark elm Chinese wooden bed in strict SIDE elevation, long side horizontal. Head on left. Empty, deserted flat bare flax sleeping mat, a single small pale rectangular Chinese pillow at left end and a small stack of neatly folded indigo cotton quilts at the far right foot. The center of the bed is obviously flat and EMPTY. Simple raised head rail, leg joints, well lit upper surfaces, no canopy. 2) Between x=55 and x=82%: full body of a slim 55 year old Chinese mother on a very low wooden stool, three-quarter SIDE VIEW FACING RIGHT, feet complete. Graying black hair coiled into a low bun, heavy-lidded face sadly tilted down, shoulders drooping forward, workworn blue grey cross collar jacket, long dark umber skirt, black cloth shoes. A little faded amber light edges her hair from behind. FOREARMS REST ON HER KNEES with both flesh-colored HANDS TOGETHER EXTENDING A LITTLE PAST THE RIGHT EDGE OF HER KNEES, unmistakable loosely curled fingers holding an imaginary small vertical stem in the air, looking down quietly at her hands. Keep a little space below the hands. Her lap and hands CONTRAST. Do not draw the held object on the person. 3) At far right x=91% a completely separate SINGLE tiny symmetrical old brass handbell with slender short wooden grip pointing straight up, a small metal crown, warm gold low flared lip and one tiny centered clapper, no side ornament or motion lines. Bell is separate from her, to be composited later. NO floor, scenery, platform, wall, perspective or shadows underneath. Restrained and exquisitely made native pixel art, strong silhouette, clusters of square pixels, reduced set of warm parchment, amber, umber, blue grey and ink, hard pixel edges, solemn serious realistic proportions, not chibi, no outlines in white. Transparent background. No text.",
+    "generator": "imagegen"
+  },
+  "valley": {
+    "master": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/望乡台远山与村舍.png",
+    "size": [
+      1672,
+      941
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/4-4-望乡台.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Edit the supplied painted backdrop of our original Chinese folk-tale game. Create a new 16:9 side-scroller BACKGROUND PLATE, full bleed pixel art, no writing. Maintain the original's restrained nocturnal indigo, ink and slate-blue pixel palette, strong silhouette clusters, poetic negative space, foot-of-mountain fog. Change the viewpoint to the other side: remove ALL foreground ledge, characters, stone railings, foreground tree and plants. Leave only empty air, clouds and mountainous distance in the lower region where separate foreground platforms will go later. Put a little distant cluster of old rural Chinese grey tile-roof farmhouses with one single tiny square amber paper window at x=33%, y=52%, in the LEFT half of the image on a gently sloping ridge, far away across a cloud river. The window must be empty, no silhouette. A lone slender slanted pine to the right of the houses. On the far LEFT of the houses near x=15% leave a narrow bare, nearly flat ridge ledge against blue mist where a tiny figure will stand later. Multiple expressive silhouette layers of broken craggy Chinese peaks in the far distance, bands of dusty desaturated blue low mist at their feet curving into the deep chasm. Negative space in the central valley. Upper center right near x=62%, y=26% a single small pale grey blue waning moon behind a fine torn horizontal cloud in a dark navy night sky, subdued, no bloom. The house window is the only warm accent. Right third is cool shadow framing the valley. Finest crafted, crisp retro scene in large hand-placed pixel clusters, side-on flat layered theatre of space, classical Chinese landscape painting translated into discrete pixels, meditative and spare, somber not sparkly. No sparkles, no people, no letters, no hero, no path in foreground, no thick fog, no fireflies, no multicolored lights.",
+    "generator": "imagegen"
+  },
+  "room": {
+    "master": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/家中空景.png",
+    "size": [
+      1672,
+      941
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/4-4-望乡台.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Use the supplied game's blue-black palette and restrained classical Chinese aesthetic to make a 16:9 full bleed side-on INTERIOR environment plate. We have entered the one glowing window of the cottage in that picture for a poignant memory. Beautiful meticulously placed crunchy 16-bit pixel art, sparse shapes, old rural China. Flat theatrical side view, perfectly horizontal wooden floor at 76% of height, like a side scroller. A poor centuries-old farmhouse in silence at night. The room fills the left 2/3, an open timber door to a dark blue moonlit courtyard and silhouettes of tiled eaves beyond fills right 1/3. In the room, a single amber backlit rectangular wooden paper lattice window high in the back plaster wall lights a few warm slats across the floor. Its window center should be x=38%, y=36%. Dark exposed wooden beams under the ceiling, muted umber plaster, heavy indigo shadows at edges, a small raised wooden threshold stepping down onto slate flagstones by the right doorway. A threadbare piece of blue cloth at extreme left margin. Very spare, EMPTY SET: Absolutely NO furniture, no bed or chair, no people, no lanterns, no objects in front of doorway, no other yellow light sources, no text. Leave ample EMPTY area at lower left for a separate bed and lower right doorway for a seated figure to be added later. Keep the silhouetted read of the doorway. Human, intimate, still. Big readable areas of deep navy, muted warm wood, faded amber and parchment. No camera perspective down a corridor.",
+    "generator": "imagegen"
+  },
+  "ledge": {
+    "master": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/槐下石台.png",
+    "size": [
+      1672,
+      941
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/4-4-望乡台.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Adapt the reference painting to make ONLY a transparent foreground platform sprite for a side-scrolling Chinese ghost tale pixel art game. 16:9 landscape game layer. A single long, completely level, unbroken ancient blue-grey stone lookout terrace walkway cuts horizontally all the way from the extreme left to right canvas edges across the lowest 20 percent. Top surface of pavement at 80% of image height. A little scattered windblown grass in the cracks. Deep near-black rockwork below it reaches bottom of canvas. On FAR RIGHT ONLY an ancient knotted Chinese scholar tree rooted on pavement near x=93%, extends off top and right margin with angular leaf clusters and fine twigs reaching leftwards like a frame across the top right quarter. One short damaged traditional square Chinese stone baluster and rail anchored at far right by tree. On the extreme LEFT edge of the promenade another short segment of old low stone railing with a simple squared post at x=12%. Middle three quarters above the walkway must be entirely CLEAR transparent air; allow room for people to walk along it. Quiet, bold silhouettes, restrained texture, hard crisp pixels as in reference. Only cool dark navy and slate with a few cold moonlit edges on the rocks. Flat horizontal side view, no curved path and no slopes. No mountain, no sky, no background, no characters, no light, no writing. Real transparent cutout with alpha.",
+    "generator": "imagegen"
+  },
+  "sister": {
+    "master": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/妹妹回首四姿.png",
+    "size": [
+      1774,
+      887
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/4-4-望乡台.png",
+      "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/生成母稿/soul_feedback.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Draw a wide 2:1 TRANSPARENT game sprite strip, one row of FOUR full standing figures, evenly spaced with wide transparent gutters. Use image 1 for the pixel-art world and character proportions, and image 2 for the peculiar curling ribbon-like ghost hem of this same soul. Character is the same young adult Chinese younger sister, very distant, quiet and human. She wears a plain desaturated moon-silver old Chinese crossed-collar ruqun, wide sleeves folded together in front at her waist, long grey-blue skirt. A near-black long ponytail with a white cloth tie and a thin long pale hair ribbon caught by a breeze; no hat. Hem subtly tapers into a pale wispy hook like image 2. SAME body, hands, pose, hair length and size in all four. Head turn from left to right as if sensing someone BEHIND her. Leftmost: faces completely LEFT in profile walking away but has come to a standstill. Second: same feet, head turned slightly away from viewer showing back of her head, strands of hair. Third: her upper shoulders turning and partial RIGHT profile emerging over the shoulder, hair passes back to left. Fourth: she has turned distinctly to face RIGHT over her right shoulder, clear pale face in strict RIGHT PROFILE, dark dot eye looks RIGHT, thin ribbon trailing left. Body still points left in last pose. Four subtly different keys of one animation, each sprite isolated, every hem at the same height, no scenery, no shadows, no ground, no UI, no type. Elegant serious 16 bit CRISP PIXEL ART, visibly stepped blocky silhouettes, 7-9 flat colors from slate navy to cool pearl, no painterly brush edges or aura. No cute or chibi proportions.",
+    "generator": "imagegen"
+  },
+  "reach": {
+    "master": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/无灯魂身止步三姿.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_sheet.png",
+      "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_sheet.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use images 1 and 2 as exact sprite design references, specifically the SECOND pose (head looking back to the LEFT) of reference 1 and the LAST pose of reference 2. Make THREE sequential pixel-game sprites of that same lanky adult Chinese man, standing in place, already looking LEFT and leaning just slightly to the LEFT towards someone distant he'll never reach. His right-moving legs are planted (feet face RIGHT still). Artwork on transparent ground, extra-wide landscape sprite strip, exactly one row, generous transparent separation. Repeat exactly the same stance and clothing in each tile. The change is in the LEFT arm on the viewer's left. LEFT TILE: man's head turned LEFT, arm starting to lift, elbow bent, fingertips pointing diagonally down LEFT, left hand just below waist extending a little LEFT past the hip. MIDDLE TILE: reach gently OUT horizontally toward far LEFT, open empty left hand at chest height, partly straight elbow and falling wide sleeve. RIGHT TILE: gesture falters, shoulders and chin sink with resignation, arm half-lowered, empty fingers withdrawing, both feet still. Absolutely NO lantern, light, prop, weapons, glow or effects. All three look toward left of sheet. Hair in high bun with two thin ribbons drifting to RIGHT, cool grey face, plain navy blue crossed-collar belted robe, slate calf bindings, black shoes. Restrained dark blue, ink and moon-silver only. Match small sprite stylization of supplied reference; stepped pixel-art edges and masses, no anti-aliasing. Full figures, fully isolated. Both feet and ribbons in bounds. No words.",
+    "generator": "imagegen"
+  },
+  "hands": {
+    "master": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/母亲双手护铃三姿.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/空床坐母与铜铃.png"
+    ],
+    "transparent_background": true,
+    "prompt": "From image 1 use the seated mother's forearm, hands and separate temple bell as a model. Make a wide orthographic 2D retro game sprite asset: a single row of THREE matching, separate, same-scale CLOSE-UPS of ONLY the mature Chinese mother's two work-worn hands and turned back indigo sleeve cuffs, reaching from left to right. No portraits, no faces, no legs. The right hand grips the stem of the SAME LITTLE BRASS BELL in ALL three cels. The handle is upright, entire bronze bell hangs straight down under the right fist, down-facing flared lip, one tiny little clapper centered, absolutely still. The free left hand changes as the mother covers the grip protectively so it will NOT ring. In cel ONE the open second hand approaches from the left and sits a little above the fist. In cel TWO the other hand rests tentatively across its top knuckles. In cel THREE both hands are clasped firmly together around the short wooden handle, leaving the big brass bell shape visible below. Each wrist stops cleanly to left with a short blue linen cuff. Lay out three wide fully visible sprite modules with distinct large transparent gaps. NO scenery, no other objects, no text, no lines across tiles, NO motion lines, no bell swinging. Big authentic clusters of pixels, beautifully readable stylised side view, warm ochre window light on skin, muted blue shadows, dark ink outlines. Transparent alpha.",
+    "generator": "imagegen"
+  },
+  "mist": {
+    "master": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/山脚低雾.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/望乡台远山与村舍.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use this game's valley plate as color reference only. Output one very wide, low, isolated irregular wisp of cold dark BLUE foothill mist on a truly transparent canvas, a TRANSPARENT pixel art environment layer for a side scroller. Shape a long delicate cluster of 3-4 pointed wisps of blue-grey mountain fog blending together near the center, running horizontally from left to right, like the fine brush strokes along the base of mountains in classical Chinese landscapes. Cover only the middle quarter of the canvas height. Ends dissipate to transparent on both sides without clipping. 4 dark slate-blue shades only, deep desaturated #2d405c, #3a4e6c and #475b77 blue, absolutely no white. Hand-clustered pixels, spare, low-contrast, subtle levels of opacity, calm, flat and ground-hugging. Exclude landscape, clouds in sky, mountains, vertical smoke plumes, objects, scenery, ground, stars, text, shadow, border or backdrop of any kind. Wide landscape 3:1.",
+    "generator": "imagegen"
+  }
+}

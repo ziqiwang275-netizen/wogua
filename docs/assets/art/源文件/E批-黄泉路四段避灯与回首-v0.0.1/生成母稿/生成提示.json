@@ -1,0 +1,33 @@
+{
+  "moves": {
+    "refs": [
+      "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_sheet.png",
+      "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_sheet.png",
+      "docs/assets/art/源文件/全篇共用分件/player_soul_avoid_lamp/v0.0.1/player_soul_avoid_lamp_master.png",
+      "docs/assets/art/源文件/第四章黄泉路-v0.0.1/分件/黄泉路魂身状态/player_soul_yellow_road_states_sheet.png"
+    ],
+    "alpha": true,
+    "p": "Make an animation sprite strip on a transparent background, original Chinese folktale side-scrolling game. Use references 1 and 2 for identity and EXACT small pixel-art proportions, reference 3 for the low crouch gesture, reference 4 for all existing poses. It is the same one small, slender young adult SPIRIT, NOT a girl, no lantern. Deep navy topknot, TWO narrow ribbon ties, layered blue-grey cross-collar short Chinese robe with broad sleeves, dark belt, small pouch at rear hip, cloth-wrapped calves and shoes. Pale cold grey profile, reserved expression. One horizontal row, 4 fully separate full-length side-view poses, left to right. Each pose looks RIGHT. All heels sit on the same horizontal baseline at 90% height; the character sinks but does not grow or shrink. Heads move lower when bending, all same head size. Generous clear gutters. Center each pose at 12.5%, 37.5%, 62.5%, 87.5% of canvas width. Wide 3:1. (1) stop mid-step and recoil slightly with the forearm of the wide sleeve just lifted to the face to shield eyes from something on the right. (2) halfway to kneeling with ONE knee bent, upper body leaning forward, one forearm across eyes, one open hand reaching to the ground, hair tie flying back. (3) get up from one knee, still low and leaning right, hand near the ground, looking cautiously up to right. (4) involuntary pull toward a distant light, both arms and fingertips stretched out to the RIGHT, whole torso dramatically leaning forward, back foot on toes, long ribbons streaming left. These are transitional poses of one character. Silhouette and readable anatomy first; restrained 16-bit game sprite, 5 chunky blue slate shades only, crisp pixel stairs, gentle shadows, no material texture, no outlines of light, no additional detail. No decoration or motif anywhere. Empty hands. No props, no text, no ground, no shadow, no labels or separators. Full alpha transparent canvas.",
+    "file": "docs/assets/art/源文件/E批-黄泉路四段避灯与回首-v0.0.1/生成母稿/魂身避灯与牵引四姿.png",
+    "size": [
+      2172,
+      724
+    ],
+    "tool": "ImageGen"
+  },
+  "cover": {
+    "refs": [
+      "docs/assets/art/设计稿/第四章黄泉路-v0.0.1/黄泉路四段合览.png",
+      "docs/assets/art/设计稿/第四章黄泉路-v0.0.1/场景/ch04_sc03_yellow_springs.png",
+      "docs/assets/art/设计稿/第四章黄泉路-v0.0.1/场景/ch04_sc03_yellow_springs_02_reed_bank.png"
+    ],
+    "alpha": true,
+    "p": "Art assets for an original Chinese zhiguai pixel art horizontal sidescrolling game. Draw a transparent sprite atlas containing FOUR SMALL LOW foreground pieces, a strict 2 by 2 arrangement, clean transparent gaps between them. The four references in the first original contact sheet correspond to the four locales in exactly the same order; the other two references are for stone and reed silhouettes only. Plain 2D side elevation, no perspective. Each piece is a broad horizontal low object with the same level base, roughly 3 to 4 times wider than tall. Everything fully in frame; give each piece transparent padding and an isolated clean silhouette. Top left: one cluster of two ancient dark blue weathered angular boulders on a very short shelf, with one twisted old exposed locust tree root draped around the left stone, high at left tapering to the right. Top right: one low NARROW island of dark marsh reeds bowed by wind to the left, a few pale pointed heads on the right, low and open in the middle. Bottom left: a short broken solid bluestone bridge parapet from a Chinese arched stone footbridge, ONE worn capped square end post on the LEFT, two long plain rectangular stones forming the low part to its right. No patterns. Bottom right: irregular short pair of worn flagstone steps on a small sloping outcrop, one tuft of grass on the right, no railing, no other objects. Design a minimal, poetic Chinese night-road silhouette, NOT decorative. Limit each to just four or five blue-black colors, extremely dark navy #0d1117 and #172332, #1e2e43 and #2d405c with tiny restrained slate #475b77 edges, no warm colors. Hard chunky square pixel clusters and stepped edges for readability at 110x38 pixels each. No fine grain or busy texture, no ornamental carvings, no runes or magic markings, no glows, NO lanterns, no characters, no lettering, no border, no background, no floor, no casts or drop shadows. Absolutely transparent background. Landscape 2:1 overall atlas.",
+    "file": "docs/assets/art/源文件/E批-黄泉路四段避灯与回首-v0.0.1/生成母稿/四段暗处近景.png",
+    "size": [
+      1774,
+      887
+    ],
+    "tool": "ImageGen"
+  }
+}

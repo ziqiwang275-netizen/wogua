@@ -1,0 +1,69 @@
+{
+  "offering_dawn_ridges": {
+    "id": "offering_dawn_ridges",
+    "label": "远景 · 山坳晨色",
+    "frame_size": [
+      1024,
+      540
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "anchor_type": "左上角",
+    "frames": 1,
+    "frame_names": [
+      "清晨远山"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      1024,
+      540
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/环境/offering_dawn_ridges.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        1024,
+        540
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/环境/offering_dawn_ridges.png"
+    ],
+    "origin": "F 批 5-5 供桌",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/生成母稿/山坳晨色.png",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        1729,
+        910
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        1024,
+        540
+      ]
+    ],
+    "timeline": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/时序/ch05_sc05_offering_table.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          139
+        ]
+      ]
+    ],
+    "events": []
+  }
+}

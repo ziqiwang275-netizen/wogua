@@ -1,0 +1,41 @@
+{
+  "path55": {
+    "master": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/生成母稿/老槐与墓道.png",
+    "size": [
+      1825,
+      862
+    ],
+    "refs": [
+      "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/生成母稿/ch05_sc05_offering_table.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: background-extraction + pixel art game layer. Edit the attached original Chinese game background into ONE genuinely transparent wide scrolling stage layer, 2.12:1 horizontal canvas. Preserve the same twisted old scholar tree silhouette, angular bough curving across the top, its massive roots on the right, the two weathered leaning blank grave stones and small stump on the left, and the flat earth walking path. Extend the art horizontally on the RIGHT about one fifth, continuing tree canopy, low tufted root base and horizontal path. Reframe so trunk is at x=72%, the grave marker at x=9%, central gap over path x=24%..54% is a CLEAR EMPTY WINDOW. Keep canopy attached at top and right edges. Preserve side-scroller profile, walkable flat ground near y=78%, horizontal continuous earth with a few rocks filling the bottom to all three edges. REMOVE sky, mountains, village and distant fields making all open space above path and inside foliage genuinely transparent. Foreground only. No character, receptacle, furniture, buns, objects, signs or text. Empty road. Art direct lighting: very quiet blue shadows at predawn, dark desaturated slate indigo #1e2e43 #2d405c #334662, near-black blue leaf masses, only restrained slices of grey-brown bark and weathered stone. LOST edges in the tree. Suppress ALL yellow sparkles, individual white grass tips and bright busy ground flecks. Simplify surface detail in large crisp retro pixel clusters matching a crafted Chinese side-scroller, flat grouped stepped tones and clean contours; preserve beautiful specific large branch and roots shapes. No rim glow, border, outlines around transparent silhouette, mist, sunlight or gradients. Full-bleed horizontal stage including road down to bottom, real transparency only where distant background would show through.",
+    "generator": "imagegen"
+  },
+  "ridge55": {
+    "master": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/生成母稿/山坳晨色.png",
+    "size": [
+      1729,
+      910
+    ],
+    "refs": [
+      "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/生成母稿/ch05_sc05_offering_table.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Use case: background plate, a lighting and layer edit of attached original game art. Create ONLY the far background revealed behind the tree and path in the reference. Same Chinese mountain village, early morning. Wide 1.90:1 edge to edge. Remove completely the near gnarled tree with its branches, the foreground stones, tombstones, stump, grass, path, and all near subjects. Fill that area with a connected atmospheric blue-grey mountain landscape. Art direction: beautiful restrained retro pixel art of a southern Chinese landscape at daybreak, Chinese classical 'empty space', the pale first cold light of an overcast dawn. At top 40% open slate blue sky in broad low contrast horizontal planes and two wisps of dusky grey cloud, thin muted dusty apricot streak just above the valley floor on the far LEFT at y=41%, NO sun disc or bright white highlights. At middle distance, three overlapping subdued layered ridgelines across screen, broad indigo silhouettes edged by very fine forest clusters, with blue mist pooling just at their bases, highest ridge rises on the RIGHT from 42% of canvas height. A few very small shapes of traditional tiled roof cottages nestle on the far left and right in valley mist at y=53%, grey on dark blue, windows unlit. The central area x=30%-60% from y=54% downwards is an unbroken dark cool blue-grey tree-covered hill in shade, clean and simple behind future game subjects, no cottages or highlights there. Bottom third dark atmospheric blue wooded foothills going off the bottom. Simplify, soft quiet large silhouettes, selectively broken pixel steps, no texture noise or excessive details. Restrained palette #22354c, #2d405c, #3a4e6c, #475b77, #5d728c, #798590 with very little #ac9487. Keep a flat orthographic horizon with no road. No characters, gravestones, near trees or grass, animals, light sources, text, watermarks, borders, sparks, dramatic beams, no glow. One opaque landscape background, horizontal 2D side-scroll.",
+    "generator": "imagegen"
+  },
+  "near55": {
+    "master": "docs/assets/art/源文件/F批-供桌垂目与首日素供-v0.0.1/生成母稿/前景碎石与衰草.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/第五章祠堂与供桌-v0.0.1/生成母稿/ch05_sc05_offering_table.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: transparent side-scroller foreground game art. Attached image is the visual reference only, especially its loose low stones at the very bottom beneath the path. Draw a NEW very wide foreground strip on a genuinely transparent canvas. Aspect ratio about 3:1 landscape. ONLY a continuous almost-black raised verge of earth and flat worn blue-grey granite ledges and sparse tufts of drooping blue grass. The verge goes flush to the far left, far right and bottom image edges with an uninterrupted deep solid dark base right across the bottom one-third, at the front of a northern Chinese graveyard path. True transparency on all open areas above the rocks. The silhouette should rise to 65 percent of canvas height at left and right and dip to 40 percent in the middle, leaving wide horizontal breathing space. Emphasize irregular asymmetrical masses, a small patch of fine arching leaves on the far left, one chunky fractured outcrop on the far right, small flat stones in the middle, low mound between them. Low perspective, flat side elevation with minimal top surfaces. Important: broad simple shapes, crisp elegant hand placed pixel clusters at a consistent resolution. Palette limited to very dark, desaturated slate ink indigo shadows #0d1117 and #171e27 with restrained edge planes #22354c #2d405c, a scattering of muted dry grass notes #47393c. Quiet dark values, no bright edge, almost a shadow puppet silhouette. No light, no trees or trees behind, no sky or horizon, no path or river or buildings, no headstones, no props, no characters, no flowers, no text, no light outlines, no fades, no border, no platform side edges or floating island. Bottom is full bleed, not transparent.",
+    "generator": "imagegen"
+  }
+}

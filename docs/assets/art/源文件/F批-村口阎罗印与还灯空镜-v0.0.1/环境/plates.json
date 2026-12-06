@@ -1,0 +1,140 @@
+{
+  "home_dawn_fields": {
+    "id": "home_dawn_fields",
+    "label": "远景 · 晨雾与村舍",
+    "frame_size": [
+      960,
+      540
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "anchor_type": "画幅左上",
+    "frames": 1,
+    "frame_names": [
+      "晨空与山脚"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      960,
+      540
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/环境/home_dawn_fields.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        960,
+        540
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/环境/home_dawn_fields.png"
+    ],
+    "origin": "F 批 5-6 村口",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/生成母稿/村口晨景净底.png",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        1672,
+        941
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        960,
+        540
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          0,
+          47
+        ],
+        [
+          88,
+          287
+        ]
+      ]
+    ]
+  },
+  "home_seal_flagstones": {
+    "id": "home_seal_flagstones",
+    "label": "印盒特写 · 门枕石下",
+    "frame_size": [
+      960,
+      540
+    ],
+    "anchor": [
+      0,
+      0
+    ],
+    "anchor_type": "画幅左上",
+    "frames": 1,
+    "frame_names": [
+      "门槛下的石板"
+    ],
+    "frame_ms": [
+      0
+    ],
+    "sheet_size": [
+      960,
+      540
+    ],
+    "facing": "横向",
+    "sheet": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/环境/home_seal_flagstones.png",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        960,
+        540
+      ]
+    ],
+    "cells": [
+      "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/环境/home_seal_flagstones.png"
+    ],
+    "origin": "F 批 5-6 村口",
+    "reuse": false,
+    "parent": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/生成母稿/门枕石下.png",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        1672,
+        941
+      ]
+    ],
+    "playback": "静态",
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        960,
+        540
+      ]
+    ],
+    "events": [],
+    "timeline": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+    "scene_frames_by_cell": [
+      [
+        [
+          48,
+          87
+        ]
+      ]
+    ]
+  }
+}

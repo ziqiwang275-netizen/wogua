@@ -1,0 +1,237 @@
+{
+  "resolution": [
+    960,
+    540
+  ],
+  "normal_zoom": 1.25,
+  "world_per_screen_px": 1.6,
+  "projected_scroll": [
+    1200,
+    540
+  ],
+  "floor_W": 940,
+  "floor_screen": 432,
+  "camera_scroll_px": [
+    0,
+    222
+  ],
+  "walk_px": [
+    485,
+    888
+  ],
+  "stop_screen_px": [
+    666,
+    432
+  ],
+  "stop_W": [
+    1420.8,
+    940
+  ],
+  "front": 1,
+  "background": 0.31,
+  "mist": [
+    0.43,
+    0.48
+  ],
+  "home": {
+    "door_grip": [
+      761,
+      294
+    ],
+    "insert_grip": [
+      644,
+      386
+    ],
+    "closeup_transform": "(2x − 878, 2y − 202)",
+    "order_bottom_to_top": [
+      "mother_threshold_seated",
+      "home_bell_still",
+      "mother_bell_clasp"
+    ]
+  },
+  "sister": {
+    "terrace": [
+      123,
+      303
+    ],
+    "insert": [
+      234,
+      485
+    ]
+  },
+  "count_rule": "四段黑各回首一次之后，望乡台只触发最后一次。普通远望不出现家中和妹妹。",
+  "art_only": true,
+  "plates": {
+    "terrace_valley_back": {
+      "id": "terrace_valley_back",
+      "label": "深谷远屋空景",
+      "frame_size": [
+        1200,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "anchor_type": "左上",
+      "sheet_size": [
+        1200,
+        540
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/环境/terrace_valley_back.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/环境/terrace_valley_back.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "侧视",
+      "frame_names": [
+        "深谷远屋空景"
+      ],
+      "origin": "E 批 4-4",
+      "reuse": false,
+      "playback": "静态，按状态显示",
+      "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/望乡台远山与村舍.png",
+      "source_ltrb": [
+        [
+          0,
+          52,
+          1672,
+          888
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          1200,
+          540
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          1200,
+          540
+        ]
+      ]
+    },
+    "home_open_door": {
+      "id": "home_open_door",
+      "label": "室内与敞门空景",
+      "frame_size": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "anchor_type": "左上",
+      "sheet_size": [
+        960,
+        540
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/环境/home_open_door.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/环境/home_open_door.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "侧视",
+      "frame_names": [
+        "室内与敞门空景"
+      ],
+      "origin": "E 批 4-4",
+      "reuse": false,
+      "playback": "静态，按状态显示",
+      "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/家中空景.png",
+      "source_ltrb": [
+        [
+          0,
+          0,
+          1672,
+          941
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ]
+    },
+    "terrace_sister_ridge": {
+      "id": "terrace_sister_ridge",
+      "label": "远岭回望插镜空景",
+      "frame_size": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "anchor_type": "左上",
+      "sheet_size": [
+        960,
+        540
+      ],
+      "cells": [
+        "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/环境/terrace_sister_ridge.png"
+      ],
+      "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/环境/terrace_sister_ridge.png",
+      "frame_ms": [
+        0
+      ],
+      "facing": "侧视",
+      "frame_names": [
+        "远岭回望插镜空景"
+      ],
+      "origin": "E 批 4-4",
+      "reuse": false,
+      "playback": "静态，按状态显示",
+      "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/望乡台远山与村舍.png",
+      "source_ltrb": [
+        [
+          0,
+          172,
+          688,
+          559
+        ]
+      ],
+      "rects_xywh": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ],
+      "alpha_bounds_ltrb": [
+        [
+          0,
+          0,
+          960,
+          540
+        ]
+      ]
+    }
+  }
+}

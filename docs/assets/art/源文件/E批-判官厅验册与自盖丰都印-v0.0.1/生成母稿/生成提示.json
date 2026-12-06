@@ -1,0 +1,109 @@
+{
+  "hall": {
+    "master": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/判官厅长廊.png",
+    "size": [
+      1942,
+      809
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/第四章判官厅-v0.0.1/场景/ch04_sc05_magistrate_hall.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Redesign the reference game scene as a wider, richer but restrained 2.4:1 panoramic EMPTY ENVIRONMENT BACKPLATE for an original side-scrolling Chinese zhiguai game, the Magistrate's Hall of the afterlife. No characters, desks, paper, foreground figures, candle stands on the walkable floor or typography. Camera pure 2D side-on, orthographic theatrical elevation. A perfectly straight continuous horizontal blue-black slate floor spans the bottom 24% edge-to-edge. Above it are a heavy Chinese timber and dougong roof with very dark dramatic receding rafters across the upper sixth, and a monumental charcoal screen of a distant ink-painted precipitous mountain behind the LEFT judge's place. A dark recessed indigo wooden court. Story: the whole hall burns with hundreds of pin-sized candles, but a narrow upright void admits no candlelight. Group the candles into quietly undulating, tiered shelves of small real flames rising up either side of the mountain painting, amber and dusky gold. Candle terraces on the far LEFT and at 40% and far far RIGHT x=94%, a hierarchy of a few distinct large amber blooms against many lesser dots. Reflections gleam on polished floor on the left and die at a single heavy oxblood lacquered cylindrical timber column near x=50%. From x=53% to 84% absolutely NO warm light, a broad area of deep ink blue and slate shadows, cool latticed closed doors and a little cold indirect moonlight on blue steps in the back, reserved for a separate dark character standing there. Keep a LARGE clean band along entire bottom for walking and acting. Across the scene everything at constant scale, no receding aisle, no floor diagonal leading lines. Crisp sophisticated 16-bit pixel art as in reference, quiet grouped dark masses, no tiny noisy ornaments or random speckle. Antique China, warm amber pinpricks, muted oxblood columns, dark blue-grey emptiness. No calligraphy, no supernatural forms, no glowing streaks, no HUD. Do not paint the people, either desk, candles in the foreground, or any interface.",
+    "generator": "imagegen"
+  },
+  "body": {
+    "master": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/魂身执印四姿.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/soul_terrace_reach/soul_terrace_reach_sheet.png",
+      "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_sheet.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Make a production-ready horizontal strip of FOUR independent full-body sprites of the same young adult male unlit soul, based on reference 1 (precise actor design and simple palette) and reference 2 (normal game silhouette). SAME man in every pose, no other figures. Full side profile looking and facing LEFT on EVERY cel, same feet and head size each time. Dark ink hair, one high small bun, two thin long ties streaming RIGHT, blue-gray ghostly face with downcast eyes, short dark belted Chinese robe, wrapped gray shins, plain flat shoes. Four consecutive key drawings of one single slow downward stamping action. Only the man, no objects, no scenery. Imagine a low desk in front of him to his LEFT at belt height. His forward hand is EMPTY and curled palm DOWN over an invisible small handle (this will be a separate prop). FIRST: he reaches down and LEFT to grasp the handle at belt height. SECOND: still in profile he lifts the clenched hand up LEFT at chest height so the forearm is level. THIRD: he bends his back and head deliberately FORWARD over it, his whole weight pressing downward with his one hand out LEFT, knuckles just above hip height. FOURTH: he straightens a little, raises his pressing hand several inches, with his fingers still CURLED UNDER and looks down. The other hand hangs idle near his side throughout. Hand must protrude cleanly from the sleeve in each frame. Same height at rest, feet exactly level. Transparent cutout 4 cels spaced horizontally, generous clear air in between. True restrained retro pixel art with stepped edges, a 7-color cool desaturated blue-grey ramp. Only cold highlights on the top of the head, sleeves, fingers. NO warm color, no paper, NO lantern, NO table, NO seal, no shadow. No UI, border, texture behind or labels.",
+    "generator": "imagegen"
+  },
+  "judge": {
+    "master": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/判官拈页指名收手.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_check_register/magistrate_check_register_master.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use the reference Chinese magistrate as the exact sprite design to animate. Produce a wide transparent sprite sheet of THREE equally spaced full seated poses of the SAME human official in one horizontal row. Animated sequence, viewed from his left side so he faces RIGHT in every frame. Keep his small grey beard, stern face, traditional two-winged black Chinese futou court hat, old blue-black official robes with the dark red chest square, draping sleeves and hanging tassel, elegant grey cloth shoes, exactly the same attire, proportions and seat height. Restrained old warm candle rim light from the LEFT. The first cel looks down with his right hand hovering OUT toward screen RIGHT to catch the corner of a low book page, a long loose sleeve hanging down, bent over like reference but with NO BRUSH. In the middle cel he leans closer and his right INDEX finger points deliberately DOWN at a single entry low in front of him at screen RIGHT, eye line follows the finger. In the final cel he sits upright, head looking up to the RIGHT as if acknowledging someone, both hands visibly WITHDRAWN, folded into the long sleeves at his abdomen. Sober, serious and still. THREE SEPARATE isolated full-body sprites, visible hat to toes, each in an invisible equal cell with transparent margins between. No book, table, stamp, pen, seat, background, ground or cast shadow. Other artwork will be placed separately. Visible precise square pixel steps in silhouettes and calm connected pixel clusters of 10-12 colors. No labels, no typography.",
+    "generator": "imagegen"
+  },
+  "inspect": {
+    "master": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/验册手势.png",
+    "size": [
+      1182,
+      1330
+    ],
+    "refs": [
+      "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_check_register/magistrate_check_register_master.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Make a single clean sprite sheet of a Chinese magistrate's checking hand in an antique pixel-art game, on TRUE TRANSPARENT BACKGROUND. Three wide separate isolated modules stacked down the sheet, 3 rows one in each third, no overlap and no writing or labels. In EVERY row his forearm in VERY WIDE flowing indigo scholar's sleeve enters from the LEFT with the fingers reaching to the RIGHT. Three different poses of the same elderly warm tan right hand, dark faded indigo wide robe with the exact gold rim light and cuff folds as the official in image 1. Row 1: the tips of his thumb and index finger pinch a corner of an INVISIBLE page, empty hand. Row 2: he holds a single slender Chinese calligraphy brush with fine pointed bristles directed diagonally DOWN RIGHT, hovering, elegant fingers. Row 3: no brush, his index finger points distinctly down and RIGHT, other fingers curled. For each clear ample blank space around the rightmost fingertips. Consistent scale and profile of the reaching arm at the MID FOREARM level. Antique Chinese ritual court, warm skin, desaturated navy and sienna cuff, crisp 16-bit hand-placed pixel clusters. No book, seal, paper, table, characters, shoulders, floating marks or decorations, no painted background, no shadow.",
+    "generator": "imagegen"
+  },
+  "grip": {
+    "master": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/压印手势.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/soul_terrace_reach/soul_terrace_reach_sheet.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/seal_reach_keeper/seal_reach_keeper_sheet.png",
+      "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/fengdu_seal/fengdu_seal_master.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Create a transparent 2D game sprite strip of 3 close-up forearms and hands, to fit over a SEPARATE art asset. Use reference 1 for the cool grey palette of the male spirit's hand and his dark desaturated blue folded Chinese robe cuff, reference 2 for his rolled sleeve silhouette, and 3 ONLY to understand what the hand will grip; the bronze seal is not part of this illustration. A single wide horizontal row, THREE isolated hand studies with generous transparent gutters. For each, one long forearm enters FROM THE RIGHT and extends left. Dorsal 3/4 side-view. The forearm ends at the RIGHT of its individual tile, with wide folded navy cloth cuff extending to the RIGHT behind the hand. Entire hand lies at the LEFT of the sleeve. The same young adult scholar's pale, cool silver human hand. Cel 1: fingers stretched and reaching LEFT and downward, palm facing down, above an object. Cel 2: fingers CURLED UNDER around the upper back of an invisible little seal, a grip seen side-on, knuckles uppermost, thumb descending to the left. Cel 3: firm pressing grip, heel of his palm bears down, fingers brace the side, forearm sloping up to the right from the wrist as weight comes from above. Very clean curled fingers around a SINGLE EMPTY gripping space. No actual objects, no stamp, no handle, no paper, no scenery, no face or characters, no letters. Just the arms isolated on real transparent background, facing left. Elegant large readable clusters of square pixels in the exact limited indigo and steel blue silver colors of image 1; sharp pixel-art sprites, no sunlight or warm skin, no rim glow.",
+    "generator": "imagegen"
+  },
+  "leaf": {
+    "master": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/册页过脊.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/第四章判官厅-v0.0.1/分件/magistrate_name_register/magistrate_name_register_master.png"
+    ],
+    "transparent_background": true,
+    "prompt": "From the old Chinese paper ledger supplied, make a 2D sprite animation of a SINGLE loose flexible sheet of that ledger turning. No book or background. Transparent pixel art sprite sheet. THREE SEPARATE silhouettes side-by-side in one wide horizontal row with generous transparent gaps. Frame 1 left: viewer sees a single softly worn straw-brown RIGHT-HAND page like the one in reference, broad and nearly flat but its right corner curls UP a little. Frame 2 middle: that page is at the halfway point standing nearly VERTICAL on the binding, one narrow elegantly bent irregular shape. Frame 3 right: a broad softly worn parchment falling LEFT onto the book with the LEFT edge curled up. Leaning three-quarter front view matching the book. Very restrained vertical columns of tiny nameless charcoal ink dashes on the yellow page with dark tan edge, crisp chunky retro pixel-art, no readable characters or figures. No whole book, no hands, no UI, no cast shadows on the background. Just 3 different turns of the same old leaf.",
+    "generator": "imagegen"
+  },
+  "desk": {
+    "master": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/明暗双案面.png",
+    "size": [
+      1254,
+      1254
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/第四章判官厅-v0.0.1/场景/ch04_sc05_magistrate_hall.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Create an original very clean environment texture sheet for two cinematic cutaways in the supplied Chinese 16-bit pixel game. Format almost square 1:1, split exactly into TWO WIDE RECTANGLES STACKED VERTICALLY (each is landscape 2:1), edge to edge with no border. Each panel shows an EMPTY old wooden tabletop seen very closely from a high seated viewpoint, almost overhead for later placing a document. In both panels, broad unified unobstructed wood surfaces occupy the entire frame with the front rim of the desk as a narrow straight band at the VERY bottom 8%, a modest line of geometric joinery, and a shadowed back edge along very top 8%. Top half: the official's dark old polished Chinese elm desk, subtly amber-lit from upper left by candles beyond the frame. A small flat inkstone rests at the extreme TOP RIGHT corner only. Bottom half: an entirely different humble long worn slate-blue black old wooden writing desk, cold indigo reflected light behind bars of a wooden lattice window comes from upper right, two or three soft diagonal shadows. No warm colors at all in bottom panel. Very quiet dark atmosphere, legible horizontal wood grain in controlled pixel clusters. Keep details at edges allowing lots of clean dark central space, no perspective vanishing point, no papers, no shoulder or hands, no book or scroll, no seal, no calligraphy, no characters, no flames or writing, no borders or frame or UI or embellishments. The reference is only to indicate style, not scene layout.",
+    "generator": "imagegen"
+  },
+  "flame": {
+    "master": "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/烛芯四态.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/E批-判官厅验册与自盖丰都印-v0.0.1/生成母稿/判官厅长廊.png"
+    ],
+    "transparent_background": true,
+    "prompt": "A transparent native pixel-art game VFX sprite strip of FOUR small variations of a bare candle flame. One single horizontal row with generous clear gaps; all 4 small flames equal size. Thin teardrop of light bending left, upright, bending right, upright shorter. Four clear silhouettes of solemn indoor shrine candle flames, same gold pale ivory kernel and muted burnt amber edge, 4 flat colors. Each flame tapers to one point, no blue, no bloom, no aura, no bloom circle, no sparks, no sticks, no wax, no holder, no surrounding lamp or objects, no text. Just the transparent four flame sprites as if drawn by hand on a 10 by 16 pixel grid and enlarged with nearest neighbor. Anchor same centered tip of invisible wick at the bottom of each flame. Follow the color of the rank of candles in the supplied environment, subdued warm light in an old Chinese hall.",
+    "generator": "imagegen"
+  }
+}

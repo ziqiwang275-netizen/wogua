@@ -1,0 +1,102 @@
+{
+  "horizon": {
+    "master": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/渡口微明与对岸村舍.png",
+    "size": [
+      1774,
+      887
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch01_sc05_ferry_night.png",
+      "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc01_ferry_return.png",
+      "docs/assets/art/设计稿/E批-孟婆庄递碗与空手停留-v0.0.1/ch04_sc06_mengpo_house_after.png"
+    ],
+    "transparent_background": false,
+    "prompt": "Use case: precise edit of our Chinese pixel adventure's landscape. Reference 1 the original ferry crossing scene at night; reference 2 the same spot on the return with an orange dawn that is too bright; reference 3 the soup kitchen scene immediately before. Repaint only the DISTANT river mountain and sky plate for reference 2 as it was just after reference 3. Art direction: Chinese classical ink painting in a premium, understated hand-pixelled 2D side-scroller, no painted concept art texture. Full bleed 2:1 panoramic landscape. NO NEAR SHORE OR FOREGROUND, no willow or reeds, architecture or objects up close. Deep dark indigo clean water across the ENTIRE bottom 45%, subtle long broken horizontal ripples, slightly lighter near the far shore, very calm quiet horizontal water at the bottom for separately added boat. Far bank at y=54% like the same place, three low layers of cool-blue rolling hills left and right coming down to create a shallow saddle in the middle, a horizontal stripe of mist at their feet. Two or three rice-grain dark silhouettes of unlit old Chinese tile-roofed cottages on the far right bank. The sky takes up 35%, deep ink-navy at zenith with one or two long, sparse blue-grey clouds. It is STILL NIGHT. First suggestion of dawn in the valley beyond the centre ridge, one muted, desaturated narrow hairline of ashen dusty rose-grey like a tiny sliver of old silk, less than 3 percent of overall height. Quiet, alluring, painterly composition with softly luminous depth. Blue mountains slightly lifted from the shapes behind. Palette faithful to reference 3: #0D1117 #171E27 #1E2E43 #283A54 #2D405C #3A4E6C #475B77 #5d728c, with a very small accent of #866C64 or #6d5349 along the distant ridge. A few simple clean clusters and pixel steps. NO color noise, no bright orange, no white flecks, no stars, no visible sun or moon, no rays, no trees in front, no characters, boat, piers, stairs, lamps, text, frames, graphic icons.",
+    "generator": "imagegen",
+    "correction": "Edit our own game background plate, keeping composition and color style. This is the new dawn seen from a ferry on the River of Forgetting. Same 2:1 extra wide horizontal Chinese side-scrolling game environment with river horizon exactly at 53%, distant village only at the far right with absolutely no lit windows, dark water in the lower half. Same blue ink mood. Refine two things in the supplied plate. (1) A DISTINCT yet quiet thin ribbon of misty, dusty rose-grey old silk #866c64 to #ac9487 (definitely NOT orange) breaks through the blue across the notch between the mountain ranges. Light strongest in center, gently fades into cool blue on sides. Just 3 to 5 per cent of the sky at the bottom of the sky. No sun disc. Delicate, cold, poignant first suggestion of predawn, the rest is night. A couple of small, very long thin jagged clouds partially silhouetted against that light. (2) Let it softly echo on the dark indigo river just below this gap in a few small broken dark silver blue horizontal pixel ripples, fades out quickly. No vertical beam. Some darker near banks of trees overlapping mountain feet, visible low bluish mist separating distant ridges at their base. Keep #171e27 and #1e2e43 dominant as now. Use a sharp, controlled old fashioned pixel art style with stair-step edges, elegant hand-placed pixel clusters, minimal noise and a FEW discrete shades like a 32-colour point-and-click adventure. Please leave same ample uncluttered foreground to place our sprites. NO people, boats, reeds or close silhouettes, NO light sources, NO writing, NO frame, no painterly brushwork."
+  },
+  "bank": {
+    "master": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/柳下土岸.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch01_sc05_ferry_night.png",
+      "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc01_ferry_return.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: extract a single transparent sprite from our own 2D Chinese side scrolling game. Reference 1 is the source night ferry scene; reference 2 same location on the return. Recreate ONLY THE LEFT EARTHEN EMBANKMENT of the images in strict side-scrolling elevation. A damp old Chinese riverside earthen landing, like a small platform with a clean horizontal top ground line across 78% of the width, mossy small dark blue rocks beneath tapering into reeds sitting at the water edge on the far right. Worn compacted earth, occasional sparse rushes at the margins. Quiet foothold for a character walking left to right. Very wide horizontal LAND-ONLY isolated sprite. The walkable flat dark umber and blue-gray path must run from the extreme LEFT edge all the way across and end at an abrupt small right lip, so a stone stair sprite can be placed over the end later. Low dark blue-green sedge tuft at the back left, a few small grass tips at the right. Low nearly black rocky underwater edge. Deeply shadowed limited palette, blue-black cool rocks #0d1117 #171e27 #1e2e43 #283a54 subtle desaturated umber dirt #47393c #2f262a with blue reflections. Quiet, sparse classic hand-placed pixel art, visible pixel clusters. NO trees, absolutely NO stone steps, props, fence, post, furniture, structures, characters, glow, lantern, water, mist, sky or background. No hanging cliff or floating island. Just one low horizontal continuous shore cutout with crisp natural clean edges. Transparent alpha above and below. Fits a game sprite about 420 wide and 130 high.",
+    "generator": "imagegen"
+  },
+  "ferryman": {
+    "master": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/船夫抬笠示舟.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/全篇共用分件/faceless_ferryman_pole/v0.0.1/faceless_ferryman_pole_master.png",
+      "docs/assets/art/源文件/全篇共用分件/faceless_ferryman_pole/v0.0.1/faceless_ferryman_pole.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: edit the first image of our own faceless boatman to make a production sprite strip for our traditional Chinese side-scrolling pixel game. Image 1 = exact character, image 2 = same small production sprite. Match his straw rain cape, patchwork ash-indigo tunic, cool grey bare forearms, baggy grey trousers, leg bindings, straw shoes, wide sloped conical hat, dark ribbon and skinny pole. Under the hat the head is an ENTIRELY BLANK SMOOTH DULL ASH-GRAY shape. NO eyes, lips, mouth, nose, beard or marks on the face, even when he speaks. One WIDE HORIZONTAL PNG with TRUE ALPHA. EXACTLY THREE drawings of that same whole full-body adult man facing LEFT, three clearly separate single poses with same planted stance, same scale, same feet line, the same pole held diagonally top LEFT to bottom RIGHT by the rear hand. Bottom tip of pole by the right boot in each. Equal empty spacing centered respectively at 1/6, 3/6 and 5/6 of the width. All three framed perfectly from tips of shoes to top of poles, empty margins between full figures. Cell 1: stops pushing, tilts the brim and his empty gray face LEFT up slightly as if noticing someone. One hand still holding the pole, NEAR hand touching his own upper chest near throat. Cell 2: speaks, leans slightly FORWARD, extends the free forearm LEFT at waist height, open palm turned upwards indicating a place in the boat in front of him. Keep both feet still, rear hand still grips pole. Cell 3: the outstretched forearm LOWERS, hand with joined fingers gesturing diagonally DOWN-LEFT at the plank below, chin follows downward, preparing to take the pole again. Simple silhouettes and generous air around the posing hand. Minimal authentic retro game pixel art clusters, faithful to the first image. No extra staff, no blades, no environment, no boat, no floor or shadow, no vapor effects (will be separate sprites), no captions, no separators, no grey vignette, no glow.",
+    "generator": "imagegen",
+    "correction": "Precise-object-edit of the supplied transparent sprite strip. Repair ONE anatomy error in the MIDDLE and RIGHT figures. Each of the middle and right figures currently has THREE hands. Erase the EXTRA upper fist that is floating around the pole at neck height on the middle and the right figures. Paint plain unbroken bare bamboo in place of that fist, transparent air around it. The bamboo should be completely bare from its top tip down to the opening of the wide sleeve. Only the low hand at belt level grips the pole on those two characters. Keep the extended free hand on each. Therefore middle has one palm up pointing left + one low gripping hand, right has one palm down pointing left + one low gripping hand, no more. First character keep unchanged. Same THREE cell wide horizontal strip, same poles same poses, same exact featureless smooth blank faces, no mouths, no eyes, same colours silhouettes and clear spacing, pixel-art graphics. Keep the whole figures, from pole tip down to both shoe soles, generous transparent margin around all and under their feet. True transparency; no watermarks, no writing or diagram elements. This is a cleanup of two stray disembodied gray hands just below the hats on the two poles. In the area above each extended forearm preserve only a long straight narrow plain bamboo strip. Use a wide landscape aspect ratio 3:1."
+  },
+  "breath": {
+    "master": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/篷下吐息五态.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [],
+    "transparent_background": true,
+    "prompt": "Use case: original pixel VFX sprite strip for a historical Chinese riverside winter game; a first spoken sentence in the cold. True transparent PNG. Exactly FIVE different sequential animated stages of a SINGLE very small exhaled puff of breath in profile, in five separate invisible cells arranged horizontally in one strip. Wide 3:1 image. The breath emerges from the RIGHT side of each cell and travels toward the LEFT. Soft angular ribbons, tapered short dashes of mist oriented horizontally, a couple of broken pixels. Three blue grey values #5d728c #798590 #b0bfca; restrained shapes designed to still read at 42 by 18 pixels. Frame 1 (10% across picture): tiny pale dash on right. Frame 2 (30%): a soft narrow wispy coil growing LEFT from a pinched tip at the right end. Frame 3 (50%): a longer low, gently curling translucent little breath cloud drifting left and slightly upwards. Frame 4 (70%): separate into three much fainter wisps. Frame 5 (90%): only two tiny low faint curls dissolve into clear air. Small, fragile, evocative, hand-animated pixel art. Provide transparent space between and around all five cells, never overlap. NO steam pot, NO objects or character at all, no face, no mouth, no concrete symbols, no text, no outlines, no frame dividers, no border. No big cartoon clouds, no vertical fire, no water splashes, no stars, neon or highlights.",
+    "generator": "imagegen"
+  },
+  "listen": {
+    "master": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/归人停步与垂目.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "assets/art/chr/player/player_idle_00.png",
+      "assets/art/chr/player/player_walk_sheet.png",
+      "docs/assets/art/设计稿/两次渡口与江心-v0.0.1/场景/ch05_sc02_midriver.png",
+      "docs/assets/art/源文件/E批-孟婆庄递碗与空手停留-v0.0.1/分件/soul_empty_hands_wait/soul_empty_hands_wait_sheet.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: create an extra matching hand animated pixel-art acting sequence for our own Chinese game hero based on the attached images. Image 1 original in-game idle sprite, image 2 same hero walking, image 3 same brown robed protagonist in the next scene. Image 4 cold blue version is a guide to the subtle body language and height only. Same historical Chinese young adult man with tied high dark hair and cloth trailing to left, cocoa brown patched cross collar travel robe with tan sleeve cuffs, simple wrapped ankles, soft shoes and small tan sash pouch. Bare EMPTY hands hang down beside hips, both clearly readable. A sequence of exactly THREE FULL-BODY poses in a single horizontal row equally spaced against true transparent alpha. All face RIGHT, each centered in an equal third of the canvas, stand on same baseline. Small quiet acting. LEFT POSE waits with head a little down looking to the right, chin tucked. MIDDLE POSE catches an unexpected sentence: chin raises toward the right, small visible lift of head and shoulders, no hands raised, still looking right, surprised, dignified. RIGHT POSE his gaze drops diagonally down to the right at his feet, chin and shoulders slowly fold inward, one loose hand at thigh. Throughout keep the same face, topknot, belt, feet planted and same height within a couple of pixels. Match the native 96x96 style: crisp immediately readable side-profile with simple planar retro pixel clusters. Restrained warm brown and cool ink, #0D1117 #2f262a #47393c #6d5349 #866c64 #ac9487 and a pale muted peach profile. NO props in hands, no lantern, no light, no bell, no companion, no ground, no water, no shadow. No text, numbers, frames or grid lines.",
+    "generator": "imagegen"
+  },
+  "wake": {
+    "master": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/舟下水纹四态.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/源文件/全篇共用分件/ferry_skiff_hull/v0.0.1/ferry_skiff_hull.png",
+      "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc05_ferry_night/ch01_sc05_ferry_night_03.png"
+    ],
+    "transparent_background": true,
+    "prompt": "Use case: transparent VFX sprite sheet for the moving ferry in our own retro, poetic Chinese side scrolling game. Reference 1 is the wooden boat and reference 2 is the cold river style; reference only, draw NO BOAT. Produce ONLY a vertical stack of FOUR isolated wide, very shallow sets of broken horizontal water ripples in equal rows on a genuinely transparent PNG. Each is a slightly different frame of a tiny quiet boat wake as viewed directly side-on, NOT top down. Across each row there are 6 to 10 slender broken horizontal dash clusters and short tapering straight irregular lines of soft slate gray-blue, staggered like the simplest traditional Chinese ink engravings of rippled water. The shimmers shift sideways and gently fade in and out over these four frames. Each strip needs a wide length, height LESS than one tenth of width and empty transparent gutters between and on the outside; centered at y=12.5%,37.5%,62.5%,87.5%. No opaque mass of water between highlights. Fine but clean crisp low resolution pixel art. Dusky uniform blue gray, palette #2d405c #475b77 #5d728c #798590 with no white. Unhurried, not frothy, no big waves. No bubbles, no tall splash, no gradients, no rings, no white, no scene, no shore, no characters, no text or lines dividing panels. Transparent background.",
+    "generator": "imagegen"
+  },
+  "marsh": {
+    "master": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/近岸莎草.png",
+    "size": [
+      2172,
+      724
+    ],
+    "refs": [
+      "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc05_ferry_night/ch01_sc05_ferry_night_03.png",
+      "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/柳下土岸.png"
+    ],
+    "transparent_background": true,
+    "prompt": "A single transparent PNG game asset, a low silhouette of one wedge of riverbank in ancient Chinese ghost-story pixel art. Art direction and palette from reference 1, examine its bottom left corner. Reference 2 is its companion dry earth asset. This new image is ONLY one very WIDE, dark low textured foreground wedge with lush sweeping arched reed blades on the LEFT, small clumps of black grasses, and a few dark blue slate stones tapering at its RIGHT tip. This will partly frame the lower left corner of a side scrolling river crossing. Wedge has a deliberately EXTREMELY dark SOLID ROCK & DIRT BASE mass in the lower left, solid silhouette touches the left and lower image edges, and gracefully slopes ALONG A DIAGONAL from high left to the bottom edge on the right, long horizontal taper into wisps of grass at its rightmost. The blades arch toward RIGHT. Top tips in irregular groups, large and small gaps between groups of grass. Chic old school pixel art at 380 by 134 visible pixels with deliberate angular stepped pixel clusters; keep detail simple. Use only #0d1117 #171e27 #1e2e43, with VERY SPARING touches of #283a54 on stone edges and swordgrass. Flat side elevation no perspective, silhouette against 100% true alpha. Nothing else. No white or beige, NO LIGHT seedheads or flowers, no trees, no twigs, no actors, no boat, no water, no river background, no sky, no path, no structures or stairs, no reflections, no shadow on ground, no horizontal guide line, no words. 3:1 single very wide frame, transparent negative space above and around the silhouette, all leaf tips on top and right have safe padding and are not clipped.",
+    "generator": "imagegen"
+  }
+}

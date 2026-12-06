@@ -1,0 +1,1924 @@
+{
+  "keeper_walk_unlit": {
+    "id": "keeper_walk_unlit",
+    "frames": 8,
+    "frame_size": [
+      96,
+      96
+    ],
+    "sheet_size": [
+      768,
+      96
+    ],
+    "label": "无灯魂身 · 仍向前走",
+    "anchor": [
+      48,
+      79
+    ],
+    "sheet": "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_sheet.png",
+    "cells": [
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_00.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_01.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_02.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_03.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_04.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_05.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_06.png",
+      "docs/assets/art/源文件/D批-城隍庙争印与门内反打-v0.0.1/分件/keeper_walk_unlit/keeper_walk_unlit_07.png"
+    ],
+    "frame_ms": [
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100,
+      100
+    ],
+    "facing": "右",
+    "origin": "3-5 无灯步态",
+    "parent": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_sheet.png",
+    "playback": "步态循环，无灯光池",
+    "origin_note": "主角走路原格按 D09 冷色分阶",
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ],
+      [
+        384,
+        0,
+        96,
+        96
+      ],
+      [
+        480,
+        0,
+        96,
+        96
+      ],
+      [
+        576,
+        0,
+        96,
+        96
+      ],
+      [
+        672,
+        0,
+        96,
+        96
+      ]
+    ],
+    "use_frame_first_last": [
+      [
+        0,
+        180,
+        181
+      ],
+      [
+        1,
+        182,
+        182
+      ],
+      [
+        2,
+        183,
+        183
+      ],
+      [
+        3,
+        184,
+        184
+      ],
+      [
+        4,
+        185,
+        186
+      ],
+      [
+        5,
+        187,
+        187
+      ],
+      [
+        6,
+        188,
+        188
+      ],
+      [
+        7,
+        189,
+        189
+      ],
+      [
+        0,
+        190,
+        191
+      ],
+      [
+        1,
+        192,
+        192
+      ],
+      [
+        2,
+        193,
+        193
+      ],
+      [
+        3,
+        194,
+        194
+      ],
+      [
+        4,
+        195,
+        196
+      ],
+      [
+        5,
+        197,
+        197
+      ],
+      [
+        6,
+        198,
+        198
+      ],
+      [
+        7,
+        199,
+        199
+      ],
+      [
+        0,
+        200,
+        201
+      ],
+      [
+        1,
+        202,
+        202
+      ],
+      [
+        2,
+        203,
+        203
+      ],
+      [
+        3,
+        204,
+        204
+      ],
+      [
+        4,
+        205,
+        206
+      ],
+      [
+        5,
+        207,
+        207
+      ],
+      [
+        6,
+        208,
+        208
+      ],
+      [
+        7,
+        209,
+        209
+      ],
+      [
+        0,
+        210,
+        211
+      ],
+      [
+        1,
+        212,
+        212
+      ],
+      [
+        2,
+        213,
+        213
+      ],
+      [
+        3,
+        214,
+        214
+      ],
+      [
+        4,
+        215,
+        216
+      ],
+      [
+        5,
+        217,
+        217
+      ],
+      [
+        6,
+        218,
+        218
+      ],
+      [
+        7,
+        219,
+        219
+      ],
+      [
+        0,
+        220,
+        221
+      ],
+      [
+        1,
+        222,
+        222
+      ],
+      [
+        2,
+        223,
+        223
+      ],
+      [
+        3,
+        224,
+        224
+      ],
+      [
+        4,
+        225,
+        226
+      ],
+      [
+        5,
+        227,
+        227
+      ]
+    ],
+    "reuse": true,
+    "alpha_bounds_ltrb": [
+      [
+        32,
+        18,
+        57,
+        79
+      ],
+      [
+        33,
+        18,
+        61,
+        79
+      ],
+      [
+        33,
+        18,
+        61,
+        79
+      ],
+      [
+        33,
+        18,
+        57,
+        79
+      ],
+      [
+        32,
+        18,
+        57,
+        79
+      ],
+      [
+        33,
+        18,
+        58,
+        79
+      ],
+      [
+        33,
+        18,
+        58,
+        79
+      ],
+      [
+        33,
+        18,
+        57,
+        79
+      ]
+    ],
+    "visible_height_range": [
+      61,
+      61
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "first": 0,
+        "last": 0,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 1,
+        "first": 1,
+        "last": 1,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 2,
+        "first": 2,
+        "last": 2,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 3,
+        "first": 3,
+        "last": 3,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 4,
+        "first": 4,
+        "last": 4,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 5,
+        "first": 5,
+        "last": 5,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 6,
+        "first": 6,
+        "last": 6,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 7,
+        "first": 7,
+        "last": 7,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 8,
+        "last": 8,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 1,
+        "first": 9,
+        "last": 9,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 2,
+        "first": 10,
+        "last": 10,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 3,
+        "first": 11,
+        "last": 11,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 4,
+        "first": 12,
+        "last": 12,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 5,
+        "first": 13,
+        "last": 13,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 6,
+        "first": 14,
+        "last": 14,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 7,
+        "first": 15,
+        "last": 15,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 16,
+        "last": 16,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 1,
+        "first": 17,
+        "last": 17,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 2,
+        "first": 18,
+        "last": 18,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 3,
+        "first": 19,
+        "last": 19,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 4,
+        "first": 20,
+        "last": 20,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 5,
+        "first": 21,
+        "last": 21,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 6,
+        "first": 22,
+        "last": 22,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 7,
+        "first": 23,
+        "last": 23,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 24,
+        "last": 24,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 1,
+        "first": 25,
+        "last": 25,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 2,
+        "first": 26,
+        "last": 26,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 3,
+        "first": 27,
+        "last": 27,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 4,
+        "first": 28,
+        "last": 28,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 5,
+        "first": 29,
+        "last": 29,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 6,
+        "first": 30,
+        "last": 30,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 7,
+        "first": 31,
+        "last": 31,
+        "ms": 100,
+        "scales": [
+          1.5
+        ]
+      }
+    ],
+    "events": {
+      "00–07": "收步前循环四次"
+    }
+  },
+  "soul_present_pass": {
+    "id": "soul_present_pass",
+    "label": "无灯魂身 · 呈引与转肩",
+    "frame_size": [
+      96,
+      96
+    ],
+    "frames": 4,
+    "anchor": [
+      48,
+      79
+    ],
+    "sheet_size": [
+      384,
+      96
+    ],
+    "sheet": "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_sheet.png",
+    "cells": [
+      "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_00.png",
+      "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_01.png",
+      "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_02.png",
+      "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/分件/soul_present_pass/soul_present_pass_03.png"
+    ],
+    "frame_ms": [
+      700,
+      1200,
+      3600,
+      400
+    ],
+    "facing": "右，第 4 格转肩向左",
+    "frame_names": [
+      "收在腰前",
+      "双手呈接",
+      "垂手等候",
+      "转肩回望"
+    ],
+    "origin": "4-2 鬼门关 · 等候与转肩",
+    "parent": "docs/assets/art/源文件/E批-鬼门关验引与回首-v0.0.1/生成母稿/魂身呈引与转肩四姿.png",
+    "source_ltrb": [
+      [
+        99,
+        13,
+        569,
+        693
+      ],
+      [
+        582,
+        13,
+        1052,
+        693
+      ],
+      [
+        1138,
+        13,
+        1608,
+        693
+      ],
+      [
+        1682,
+        13,
+        2152,
+        693
+      ]
+    ],
+    "playback": "按交接和回首状态切换",
+    "reuse": true,
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ],
+      [
+        288,
+        0,
+        96,
+        96
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        32,
+        18,
+        56,
+        79
+      ],
+      [
+        36,
+        19,
+        70,
+        79
+      ],
+      [
+        37,
+        19,
+        61,
+        79
+      ],
+      [
+        36,
+        19,
+        66,
+        79
+      ]
+    ],
+    "visible_height_range": [
+      60,
+      61
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "first": 32,
+        "last": 39,
+        "ms": 800,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 3,
+        "first": 44,
+        "last": 54,
+        "ms": 1100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 3,
+        "first": 104,
+        "last": 114,
+        "ms": 1100,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 3,
+        "first": 138,
+        "last": 144,
+        "ms": 700,
+        "scales": [
+          1.5
+        ]
+      }
+    ],
+    "events": {
+      "00": "032–039 止步",
+      "03": "044 起稳住双脚看向来路，插镜时保留该姿势"
+    }
+  },
+  "player_soul_look_back": {
+    "id": "player_soul_look_back",
+    "label": "主角魂身 · 受灯牵引与回首",
+    "frames": 2,
+    "frame_size": [
+      96,
+      96
+    ],
+    "sheet_size": [
+      192,
+      96
+    ],
+    "anchor": [
+      48,
+      79
+    ],
+    "frame_ms": [
+      0,
+      0
+    ],
+    "sheet": "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_sheet.png",
+    "cells": [
+      "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_00.png",
+      "docs/assets/art/源文件/全篇共用分件/player_soul_look_back/v0.0.1/player_soul_look_back_01.png"
+    ],
+    "playback": "按状态保持",
+    "facing": "身向右，第 1 格望右、第 2 格回望左",
+    "origin": "4-1 无灯魂身",
+    "reuse": true,
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        36,
+        19,
+        71,
+        79
+      ],
+      [
+        32,
+        20,
+        68,
+        79
+      ]
+    ],
+    "visible_height_range": [
+      59,
+      60
+    ],
+    "exposure": [
+      {
+        "cell": 1,
+        "first": 40,
+        "last": 43,
+        "ms": 400,
+        "scales": [
+          1.5
+        ]
+      }
+    ],
+    "events": {
+      "01": "040–043 从右转向左"
+    }
+  },
+  "terrace_lit_window": {
+    "id": "terrace_lit_window",
+    "label": "远屋独窗",
+    "frame_size": [
+      32,
+      32
+    ],
+    "frames": 1,
+    "anchor": [
+      16,
+      16
+    ],
+    "anchor_type": "窗心",
+    "sheet_size": [
+      32,
+      32
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_lit_window/terrace_lit_window.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_lit_window/terrace_lit_window.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "侧视",
+    "frame_names": [
+      "远屋独窗"
+    ],
+    "origin": "E 批 4-4",
+    "reuse": false,
+    "playback": "静态，按状态显示",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/望乡台远山与村舍.png",
+    "source_ltrb": [
+      [
+        502,
+        470,
+        540,
+        508
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        32,
+        32
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        10,
+        9,
+        23,
+        23
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "first": 0,
+        "last": 54,
+        "ms": 5500,
+        "scales": [
+          0.88
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 104,
+        "last": 114,
+        "ms": 1100,
+        "scales": [
+          0.88
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 115,
+        "last": 137,
+        "ms": 2300,
+        "scales": [
+          1.72
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 138,
+        "last": 183,
+        "ms": 4600,
+        "scales": [
+          0.88
+        ]
+      }
+    ],
+    "events": {
+      "00": "跟随所属图层显示"
+    }
+  },
+  "terrace_old_tree_walkway": {
+    "id": "terrace_old_tree_walkway",
+    "label": "槐树与水平石台",
+    "frame_size": [
+      1200,
+      540
+    ],
+    "frames": 1,
+    "anchor": [
+      0,
+      432
+    ],
+    "anchor_type": "左端脚线",
+    "sheet_size": [
+      1200,
+      540
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_old_tree_walkway/terrace_old_tree_walkway.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_old_tree_walkway/terrace_old_tree_walkway.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "侧视",
+    "frame_names": [
+      "槐树与水平石台"
+    ],
+    "origin": "E 批 4-4",
+    "reuse": false,
+    "playback": "静态，按状态显示",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/槐下石台.png",
+    "source_ltrb": [
+      [
+        0,
+        0,
+        1672,
+        941
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        1200,
+        540
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        0,
+        0,
+        1200,
+        540
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "first": 0,
+        "last": 54,
+        "ms": 5500,
+        "scales": [
+          1
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 104,
+        "last": 114,
+        "ms": 1100,
+        "scales": [
+          1
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 138,
+        "last": 183,
+        "ms": 4600,
+        "scales": [
+          1
+        ]
+      }
+    ],
+    "events": {
+      "00": "跟随所属图层显示"
+    }
+  },
+  "terrace_valley_mist": {
+    "id": "terrace_valley_mist",
+    "label": "山脚薄雾",
+    "frame_size": [
+      720,
+      88
+    ],
+    "frames": 1,
+    "anchor": [
+      360,
+      44
+    ],
+    "anchor_type": "雾带中心",
+    "sheet_size": [
+      720,
+      88
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/terrace_valley_mist/terrace_valley_mist.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "侧视",
+    "frame_names": [
+      "山脚薄雾"
+    ],
+    "origin": "E 批 4-4",
+    "reuse": false,
+    "playback": "静态，按状态显示",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/山脚低雾.png",
+    "source_ltrb": [
+      [
+        0,
+        268,
+        2096,
+        524
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        720,
+        88
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        29,
+        13,
+        685,
+        72
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "first": 0,
+        "last": 54,
+        "ms": 5500,
+        "scales": [
+          1,
+          0.72
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 104,
+        "last": 114,
+        "ms": 1100,
+        "scales": [
+          1,
+          0.72
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 115,
+        "last": 137,
+        "ms": 2300,
+        "scales": [
+          1.31
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 138,
+        "last": 183,
+        "ms": 4600,
+        "scales": [
+          1,
+          0.72
+        ]
+      }
+    ],
+    "events": {
+      "00": "跟随所属图层显示"
+    }
+  },
+  "soul_terrace_reach": {
+    "id": "soul_terrace_reach",
+    "label": "无灯魂身 · 欲行又止",
+    "frame_size": [
+      96,
+      96
+    ],
+    "frames": 3,
+    "anchor": [
+      48,
+      79
+    ],
+    "anchor_type": "足底投影",
+    "sheet_size": [
+      288,
+      96
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/soul_terrace_reach/soul_terrace_reach_00.png",
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/soul_terrace_reach/soul_terrace_reach_01.png",
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/soul_terrace_reach/soul_terrace_reach_02.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/soul_terrace_reach/soul_terrace_reach_sheet.png",
+    "frame_ms": [
+      300,
+      900,
+      0
+    ],
+    "facing": "脚尖向右，回头看左",
+    "frame_names": [
+      "空手抬起",
+      "向她伸手",
+      "垂手停留"
+    ],
+    "origin": "E 批 4-4",
+    "reuse": false,
+    "playback": "单次，0 为状态保持",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/无灯魂身止步三姿.png",
+    "source_ltrb": [
+      [
+        38,
+        22,
+        710,
+        694
+      ],
+      [
+        764,
+        22,
+        1436,
+        694
+      ],
+      [
+        1489,
+        22,
+        2161,
+        694
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        96,
+        96
+      ],
+      [
+        96,
+        0,
+        96,
+        96
+      ],
+      [
+        192,
+        0,
+        96,
+        96
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        29,
+        18,
+        65,
+        79
+      ],
+      [
+        21,
+        18,
+        65,
+        79
+      ],
+      [
+        27,
+        20,
+        62,
+        79
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "first": 145,
+        "last": 147,
+        "ms": 300,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 1,
+        "first": 148,
+        "last": 156,
+        "ms": 900,
+        "scales": [
+          1.5
+        ]
+      },
+      {
+        "cell": 2,
+        "first": 157,
+        "last": 183,
+        "ms": 2700,
+        "scales": [
+          1.5
+        ]
+      }
+    ],
+    "events": {
+      "00": "145 抬手",
+      "01": "148 伸手",
+      "02": "157 起垂手停留"
+    }
+  },
+  "sister_terrace_turn": {
+    "id": "sister_terrace_turn",
+    "label": "妹妹 · 隔岭回望",
+    "frame_size": [
+      56,
+      108
+    ],
+    "frames": 4,
+    "anchor": [
+      28,
+      97
+    ],
+    "anchor_type": "下摆落点",
+    "sheet_size": [
+      224,
+      108
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/sister_terrace_turn/sister_terrace_turn_00.png",
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/sister_terrace_turn/sister_terrace_turn_01.png",
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/sister_terrace_turn/sister_terrace_turn_02.png",
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/sister_terrace_turn/sister_terrace_turn_03.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/sister_terrace_turn/sister_terrace_turn_sheet.png",
+    "frame_ms": [
+      0,
+      300,
+      300,
+      0
+    ],
+    "facing": "左转右，下摆固定",
+    "frame_names": [
+      "背向哥哥，面朝左",
+      "侧过肩",
+      "露出右侧脸",
+      "望向右侧的哥哥"
+    ],
+    "origin": "E 批 4-4",
+    "reuse": false,
+    "playback": "单次，0 为状态保持",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/妹妹回首四姿.png",
+    "source_ltrb": [
+      [
+        -13,
+        19,
+        435,
+        883
+      ],
+      [
+        431,
+        19,
+        879,
+        883
+      ],
+      [
+        875,
+        19,
+        1323,
+        883
+      ],
+      [
+        1319,
+        19,
+        1767,
+        883
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        56,
+        108
+      ],
+      [
+        56,
+        0,
+        56,
+        108
+      ],
+      [
+        112,
+        0,
+        56,
+        108
+      ],
+      [
+        168,
+        0,
+        56,
+        108
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        11,
+        11,
+        48,
+        97
+      ],
+      [
+        11,
+        11,
+        48,
+        97
+      ],
+      [
+        11,
+        11,
+        48,
+        97
+      ],
+      [
+        8,
+        11,
+        48,
+        97
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "first": 104,
+        "last": 114,
+        "ms": 1100,
+        "scales": [
+          0.61
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 115,
+        "last": 119,
+        "ms": 500,
+        "scales": [
+          2.6
+        ]
+      },
+      {
+        "cell": 1,
+        "first": 120,
+        "last": 122,
+        "ms": 300,
+        "scales": [
+          2.6
+        ]
+      },
+      {
+        "cell": 2,
+        "first": 123,
+        "last": 125,
+        "ms": 300,
+        "scales": [
+          2.6
+        ]
+      },
+      {
+        "cell": 3,
+        "first": 126,
+        "last": 137,
+        "ms": 1200,
+        "scales": [
+          2.6
+        ]
+      },
+      {
+        "cell": 3,
+        "first": 138,
+        "last": 183,
+        "ms": 4600,
+        "scales": [
+          0.61
+        ]
+      }
+    ],
+    "events": {
+      "00": "104 出现在远屋外",
+      "01": "120 转肩",
+      "02": "123 露出侧脸",
+      "03": "126 朝右看他"
+    }
+  },
+  "home_empty_bed": {
+    "id": "home_empty_bed",
+    "label": "空床 · 单枕与叠被",
+    "frame_size": [
+      336,
+      144
+    ],
+    "frames": 1,
+    "anchor": [
+      168,
+      138
+    ],
+    "anchor_type": "两床脚底心",
+    "sheet_size": [
+      336,
+      144
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/home_empty_bed/home_empty_bed.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/home_empty_bed/home_empty_bed.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "侧视",
+    "frame_names": [
+      "空床 · 单枕与叠被"
+    ],
+    "origin": "E 批 4-4",
+    "reuse": false,
+    "playback": "静态，按状态显示",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/空床坐母与铜铃.png",
+    "source_ltrb": [
+      [
+        34,
+        344,
+        986,
+        752
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        336,
+        144
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        6,
+        10,
+        330,
+        137
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "first": 55,
+        "last": 73,
+        "ms": 1900,
+        "scales": [
+          1.25
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 74,
+        "last": 94,
+        "ms": 2100,
+        "scales": [
+          2.5
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 95,
+        "last": 103,
+        "ms": 900,
+        "scales": [
+          1.25
+        ]
+      }
+    ],
+    "events": {
+      "00": "跟随所属图层显示"
+    }
+  },
+  "mother_threshold_seated": {
+    "id": "mother_threshold_seated",
+    "label": "母亲 · 门口坐姿",
+    "frame_size": [
+      160,
+      216
+    ],
+    "frames": 1,
+    "anchor": [
+      80,
+      212
+    ],
+    "anchor_type": "鞋底投影",
+    "sheet_size": [
+      160,
+      216
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/mother_threshold_seated/mother_threshold_seated.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/mother_threshold_seated/mother_threshold_seated.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "侧视",
+    "frame_names": [
+      "母亲 · 门口坐姿"
+    ],
+    "origin": "E 批 4-4",
+    "reuse": false,
+    "playback": "静态，按状态显示",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/空床坐母与铜铃.png",
+    "source_ltrb": [
+      [
+        1008,
+        94,
+        1520,
+        790
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        160,
+        216
+      ]
+    ],
+    "grip_socket": [
+      136,
+      109
+    ],
+    "hand_order": [
+      "mother_threshold_seated",
+      "home_bell_still",
+      "mother_bell_clasp"
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        19,
+        16,
+        140,
+        212
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "first": 55,
+        "last": 73,
+        "ms": 1900,
+        "scales": [
+          1.25
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 74,
+        "last": 94,
+        "ms": 2100,
+        "scales": [
+          2.5
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 95,
+        "last": 103,
+        "ms": 900,
+        "scales": [
+          1.25
+        ]
+      }
+    ],
+    "events": {
+      "00": "跟随所属图层显示"
+    }
+  },
+  "home_bell_still": {
+    "id": "home_bell_still",
+    "label": "旧铜铃 · 垂直静止",
+    "frame_size": [
+      72,
+      112
+    ],
+    "frames": 1,
+    "anchor": [
+      36,
+      34
+    ],
+    "anchor_type": "铃柄握点",
+    "sheet_size": [
+      72,
+      112
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/home_bell_still/home_bell_still.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/home_bell_still/home_bell_still.png",
+    "frame_ms": [
+      0
+    ],
+    "facing": "侧视",
+    "frame_names": [
+      "旧铜铃 · 垂直静止"
+    ],
+    "origin": "E 批 4-4",
+    "reuse": false,
+    "playback": "静态，按状态显示",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/空床坐母与铜铃.png",
+    "source_ltrb": [
+      [
+        1599,
+        440,
+        1719,
+        632
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        72,
+        112
+      ]
+    ],
+    "clapper_xy": [
+      36,
+      100
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        13,
+        10,
+        60,
+        102
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "first": 55,
+        "last": 73,
+        "ms": 1900,
+        "scales": [
+          0.64
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 74,
+        "last": 94,
+        "ms": 2100,
+        "scales": [
+          1.28
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 95,
+        "last": 103,
+        "ms": 900,
+        "scales": [
+          0.64
+        ]
+      }
+    ],
+    "events": {
+      "00": "跟随所属图层显示"
+    }
+  },
+  "mother_bell_clasp": {
+    "id": "mother_bell_clasp",
+    "label": "母亲 · 另一只手覆住铃柄",
+    "frame_size": [
+      144,
+      144
+    ],
+    "frames": 3,
+    "anchor": [
+      104,
+      68
+    ],
+    "anchor_type": "掌中握点",
+    "sheet_size": [
+      432,
+      144
+    ],
+    "cells": [
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/mother_bell_clasp/mother_bell_clasp_00.png",
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/mother_bell_clasp/mother_bell_clasp_01.png",
+      "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/mother_bell_clasp/mother_bell_clasp_02.png"
+    ],
+    "sheet": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/分件/mother_bell_clasp/mother_bell_clasp_sheet.png",
+    "frame_ms": [
+      0,
+      400,
+      0
+    ],
+    "facing": "向右",
+    "frame_names": [
+      "悬手",
+      "轻覆",
+      "握住不摇"
+    ],
+    "origin": "E 批 4-4",
+    "reuse": false,
+    "playback": "单次，0 为状态保持",
+    "parent": "docs/assets/art/源文件/E批-望乡台最后一次回望-v0.0.1/生成母稿/母亲双手护铃三姿.png",
+    "source_ltrb": [
+      [
+        -45,
+        0,
+        675,
+        720
+      ],
+      [
+        658,
+        0,
+        1378,
+        720
+      ],
+      [
+        1368,
+        0,
+        2088,
+        720
+      ]
+    ],
+    "rects_xywh": [
+      [
+        0,
+        0,
+        144,
+        144
+      ],
+      [
+        144,
+        0,
+        144,
+        144
+      ],
+      [
+        288,
+        0,
+        144,
+        144
+      ]
+    ],
+    "contact_xy": [
+      [
+        104,
+        68
+      ],
+      [
+        104,
+        68
+      ],
+      [
+        104,
+        68
+      ]
+    ],
+    "alpha_bounds_ltrb": [
+      [
+        13,
+        9,
+        120,
+        104
+      ],
+      [
+        25,
+        26,
+        124,
+        104
+      ],
+      [
+        28,
+        30,
+        127,
+        104
+      ]
+    ],
+    "exposure": [
+      {
+        "cell": 0,
+        "first": 55,
+        "last": 73,
+        "ms": 1900,
+        "scales": [
+          0.61
+        ]
+      },
+      {
+        "cell": 0,
+        "first": 74,
+        "last": 79,
+        "ms": 600,
+        "scales": [
+          1.22
+        ]
+      },
+      {
+        "cell": 1,
+        "first": 80,
+        "last": 83,
+        "ms": 400,
+        "scales": [
+          1.22
+        ]
+      },
+      {
+        "cell": 2,
+        "first": 84,
+        "last": 94,
+        "ms": 1100,
+        "scales": [
+          1.22
+        ]
+      },
+      {
+        "cell": 2,
+        "first": 95,
+        "last": 103,
+        "ms": 900,
+        "scales": [
+          0.61
+        ]
+      }
+    ],
+    "events": {
+      "00": "055 一手握柄",
+      "01": "080 覆掌",
+      "02": "084 合拢。全程无击铃帧"
+    }
+  }
+}

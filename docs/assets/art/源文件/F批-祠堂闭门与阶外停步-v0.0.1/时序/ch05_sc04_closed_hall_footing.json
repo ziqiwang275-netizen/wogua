@@ -1,0 +1,1412 @@
+{
+  "method": "人物实际显示的最下面 9 行内，Alpha 大于 90 的最左鞋尖相对最低台阶右界 x=429 的横距。门扇与门环在世界坐标 [297,201,397,364) 内计算 RGB SHA-256，随镜头平移校正。",
+  "step_right_exclusive": 429,
+  "step_bottom": 401,
+  "stand_xy": [
+    450,
+    401
+  ],
+  "held_frames": 60,
+  "frames": [
+    {
+      "frame": 0,
+      "shoe_left_screen": 620,
+      "foot_y": 401,
+      "step_right_exclusive": 237,
+      "shoe_clearance": 383,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 192
+    },
+    {
+      "frame": 1,
+      "shoe_left_screen": 612,
+      "foot_y": 401,
+      "step_right_exclusive": 240,
+      "shoe_clearance": 372,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 189
+    },
+    {
+      "frame": 2,
+      "shoe_left_screen": 610,
+      "foot_y": 401,
+      "step_right_exclusive": 243,
+      "shoe_clearance": 367,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 186
+    },
+    {
+      "frame": 3,
+      "shoe_left_screen": 614,
+      "foot_y": 401,
+      "step_right_exclusive": 246,
+      "shoe_clearance": 368,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 183
+    },
+    {
+      "frame": 4,
+      "shoe_left_screen": 617,
+      "foot_y": 401,
+      "step_right_exclusive": 249,
+      "shoe_clearance": 368,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 180
+    },
+    {
+      "frame": 5,
+      "shoe_left_screen": 610,
+      "foot_y": 401,
+      "step_right_exclusive": 252,
+      "shoe_clearance": 358,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 177
+    },
+    {
+      "frame": 6,
+      "shoe_left_screen": 606,
+      "foot_y": 401,
+      "step_right_exclusive": 255,
+      "shoe_clearance": 351,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 174
+    },
+    {
+      "frame": 7,
+      "shoe_left_screen": 611,
+      "foot_y": 401,
+      "step_right_exclusive": 258,
+      "shoe_clearance": 353,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 171
+    },
+    {
+      "frame": 8,
+      "shoe_left_screen": 604,
+      "foot_y": 401,
+      "step_right_exclusive": 261,
+      "shoe_clearance": 343,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 168
+    },
+    {
+      "frame": 9,
+      "shoe_left_screen": 596,
+      "foot_y": 401,
+      "step_right_exclusive": 264,
+      "shoe_clearance": 332,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 165
+    },
+    {
+      "frame": 10,
+      "shoe_left_screen": 594,
+      "foot_y": 401,
+      "step_right_exclusive": 267,
+      "shoe_clearance": 327,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 162
+    },
+    {
+      "frame": 11,
+      "shoe_left_screen": 598,
+      "foot_y": 401,
+      "step_right_exclusive": 270,
+      "shoe_clearance": 328,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 159
+    },
+    {
+      "frame": 12,
+      "shoe_left_screen": 601,
+      "foot_y": 401,
+      "step_right_exclusive": 273,
+      "shoe_clearance": 328,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 156
+    },
+    {
+      "frame": 13,
+      "shoe_left_screen": 594,
+      "foot_y": 401,
+      "step_right_exclusive": 276,
+      "shoe_clearance": 318,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 153
+    },
+    {
+      "frame": 14,
+      "shoe_left_screen": 590,
+      "foot_y": 401,
+      "step_right_exclusive": 279,
+      "shoe_clearance": 311,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 150
+    },
+    {
+      "frame": 15,
+      "shoe_left_screen": 595,
+      "foot_y": 401,
+      "step_right_exclusive": 282,
+      "shoe_clearance": 313,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 147
+    },
+    {
+      "frame": 16,
+      "shoe_left_screen": 588,
+      "foot_y": 401,
+      "step_right_exclusive": 285,
+      "shoe_clearance": 303,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 144
+    },
+    {
+      "frame": 17,
+      "shoe_left_screen": 580,
+      "foot_y": 401,
+      "step_right_exclusive": 288,
+      "shoe_clearance": 292,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 141
+    },
+    {
+      "frame": 18,
+      "shoe_left_screen": 578,
+      "foot_y": 401,
+      "step_right_exclusive": 291,
+      "shoe_clearance": 287,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 138
+    },
+    {
+      "frame": 19,
+      "shoe_left_screen": 582,
+      "foot_y": 401,
+      "step_right_exclusive": 294,
+      "shoe_clearance": 288,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 135
+    },
+    {
+      "frame": 20,
+      "shoe_left_screen": 585,
+      "foot_y": 401,
+      "step_right_exclusive": 297,
+      "shoe_clearance": 288,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 132
+    },
+    {
+      "frame": 21,
+      "shoe_left_screen": 578,
+      "foot_y": 401,
+      "step_right_exclusive": 300,
+      "shoe_clearance": 278,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 129
+    },
+    {
+      "frame": 22,
+      "shoe_left_screen": 574,
+      "foot_y": 401,
+      "step_right_exclusive": 303,
+      "shoe_clearance": 271,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 126
+    },
+    {
+      "frame": 23,
+      "shoe_left_screen": 579,
+      "foot_y": 401,
+      "step_right_exclusive": 306,
+      "shoe_clearance": 273,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 123
+    },
+    {
+      "frame": 24,
+      "shoe_left_screen": 572,
+      "foot_y": 401,
+      "step_right_exclusive": 309,
+      "shoe_clearance": 263,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 120
+    },
+    {
+      "frame": 25,
+      "shoe_left_screen": 564,
+      "foot_y": 401,
+      "step_right_exclusive": 312,
+      "shoe_clearance": 252,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 117
+    },
+    {
+      "frame": 26,
+      "shoe_left_screen": 562,
+      "foot_y": 401,
+      "step_right_exclusive": 315,
+      "shoe_clearance": 247,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 114
+    },
+    {
+      "frame": 27,
+      "shoe_left_screen": 566,
+      "foot_y": 401,
+      "step_right_exclusive": 318,
+      "shoe_clearance": 248,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 111
+    },
+    {
+      "frame": 28,
+      "shoe_left_screen": 569,
+      "foot_y": 401,
+      "step_right_exclusive": 321,
+      "shoe_clearance": 248,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 108
+    },
+    {
+      "frame": 29,
+      "shoe_left_screen": 562,
+      "foot_y": 401,
+      "step_right_exclusive": 324,
+      "shoe_clearance": 238,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 105
+    },
+    {
+      "frame": 30,
+      "shoe_left_screen": 558,
+      "foot_y": 401,
+      "step_right_exclusive": 327,
+      "shoe_clearance": 231,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 102
+    },
+    {
+      "frame": 31,
+      "shoe_left_screen": 563,
+      "foot_y": 401,
+      "step_right_exclusive": 330,
+      "shoe_clearance": 233,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 99
+    },
+    {
+      "frame": 32,
+      "shoe_left_screen": 556,
+      "foot_y": 401,
+      "step_right_exclusive": 333,
+      "shoe_clearance": 223,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 96
+    },
+    {
+      "frame": 33,
+      "shoe_left_screen": 548,
+      "foot_y": 401,
+      "step_right_exclusive": 336,
+      "shoe_clearance": 212,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 93
+    },
+    {
+      "frame": 34,
+      "shoe_left_screen": 546,
+      "foot_y": 401,
+      "step_right_exclusive": 339,
+      "shoe_clearance": 207,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 90
+    },
+    {
+      "frame": 35,
+      "shoe_left_screen": 550,
+      "foot_y": 401,
+      "step_right_exclusive": 342,
+      "shoe_clearance": 208,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 87
+    },
+    {
+      "frame": 36,
+      "shoe_left_screen": 553,
+      "foot_y": 401,
+      "step_right_exclusive": 345,
+      "shoe_clearance": 208,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 84
+    },
+    {
+      "frame": 37,
+      "shoe_left_screen": 546,
+      "foot_y": 401,
+      "step_right_exclusive": 348,
+      "shoe_clearance": 198,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 81
+    },
+    {
+      "frame": 38,
+      "shoe_left_screen": 542,
+      "foot_y": 401,
+      "step_right_exclusive": 351,
+      "shoe_clearance": 191,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 78
+    },
+    {
+      "frame": 39,
+      "shoe_left_screen": 547,
+      "foot_y": 401,
+      "step_right_exclusive": 354,
+      "shoe_clearance": 193,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 75
+    },
+    {
+      "frame": 40,
+      "shoe_left_screen": 540,
+      "foot_y": 401,
+      "step_right_exclusive": 357,
+      "shoe_clearance": 183,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 72
+    },
+    {
+      "frame": 41,
+      "shoe_left_screen": 532,
+      "foot_y": 401,
+      "step_right_exclusive": 360,
+      "shoe_clearance": 172,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 69
+    },
+    {
+      "frame": 42,
+      "shoe_left_screen": 530,
+      "foot_y": 401,
+      "step_right_exclusive": 363,
+      "shoe_clearance": 167,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 66
+    },
+    {
+      "frame": 43,
+      "shoe_left_screen": 534,
+      "foot_y": 401,
+      "step_right_exclusive": 366,
+      "shoe_clearance": 168,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 63
+    },
+    {
+      "frame": 44,
+      "shoe_left_screen": 537,
+      "foot_y": 401,
+      "step_right_exclusive": 369,
+      "shoe_clearance": 168,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 60
+    },
+    {
+      "frame": 45,
+      "shoe_left_screen": 530,
+      "foot_y": 401,
+      "step_right_exclusive": 372,
+      "shoe_clearance": 158,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 57
+    },
+    {
+      "frame": 46,
+      "shoe_left_screen": 526,
+      "foot_y": 401,
+      "step_right_exclusive": 375,
+      "shoe_clearance": 151,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 54
+    },
+    {
+      "frame": 47,
+      "shoe_left_screen": 531,
+      "foot_y": 401,
+      "step_right_exclusive": 378,
+      "shoe_clearance": 153,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 51
+    },
+    {
+      "frame": 48,
+      "shoe_left_screen": 524,
+      "foot_y": 401,
+      "step_right_exclusive": 381,
+      "shoe_clearance": 143,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 48
+    },
+    {
+      "frame": 49,
+      "shoe_left_screen": 516,
+      "foot_y": 401,
+      "step_right_exclusive": 384,
+      "shoe_clearance": 132,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 45
+    },
+    {
+      "frame": 50,
+      "shoe_left_screen": 514,
+      "foot_y": 401,
+      "step_right_exclusive": 387,
+      "shoe_clearance": 127,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 42
+    },
+    {
+      "frame": 51,
+      "shoe_left_screen": 518,
+      "foot_y": 401,
+      "step_right_exclusive": 390,
+      "shoe_clearance": 128,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 39
+    },
+    {
+      "frame": 52,
+      "shoe_left_screen": 521,
+      "foot_y": 401,
+      "step_right_exclusive": 393,
+      "shoe_clearance": 128,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 36
+    },
+    {
+      "frame": 53,
+      "shoe_left_screen": 514,
+      "foot_y": 401,
+      "step_right_exclusive": 396,
+      "shoe_clearance": 118,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 33
+    },
+    {
+      "frame": 54,
+      "shoe_left_screen": 510,
+      "foot_y": 401,
+      "step_right_exclusive": 399,
+      "shoe_clearance": 111,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 30
+    },
+    {
+      "frame": 55,
+      "shoe_left_screen": 515,
+      "foot_y": 401,
+      "step_right_exclusive": 402,
+      "shoe_clearance": 113,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 27
+    },
+    {
+      "frame": 56,
+      "shoe_left_screen": 508,
+      "foot_y": 401,
+      "step_right_exclusive": 405,
+      "shoe_clearance": 103,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 24
+    },
+    {
+      "frame": 57,
+      "shoe_left_screen": 500,
+      "foot_y": 401,
+      "step_right_exclusive": 408,
+      "shoe_clearance": 92,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 21
+    },
+    {
+      "frame": 58,
+      "shoe_left_screen": 498,
+      "foot_y": 401,
+      "step_right_exclusive": 411,
+      "shoe_clearance": 87,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 18
+    },
+    {
+      "frame": 59,
+      "shoe_left_screen": 501,
+      "foot_y": 401,
+      "step_right_exclusive": 413,
+      "shoe_clearance": 88,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 16
+    },
+    {
+      "frame": 60,
+      "shoe_left_screen": 503,
+      "foot_y": 401,
+      "step_right_exclusive": 415,
+      "shoe_clearance": 88,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 14
+    },
+    {
+      "frame": 61,
+      "shoe_left_screen": 496,
+      "foot_y": 401,
+      "step_right_exclusive": 418,
+      "shoe_clearance": 78,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 11
+    },
+    {
+      "frame": 62,
+      "shoe_left_screen": 491,
+      "foot_y": 401,
+      "step_right_exclusive": 420,
+      "shoe_clearance": 71,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 9
+    },
+    {
+      "frame": 63,
+      "shoe_left_screen": 494,
+      "foot_y": 401,
+      "step_right_exclusive": 421,
+      "shoe_clearance": 73,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 8
+    },
+    {
+      "frame": 64,
+      "shoe_left_screen": 486,
+      "foot_y": 401,
+      "step_right_exclusive": 423,
+      "shoe_clearance": 63,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 6
+    },
+    {
+      "frame": 65,
+      "shoe_left_screen": 476,
+      "foot_y": 401,
+      "step_right_exclusive": 424,
+      "shoe_clearance": 52,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 5
+    },
+    {
+      "frame": 66,
+      "shoe_left_screen": 473,
+      "foot_y": 401,
+      "step_right_exclusive": 426,
+      "shoe_clearance": 47,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 3
+    },
+    {
+      "frame": 67,
+      "shoe_left_screen": 475,
+      "foot_y": 401,
+      "step_right_exclusive": 427,
+      "shoe_clearance": 48,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 2
+    },
+    {
+      "frame": 68,
+      "shoe_left_screen": 475,
+      "foot_y": 401,
+      "step_right_exclusive": 427,
+      "shoe_clearance": 48,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 2
+    },
+    {
+      "frame": 69,
+      "shoe_left_screen": 466,
+      "foot_y": 401,
+      "step_right_exclusive": 428,
+      "shoe_clearance": 38,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 1
+    },
+    {
+      "frame": 70,
+      "shoe_left_screen": 460,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 31,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 71,
+      "shoe_left_screen": 462,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 33,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 72,
+      "shoe_left_screen": 452,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 23,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 73,
+      "shoe_left_screen": 442,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 13,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 74,
+      "shoe_left_screen": 439,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 10,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 75,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 76,
+      "shoe_left_screen": 440,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 11,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 77,
+      "shoe_left_screen": 438,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 9,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 78,
+      "shoe_left_screen": 442,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 13,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 79,
+      "shoe_left_screen": 441,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 12,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 80,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 81,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 82,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 83,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 84,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 85,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 86,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 87,
+      "shoe_left_screen": 434,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 5,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 88,
+      "shoe_left_screen": 434,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 5,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 89,
+      "shoe_left_screen": 434,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 5,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 90,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 91,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 92,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 93,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 94,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 95,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 96,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 97,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 98,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 99,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 100,
+      "shoe_left_screen": 434,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 5,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 101,
+      "shoe_left_screen": 434,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 5,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 102,
+      "shoe_left_screen": 434,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 5,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 103,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 104,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 105,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 106,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 107,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 108,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 109,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 110,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 111,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 112,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 113,
+      "shoe_left_screen": 434,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 5,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 114,
+      "shoe_left_screen": 434,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 5,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 115,
+      "shoe_left_screen": 434,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 5,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 116,
+      "shoe_left_screen": 434,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 5,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 117,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 118,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 119,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 120,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 121,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 122,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 123,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 124,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 125,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 126,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 127,
+      "shoe_left_screen": 434,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 5,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 128,
+      "shoe_left_screen": 434,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 5,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 129,
+      "shoe_left_screen": 434,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 5,
+      "visible_height": 95,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 130,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 131,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 132,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 133,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 134,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 135,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 136,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 137,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 138,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    },
+    {
+      "frame": 139,
+      "shoe_left_screen": 436,
+      "foot_y": 401,
+      "step_right_exclusive": 429,
+      "shoe_clearance": 7,
+      "visible_height": 93,
+      "door_hash": "1a429c40ce5dc4c92610fdb16a1c6ef3700a5df6bb5aad2658f7ce6db0a6339c",
+      "camera_x": 0
+    }
+  ]
+}

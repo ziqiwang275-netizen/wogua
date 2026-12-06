@@ -1,0 +1,85 @@
+{
+  "scene_id": "ch05_sc01_ferry_return",
+  "chapter": "五 · 回程",
+  "level": "5-1 渡口",
+  "version": "v0.0.1",
+  "batch": "F",
+  "date": "2026-12-06",
+  "state": "美术动作样板已交，待人工审图与正式关卡试装",
+  "art_only": true,
+  "engine_integrated": false,
+  "viewport": [
+    960,
+    540
+  ],
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "new": [
+    "ferry_willow_bank",
+    "ferry_reed_foreground",
+    "keeper_return_listen",
+    "ferryman_speech_breath",
+    "ferry_return_wake",
+    "faceless_ferryman_speak"
+  ],
+  "reused": [
+    "ferry_skiff_hull",
+    "faceless_ferryman_pole",
+    "ferry_landing_steps",
+    "offering_table",
+    "temple_keeper_walk",
+    "temple_keeper_idle",
+    "keeper_lamp_lit",
+    "keeper_lamp_halo",
+    "mengpo_bank_willow",
+    "terrace_valley_mist",
+    "yellow_road_shelter_reed_bank",
+    "ferry_skiff_near_rail",
+    "ferry_skiff_shadow"
+  ],
+  "plate": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/环境/plates.json",
+  "parts": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/parts.json",
+  "layout": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/环境/ch05_sc01_ferry_return_layout.json",
+  "motion": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/时序/ch05_sc01_ferry_return.json",
+  "speech_source": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/时序/ch05_sc01_ferry_return_speech.json",
+  "speech_text_layer": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/时序/ch05_sc01_ferry_return_speech.svg",
+  "masters": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/生成母稿/生成提示.json",
+  "layered_source": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/分层/ch05_sc01_ferry_return.ora",
+  "merged_rgba": "docs/assets/art/源文件/F批-渡口无灯归途与船夫开口-v0.0.1/合成母稿/ch05_sc01_ferry_return.png",
+  "keyframes": 23,
+  "displays": {
+    "full": "docs/assets/art/设计稿/F批-渡口无灯归途与船夫开口-v0.0.1/ch05_sc01_ferry_return.png",
+    "berth": "docs/assets/art/设计稿/F批-渡口无灯归途与船夫开口-v0.0.1/ch05_sc01_ferry_return_wait.png",
+    "after": "docs/assets/art/设计稿/F批-渡口无灯归途与船夫开口-v0.0.1/ch05_sc01_ferry_return_after.png",
+    "scroll": "docs/assets/art/设计稿/F批-渡口无灯归途与船夫开口-v0.0.1/ch05_sc01_ferry_return_scroll.png",
+    "contact": "docs/assets/art/设计稿/F批-渡口无灯归途与船夫开口-v0.0.1/ch05_sc01_ferry_return_beats.png",
+    "compare": "docs/assets/art/设计稿/F批-渡口无灯归途与船夫开口-v0.0.1/ch05_sc01_ferry_return_crossings.png",
+    "transition": "docs/assets/art/设计稿/F批-渡口无灯归途与船夫开口-v0.0.1/ch05_sc01_ferry_return_transition.png"
+  },
+  "animated": [
+    {
+      "file": "docs/assets/art/设计稿/F批-渡口无灯归途与船夫开口-v0.0.1/ch05_sc01_ferry_return.gif",
+      "frames": 160,
+      "frame_size": [
+        960,
+        540
+      ],
+      "ms": 16000
+    },
+    {
+      "file": "docs/assets/art/设计稿/F批-渡口无灯归途与船夫开口-v0.0.1/ch05_sc01_ferry_return_actions.gif",
+      "frames": 85,
+      "frame_size": [
+        864,
+        558
+      ],
+      "ms": 8500,
+      "source_inclusive": [
+        65,
+        149
+      ],
+      "review_only": true
+    }
+  ],
+  "readme": "docs/assets/art/设计稿/F批-渡口无灯归途与船夫开口-v0.0.1/分件与动作说明.md",
+  "queue": "docs/art/全篇场景制作顺序.md"
+}

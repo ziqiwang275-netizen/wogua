@@ -1,0 +1,57 @@
+{
+  "id": "hall_courtyard_stones_test",
+  "label": "旧石院试排",
+  "frame_size": [
+    1152,
+    274
+  ],
+  "anchor": [
+    0,
+    135
+  ],
+  "anchor_type": "地面左侧脚线",
+  "frames": 1,
+  "frame_names": [
+    "旧院石板"
+  ],
+  "frame_ms": [
+    0
+  ],
+  "sheet_size": [
+    1152,
+    274
+  ],
+  "facing": "横向",
+  "sheet": "旧石院试排.png",
+  "rects_xywh": [
+    [
+      0,
+      0,
+      1152,
+      274
+    ]
+  ],
+  "cells": [
+    "旧石院试排.png"
+  ],
+  "origin": "F 批 5-4 祠堂",
+  "reuse": false,
+  "parent": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/生成母稿/朝晨石院横卷.png",
+  "source_ltrb": [
+    [
+      0,
+      502,
+      2172,
+      724
+    ]
+  ],
+  "playback": "静态",
+  "alpha_bounds_ltrb": [
+    [
+      0,
+      12,
+      1152,
+      274
+    ]
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "scene": "ch05_sc03_cliff_dawn",
+  "projection": "正侧视横向卷轴",
+  "canvas": [
+    960,
+    540
+  ],
+  "world": [
+    1152,
+    540
+  ],
+  "coordinate_space": "左上原点，右、下为正。锚点以单格像素计，脚线为脚底下边界。",
+  "night_placement": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/manifest.json",
+  "reference_placement": "docs/assets/art/源文件/两次崖下-v0.0.1/manifest.json",
+  "layers_bottom_to_top": [
+    "01 山隘与旧路",
+    "02 山脚雾",
+    "03 右段山壁与路面",
+    "04 共用石檐",
+    "05 崖脚叠石",
+    "06 无灯归人",
+    "07 近景岩台"
+  ],
+  "cliff_asset": "docs/assets/art/源文件/全篇共用分件/cliff_overhang_strata/v0.0.1/cliff_overhang_strata.png",
+  "cliff_xywh": [
+    313,
+    -20,
+    648,
+    432
+  ],
+  "cliff_foot": [
+    865,
+    393
+  ],
+  "y_ground": 420,
+  "actor_scale": 1.25,
+  "actor_height": 77,
+  "player_route": [
+    [
+      0,
+      784,
+      420
+    ],
+    [
+      66,
+      520,
+      420
+    ],
+    [
+      100,
+      384,
+      420
+    ],
+    [
+      159,
+      148,
+      420
+    ]
+  ],
+  "camera": "起点 x=192，沿旧路向左，归零后锁住 1-4 机位，逐帧以时序为准。",
+  "scroll_edge": "原场景末 192 px 镜像接续，面前叠加盘根右壁。行走层 1.0，薄雾 0.45 / 0.62，近岩 1.25。",
+  "fixed_preview": "docs/assets/art/设计稿/F批-崖下晨光与无灯归行-v0.0.1/ch05_sc03_cliff_dawn_side.gif",
+  "backdrop": "docs/assets/art/源文件/F批-崖下晨光与无灯归行-v0.0.1/环境/plates.json"
+}

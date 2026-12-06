@@ -1,0 +1,124 @@
+{
+  "id": "ch05_sc06_village_return",
+  "level": "5-6 村口",
+  "batch": "F批-村口阎罗印与还灯空镜-v0.0.1",
+  "version": "0.0.1",
+  "date": "2026-12-06",
+  "stage": "F 批收尾，横版动作样板待人工审图，未接入游戏",
+  "canvas": [
+    960,
+    540
+  ],
+  "palette": "docs/assets/art/源文件/色板/夜路32色-v0.0.7.gpl",
+  "palette_name": "D09 夜路32色 v0.0.7",
+  "parts": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/parts.json",
+  "environment": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/环境/plates.json",
+  "layout": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/环境/ch05_sc06_village_return_layout.json",
+  "timing": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return.json",
+  "contact": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/时序/ch05_sc06_village_return_grip.json",
+  "layers": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分层/ch05_sc06_village_return.ora",
+  "pose_layers": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分层/keeper_hang_lantern.ora",
+  "seal_layers": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分层/yanluo_seal_detail.ora",
+  "merged": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/合成母稿/ch05_sc06_village_return.png",
+  "prompts": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/生成母稿/生成提示.json",
+  "notes": "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/分件与动作说明.md",
+  "full": "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return.png",
+  "frames": 288,
+  "duration_ms": 28800,
+  "keys": [
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return_before.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_025.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_042.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_048.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return_seal.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_088.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_099.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_105.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_111.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_114.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return_hanging.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_125.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_128.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_134.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_147.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_166.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_192.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_211.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_230.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/关键帧/ch05_sc06_village_return_255.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return_after.png"
+  ],
+  "boards": [
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return_compare.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return_beats.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return_contact.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return_opening.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return_subtitles.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return_transition.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/审图/ch05_sc06_village_return_480x270.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/审图/ch05_sc06_village_return_480x270_compare.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/审图/ch05_sc06_village_return_审查_720p_落钩局部.png",
+    "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/审图/ch05_sc06_village_return_审查_1080p_落钩局部.png"
+  ],
+  "previews": [
+    {
+      "file": "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 288,
+      "ms_per_frame": 100
+    },
+    {
+      "file": "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/ch05_sc06_village_return_actions.gif",
+      "size": [
+        960,
+        540
+      ],
+      "frames": 68,
+      "ms_per_frame": 100
+    }
+  ],
+  "refs": [
+    "docs/assets/art/设计稿/五章三十关氛围-v0.0.1/五张样板/5-6-终章村口.png",
+    "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/5-6-终章村口.ora",
+    "docs/assets/art/源文件/五章三十关氛围-v0.0.1/拼板与样板参数.json",
+    "docs/assets/art/设计稿/F批-供桌垂目与首日素供-v0.0.1/ch05_sc05_offering_table_after.png",
+    "docs/assets/art/源文件/五章三十关氛围-v0.0.1/村口分层/1-1-开场村口.ora",
+    "docs/assets/art/设计稿/C批-第一章提灯至渡口-v0.0.1/关键帧/ch01_sc01_village_depart/ch01_sc01_village_depart_00.png"
+  ],
+  "new_parts": [
+    "yanluo_open_case",
+    "yanluo_seal_detail",
+    "yanluo_seal_small",
+    "home_cracked_lantern",
+    "yanluo_inscription",
+    "home_return_subtitle",
+    "home_bell_mount",
+    "home_lantern_crack",
+    "keeper_hang_lantern",
+    "keeper_release_hand"
+  ],
+  "reused_parts": [
+    "keeper_cliff_walk_left",
+    "keeper_hall_idle_left",
+    "keeper_offering_gaze",
+    "offering_return_contact",
+    "terrace_valley_mist",
+    "home_old_seal_case",
+    "keeper_lamp_halo",
+    "home_copper_bell",
+    "home_bell_cord",
+    "home_return_gate",
+    "home_lantern_hook",
+    "yanluo_contact_shadow"
+  ],
+  "next": "五章衔接联审、人工审图和灰盒试装",
+  "atmosphere": "docs/assets/art/设计稿/F批-村口阎罗印与还灯空镜-v0.0.1/氛围样板/ch05_sc06_village_return_氛围全幅_门前留灯.png",
+  "type_sources": [
+    "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分层/yanluo_inscription.svg",
+    "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分层/home_return_subtitle.svg"
+  ]
+}
