@@ -1,0 +1,108 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/g1/passage/fork.gd" id="run"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/soul/soul.tscn" id="soul"]
+[ext_resource type="Shader" path="res://assets/art/g1/passage/trees.gdshader" id="blend"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/far_road.png" id="far_road"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/stele.png" id="stele"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/lamp_pool.png" id="lamp_pool"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/threshold.png" id="threshold"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/white_gate.png" id="white_gate"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/sill_light.png" id="sill_light"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/stop_shadow.png" id="stop_shadow"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/sister_turn.png" id="sister_turn"]
+
+[sub_resource type="ShaderMaterial" id="Edge"]
+shader = ExtResource("blend")
+
+[sub_resource type="RectangleShape2D" id="Block"]
+size = Vector2(40, 1500)
+
+[node name="Fork" type="Node2D"]
+script = ExtResource("run")
+
+[node name="Art" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="Forest" type="Sprite2D" parent="Art"]
+position = Vector2(0, 0)
+z_index = -17
+texture = ExtResource("far_road")
+centered = false
+
+[node name="Milestone" type="Sprite2D" parent="Art"]
+position = Vector2(293, 394)
+z_index = -8
+texture = ExtResource("stele")
+centered = false
+
+[node name="Pool" type="Sprite2D" parent="Art"]
+position = Vector2(288, 338)
+z_index = -5
+texture = ExtResource("lamp_pool")
+centered = false
+
+[node name="Threshold" type="Node2D" parent="Art"]
+position = Vector2(840, 0)
+
+[node name="Road" type="Sprite2D" parent="Art/Threshold"]
+position = Vector2(0, 0)
+z_index = -16
+texture = ExtResource("threshold")
+centered = false
+material = SubResource("Edge")
+
+[node name="White" type="Sprite2D" parent="Art/Threshold"]
+position = Vector2(573, 82)
+z_index = -13
+texture = ExtResource("white_gate")
+centered = false
+
+[node name="Fall" type="Sprite2D" parent="Art/Threshold"]
+position = Vector2(224, 382)
+z_index = -12
+texture = ExtResource("sill_light")
+centered = false
+
+[node name="Shadow" type="Sprite2D" parent="Art/Threshold"]
+position = Vector2(454, 380)
+z_index = -10
+texture = ExtResource("stop_shadow")
+centered = false
+
+[node name="LookBack" type="Sprite2D" parent="Art/Threshold"]
+position = Vector2(642, 352)
+z_index = 5
+visible = false
+texture = ExtResource("sister_turn")
+centered = false
+
+[node name="Fade" type="CanvasLayer" parent="."]
+layer = 80
+
+[node name="Curtain" type="ColorRect" parent="Fade"]
+visible = false
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.051, 0.067, 0.09, 1)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+
+[node name="Sister" parent="." instance=ExtResource("soul")]
+
+[node name="Stops" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Stops"]
+position = Vector2(220, 540)
+shape = SubResource("Block")
+
+[node name="Right" type="CollisionShape2D" parent="Stops"]
+position = Vector2(2610, 540)
+shape = SubResource("Block")
+
+[node name="Lens" type="Camera2D" parent="."]
+position = Vector2(768, 610)
+zoom = Vector2(1.25, 1.25)
+position_smoothing_enabled = false

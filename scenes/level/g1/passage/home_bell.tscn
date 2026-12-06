@@ -1,0 +1,31 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" path="res://scenes/level/g1/gate/village_gate.tscn" id="gate"]
+[ext_resource type="Script" path="res://scripts/level/g1/passage/home_bell.gd" id="run"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/gate/home_cracked_lantern.png" id="lantern"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/gate/home_lantern_crack.png" id="crack"]
+
+[node name="HomeBell" instance=ExtResource("gate")]
+script = ExtResource("run")
+
+[node name="HandLamp" type="Sprite2D" parent="."]
+z_index = 8
+texture = ExtResource("lantern")
+centered = false
+offset = Vector2(-14, -4)
+scale = Vector2(0.92, 0.92)
+
+[node name="Crack" type="Sprite2D" parent="HandLamp"]
+texture = ExtResource("crack")
+hframes = 3
+centered = false
+offset = Vector2(-14, -4)
+
+[node name="Fade" type="CanvasLayer" parent="."]
+layer = 80
+
+[node name="Curtain" type="ColorRect" parent="Fade"]
+offset_right = 1920.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0.051, 0.067, 0.09, 1)

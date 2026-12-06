@@ -1,0 +1,3156 @@
+{
+  "batch": "G1批-小巷渡口与阴阳路口实机-v0.0.1",
+  "branch": "art/asset-integration",
+  "base": "e2f24b7",
+  "date": "2026-12-06",
+  "engine": "4.7.2-stable (steam)",
+  "entries": [
+    "res://scenes/level/g1/passage/ch01_sc02_alley.tscn",
+    "res://scenes/level/g1/passage/ch01_sc05_ferry_night.tscn",
+    "res://scenes/level/g1/passage/ch01_sc06_yin_yang_fork.tscn"
+  ],
+  "controls": "F6 运行任一入口。1/2/3 切关，R 从本关起点重试。A/D 横移、Shift 加速。1-2 过门后拉远再走近。1-5 桌边按 E。1-6 走至白门后自动接回村。",
+  "scope": "独立美术试装，未改两图 Demo 主入口。未接正式串关、暗区惩罚、存档及整关结算。",
+  "space": "D06 v0.4.13。左上为原点，右、下为正。960×540 A 乘 2 转 1920×1080 W。横版相机 1.25×，挂铃特写沿用村口近镜。原画 xy 是裁切分层的左上，anchor 为帧内锚点，时长 source_ms 为原样板曝光，实际触发看各关记录。",
+  "art": "夜路 32 色 v0.0.7。28 组直接引用，含 24 组透明分件、4 张全景净底。21 张首次导入，7 张原路径复用。另列 G0 走停和门框继承分件。",
+  "scenes": {
+    "1-2": {
+      "plane": "A",
+      "foot": [
+        214,
+        452
+      ],
+      "wall": [
+        350,
+        451
+      ],
+      "wall_anchor": [
+        288,
+        138
+      ],
+      "jamb_regions": [
+        [
+          239,
+          48,
+          18,
+          92
+        ],
+        [
+          319,
+          48,
+          19,
+          92
+        ]
+      ],
+      "jamb_at": [
+        [
+          301,
+          361
+        ],
+        [
+          381,
+          361
+        ]
+      ],
+      "shade": "玩家 x ≥ 506 A 且妹妹判定点 x < 596 A。灯距按 W 判定。只在此试装暂停掉队后离散，重新走近则由原 Soul 接手。",
+      "measured_W": {
+        "tick": 415,
+        "gap": 327.0,
+        "radius": 158.0
+      },
+      "beats": "T0163 同门，T0295 掉队，T0415 回望，T0507 入圈，T0508 恢复跟随。"
+    },
+    "1-5": {
+      "plane": "A",
+      "table": {
+        "origin": [
+          96,
+          348
+        ],
+        "cropped_anchor": [
+          43,
+          36
+        ],
+        "foot": [
+          139,
+          384
+        ],
+        "catalog_anchor": [
+          55,
+          45
+        ],
+        "note": "原件桌脚纵锚 45，C 批镜内已缩放并裁切，实装按 87×36 分层左上 (96,348) 还原。"
+      },
+      "keeper": [
+        185,
+        375
+      ],
+      "dish": [
+        166,
+        349
+      ],
+      "post": [
+        279,
+        386
+      ],
+      "hinge": [
+        278,
+        354
+      ],
+      "boat_shift": [
+        141,
+        0
+      ],
+      "boat_end": [
+        0,
+        0
+      ],
+      "waterline": [
+        382,
+        422
+      ],
+      "steps": [
+        299,
+        380
+      ],
+      "beats": "T0090 按 E，T0155 落碟扣一份，T0193 撤手，T0212 / 0231 / 0253 抬栏到第 2 / 3 / 4 格，最后一格解锁；T0466 登舟。",
+      "seconds_from_E": {
+        "carry": 0.68,
+        "bend": 0.96,
+        "placed": 1.1,
+        "release": 1.72,
+        "lift": [
+          2.04,
+          2.36,
+          2.72
+        ],
+        "docked": 5.6
+      },
+      "stock": "局部一份素供，用 GameConfig.OFFERING_GATE 判定。未接主存档。"
+    },
+    "1-6": {
+      "plane": "A",
+      "terrain_size": [
+        1800,
+        540
+      ],
+      "plate_offsets": [
+        [
+          0,
+          0
+        ],
+        [
+          840,
+          0
+        ]
+      ],
+      "overlap": 120,
+      "foot_y": [
+        452,
+        477
+      ],
+      "threshold_local": {
+        "white": [
+          573,
+          82
+        ],
+        "light": [
+          224,
+          382
+        ],
+        "shadow": [
+          454,
+          380
+        ],
+        "stop": [
+          444,
+          477
+        ],
+        "sister": [
+          652,
+          384
+        ]
+      },
+      "stop_world": [
+        2568,
+        954
+      ],
+      "beats": "T0797 止步，T0826 妹妹独行，T0962 回望，T1074 隐入白门，T1107 回身，T1231 接村口。",
+      "home": {
+        "inherited": "scenes/level/g1/gate/village_gate.tscn",
+        "index": "docs/assets/art/源文件/G1批-首尾村口挂铃与还灯实机-v0.0.1/G1_首尾村口_实机参数与取样索引.json",
+        "gate_local_scale": 1.2,
+        "hook": [
+          386,
+          279
+        ],
+        "bell": [
+          371,
+          279
+        ],
+        "fps": 10,
+        "frames": [
+          76,
+          176
+        ],
+        "lift": [
+          [
+            88,
+            [
+              379,
+              363
+            ],
+            [
+              384,
+              409
+            ]
+          ],
+          [
+            93,
+            [
+              378,
+              359
+            ],
+            [
+              382,
+              405
+            ]
+          ],
+          [
+            96,
+            [
+              378,
+              350
+            ],
+            [
+              382,
+              397
+            ]
+          ],
+          [
+            99,
+            [
+              377,
+              338
+            ],
+            [
+              382,
+              385
+            ]
+          ],
+          [
+            102,
+            [
+              377,
+              323
+            ],
+            [
+              382,
+              369
+            ]
+          ],
+          [
+            105,
+            [
+              378,
+              310
+            ],
+            [
+              382,
+              357
+            ]
+          ],
+          [
+            108,
+            [
+              380,
+              297
+            ],
+            [
+              384,
+              343
+            ]
+          ],
+          [
+            111,
+            [
+              387,
+              285
+            ],
+            [
+              392,
+              331
+            ]
+          ],
+          [
+            114,
+            [
+              387,
+              275
+            ],
+            [
+              392,
+              321
+            ]
+          ],
+          [
+            117,
+            [
+              386,
+              277
+            ],
+            [
+              390,
+              323
+            ]
+          ],
+          [
+            119,
+            [
+              386,
+              279
+            ],
+            [
+              390,
+              325
+            ]
+          ],
+          [
+            125,
+            [
+              386,
+              279
+            ],
+            [
+              392,
+              329
+            ]
+          ],
+          [
+            128,
+            [
+              386,
+              279
+            ],
+            [
+              390,
+              337
+            ]
+          ],
+          [
+            131,
+            [
+              386,
+              279
+            ],
+            [
+              386,
+              351
+            ]
+          ],
+          [
+            134,
+            [
+              386,
+              279
+            ],
+            [
+              384,
+              369
+            ]
+          ],
+          [
+            137,
+            [
+              386,
+              279
+            ],
+            [
+              388,
+              389
+            ]
+          ],
+          [
+            140,
+            [
+              386,
+              279
+            ],
+            [
+              398,
+              405
+            ]
+          ],
+          [
+            143,
+            [
+              386,
+              279
+            ],
+            [
+              402,
+              417
+            ]
+          ],
+          [
+            147,
+            [
+              386,
+              279
+            ],
+            [
+              406,
+              421
+            ]
+          ]
+        ],
+        "columns": [
+          "首格",
+          "终章灯提梁局部坐标",
+          "终章掌心局部坐标"
+        ],
+        "pin": 119,
+        "clear": 128,
+        "hand": 156,
+        "oil_out": 171,
+        "hand_offset_W": [
+          -13,
+          -64
+        ],
+        "crack_exposure_ms": 500,
+        "description": "原夜门镜头，妹妹已离场。挂铃后手中裂灯熄灭，右钩保持空置。1-1 预演与本镜独立，正式串关只挂一次。",
+        "parts": {
+          "home_copper_bell": {
+            "asset": "assets/art/g1/gate/home_copper_bell.png",
+            "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_copper_bell/home_copper_bell.png",
+            "member": "",
+            "label": "门边 · 铜铃",
+            "size": [
+              12,
+              12
+            ],
+            "cell": [
+              12,
+              12
+            ],
+            "frames": 1,
+            "anchor": [
+              5,
+              1
+            ],
+            "frame_ms": [
+              0
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "sha256": "c0470061d6b22eb086bf2e4470c6e9dccbce005cbf5bde53c7b91b2066105690",
+            "colors": 3
+          },
+          "home_lantern_hook": {
+            "asset": "assets/art/g1/gate/home_lantern_hook.png",
+            "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_lantern_hook/home_lantern_hook.png",
+            "member": "",
+            "label": "原檐下 · 铁门钩",
+            "size": [
+              14,
+              24
+            ],
+            "cell": [
+              14,
+              24
+            ],
+            "frames": 1,
+            "anchor": [
+              7,
+              20
+            ],
+            "frame_ms": [
+              0
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "sha256": "30ac2df89de7a584f887dacbd780a7f8e34343fbec435ba30b60f5cc8d19b784",
+            "colors": 13
+          },
+          "home_bell_cord": {
+            "asset": "assets/art/g1/gate/home_bell_cord.png",
+            "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_bell_cord/home_bell_cord.png",
+            "member": "",
+            "label": "铜铃 · 系绳",
+            "size": [
+              3,
+              20
+            ],
+            "cell": [
+              3,
+              20
+            ],
+            "frames": 1,
+            "anchor": [
+              1,
+              0
+            ],
+            "frame_ms": [
+              0
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "sha256": "ed7186234174d0fdf1a9f3ab48b110c15212bec081b460c722d02f877f3f94d5",
+            "colors": 1
+          },
+          "home_return_gate": {
+            "asset": "assets/art/g1/gate/home_return_gate.png",
+            "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_return_gate/home_return_gate.png",
+            "member": "",
+            "label": "村口 · 原门框与侧墙",
+            "size": [
+              424,
+              352
+            ],
+            "cell": [
+              424,
+              352
+            ],
+            "frames": 1,
+            "anchor": [
+              324,
+              346
+            ],
+            "frame_ms": [
+              0
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "sha256": "f7c5fd10a3af67ccaeb189b17aa19de9c0e047ae4426da9eef4a207bcaa6e07f",
+            "colors": 20
+          },
+          "keeper_hang_lantern": {
+            "asset": "assets/art/g1/gate/keeper_hang_lantern.png",
+            "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_hang_lantern/keeper_hang_lantern_sheet.png",
+            "member": "",
+            "label": "归人 · 双手托举还灯",
+            "size": [
+              1824,
+              96
+            ],
+            "cell": [
+              96,
+              96
+            ],
+            "frames": 19,
+            "anchor": [
+              48,
+              79
+            ],
+            "frame_ms": [
+              500,
+              300,
+              300,
+              300,
+              300,
+              300,
+              300,
+              300,
+              300,
+              200,
+              600,
+              300,
+              300,
+              300,
+              300,
+              300,
+              300,
+              400,
+              500
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "sha256": "b717b2f044ca186810cb15d2fab755018f5de014c3d7df05c4d6ca540ae07308",
+            "colors": 11
+          },
+          "keeper_release_hand": {
+            "asset": "assets/art/g1/gate/keeper_release_hand.png",
+            "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/keeper_release_hand/keeper_release_hand_sheet.png",
+            "member": "",
+            "label": "归人 · 前袖与松手",
+            "size": [
+              1824,
+              96
+            ],
+            "cell": [
+              96,
+              96
+            ],
+            "frames": 19,
+            "anchor": [
+              48,
+              79
+            ],
+            "frame_ms": [
+              500,
+              300,
+              300,
+              300,
+              300,
+              300,
+              300,
+              300,
+              300,
+              200,
+              600,
+              300,
+              300,
+              300,
+              300,
+              300,
+              300,
+              400,
+              500
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "sha256": "1b664f9c619861726210e2995e1a90bbcdc08df0e22feb36095a30a10c5ebb40",
+            "colors": 8
+          },
+          "home_bell_mount": {
+            "asset": "assets/art/g1/gate/home_bell_mount.png",
+            "source": "docs/assets/art/源文件/F批-村口阎罗印与还灯空镜-v0.0.1/分件/home_bell_mount/home_bell_mount.png",
+            "member": "",
+            "label": "铜铃 · 铃口与悬舌",
+            "size": [
+              14,
+              16
+            ],
+            "cell": [
+              14,
+              16
+            ],
+            "frames": 1,
+            "anchor": [
+              7,
+              3
+            ],
+            "frame_ms": [
+              0
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "sha256": "f4020b608c744c44d38bd369f0ff70800b334aa821ddcb7c9731b64af37a9f8a",
+            "colors": 5
+          },
+          "keeper_hall_idle_left": {
+            "asset": "assets/art/g1/gate/keeper_hall_idle_left.png",
+            "source": "docs/assets/art/源文件/F批-祠堂闭门与阶外停步-v0.0.1/分件/keeper_hall_idle_left/keeper_hall_idle_left_sheet.png",
+            "member": "",
+            "label": "归人 · 空手朝左待机",
+            "size": [
+              384,
+              96
+            ],
+            "cell": [
+              96,
+              96
+            ],
+            "frames": 4,
+            "anchor": [
+              48,
+              79
+            ],
+            "frame_ms": [
+              333,
+              334,
+              333,
+              333
+            ],
+            "alpha": [
+              0,
+              255
+            ],
+            "sha256": "1db5071249b39ee19419d3b411a9391522cc27575ee505e2c3e5fff34a63f103",
+            "colors": 10
+          }
+        }
+      }
+    }
+  },
+  "parts": {
+    "alley_fields": {
+      "file": "assets/art/g1/passage/alley_fields.png",
+      "label": "环境",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc02_alley.ora",
+      "member": "data/layer_007.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "c2f11fadb491c24fb19b5fe9eac2ac9c39386b35d0bd56d9d63baf8b30e6f250",
+      "visible_colors": 22,
+      "outside_D09": 0
+    },
+    "wall_shadow": {
+      "file": "assets/art/g1/passage/wall_shadow.png",
+      "label": "墙根压影",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc02_alley.ora",
+      "member": "data/layer_006.png",
+      "xy": [
+        69,
+        419
+      ],
+      "size": [
+        405,
+        13
+      ],
+      "cell": [
+        405,
+        13
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "5af7aef7c97a37e3d904ca153e345e3e2ab7565ee55d2d8d3d7e160457764244",
+      "visible_colors": 15,
+      "outside_D09": 0
+    },
+    "riverbank": {
+      "file": "assets/art/g1/passage/riverbank.png",
+      "label": "渡岸环境",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc05_ferry_night.ora",
+      "member": "data/layer_014.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "45032a2f43a4ca95438fb4c1bd68349137e0da480b471f7997e0d72aa4a047c8",
+      "visible_colors": 14,
+      "outside_D09": 0
+    },
+    "waterline": {
+      "file": "assets/art/g1/passage/waterline.png",
+      "label": "舟影与水线",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc05_ferry_night.ora",
+      "member": "data/layer_013.png",
+      "xy": [
+        382,
+        422
+      ],
+      "size": [
+        310,
+        30
+      ],
+      "cell": [
+        310,
+        30
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "514c72b4d39ad57a3d1c22c33eb5ba306378734d88c6f7ded4932ea9910cdfa2",
+      "visible_colors": 11,
+      "outside_D09": 0
+    },
+    "shore_steps": {
+      "file": "assets/art/g1/passage/shore_steps.png",
+      "label": "入水石阶 · 岸线过渡",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc05_ferry_night.ora",
+      "member": "data/layer_012.png",
+      "xy": [
+        299,
+        380
+      ],
+      "size": [
+        170,
+        50
+      ],
+      "cell": [
+        170,
+        50
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "b03eacc002877365c1fafeece1e0cfcca6c058cf35f81fd7f8c0e7c6148b1212",
+      "visible_colors": 17,
+      "outside_D09": 0
+    },
+    "skiff": {
+      "file": "assets/art/g1/passage/skiff.png",
+      "label": "木渡舟",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc05_ferry_night.ora",
+      "member": "data/layer_011.png",
+      "xy": [
+        372,
+        375
+      ],
+      "size": [
+        322,
+        54
+      ],
+      "cell": [
+        322,
+        54
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "fa5343e2bf9efd5faa042c880369e500832da22aad156165f319c7cd0b7fdfb0",
+      "visible_colors": 19,
+      "outside_D09": 0
+    },
+    "ferryman": {
+      "file": "assets/art/g1/passage/ferryman.png",
+      "label": "无脸船夫",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc05_ferry_night.ora",
+      "member": "data/layer_010.png",
+      "xy": [
+        579,
+        312
+      ],
+      "size": [
+        48,
+        88
+      ],
+      "cell": [
+        48,
+        88
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "e473fb8797a3c9cb894e9d8802aa6876c638185f34c0049e002c9d07eaa2c2a9",
+      "visible_colors": 16,
+      "outside_D09": 0
+    },
+    "near_gunwale": {
+      "file": "assets/art/g1/passage/near_gunwale.png",
+      "label": "近侧船舷遮挡",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc05_ferry_night.ora",
+      "member": "data/layer_009.png",
+      "xy": [
+        394,
+        406
+      ],
+      "size": [
+        288,
+        23
+      ],
+      "cell": [
+        288,
+        23
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "539066dd6dcfc8de10b9c3ae8b66fba39e4c85f9c2a61ff430706b6bab350c64",
+      "visible_colors": 17,
+      "outside_D09": 0
+    },
+    "table": {
+      "file": "assets/art/g1/passage/table.png",
+      "label": "旧供桌",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc05_ferry_night.ora",
+      "member": "data/layer_008.png",
+      "xy": [
+        96,
+        348
+      ],
+      "size": [
+        87,
+        36
+      ],
+      "cell": [
+        87,
+        36
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "624641cff852c87f92f31b35675f2653cf7f820668a4c7aa28f38415f0e5f877",
+      "visible_colors": 13,
+      "outside_D09": 0
+    },
+    "far_road": {
+      "file": "assets/art/g1/passage/far_road.png",
+      "label": "远路树拱与远山",
+      "source": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分层/ch01_sc06_yin_yang_fork_far.ora",
+      "member": "data/layer0.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "9679d8b156f2bd7eacc50cf159b1976d114320769d5444d00106e41a8fffd620",
+      "visible_colors": 12,
+      "outside_D09": 0
+    },
+    "lamp_pool": {
+      "file": "assets/art/g1/passage/lamp_pool.png",
+      "label": "手灯落在路面的暖光",
+      "source": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分层/ch01_sc06_yin_yang_fork_far.ora",
+      "member": "data/layer1.png",
+      "xy": [
+        288,
+        338
+      ],
+      "size": [
+        299,
+        165
+      ],
+      "cell": [
+        299,
+        165
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "4a24eb25d586beac0d6fbf5965573d27dc9a2c548d9d81c911f43b394bba09df",
+      "visible_colors": 14,
+      "outside_D09": 0
+    },
+    "stele": {
+      "file": "assets/art/g1/passage/stele.png",
+      "label": "路肩界碑",
+      "source": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分层/ch01_sc06_yin_yang_fork_far.ora",
+      "member": "data/layer2.png",
+      "xy": [
+        293,
+        394
+      ],
+      "size": [
+        28,
+        52
+      ],
+      "cell": [
+        28,
+        52
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "f1ed7fdb1a093d949f73df42d374d2ac18af142ad011f0ca3216ccf3d32bfff7",
+      "visible_colors": 8,
+      "outside_D09": 0
+    },
+    "threshold": {
+      "file": "assets/art/g1/passage/threshold.png",
+      "label": "门内侧与冷色路面",
+      "source": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分层/ch01_sc06_yin_yang_fork_threshold.ora",
+      "member": "data/layer0.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "9849c330b9cf32ef25b5982c7cd882697e7d6011732763f3a40d5cddd17c6a39",
+      "visible_colors": 20,
+      "outside_D09": 0
+    },
+    "white_gate": {
+      "file": "assets/art/g1/passage/white_gate.png",
+      "label": "白门",
+      "source": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分层/ch01_sc06_yin_yang_fork_threshold.ora",
+      "member": "data/layer1.png",
+      "xy": [
+        573,
+        82
+      ],
+      "size": [
+        237,
+        302
+      ],
+      "cell": [
+        237,
+        302
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "29f6006d39245e5131a01cfed7706b37fb305b72c917a9c0e6eb983fab46271d",
+      "visible_colors": 7,
+      "outside_D09": 0
+    },
+    "sill_light": {
+      "file": "assets/art/g1/passage/sill_light.png",
+      "label": "门光投地",
+      "source": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分层/ch01_sc06_yin_yang_fork_threshold.ora",
+      "member": "data/layer2.png",
+      "xy": [
+        224,
+        382
+      ],
+      "size": [
+        530,
+        122
+      ],
+      "cell": [
+        530,
+        122
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "71da2d12545d44d2051092643727b66610353e920f7050ec4b756292db64deab",
+      "visible_colors": 14,
+      "outside_D09": 0
+    },
+    "stop_shadow": {
+      "file": "assets/art/g1/passage/stop_shadow.png",
+      "label": "门柱止步投影",
+      "source": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分层/ch01_sc06_yin_yang_fork_threshold.ora",
+      "member": "data/layer3.png",
+      "xy": [
+        454,
+        380
+      ],
+      "size": [
+        185,
+        111
+      ],
+      "cell": [
+        185,
+        111
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "1bf2c2a71f57933a6f67750b236d1fa73feb2113724f385e60bbe2e28ba9b8b1",
+      "visible_colors": 23,
+      "outside_D09": 0
+    },
+    "sister_turn": {
+      "file": "assets/art/g1/passage/sister_turn.png",
+      "label": "妹妹在门沿回望",
+      "source": "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分层/ch01_sc06_yin_yang_fork_threshold.ora",
+      "member": "data/layer6.png",
+      "xy": [
+        642,
+        352
+      ],
+      "size": [
+        24,
+        35
+      ],
+      "cell": [
+        24,
+        35
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "401c064fa7806233f23a4cfbdfb061c0c09062fa270c0fbcfa1fa6a5e7561b3c",
+      "visible_colors": 5,
+      "outside_D09": 0
+    },
+    "alley_tiled_wall_passage": {
+      "file": "assets/art/g1/passage/alley_tiled_wall_passage.png",
+      "label": "瓦檐院墙与穿门",
+      "source": "docs/assets/art/源文件/全篇共用分件/alley_tiled_wall_passage/v0.0.1/alley_tiled_wall_passage.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        416,
+        144
+      ],
+      "cell": [
+        416,
+        144
+      ],
+      "frames": 1,
+      "anchor": [
+        288,
+        138
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "59396bcfe2925eb02f5ffb52b7b42876625ffbbd826d54bf9110bebf0a9ccad2",
+      "visible_colors": 18,
+      "outside_D09": 0
+    },
+    "offering_dish": {
+      "file": "assets/art/cemetery/offering_plate.png",
+      "label": "素供碟",
+      "source": "assets/art/cemetery/offering_plate.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        26,
+        10
+      ],
+      "cell": [
+        26,
+        10
+      ],
+      "frames": 1,
+      "anchor": [
+        13,
+        9
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "dad85bb3bd3f62e2997da9ddeb5a57a607bff18d31650670a2436b7aef712162",
+      "visible_colors": 15,
+      "outside_D09": 0
+    },
+    "keeper_present_offering": {
+      "file": "assets/art/g1/passage/keeper_present_offering.png",
+      "label": "托碟与俯身上供",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_present_offering/keeper_present_offering_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        192,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 2,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [
+        700,
+        550
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "26a0077d209100fa8d684a1b4d4999df82f99380605701ea14b6d37e50d1b218",
+      "visible_colors": 13,
+      "outside_D09": 0
+    },
+    "ferry_barrier_post": {
+      "file": "assets/art/g1/passage/ferry_barrier_post.png",
+      "label": "渡口木桩",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_post/ferry_barrier_post.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        24,
+        48
+      ],
+      "cell": [
+        24,
+        48
+      ],
+      "frames": 1,
+      "anchor": [
+        11,
+        45
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "356efa9f4f195172fd7df4af993e7bc3e1100dd5977ab292b03f4c974160e025",
+      "visible_colors": 12,
+      "outside_D09": 0
+    },
+    "ferry_barrier_lift": {
+      "file": "assets/art/g1/passage/ferry_barrier_lift.png",
+      "label": "渡口栏木 · 绕铜销转动",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/ferry_barrier_lift/ferry_barrier_lift_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        368,
+        92
+      ],
+      "cell": [
+        92,
+        92
+      ],
+      "frames": 4,
+      "anchor": [
+        10,
+        79
+      ],
+      "source_ms": [
+        0,
+        110,
+        110,
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "68707f0a24cc6be05b8daed99e72260cece65bb569fca3f2d91d4670922ee958",
+      "visible_colors": 10,
+      "outside_D09": 0
+    },
+    "keeper_lamp_lit": {
+      "file": "assets/art/g1/gate/keeper_lamp_lit.png",
+      "label": "手灯 · 暖芯",
+      "source": "assets/art/g1/gate/keeper_lamp_lit.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        20,
+        12
+      ],
+      "cell": [
+        10,
+        12
+      ],
+      "frames": 2,
+      "anchor": [
+        5,
+        0
+      ],
+      "source_ms": [
+        220,
+        220
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8e98b24005c24d5677084d3e5a8394d4b0720dbabbc9b4d4b2a286e41edda7e2",
+      "visible_colors": 4,
+      "outside_D09": 0
+    },
+    "keeper_lamp_halo": {
+      "file": "assets/art/g1/gate/keeper_lamp_halo.png",
+      "label": "灯侧暖光",
+      "source": "assets/art/g1/gate/keeper_lamp_halo.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        84,
+        56
+      ],
+      "cell": [
+        84,
+        56
+      ],
+      "frames": 1,
+      "anchor": [
+        42,
+        17
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        56
+      ],
+      "sha256": "b02c21b65cf07d5994ed207fa389297388c477ba561f68459337f7880a12838e",
+      "visible_colors": 1,
+      "outside_D09": 0
+    },
+    "sister": {
+      "file": "assets/art/common/soul_float.png",
+      "label": "妹妹 · 随灯",
+      "source": "assets/art/common/soul_float.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        32,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 1,
+      "anchor": [
+        16,
+        28
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "f14edd0a48a53bad1843b41fea6c45da9f9e13bb437a651ea862b640796a957b",
+      "visible_colors": 5,
+      "outside_D09": 0
+    },
+    "sister_lag": {
+      "file": "assets/art/common/soul_straggle_sheet.png",
+      "label": "妹妹 · 掉队",
+      "source": "assets/art/common/soul_straggle_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        64,
+        32
+      ],
+      "cell": [
+        32,
+        32
+      ],
+      "frames": 2,
+      "anchor": [
+        16,
+        28
+      ],
+      "source_ms": [
+        180,
+        180
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "35d0b45b6a6998cff4b05e3807d0ea7a98b255de437a2850fe54138090b2be58",
+      "visible_colors": 9,
+      "outside_D09": 0
+    },
+    "home_cracked_lantern": {
+      "file": "assets/art/g1/gate/home_cracked_lantern.png",
+      "label": "裂灯",
+      "source": "assets/art/g1/gate/home_cracked_lantern.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        28,
+        52
+      ],
+      "cell": [
+        28,
+        52
+      ],
+      "frames": 1,
+      "anchor": [
+        14,
+        4
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "c0cb399133cb165ec15582e15784d1abc5bffa302e865f0448cb974782f04259",
+      "visible_colors": 10,
+      "outside_D09": 0
+    },
+    "home_lantern_crack": {
+      "file": "assets/art/g1/gate/home_lantern_crack.png",
+      "label": "灯纸裂纹",
+      "source": "assets/art/g1/gate/home_lantern_crack.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        84,
+        52
+      ],
+      "cell": [
+        28,
+        52
+      ],
+      "frames": 3,
+      "anchor": [
+        14,
+        4
+      ],
+      "source_ms": [
+        600,
+        400,
+        800
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "d8f48d2e41d561d80bece1585fb90ed411735ffdcdb1db6c64c92519329e5851",
+      "visible_colors": 5,
+      "outside_D09": 0
+    },
+    "player_walk": {
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 8,
+      "anchor": [
+        48,
+        79
+      ],
+      "world_scale": 2.4,
+      "reuse": "G0",
+      "files": {
+        "assets/art/chr/player/player_walk_00.png": "203d3c7c0b187fff75086dae909d95650165efb0b90e9bccc0b1410537c48eb6",
+        "assets/art/chr/player/player_walk_01.png": "f8283b1faeea2a761237a935a8724cf321f8deca3d5e31cf2cde0c3e9470aa58",
+        "assets/art/chr/player/player_walk_02.png": "fa8d038bd8020413d6c757997c6b4c279b3266203701294876f8058fcc67d3b8",
+        "assets/art/chr/player/player_walk_03.png": "32aaa8e0cf617c5f849ed1fee437c81280d9137d3ecfb71d4fc48ca5cbc3e03f",
+        "assets/art/chr/player/player_walk_04.png": "48be67af2503911ac24c10eb83d17d946cda9e452fb383c94b8ce68eb8cd1f7c",
+        "assets/art/chr/player/player_walk_05.png": "5232f0e845d625d3140cfd9f6dde11500a9609d9eab98f4865f7a22783f90f38",
+        "assets/art/chr/player/player_walk_06.png": "bd49ce3ea3493cee9ae8c2785b75f91f2f9718713ea9d6fbd394e8cf769e4c64",
+        "assets/art/chr/player/player_walk_07.png": "f4215277a1a20943b4aa5a69ebeee4307c5a5b0a10996617fc0b31b6e6c87978"
+      }
+    },
+    "player_idle": {
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "anchor": [
+        48,
+        79
+      ],
+      "world_scale": 2.4,
+      "reuse": "G0",
+      "files": {
+        "assets/art/chr/player/player_idle_00.png": "3cc934cb4dfe704f4ee6c0ca57c08e74a16f7bea2fd399b8aaebfa4243e518d7",
+        "assets/art/chr/player/player_idle_01.png": "16c81376654d00688d3afe2d6438fafc44257b1be9cf17fc8ae150ff13cf3a5a",
+        "assets/art/chr/player/player_idle_02.png": "76a207e1dac8e90a725a16545965173f465b9155e161c98e3277fbb20ddb6501",
+        "assets/art/chr/player/player_idle_03.png": "d1e2c049d025cb8abf043a7097bd05cfd6d59e64587f11971d06f77787a7cf21"
+      }
+    }
+  },
+  "checks": {
+    "inputs": 35,
+    "samples": 6240,
+    "hz": 60,
+    "matched": "逐步核对世界位置、动作格、灯油、景别与触发顺序。掉队的 ±6% 为原 Soul 呼吸。"
+  },
+  "takes": {
+    "720": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          36,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          135,
+          "sprint",
+          true
+        ],
+        [
+          0,
+          363,
+          "move_right",
+          false
+        ],
+        [
+          0,
+          363,
+          "sprint",
+          false
+        ],
+        [
+          0,
+          366,
+          "move_left",
+          true
+        ],
+        [
+          0,
+          368,
+          "move_left",
+          false
+        ],
+        [
+          0,
+          456,
+          "sprint",
+          true
+        ],
+        [
+          0,
+          456,
+          "move_left",
+          true
+        ],
+        [
+          0,
+          530,
+          "sprint",
+          false
+        ],
+        [
+          0,
+          530,
+          "move_left",
+          false
+        ],
+        [
+          1,
+          20,
+          "move_right",
+          true
+        ],
+        [
+          1,
+          75,
+          "move_right",
+          false
+        ],
+        [
+          1,
+          90,
+          "interact",
+          true
+        ],
+        [
+          1,
+          94,
+          "interact",
+          false
+        ],
+        [
+          1,
+          142,
+          "move_right",
+          true
+        ],
+        [
+          1,
+          556,
+          "move_right",
+          false
+        ],
+        [
+          2,
+          12,
+          "move_right",
+          true
+        ],
+        [
+          2,
+          100,
+          "sprint",
+          true
+        ],
+        [
+          2,
+          575,
+          "sprint",
+          false
+        ],
+        [
+          2,
+          865,
+          "move_right",
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 110,
+          "id": "ch01_sc02_alley",
+          "samples": {
+            "0000": 0,
+            "0114": 114,
+            "0142": 142,
+            "0163": 163,
+            "0175": 175,
+            "0193": 193,
+            "0209": 209,
+            "0232": 232,
+            "0280": 280,
+            "0343": 343,
+            "0415": 415,
+            "0458": 458,
+            "0524": 524,
+            "0628": 628,
+            "0654": 654
+          },
+          "ticks": 660
+        },
+        {
+          "count": 100,
+          "id": "ch01_sc05_ferry_night",
+          "samples": {
+            "0000": 0,
+            "0072": 72,
+            "0112": 112,
+            "0137": 137,
+            "0156": 156,
+            "0172": 172,
+            "0202": 202,
+            "0221": 221,
+            "0238": 238,
+            "0265": 265,
+            "0355": 355,
+            "0420": 420,
+            "0545": 545,
+            "0590": 590
+          },
+          "ticks": 600
+        },
+        {
+          "count": 310,
+          "id": "ch01_sc06_yin_yang_fork",
+          "samples": {
+            "0000": 0,
+            "0180": 180,
+            "0390": 390,
+            "0478": 478,
+            "0550": 550,
+            "0675": 675,
+            "0753": 753,
+            "alone": 1092,
+            "cross": 903,
+            "home088": 1303,
+            "home114": 1459,
+            "home119": 1489,
+            "home128": 1543,
+            "home147": 1657,
+            "home156": 1711,
+            "home171": 1801,
+            "home176": 1831,
+            "look": 1005,
+            "return": 1155,
+            "stop": 810
+          },
+          "ticks": 1860
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1280.0,
+        720.0
+      ]
+    },
+    "1080": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          36,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          135,
+          "sprint",
+          true
+        ],
+        [
+          0,
+          363,
+          "move_right",
+          false
+        ],
+        [
+          0,
+          363,
+          "sprint",
+          false
+        ],
+        [
+          0,
+          366,
+          "move_left",
+          true
+        ],
+        [
+          0,
+          368,
+          "move_left",
+          false
+        ],
+        [
+          0,
+          456,
+          "sprint",
+          true
+        ],
+        [
+          0,
+          456,
+          "move_left",
+          true
+        ],
+        [
+          0,
+          530,
+          "sprint",
+          false
+        ],
+        [
+          0,
+          530,
+          "move_left",
+          false
+        ],
+        [
+          1,
+          20,
+          "move_right",
+          true
+        ],
+        [
+          1,
+          75,
+          "move_right",
+          false
+        ],
+        [
+          1,
+          90,
+          "interact",
+          true
+        ],
+        [
+          1,
+          94,
+          "interact",
+          false
+        ],
+        [
+          1,
+          142,
+          "move_right",
+          true
+        ],
+        [
+          1,
+          556,
+          "move_right",
+          false
+        ],
+        [
+          2,
+          12,
+          "move_right",
+          true
+        ],
+        [
+          2,
+          100,
+          "sprint",
+          true
+        ],
+        [
+          2,
+          575,
+          "sprint",
+          false
+        ],
+        [
+          2,
+          865,
+          "move_right",
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 110,
+          "id": "ch01_sc02_alley",
+          "samples": {
+            "0000": 0,
+            "0114": 114,
+            "0142": 142,
+            "0163": 163,
+            "0175": 175,
+            "0193": 193,
+            "0209": 209,
+            "0232": 232,
+            "0280": 280,
+            "0343": 343,
+            "0415": 415,
+            "0458": 458,
+            "0524": 524,
+            "0628": 628,
+            "0654": 654
+          },
+          "ticks": 660
+        },
+        {
+          "count": 100,
+          "id": "ch01_sc05_ferry_night",
+          "samples": {
+            "0000": 0,
+            "0072": 72,
+            "0112": 112,
+            "0137": 137,
+            "0156": 156,
+            "0172": 172,
+            "0202": 202,
+            "0221": 221,
+            "0238": 238,
+            "0265": 265,
+            "0355": 355,
+            "0420": 420,
+            "0545": 545,
+            "0590": 590
+          },
+          "ticks": 600
+        },
+        {
+          "count": 310,
+          "id": "ch01_sc06_yin_yang_fork",
+          "samples": {
+            "0000": 0,
+            "0180": 180,
+            "0390": 390,
+            "0478": 478,
+            "0550": 550,
+            "0675": 675,
+            "0753": 753,
+            "alone": 1092,
+            "cross": 903,
+            "home088": 1303,
+            "home114": 1459,
+            "home119": 1489,
+            "home128": 1543,
+            "home147": 1657,
+            "home156": 1711,
+            "home171": 1801,
+            "home176": 1831,
+            "look": 1005,
+            "return": 1155,
+            "stop": 810
+          },
+          "ticks": 1860
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1920.0,
+        1080.0
+      ]
+    }
+  },
+  "exports": "T 为各关 60 Hz 步号，F 为回村 10 格/秒曝光号。双档全幅 MP4 与单关 GIF 每 6 步采一帧，均无声。合览 GIF 由上至下取第 15、12、110 录屏帧起 80 帧，各取 720p 的 y=300、306、346 高 352 全宽区域。全幅对照板依次取 T0163/0415、T0172/0545、T0180/回望、F119/176。",
+  "media": {
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/G1_小巷渡口与阴阳路口_三关实机对照.png": {
+      "sha256": "ffd309dcb744bab3b66241e7eeb49cff5f1863f99c0f4b4742738b15c0d1162a",
+      "bytes": 2914220,
+      "size": [
+        1512,
+        1993
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/动图/1-2_小巷_实机全幅_穿门与灯距.gif": {
+      "sha256": "e596cc069b5020e93f311d79a994714a770b5f5e3ff0bc35a23c0a437f898ed9",
+      "bytes": 10918262,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 110,
+      "seconds": 11.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/动图/1-5_渡口_实机全幅_上供与放行.gif": {
+      "sha256": "098c1758e93c30407a960cb560aea78658d15eba76222e84b5baf1a0048bb1be",
+      "bytes": 12086042,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 100,
+      "seconds": 10.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/动图/1-6_阴阳路口_实机全幅_白门止步与回村挂铃.gif": {
+      "sha256": "c658741312201c3ef91184ad8b4b05459bd126798e34104e941dfd5f096fc39b",
+      "bytes": 53025420,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 310,
+      "seconds": 31.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/动图/G1_三关实机节选_穿门上供与白门.gif": {
+      "sha256": "a1c2a7a7d512676fcc06fae4157e6cb37b1cbda3d55e54d24b8d0bd23aa06169",
+      "bytes": 16440921,
+      "size": [
+        880,
+        734
+      ],
+      "frames": 80,
+      "seconds": 8.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0000_1080p.png": {
+      "sha256": "1b2d94d14fe34509ac274966fe19a5d66f35a17fc7c7d158057cb07b4038a762",
+      "bytes": 464786,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0114_1080p.png": {
+      "sha256": "4cdc06b8d5c4e453dacf684a2b3a08f76548adb1db461cdb1848b79fd30a4b87",
+      "bytes": 465576,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0142_1080p.png": {
+      "sha256": "fb2950491203a527afba2d53da9a2f1e59909ce4d3f167215798b65cead4509a",
+      "bytes": 464232,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0163_1080p.png": {
+      "sha256": "4bfcc29f5264f54df6d687f09b66ae3035f5069b33c4ccff66f399701d783dd6",
+      "bytes": 465823,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0175_1080p.png": {
+      "sha256": "e76cf2a1d1aa37afb4a8b48f575fb65221f754031051fe1d11b5b46426ffb493",
+      "bytes": 467396,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0193_1080p.png": {
+      "sha256": "831e0d9275b274fd433d5f4853b1b316686734505de3feecd946d508c9b3a07a",
+      "bytes": 465551,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0209_1080p.png": {
+      "sha256": "3f99482c24f9cc419c2c65f5f142da7a88e6c728f180d300c1dd8dbf0e7eafbf",
+      "bytes": 468417,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0232_1080p.png": {
+      "sha256": "c6f9156d84d847bf0bf51f29acfcb169e1b42b837b057f5ba449c7e08b52582b",
+      "bytes": 467313,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0280_1080p.png": {
+      "sha256": "ed5801c0ae2a31d58dbd17500505787ee1f5fbf1e0737f2c110fce119267c7e8",
+      "bytes": 483091,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0343_1080p.png": {
+      "sha256": "98680a86d1b6ef3cbde097f4d0447a55cc1f4934ecaf713c83b57e4168b427b8",
+      "bytes": 482475,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0415_1080p.png": {
+      "sha256": "3d88bc2d11397669b882628bb352f36f76a3245658d29322d848d8d4b58a2940",
+      "bytes": 479892,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0458_1080p.png": {
+      "sha256": "6670ca9b1a479bdc92baedd3c3cef13827c99553f31760d7d4e2e0955c6886ef",
+      "bytes": 479779,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0524_1080p.png": {
+      "sha256": "286620e2e0b2daa7a60865c17f447a17465748db7f3a0450ce76bbd2a55c8345",
+      "bytes": 481225,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0628_1080p.png": {
+      "sha256": "879b27be05563b779e5221eacc353964d7bfad115f91092487ac03c01ef87fdc",
+      "bytes": 479064,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-2_小巷_T0654_1080p.png": {
+      "sha256": "27afe3cad68ce8c0ead8623ebef8f7173440c725157b22b8468db5759282cb46",
+      "bytes": 480612,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0000_1080p.png": {
+      "sha256": "85a439c1dfa9ce8c6edd86f260a77b949bb01b3646a5d0c3b491dca78a6af254",
+      "bytes": 352280,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0072_1080p.png": {
+      "sha256": "9825f00bad5a8e2700404a0045e8b0514e5bcb6cd5d0631eb837f6e182e56d76",
+      "bytes": 353241,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0112_1080p.png": {
+      "sha256": "984a362cfbd7d03013c92fb22d86888f3cc263f0588669592af5cfe006802970",
+      "bytes": 352552,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0137_1080p.png": {
+      "sha256": "dd3b61a9a6ef1e0699e12ea58a54c0b7fee13f9f8e3c39130b0a0a91bd8bb3dd",
+      "bytes": 240733,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0156_1080p.png": {
+      "sha256": "ed5e18790e0041cff1864b5f2f818f4b22632c70ebc2538004691fe859fd98ca",
+      "bytes": 240166,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0172_1080p.png": {
+      "sha256": "c8c6fcf60f0630f6b0c9ea315df4dfcad6f0cae0abf028dd1619dfdbf7b9ca34",
+      "bytes": 240159,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0202_1080p.png": {
+      "sha256": "f5cba406b7ad37665ebf40d05b2754c835477e9f0d403dedeab1639ec6b8e8b6",
+      "bytes": 352080,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0221_1080p.png": {
+      "sha256": "06cb8a450a254e6fe7e9e71ae430d49bd69ec7a735f33d944cbfd3151c258e74",
+      "bytes": 351623,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0238_1080p.png": {
+      "sha256": "bcaaf424729ab74a30f4960407dd168570af868a20603d508f59cf808cd82a0f",
+      "bytes": 352159,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0265_1080p.png": {
+      "sha256": "e186f49ff3f0f2c9909df602f4ffd40a3c1f5a31dfdba4e361500813e9e7b4f4",
+      "bytes": 353997,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0355_1080p.png": {
+      "sha256": "e9e644e1d509906bee159fc31b76c462393de4ac26bff1f2570ffe749a7a6ab0",
+      "bytes": 352804,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0420_1080p.png": {
+      "sha256": "5c7f1442af909a6b7907c4d0daaab7d33b18bcdc44af3692aa339fff36e7275d",
+      "bytes": 343511,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0545_1080p.png": {
+      "sha256": "07ed47c862aced3b1d5bd3fec84a8e4ad5b9bab9c974d828b695fc99109665e4",
+      "bytes": 308711,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-5_渡口_T0590_1080p.png": {
+      "sha256": "fbf991697b40150f11fc7eef2839e3202d610e1600178cb99a93cd800d543fe4",
+      "bytes": 307765,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_T0000_1080p.png": {
+      "sha256": "7ba64bbcc5fbfc9b97409aa11bdba583a9cc0f2ef1bd98e762af7540b051f897",
+      "bytes": 367849,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_T0180_1080p.png": {
+      "sha256": "06112b07adeef4a4665bc9ac667459c02eb568a862dfb0b5201e11ee04d85e8b",
+      "bytes": 371357,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_T0390_1080p.png": {
+      "sha256": "da409fea9ac02fe32e45a8b7724acd3898bb364f716e6bddcc66b0cd019d244b",
+      "bytes": 454337,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_T0478_1080p.png": {
+      "sha256": "19d17ed55260d2fbcbba40d6bbbafadc3d969d21b2d3e1cce9024329a1fab53f",
+      "bytes": 486476,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_T0550_1080p.png": {
+      "sha256": "2effb771445b0fcbd1b3cf80f69fb1ccfd05c2f3c0217b5188eb2895ed22c490",
+      "bytes": 467547,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_T0675_1080p.png": {
+      "sha256": "b94b7ca2db15f483466be93cddb79ef89dccfa87f3e05b7b6282a058be68bd82",
+      "bytes": 409213,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_T0753_1080p.png": {
+      "sha256": "8373677aa24ca72a9989fc37589a225aa90d8fce433308cb247b580f50ddad79",
+      "bytes": 371161,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_回村F088_1080p.png": {
+      "sha256": "f46b767fd6540a420979317e3d9b510c1ef28d6ee07b91c1198f145145e98648",
+      "bytes": 119123,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_回村F114_1080p.png": {
+      "sha256": "eaba2d4d365bd715f56abe70dbeb0c668c9bdc506801126739c97163b3ff3df8",
+      "bytes": 119866,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_回村F119_1080p.png": {
+      "sha256": "4354d7af3ad5800c505d5d8b7d4a2ea3f9281a0c63707c40f3df0d3717629823",
+      "bytes": 120272,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_回村F128_1080p.png": {
+      "sha256": "10aa49e853b45f83994b9ebae064ed26655f256ccf7be98e6317b93ebe2c0f0b",
+      "bytes": 119652,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_回村F147_1080p.png": {
+      "sha256": "c2bc79640fb56ea8b49519825233bc803906fff6ef7be49ece8ceaa85bd426eb",
+      "bytes": 143535,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_回村F156_1080p.png": {
+      "sha256": "6437b15958be36f2520342e3a34710a5205b6383a7b2cdb24f5ecbd166001c03",
+      "bytes": 360222,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_回村F171_1080p.png": {
+      "sha256": "ae9b0639ab6d15947c013aade2203e0f9b736f0d544b5980ff2b5167e54c52b3",
+      "bytes": 360072,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_回村F176_1080p.png": {
+      "sha256": "d0b7a924ba53a6f3513d7ac5783b7af3d5f76b9347648fdca6ee4280b03674d0",
+      "bytes": 359882,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_妹妹入门_1080p.png": {
+      "sha256": "f42531ed40d6a238d3161a12a28c870c60e543e73b73c5289a2ecc670374740e",
+      "bytes": 372138,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_独留门外_1080p.png": {
+      "sha256": "b01e60ca6b6cc454929dcf032ac9490580db0f98e747310ab3c940955f9d10d8",
+      "bytes": 370908,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_转身归村_1080p.png": {
+      "sha256": "c31b7cd338a66ba02b3b5140c20d6dc6b5846e226029389ac0a3777fac0f4420",
+      "bytes": 368287,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_门前回望_1080p.png": {
+      "sha256": "9ea58be78d5102e91f775dc9f972e46614b2d1e45e7eea327c230bb8000c4a8c",
+      "bytes": 371556,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-1080p/1-6_阴阳路口_门外止步_1080p.png": {
+      "sha256": "2ed6d64f6dd39049fceb9c61c2e193741a93a4905094492eab19b9df83b096f2",
+      "bytes": 372302,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0000_720p.png": {
+      "sha256": "7d3c6284e3c250bdf39a1c0dd59684ae94f502496152621f920101c290898974",
+      "bytes": 375208,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0114_720p.png": {
+      "sha256": "63596aea642b989b19efa80debade23db594f32bef274009af1e67a767d74850",
+      "bytes": 376410,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0142_720p.png": {
+      "sha256": "4b147a2883014e7fc9ec9a3284719f2a14c9f29d2019d9ee71f9fc9c81ebe834",
+      "bytes": 375490,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0163_720p.png": {
+      "sha256": "413123146606c451689e9b728c8b7630c8e115b77b357e385dcc4c310b032d40",
+      "bytes": 376603,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0175_720p.png": {
+      "sha256": "3eb9dff983fa21a9d749cef0e287251c25c41288eec023898a323e3e5060fbc4",
+      "bytes": 378009,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0193_720p.png": {
+      "sha256": "6f382657b6cf057bba62f90e54b944d453236e2bab4cc0cd60f22c1453ef9945",
+      "bytes": 376883,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0209_720p.png": {
+      "sha256": "7d38b571ddb14558f26aabdbb2c1c671b27da38bdb5a61c8d628d4bf25f4221b",
+      "bytes": 379790,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0232_720p.png": {
+      "sha256": "1362f99762c6366fabc620e0453cf32c0458de999ec2cb6c3ad5861911112797",
+      "bytes": 379373,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0280_720p.png": {
+      "sha256": "e2401ab97e13cbce2c974477e12a89d42ef5e849f6aceac7b6d7158325da0d4b",
+      "bytes": 392074,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0343_720p.png": {
+      "sha256": "947b4a9fcace440c3d5b9e8e41529c6c3b357d70b265af34e9082c0bb7c093ca",
+      "bytes": 391721,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0415_720p.png": {
+      "sha256": "3b9bb6ada651d96e5f6e20ef66c9d3e2624922e2a3a7acdd174fdd11e5c7dab3",
+      "bytes": 390597,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0458_720p.png": {
+      "sha256": "028a969b2f1c80cdea3ed5e7d2037d704fc2a89c2069f07d7ddc573a4a2291df",
+      "bytes": 390152,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0524_720p.png": {
+      "sha256": "abd3033be6610358b75adc8140d92598b4eb99532dbc8ac5e786be0adc4b162b",
+      "bytes": 390767,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0628_720p.png": {
+      "sha256": "d4b15110a62ca84cc62ff1abb42f05e72fe0175de8a793cb47115e663ad1b541",
+      "bytes": 390187,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-2_小巷_T0654_720p.png": {
+      "sha256": "c24f271d8d6aaf816b8dc9b927b7bc055b9ce6c9e09dad27b75034e511ce4f98",
+      "bytes": 390845,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0000_720p.png": {
+      "sha256": "99f14a5a8c2842281fff9a799f3dc05506e2b52da0a23085f089c983ad0a6030",
+      "bytes": 282901,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0072_720p.png": {
+      "sha256": "95af6204ab4947a482209040a0673b28617e3cbb2faf0513d5bd3df3bac4dd1b",
+      "bytes": 284546,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0112_720p.png": {
+      "sha256": "6e4c2c8fae6c64554b735ee456438f890744c4e4805ee43dd877c8faa497ad78",
+      "bytes": 282922,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0137_720p.png": {
+      "sha256": "ee20801cefc8fa8bbffdb459eb78a3c9f514e3b2532dda17fa3afc6618d94f1a",
+      "bytes": 211660,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0156_720p.png": {
+      "sha256": "6e87b186b136fae88dc7842dbe6571f8dcf14ba1f39418bb7e8f9377ba6cf48e",
+      "bytes": 211495,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0172_720p.png": {
+      "sha256": "b9fadab1ea28c569db7aa1fd61437b8fa59f2d25d4640604976f23f1747c7861",
+      "bytes": 211704,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0202_720p.png": {
+      "sha256": "c30929dcea5f2b7c33027e10ae82b4364083fb2ab3693bbfbbb610d08a39fccf",
+      "bytes": 283437,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0221_720p.png": {
+      "sha256": "b2307fb0104260dcb5846be66272771df8bd68e18eef91c4b66a419d7d1c06b6",
+      "bytes": 282897,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0238_720p.png": {
+      "sha256": "269d2b5c8085b0a69a4768f455ede5a8a3f7ae75473e2661373484849504634c",
+      "bytes": 284119,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0265_720p.png": {
+      "sha256": "b485e9b985e9454a29fdb7542731da65be9c35029f6e3908eac937768572e9cb",
+      "bytes": 285552,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0355_720p.png": {
+      "sha256": "122fbc5e8117972c11c269e23249d98fcb5942c350c4c2d670aab676036ad04f",
+      "bytes": 283892,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0420_720p.png": {
+      "sha256": "84b79a35239687ab29595e7549191d5b935336b99522bf5a152637f0593ff4fb",
+      "bytes": 276084,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0545_720p.png": {
+      "sha256": "3b51ca55e53c354a4d239d80431e012acd48fc342350ca64629f9023f2553f53",
+      "bytes": 248740,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-5_渡口_T0590_720p.png": {
+      "sha256": "1ad4995526fe16a78a1dc71cdd59e0279b3858b798a09f6660680a7a2af1e893",
+      "bytes": 247221,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_T0000_720p.png": {
+      "sha256": "f090c3e48a0a5ee3e28901972c876db6b85886c64c47abd106135e370c6ace83",
+      "bytes": 297763,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_T0180_720p.png": {
+      "sha256": "ad9e5ed6c95bc585dff527ba8b4c06f2a9a3aff06d602c09f655aa45e2caa3a2",
+      "bytes": 303063,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_T0390_720p.png": {
+      "sha256": "762427c1020affd9ad2153847f7b18e6e318e3ec66ad413db49c233ea94c01f7",
+      "bytes": 391033,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_T0478_720p.png": {
+      "sha256": "d336e424c33466e3db774c21869115d71ad59392855e1198947c729be57a441f",
+      "bytes": 395569,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_T0550_720p.png": {
+      "sha256": "1ee4645e7d6cc15eaaa16747552addb565b3038d1ed3650fba325cce751abe2c",
+      "bytes": 404064,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_T0675_720p.png": {
+      "sha256": "45a0eb4dda616a8cf24f212ddba0b467d9faebace57880a5c55968871c3939ab",
+      "bytes": 352236,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_T0753_720p.png": {
+      "sha256": "e62115e2e425a0b21ab5c721ad9172f4b771d2742e94ff22b4a02cb91254e135",
+      "bytes": 322350,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_回村F088_720p.png": {
+      "sha256": "b8607e6b0b948c1a6ae7476dad385338229e878128176ee4b6c726dd5af0a512",
+      "bytes": 97749,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_回村F114_720p.png": {
+      "sha256": "7756cde6cc00487441b4cca964024f78f7b58e1978c32174081505cb54f44f60",
+      "bytes": 98469,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_回村F119_720p.png": {
+      "sha256": "af9eb5c316b67f52455525578959f68446a2c83ccc5ea502c13112ca89427e8a",
+      "bytes": 98897,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_回村F128_720p.png": {
+      "sha256": "52a033bf075144dafa3300e214111ad0c488eccdd2a21d44c2790de00013a06b",
+      "bytes": 98172,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_回村F147_720p.png": {
+      "sha256": "dc7906f78acbfa017cb65beb70ba2cb455fd334e0c9a83bd563150265391f57c",
+      "bytes": 112606,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_回村F156_720p.png": {
+      "sha256": "f1fd75b96031811a151c68a4c6317b179b2425ac6059248f47f082a664b8ee85",
+      "bytes": 281605,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_回村F171_720p.png": {
+      "sha256": "19e436501617ae3528524112490bbd467f466b2e3494c5f66c6e0c0fcfa73472",
+      "bytes": 281540,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_回村F176_720p.png": {
+      "sha256": "7877b8b99c2be39abbe4456924c1963fe04bb64a257bbb753466fed3574c0492",
+      "bytes": 281407,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_妹妹入门_720p.png": {
+      "sha256": "5d608bf549e63ce791778c5aefb7962cd6e0734b294ffd7f2a31cedc245a9aab",
+      "bytes": 323810,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_独留门外_720p.png": {
+      "sha256": "3541b741cd5a8b23eae0bbae1fadb576e356ef0c5aaf5350d202282fbd38d218",
+      "bytes": 322437,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_转身归村_720p.png": {
+      "sha256": "ae417a02fabfde28da0e945cb398456b1d33032eb1b32859d729f75252eaada1",
+      "bytes": 320219,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_门前回望_720p.png": {
+      "sha256": "15db7a76f2a98b5f7ca782e10f22b1a453b5686a7064d0f527db5d1fc750953b",
+      "bytes": 322923,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/实机-720p/1-6_阴阳路口_门外止步_720p.png": {
+      "sha256": "f74da8946168ade6ad259a20f4fb4d840b6b197c82152f9df5b0e51724de4f6b",
+      "bytes": 324400,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/录屏/1-2_小巷_实机全幅_1080p.mp4": {
+      "sha256": "5485ab5a161f7117fff4a50fc99a1dbc875084a5896db2243a009972be6526cc",
+      "bytes": 4612503,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 110,
+      "seconds": 11.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/录屏/1-2_小巷_实机全幅_720p.mp4": {
+      "sha256": "cb1958c517e0b73f9c15da10c1e218f097046855e1ebefc986bb728273fdf627",
+      "bytes": 3208213,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 110,
+      "seconds": 11.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/录屏/1-5_渡口_实机全幅_1080p.mp4": {
+      "sha256": "4aa58006b3e1cd2673c0521e851a74842a23a859d522b2cc5c57d7f7f7e93409",
+      "bytes": 7126679,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 100,
+      "seconds": 10.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/录屏/1-5_渡口_实机全幅_720p.mp4": {
+      "sha256": "728f8b94304c3eacac34cb3bab82e5395c27b84c1f299075cc9bdaa11ac866c0",
+      "bytes": 3953874,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 100,
+      "seconds": 10.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/录屏/1-6_阴阳路口_实机全幅_1080p.mp4": {
+      "sha256": "77ad6990b8819471bac458462a6f442ae8b69737bc423923573c912bf5fe5941",
+      "bytes": 32557031,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 310,
+      "seconds": 31.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G1批-小巷渡口与阴阳路口实机-v0.0.1/录屏/1-6_阴阳路口_实机全幅_720p.mp4": {
+      "sha256": "0d2dd3843151504e3ab40f7aef9d0066290f06d640ca9c1b2782b8a900d61fc9",
+      "bytes": 20499593,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 310,
+      "seconds": 31.0,
+      "fps": 10,
+      "audio": false
+    }
+  },
+  "runtime": {
+    "assets/art/g1/passage/alley_fields.png": "c2f11fadb491c24fb19b5fe9eac2ac9c39386b35d0bd56d9d63baf8b30e6f250",
+    "assets/art/g1/passage/alley_fields.png.import": "ba9d1d6cc81084387efa617fbb90e8e90612484755b00c4a4d9ed4c385e3e72c",
+    "assets/art/g1/passage/alley_tiled_wall_passage.png": "59396bcfe2925eb02f5ffb52b7b42876625ffbbd826d54bf9110bebf0a9ccad2",
+    "assets/art/g1/passage/alley_tiled_wall_passage.png.import": "3c5ad75833f2041043734075c3310350c42d4e17f82b2508da823bc34b60fca4",
+    "assets/art/g1/passage/far_road.png": "9679d8b156f2bd7eacc50cf159b1976d114320769d5444d00106e41a8fffd620",
+    "assets/art/g1/passage/far_road.png.import": "63d0dc5ff186bb23c591411add9ebed6ff2a8f31f94afed3b419b93081f9bc09",
+    "assets/art/g1/passage/ferry_barrier_lift.png": "68707f0a24cc6be05b8daed99e72260cece65bb569fca3f2d91d4670922ee958",
+    "assets/art/g1/passage/ferry_barrier_lift.png.import": "4eb511774a84afc93b9f0fa49315383fb457ac34c46b4ba0873a9c428a833f47",
+    "assets/art/g1/passage/ferry_barrier_post.png": "356efa9f4f195172fd7df4af993e7bc3e1100dd5977ab292b03f4c974160e025",
+    "assets/art/g1/passage/ferry_barrier_post.png.import": "54ead22e56ac43ddee769095c02b641294c6e69e81919713491542e6bcbb076a",
+    "assets/art/g1/passage/ferryman.png": "e473fb8797a3c9cb894e9d8802aa6876c638185f34c0049e002c9d07eaa2c2a9",
+    "assets/art/g1/passage/ferryman.png.import": "7d25a52b734fd2a0bb7898a94bbd494c6635e5c91265a341b8b88c93e17087bf",
+    "assets/art/g1/passage/keeper_present_offering.png": "26a0077d209100fa8d684a1b4d4999df82f99380605701ea14b6d37e50d1b218",
+    "assets/art/g1/passage/keeper_present_offering.png.import": "e74369138490d1a8a71b6097904bbf3c92b0325250e2bd6ac90cd27cc7d31ff9",
+    "assets/art/g1/passage/lamp_pool.png": "4a24eb25d586beac0d6fbf5965573d27dc9a2c548d9d81c911f43b394bba09df",
+    "assets/art/g1/passage/lamp_pool.png.import": "88d2b94608233c7d1fc9642a9cf705eba3b59ec996d3086b5acc8a05810b2aa9",
+    "assets/art/g1/passage/near_gunwale.png": "539066dd6dcfc8de10b9c3ae8b66fba39e4c85f9c2a61ff430706b6bab350c64",
+    "assets/art/g1/passage/near_gunwale.png.import": "60cf019f753278a70214a366fc658f7b2ceaac59d9594020421f619b695f4648",
+    "assets/art/g1/passage/riverbank.png": "45032a2f43a4ca95438fb4c1bd68349137e0da480b471f7997e0d72aa4a047c8",
+    "assets/art/g1/passage/riverbank.png.import": "b38a8d537f12d3333f21aa5a4dda4a76a808aaed2382f0f0896e49ef230c16dc",
+    "assets/art/g1/passage/shore_steps.png": "b03eacc002877365c1fafeece1e0cfcca6c058cf35f81fd7f8c0e7c6148b1212",
+    "assets/art/g1/passage/shore_steps.png.import": "efa8e25f28d9c4db0de9d1477f35a15df6bf15c38c1098828b83cc148c79a25c",
+    "assets/art/g1/passage/sill_light.png": "71da2d12545d44d2051092643727b66610353e920f7050ec4b756292db64deab",
+    "assets/art/g1/passage/sill_light.png.import": "e9191d3474eb9c6c33ab0d064b4bc3bd893bac9e7bcc1cf109fdf9717f299f3a",
+    "assets/art/g1/passage/sister_turn.png": "401c064fa7806233f23a4cfbdfb061c0c09062fa270c0fbcfa1fa6a5e7561b3c",
+    "assets/art/g1/passage/sister_turn.png.import": "93bab2d852fc5ad36326b14cfc5c9eb6d6923f0d9ff3d7d7387d9494cec18855",
+    "assets/art/g1/passage/skiff.png": "fa5343e2bf9efd5faa042c880369e500832da22aad156165f319c7cd0b7fdfb0",
+    "assets/art/g1/passage/skiff.png.import": "01c465d6731d27f1c8bf7d8eceecb75497ada8a9baf594eee068e4d70b04845c",
+    "assets/art/g1/passage/stele.png": "f1ed7fdb1a093d949f73df42d374d2ac18af142ad011f0ca3216ccf3d32bfff7",
+    "assets/art/g1/passage/stele.png.import": "7dab6302e681396bb5918efbc707ea8b3a9296853edeaec454e0074aafb5f894",
+    "assets/art/g1/passage/stop_shadow.png": "1bf2c2a71f57933a6f67750b236d1fa73feb2113724f385e60bbe2e28ba9b8b1",
+    "assets/art/g1/passage/stop_shadow.png.import": "ddc731a0117fb3dc79584db371769e93690fae8127cd30143a4794122b87e6ca",
+    "assets/art/g1/passage/table.png": "624641cff852c87f92f31b35675f2653cf7f820668a4c7aa28f38415f0e5f877",
+    "assets/art/g1/passage/table.png.import": "95eaa4517dbc73c28b586d19feada1376c5aeac7a6369b973ad84acf73cf08af",
+    "assets/art/g1/passage/threshold.png": "9849c330b9cf32ef25b5982c7cd882697e7d6011732763f3a40d5cddd17c6a39",
+    "assets/art/g1/passage/threshold.png.import": "ef4f51bc6008b1041c9914beeab9483a906c5c3271bd19afa3cd7e9d9aace737",
+    "assets/art/g1/passage/trees.gdshader": "9121226ade97f0939b2df1725a517353ad9c99ffff5b1dba7cec5e9e10f20972",
+    "assets/art/g1/passage/trees.gdshader.uid": "50457351db9f1f179342bfa94765518f732f2b5384b9fb4acc61e65ac53683be",
+    "assets/art/g1/passage/wall_shadow.png": "5af7aef7c97a37e3d904ca153e345e3e2ab7565ee55d2d8d3d7e160457764244",
+    "assets/art/g1/passage/wall_shadow.png.import": "f275b702272b20ceb4cb274fca41c8c949eb582f5e517a9e97f7e5106e514760",
+    "assets/art/g1/passage/waterline.png": "514c72b4d39ad57a3d1c22c33eb5ba306378734d88c6f7ded4932ea9910cdfa2",
+    "assets/art/g1/passage/waterline.png.import": "392c70f1d4a76cb0fcc2c050ee50004beb29ab5af0d082ddd789b6017778de31",
+    "assets/art/g1/passage/white_gate.png": "29f6006d39245e5131a01cfed7706b37fb305b72c917a9c0e6eb983fab46271d",
+    "assets/art/g1/passage/white_gate.png.import": "9230e238ae21d2cc91f4b5d1c2ab72dca7e693d2b0974c8465832d44dd7fd4a4",
+    "scenes/level/g1/passage/ch01_sc02_alley.tscn": "9e1c0397b7bd5f1710ad813d8001d199a0ced5c389271b5cd668fdfe88f2239e",
+    "scenes/level/g1/passage/ch01_sc05_ferry_night.tscn": "1ac647ec3360cb9be02331fdf187a0a05d73dbe787de5ab4c34666c3dddbb182",
+    "scenes/level/g1/passage/ch01_sc06_yin_yang_fork.tscn": "a1fa19a5d309d5b13a1590b76646eca57afd86a9da1e2a4cc30a2aff0d2fa4f8",
+    "scenes/level/g1/passage/home_bell.tscn": "49a713e904d3f7f4e287ffcf1b695abc8ab3dcc43995ab02ea1213c2a24cd7bb",
+    "scripts/level/g1/passage/alley.gd": "4bc419a17b9ae0b2e740689087bc2d1eb564789f68a759c3ea7326456d93d950",
+    "scripts/level/g1/passage/alley.gd.uid": "9de49c38e2c6324fa4f3ba0f6de8ee5c4e4f739977ac283ffdb5ef523b7ca448",
+    "scripts/level/g1/passage/ferry.gd": "bdec1362010cc91c5b70045b70a14e07bf04a5887b5e6af2f9ca28ec8169d613",
+    "scripts/level/g1/passage/ferry.gd.uid": "4cf8e9eefe8438ce7626d88166ffdb40601a2d2263fb09d48355e696a8fbbed4",
+    "scripts/level/g1/passage/fork.gd": "57b19670d450502dd0a1b73bf5f72259426cb77d9042fb7c5c8d7f7db66b26de",
+    "scripts/level/g1/passage/fork.gd.uid": "53fdaacabe0f34d8b7680bcf319b7616c10f34fc7ed6a85af8d1c1cb903fbfc4",
+    "scripts/level/g1/passage/home_bell.gd": "58ea02dea01169c8b7876f55ef4cdcb61ffe96d4a54c0eba2d4c39645fa60d56",
+    "scripts/level/g1/passage/home_bell.gd.uid": "7cdada4b28c5fab8087d87aef76e15b3330154b21800238ffd20993c80042f29",
+    "scripts/level/g1/passage/road.gd": "6d3bd46ee4506c7180b86fcae5e52cfcb461856a9f374a2b2ce8b286a20e669f",
+    "scripts/level/g1/passage/road.gd.uid": "e0f729a6f08d9d387b860eccaebed48c9ed0f7d5e474353718f27a08c40353b3"
+  }
+}

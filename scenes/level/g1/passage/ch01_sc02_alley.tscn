@@ -1,0 +1,71 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/g1/passage/alley.gd" id="run"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="PackedScene" path="res://scenes/soul/soul.tscn" id="soul"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/alley_fields.png" id="alley_fields"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/wall_shadow.png" id="wall_shadow"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/alley_tiled_wall_passage.png" id="alley_tiled_wall_passage"]
+
+[sub_resource type="RectangleShape2D" id="Block"]
+size = Vector2(40, 1500)
+
+[node name="Alley" type="Node2D"]
+script = ExtResource("run")
+
+[node name="Art" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="Alley" type="Sprite2D" parent="Art"]
+position = Vector2(0, 0)
+z_index = -14
+texture = ExtResource("alley_fields")
+centered = false
+
+[node name="WallFoot" type="Sprite2D" parent="Art"]
+position = Vector2(69, 443)
+z_index = -10
+texture = ExtResource("wall_shadow")
+centered = false
+
+[node name="Passage" type="Sprite2D" parent="Art"]
+position = Vector2(350, 451)
+z_index = -9
+texture = ExtResource("alley_tiled_wall_passage")
+centered = false
+offset = Vector2(-288, -138)
+
+[node name="LeftJamb" type="Sprite2D" parent="Art"]
+position = Vector2(301, 361)
+z_index = 10
+texture = ExtResource("alley_tiled_wall_passage")
+centered = false
+region_enabled = true
+region_rect = Rect2(239, 48, 18, 92)
+
+[node name="RightJamb" type="Sprite2D" parent="Art"]
+position = Vector2(381, 361)
+z_index = 10
+texture = ExtResource("alley_tiled_wall_passage")
+centered = false
+region_enabled = true
+region_rect = Rect2(319, 48, 19, 92)
+
+[node name="Player" parent="." instance=ExtResource("player")]
+
+[node name="Sister" parent="." instance=ExtResource("soul")]
+
+[node name="Stops" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Stops"]
+position = Vector2(124, 540)
+shape = SubResource("Block")
+
+[node name="Right" type="CollisionShape2D" parent="Stops"]
+position = Vector2(1734, 540)
+shape = SubResource("Block")
+
+[node name="Lens" type="Camera2D" parent="."]
+position = Vector2(768, 610)
+zoom = Vector2(1.25, 1.25)
+position_smoothing_enabled = false
