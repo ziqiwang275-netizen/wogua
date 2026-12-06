@@ -1,0 +1,158 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/g2/lane/papershop.gd" id="run"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scripts/level/g2/lane/shutters.gd" id="hinge"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/riverbank.png" id="riverbank"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/lane/shop_interior.png" id="shop_interior"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/alley_fields.png" id="alley_fields"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/lane/paper_base_shadow.png" id="paper_base_shadow"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/lane/paper_house_unfinished.png" id="paper_house_unfinished"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/gate/keeper_hang_lantern.png" id="keeper_hang_lantern"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/child/apprentice_soul_wait.png" id="apprentice_soul_wait"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/child/apprentice_soul_turn.png" id="apprentice_soul_turn"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/child/player_call_name.png" id="player_call_name"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/gate/keeper_lamp_halo.png" id="keeper_lamp_halo"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/gate/keeper_lamp_lit.png" id="keeper_lamp_lit"]
+
+[sub_resource type="RectangleShape2D" id="Block"]
+size = Vector2(40, 1500)
+
+[node name="PaperShop" type="Node2D"]
+script = ExtResource("run")
+
+[node name="Art" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="Night" type="Sprite2D" parent="Art"]
+position = Vector2(0, 68)
+scale = Vector2(1.08, 1.08)
+z_index = -20
+texture = ExtResource("riverbank")
+centered = false
+
+[node name="Road" type="Sprite2D" parent="Art"]
+position = Vector2(0, 421)
+z_index = -17
+texture = ExtResource("shop_interior")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 421, 960, 119)
+
+[node name="Workshop" type="Polygon2D" parent="Art"]
+position = Vector2(64, 156)
+scale = Vector2(0.62, 0.62)
+z_index = -14
+texture = ExtResource("shop_interior")
+polygon = PackedVector2Array(0, 68, 54, 57, 84, 48, 160, 53, 225, 50, 336, 55, 456, 50, 557, 50, 623, 41, 627, 47, 622, 61, 638, 75, 669, 109, 701, 122, 704, 134, 689, 144, 674, 146, 669, 160, 651, 166, 651, 182, 638, 185, 635, 271, 668, 269, 702, 271, 731, 266, 793, 268, 797, 286, 790, 296, 789, 378, 784, 389, 791, 396, 796, 406, 817, 415, 837, 420, 853, 427, 797, 438, 754, 436, 701, 441, 628, 438, 546, 435, 494, 441, 303, 442, 209, 439, 159, 446, 0, 439)
+uv = PackedVector2Array(0, 68, 54, 57, 84, 48, 160, 53, 225, 50, 336, 55, 456, 50, 557, 50, 623, 41, 627, 47, 622, 61, 638, 75, 669, 109, 701, 122, 704, 134, 689, 144, 674, 146, 669, 160, 651, 166, 651, 182, 638, 185, 635, 271, 668, 269, 702, 271, 731, 266, 793, 268, 797, 286, 790, 296, 789, 378, 784, 389, 791, 396, 796, 406, 817, 415, 837, 420, 853, 427, 797, 438, 754, 436, 701, 441, 628, 438, 546, 435, 494, 441, 303, 442, 209, 439, 159, 446, 0, 439)
+
+[node name="Neighbour" type="Polygon2D" parent="Art"]
+position = Vector2(422, 176)
+scale = Vector2(0.57, 0.57)
+z_index = -14
+texture = ExtResource("alley_fields")
+polygon = PackedVector2Array(407, 418, 420, 381, 436, 342, 481, 288, 477, 216, 471, 166, 459, 148, 430, 143, 424, 128, 440, 117, 472, 106, 519, 69, 544, 44, 553, 12, 574, 9, 633, 18, 770, 30, 900, 24, 960, 11, 960, 452, 831, 448, 781, 459, 720, 450, 628, 452, 504, 445, 405, 438)
+uv = PackedVector2Array(407, 418, 420, 381, 436, 342, 481, 288, 477, 216, 471, 166, 459, 148, 430, 143, 424, 128, 440, 117, 472, 106, 519, 69, 544, 44, 553, 12, 574, 9, 633, 18, 770, 30, 900, 24, 960, 11, 960, 452, 831, 448, 781, 459, 720, 450, 628, 452, 504, 445, 405, 438)
+
+[node name="Base" type="Sprite2D" parent="Art"]
+position = Vector2(8, 84)
+scale = Vector2(0.75, 0.75)
+z_index = -9
+texture = ExtResource("paper_base_shadow")
+centered = false
+
+[node name="House" type="Sprite2D" parent="Art"]
+position = Vector2(308, 403)
+scale = Vector2(0.8, 0.8)
+z_index = -8
+texture = ExtResource("paper_house_unfinished")
+centered = false
+offset = Vector2(-48, -64)
+
+[node name="Doors" type="Node2D" parent="Art"]
+position = Vector2(118, 264)
+scale = Vector2(0.62, 0.62)
+z_index = 5
+script = ExtResource("hinge")
+
+[node name="Push" type="Sprite2D" parent="Art"]
+position = Vector2(246, 437)
+scale = Vector2(1.2, 1.2)
+z_index = 7
+visible = false
+texture = ExtResource("keeper_hang_lantern")
+centered = false
+offset = Vector2(-48, -79)
+hframes = 19
+flip_h = true
+
+[node name="Child" type="Node2D" parent="Art"]
+position = Vector2(361, 403)
+scale = Vector2(0.8, 0.8)
+z_index = 4
+
+[node name="Wait" type="Sprite2D" parent="Art/Child"]
+position = Vector2(0, 0)
+texture = ExtResource("apprentice_soul_wait")
+centered = false
+offset = Vector2(-24, -68)
+
+[node name="Step" type="Sprite2D" parent="Art/Child"]
+position = Vector2(0, 0)
+visible = false
+texture = ExtResource("apprentice_soul_turn")
+centered = false
+offset = Vector2(-24, -68)
+hframes = 4
+
+[node name="Call" type="Sprite2D" parent="Art"]
+position = Vector2(190, 417)
+scale = Vector2(1.2, 1.2)
+z_index = 6
+visible = false
+texture = ExtResource("player_call_name")
+centered = false
+offset = Vector2(-48, -79)
+
+[node name="Hand" type="Node2D" parent="Art"]
+position = Vector2(191, 395)
+visible = false
+
+[node name="Glow" type="Sprite2D" parent="Art/Hand"]
+position = Vector2(0, 6)
+scale = Vector2(1.15, 1.15)
+z_index = 3
+texture = ExtResource("keeper_lamp_halo")
+centered = false
+offset = Vector2(-42, -17)
+
+[node name="Lamp" type="Sprite2D" parent="Art/Hand"]
+position = Vector2(0, 0)
+scale = Vector2(1.5, 1.5)
+z_index = 8
+texture = ExtResource("keeper_lamp_lit")
+centered = false
+offset = Vector2(-5, 0)
+hframes = 2
+
+[node name="Player" parent="." instance=ExtResource("player")]
+
+[node name="Stops" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Stops"]
+position = Vector2(166, 540)
+shape = SubResource("Block")
+
+[node name="Right" type="CollisionShape2D" parent="Stops"]
+position = Vector2(1758, 540)
+shape = SubResource("Block")
+
+[node name="Closed" type="CollisionShape2D" parent="Stops"]
+position = Vector2(534, 540)
+shape = SubResource("Block")
+
+[node name="Lens" type="Camera2D" parent="."]
+position = Vector2(768, 585)
+zoom = Vector2(1.25, 1.25)
+position_smoothing_enabled = false

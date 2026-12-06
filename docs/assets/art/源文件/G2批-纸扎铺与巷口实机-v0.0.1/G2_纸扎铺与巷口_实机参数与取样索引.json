@@ -1,0 +1,2136 @@
+{
+  "batch": "G2批-纸扎铺与巷口实机-v0.0.1",
+  "branch": "art/asset-integration",
+  "head": "e2f24b7",
+  "date": "2026-12-06",
+  "engine": "4.7.2-stable (steam)",
+  "entries": [
+    "res://scenes/level/g2/lane/ch02_sc01_paper_shop.tscn",
+    "res://scenes/level/g2/lane/ch02_sc02_alley_children.tscn"
+  ],
+  "controls": "F6 运行。1、2 切换本组，R 重开，A/D 横移，Shift 冲刺。空格叫名，E 在铺前推门。纸铺向右走，巷口向左走。",
+  "scope": "D07 §5 与 D06-A02 独立试装，保留 D06 §13.1 Demo 主入口。12 秒冷却，不含怨念、失败回铺、存档、对白音轨及全局串关。",
+  "space": "左上原点。960×540 A 乘 2 转 1920×1080 W。提灯人 2.4 W，幼魂 1.6 W，横版镜头 1.25×。xy 为母稿图层左上，anchor 是单格锚点。source_ms 为来源帧时长，实际按动作和位移换格。",
+  "art": "D06 v0.4.13，D09 夜路32色 v0.0.7。17 组原件，13 透明、4 净底。9 张新增至工程，8 张原路径引用。另引 G0 行走及待机。",
+  "family": {
+    "base": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+    "turn": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_sheet.png"
+  },
+  "sources": [
+    "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/manifest.json",
+    "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/manifest.json",
+    "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/manifest.json"
+  ],
+  "shared": {
+    "call_seconds": 0.85,
+    "listen_hold_s": 0.26,
+    "turn_cells": [
+      2,
+      3
+    ],
+    "walk_cells": [
+      0,
+      1
+    ],
+    "foot": [
+      24,
+      68
+    ],
+    "step_A": 7.5,
+    "return_speed_A_s": 101,
+    "follow_speed_A_s": 104,
+    "gap_W": 58,
+    "cooldown_s": 12
+  },
+  "scenes": {
+    "2-1": {
+      "name": "纸扎铺",
+      "order": [
+        {
+          "beat": "closed",
+          "tick": 0,
+          "hero_A": [
+            155.0,
+            437.0
+          ],
+          "child_A": [
+            361.0,
+            403.0
+          ]
+        },
+        {
+          "beat": "open",
+          "tick": 170,
+          "hero_A": [
+            246.0,
+            437.0
+          ],
+          "child_A": [
+            361.0,
+            403.0
+          ]
+        },
+        {
+          "beat": "wait",
+          "tick": 273,
+          "hero_A": [
+            246.0,
+            437.0
+          ],
+          "child_A": [
+            361.0,
+            403.0
+          ]
+        },
+        {
+          "beat": "listen",
+          "tick": 643,
+          "hero_A": [
+            573.416,
+            437.0
+          ],
+          "child_A": [
+            361.0,
+            403.0
+          ]
+        },
+        {
+          "beat": "return",
+          "tick": 693,
+          "hero_A": [
+            573.416,
+            437.0
+          ],
+          "child_A": [
+            362.3736,
+            403.973
+          ]
+        },
+        {
+          "beat": "follow",
+          "tick": 808,
+          "hero_A": [
+            573.416,
+            437.0
+          ],
+          "child_A": [
+            544.416,
+            437.0
+          ]
+        }
+      ],
+      "spawn_A": [
+        155,
+        437
+      ],
+      "foot_y_A": 437,
+      "shop": {
+        "layer": "shop_interior",
+        "origin_A": [
+          64,
+          156
+        ],
+        "scale": 0.62
+      },
+      "house_A": [
+        308,
+        403
+      ],
+      "house_scale": 0.8,
+      "child_wait_A": [
+        361,
+        403
+      ],
+      "look": "守望左侧半糊纸房。向右离开后再叫名，镜像转身，下阶后同行。",
+      "door": {
+        "file": "scripts/level/g2/lane/shutters.gd",
+        "type": "门扇与背枋实时绘制，空处透明。独立绘制节点，不占用角色帧。",
+        "origin_A": [
+          118,
+          264
+        ],
+        "size": [
+          496,
+          229
+        ],
+        "pivot": [
+          0,
+          0
+        ],
+        "scale": 0.62,
+        "leaves": 8,
+        "push_A": [
+          246,
+          437
+        ],
+        "frames": "连续开合，推门用 G1 第 0 至 4 格，镜像后倒序收手。",
+        "duration_s": 1.7,
+        "take": {
+          "closed": 152,
+          "push": 192,
+          "fold": 238,
+          "open": 302
+        }
+      }
+    },
+    "2-2": {
+      "name": "巷口",
+      "order": [
+        {
+          "beat": "arrive",
+          "tick": 0,
+          "hero_A": [
+            597.0,
+            449.0
+          ],
+          "child_A": [
+            626.0,
+            445.0
+          ]
+        },
+        {
+          "beat": "notice",
+          "tick": 91,
+          "hero_A": [
+            547.4989,
+            449.0
+          ],
+          "child_A": [
+            576.4989,
+            445.0
+          ]
+        },
+        {
+          "beat": "lure",
+          "tick": 114,
+          "hero_A": [
+            526.4151,
+            449.0
+          ],
+          "child_A": [
+            576.4989,
+            445.0
+          ]
+        },
+        {
+          "beat": "wait",
+          "tick": 194,
+          "hero_A": [
+            453.0821,
+            449.0
+          ],
+          "child_A": [
+            695.0,
+            429.0
+          ]
+        },
+        {
+          "beat": "listen",
+          "tick": 308,
+          "hero_A": [
+            409.9993,
+            449.0
+          ],
+          "child_A": [
+            695.0,
+            429.0
+          ]
+        },
+        {
+          "beat": "return",
+          "tick": 358,
+          "hero_A": [
+            409.9993,
+            449.0
+          ],
+          "child_A": [
+            693.3218,
+            429.1311
+          ]
+        },
+        {
+          "beat": "follow",
+          "tick": 510,
+          "hero_A": [
+            409.9993,
+            449.0
+          ],
+          "child_A": [
+            438.9993,
+            449.0
+          ]
+        }
+      ],
+      "spawn_A": [
+        597,
+        449
+      ],
+      "foot_y_A": 449,
+      "watch_A": [
+        695,
+        429
+      ],
+      "look": "向左同行，转向右侧玩伴。叫名只带走幼魂。",
+      "yard": {
+        "layer": "alley_plate",
+        "origin_A": [
+          334,
+          164
+        ],
+        "scale": 0.61,
+        "window": "window.gdshader 只调窗格周边。围观者与石阶在同一底层。",
+        "play_local": [
+          692,
+          443
+        ],
+        "cord_grip": [
+          [
+            23,
+            59
+          ],
+          [
+            80,
+            74
+          ]
+        ],
+        "cycle_s": 1.46,
+        "pull_s": [
+          0.25,
+          1.24
+        ],
+        "top_cell_s": 0.11,
+        "top_local": [
+          745,
+          445
+        ],
+        "top_scale": 1.15
+      },
+      "wall": {
+        "origin_A": [
+          0,
+          215
+        ],
+        "scale": 1.28
+      }
+    }
+  },
+  "parts": {
+    "paper_base_shadow": {
+      "file": "assets/art/g2/lane/paper_base_shadow.png",
+      "label": "纸房底影",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc01_paper_shop.ora",
+      "member": "data/layer004.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "a22a798ab31f616c8f3d90882e440539daa0160853ce9a81377e233aa772c3b8",
+      "visible_colors": 15,
+      "outside_D09": 0
+    },
+    "shop_interior": {
+      "file": "assets/art/g2/lane/shop_interior.png",
+      "label": "环境与店内人物",
+      "source": "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/分层/ch02_sc01_paper_shop.ora",
+      "member": "data/layer005.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "082ba861a96c2c947d73645c7967900cbff8b5725ba312e39a25b2717860f3e5",
+      "visible_colors": 26,
+      "outside_D09": 0
+    },
+    "tile_wall": {
+      "file": "assets/art/g2/lane/tile_wall.png",
+      "label": "瓦檐院墙与穿门",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分层/ch02_sc02_alley_children.ora",
+      "member": "data/layer8.png",
+      "xy": [
+        0,
+        258
+      ],
+      "size": [
+        495,
+        161
+      ],
+      "cell": [
+        495,
+        161
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "080ad7d22347b3924135f2eecc8910c14fb4eb0d025a695fba5d198e7fb5eb6b",
+      "visible_colors": 16,
+      "outside_D09": 0
+    },
+    "tile_shadow": {
+      "file": "assets/art/g2/lane/tile_shadow.png",
+      "label": "墙根压影",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分层/ch02_sc02_alley_children.ora",
+      "member": "data/layer9.png",
+      "xy": [
+        0,
+        411
+      ],
+      "size": [
+        481,
+        14
+      ],
+      "cell": [
+        481,
+        14
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "7ff3ffd0b0467c3680010f4da0e8074f87e049c95c5a82418806f025cc35933c",
+      "visible_colors": 8,
+      "outside_D09": 0
+    },
+    "alley_plate": {
+      "file": "assets/art/g2/lane/alley_plate.png",
+      "label": "巷口净景 · 门内另一孩子",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分层/ch02_sc02_alley_children.ora",
+      "member": "data/layer10.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "aa1c26fc29cd5ca80867ae406b85657b7e768efd0e39dd6d2a205fec357da835",
+      "visible_colors": 30,
+      "outside_D09": 0
+    },
+    "paper_house_unfinished": {
+      "file": "assets/art/g2/lane/paper_house_unfinished.png",
+      "label": "半糊纸房",
+      "source": "docs/assets/art/源文件/第二章纸扎铺与巷口-v0.0.1/分件/paper_house_unfinished/paper_house_unfinished.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        96,
+        68
+      ],
+      "cell": [
+        96,
+        68
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        64
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "d04432bfa80c7bee1ee34d0849c124bcb2d5792dbf26e6b0e8dae658347ec066",
+      "visible_colors": 19,
+      "outside_D09": 0
+    },
+    "alley_child_play": {
+      "file": "assets/art/g2/lane/alley_child_play.png",
+      "label": "活人孩子 · 蓄手与抽绳",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分件/alley_child_play/alley_child_play_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        208,
+        92
+      ],
+      "cell": [
+        104,
+        92
+      ],
+      "frames": 2,
+      "anchor": [
+        48,
+        86
+      ],
+      "source_ms": [
+        250,
+        180
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "9f682d3dc9aabbe673d89a8e863a4a673f27cff661e22c9f7ebfdf859c3f5a4e",
+      "visible_colors": 14,
+      "outside_D09": 0
+    },
+    "alley_spinning_top": {
+      "file": "assets/art/g2/lane/alley_spinning_top.png",
+      "label": "木陀螺 · 旋动",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分件/alley_spinning_top/alley_spinning_top_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        72,
+        24
+      ],
+      "cell": [
+        24,
+        24
+      ],
+      "frames": 3,
+      "anchor": [
+        12,
+        21
+      ],
+      "source_ms": [
+        110,
+        110,
+        110
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "275387b7a0b1b0347326718262fcfb5a3381e0a5cccc3d1511a32492ce80d6e0",
+      "visible_colors": 11,
+      "outside_D09": 0
+    },
+    "alley_top_cord": {
+      "file": "assets/art/g2/lane/alley_top_cord.png",
+      "label": "玩具绳 · 松绳与甩绳",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分件/alley_top_cord/alley_top_cord_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        152,
+        47
+      ],
+      "cell": [
+        76,
+        47
+      ],
+      "frames": 2,
+      "anchor": [
+        3,
+        3
+      ],
+      "source_ms": [
+        250,
+        180
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "946ed424d969be1a17ed7f5bc94e8054d4507e816b20759e1efe08491ca5a5d7",
+      "visible_colors": 2,
+      "outside_D09": 0
+    },
+    "apprentice_soul_wait": {
+      "file": "assets/art/g2/child/apprentice_soul_wait.png",
+      "label": "右，纸铺镜像朝左",
+      "source": "assets/art/g2/child/apprentice_soul_wait.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "cell": [
+        48,
+        72
+      ],
+      "frames": 1,
+      "anchor": [
+        24,
+        68
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "2da54ea666cc4798390af7e2f9983598e61a6b0034aa6cb6ae2ad9fbde6155b4",
+      "visible_colors": 10,
+      "outside_D09": 0
+    },
+    "apprentice_soul_turn": {
+      "file": "assets/art/g2/child/apprentice_soul_turn.png",
+      "label": "B 批学徒，前两格走步，后两格回头。纸铺镜像转向右，巷口原向转左",
+      "source": "assets/art/g2/child/apprentice_soul_turn.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        192,
+        72
+      ],
+      "cell": [
+        48,
+        72
+      ],
+      "frames": 4,
+      "anchor": [
+        24,
+        68
+      ],
+      "source_ms": [
+        130,
+        130,
+        190,
+        180
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "f0b2f9d509694896e0957a5f41c04966346d5789295ef8bff72054181adc477a",
+      "visible_colors": 12,
+      "outside_D09": 0
+    },
+    "player_call_name": {
+      "file": "assets/art/g2/child/player_call_name.png",
+      "label": "拢手张口叫名",
+      "source": "assets/art/g2/child/player_call_name.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [
+        850
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "64113cfcfaf39ab47402c2adbe0cf1d330e0f6378c0e263d46a30b0216ab8848",
+      "visible_colors": 15,
+      "outside_D09": 0
+    },
+    "keeper_lamp_lit": {
+      "file": "assets/art/g1/gate/keeper_lamp_lit.png",
+      "label": "手灯",
+      "source": "assets/art/g1/gate/keeper_lamp_lit.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        20,
+        12
+      ],
+      "cell": [
+        10,
+        12
+      ],
+      "frames": 2,
+      "anchor": [
+        5,
+        0
+      ],
+      "source_ms": [
+        220,
+        220
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8e98b24005c24d5677084d3e5a8394d4b0720dbabbc9b4d4b2a286e41edda7e2",
+      "visible_colors": 4,
+      "outside_D09": 0
+    },
+    "keeper_lamp_halo": {
+      "file": "assets/art/g1/gate/keeper_lamp_halo.png",
+      "label": "灯晕",
+      "source": "assets/art/g1/gate/keeper_lamp_halo.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        84,
+        56
+      ],
+      "cell": [
+        84,
+        56
+      ],
+      "frames": 1,
+      "anchor": [
+        42,
+        17
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        56
+      ],
+      "sha256": "b02c21b65cf07d5994ed207fa389297388c477ba561f68459337f7880a12838e",
+      "visible_colors": 1,
+      "outside_D09": 0
+    },
+    "keeper_hang_lantern": {
+      "file": "assets/art/g1/gate/keeper_hang_lantern.png",
+      "label": "沿用 G1 抬手前五格，镜像抵住门闩",
+      "source": "assets/art/g1/gate/keeper_hang_lantern.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        1824,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 19,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "b717b2f044ca186810cb15d2fab755018f5de014c3d7df05c4d6ca540ae07308",
+      "visible_colors": 11,
+      "outside_D09": 0
+    },
+    "riverbank": {
+      "file": "assets/art/g1/passage/riverbank.png",
+      "label": "G1 渡口远岭",
+      "source": "assets/art/g1/passage/riverbank.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "45032a2f43a4ca95438fb4c1bd68349137e0da480b471f7997e0d72aa4a047c8",
+      "visible_colors": 14,
+      "outside_D09": 0
+    },
+    "alley_fields": {
+      "file": "assets/art/g1/passage/alley_fields.png",
+      "label": "G1 小巷闭门宅院",
+      "source": "assets/art/g1/passage/alley_fields.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "c2f11fadb491c24fb19b5fe9eac2ac9c39386b35d0bd56d9d63baf8b30e6f250",
+      "visible_colors": 22,
+      "outside_D09": 0
+    },
+    "player_walk": {
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 8,
+      "anchor": [
+        48,
+        79
+      ],
+      "world_scale": 2.4,
+      "reuse": "G0",
+      "files": {
+        "assets/art/chr/player/player_walk_00.png": "203d3c7c0b187fff75086dae909d95650165efb0b90e9bccc0b1410537c48eb6",
+        "assets/art/chr/player/player_walk_01.png": "f8283b1faeea2a761237a935a8724cf321f8deca3d5e31cf2cde0c3e9470aa58",
+        "assets/art/chr/player/player_walk_02.png": "fa8d038bd8020413d6c757997c6b4c279b3266203701294876f8058fcc67d3b8",
+        "assets/art/chr/player/player_walk_03.png": "32aaa8e0cf617c5f849ed1fee437c81280d9137d3ecfb71d4fc48ca5cbc3e03f",
+        "assets/art/chr/player/player_walk_04.png": "48be67af2503911ac24c10eb83d17d946cda9e452fb383c94b8ce68eb8cd1f7c",
+        "assets/art/chr/player/player_walk_05.png": "5232f0e845d625d3140cfd9f6dde11500a9609d9eab98f4865f7a22783f90f38",
+        "assets/art/chr/player/player_walk_06.png": "bd49ce3ea3493cee9ae8c2785b75f91f2f9718713ea9d6fbd394e8cf769e4c64",
+        "assets/art/chr/player/player_walk_07.png": "f4215277a1a20943b4aa5a69ebeee4307c5a5b0a10996617fc0b31b6e6c87978"
+      }
+    },
+    "player_idle": {
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "anchor": [
+        48,
+        79
+      ],
+      "world_scale": 2.4,
+      "reuse": "G0",
+      "files": {
+        "assets/art/chr/player/player_idle_00.png": "3cc934cb4dfe704f4ee6c0ca57c08e74a16f7bea2fd399b8aaebfa4243e518d7",
+        "assets/art/chr/player/player_idle_01.png": "16c81376654d00688d3afe2d6438fafc44257b1be9cf17fc8ae150ff13cf3a5a",
+        "assets/art/chr/player/player_idle_02.png": "76a207e1dac8e90a725a16545965173f465b9155e161c98e3277fbb20ddb6501",
+        "assets/art/chr/player/player_idle_03.png": "d1e2c049d025cb8abf043a7097bd05cfd6d59e64587f11971d06f77787a7cf21"
+      }
+    }
+  },
+  "verification": {
+    "inputs": 40,
+    "samples": 3600,
+    "grip_samples": 1440,
+    "max_grip_error_W": 0,
+    "renderer": "OpenGL compatibility",
+    "hz": 60,
+    "comparison": "双档输入、坐标、镜头和动作状态逐步一致。两关先转头再移步。巷口掌心与绳头逐步比对。"
+  },
+  "takes": {
+    "720": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          32,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          155,
+          "move_right",
+          false
+        ],
+        [
+          0,
+          170,
+          "interact",
+          true
+        ],
+        [
+          0,
+          174,
+          "interact",
+          false
+        ],
+        [
+          0,
+          315,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          345,
+          "sprint",
+          true
+        ],
+        [
+          0,
+          443,
+          "sprint",
+          false
+        ],
+        [
+          0,
+          592,
+          "move_right",
+          false
+        ],
+        [
+          0,
+          643,
+          "bell",
+          true
+        ],
+        [
+          0,
+          647,
+          "bell",
+          false
+        ],
+        [
+          0,
+          862,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          992,
+          "move_right",
+          false
+        ],
+        [
+          1,
+          38,
+          "move_left",
+          true
+        ],
+        [
+          1,
+          242,
+          "move_left",
+          false
+        ],
+        [
+          1,
+          308,
+          "bell",
+          true
+        ],
+        [
+          1,
+          312,
+          "bell",
+          false
+        ],
+        [
+          1,
+          555,
+          "move_left",
+          true
+        ],
+        [
+          1,
+          685,
+          "move_left",
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 180,
+          "id": "ch02_sc01_paper_shop",
+          "samples": {
+            "0000": 0,
+            "0107": 107,
+            "0152": 152,
+            "0192": 192,
+            "0219": 219,
+            "0238": 238,
+            "0302": 302,
+            "0392": 392,
+            "0488": 488,
+            "0607": 607,
+            "0655": 655,
+            "0668": 668,
+            "0685": 685,
+            "0729": 729,
+            "0786": 786,
+            "0844": 844,
+            "0975": 975,
+            "1060": 1060
+          },
+          "ticks": 1080
+        },
+        {
+          "count": 120,
+          "id": "ch02_sc02_alley_children",
+          "samples": {
+            "0000": 0,
+            "0080": 80,
+            "0106": 106,
+            "0141": 141,
+            "0216": 216,
+            "0239": 239,
+            "0271": 271,
+            "0282": 282,
+            "0320": 320,
+            "0333": 333,
+            "0349": 349,
+            "0379": 379,
+            "0439": 439,
+            "0485": 485,
+            "0534": 534,
+            "0609": 609,
+            "0704": 704
+          },
+          "ticks": 720
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1280.0,
+        720.0
+      ]
+    },
+    "1080": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          32,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          155,
+          "move_right",
+          false
+        ],
+        [
+          0,
+          170,
+          "interact",
+          true
+        ],
+        [
+          0,
+          174,
+          "interact",
+          false
+        ],
+        [
+          0,
+          315,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          345,
+          "sprint",
+          true
+        ],
+        [
+          0,
+          443,
+          "sprint",
+          false
+        ],
+        [
+          0,
+          592,
+          "move_right",
+          false
+        ],
+        [
+          0,
+          643,
+          "bell",
+          true
+        ],
+        [
+          0,
+          647,
+          "bell",
+          false
+        ],
+        [
+          0,
+          862,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          992,
+          "move_right",
+          false
+        ],
+        [
+          1,
+          38,
+          "move_left",
+          true
+        ],
+        [
+          1,
+          242,
+          "move_left",
+          false
+        ],
+        [
+          1,
+          308,
+          "bell",
+          true
+        ],
+        [
+          1,
+          312,
+          "bell",
+          false
+        ],
+        [
+          1,
+          555,
+          "move_left",
+          true
+        ],
+        [
+          1,
+          685,
+          "move_left",
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 180,
+          "id": "ch02_sc01_paper_shop",
+          "samples": {
+            "0000": 0,
+            "0107": 107,
+            "0152": 152,
+            "0192": 192,
+            "0219": 219,
+            "0238": 238,
+            "0302": 302,
+            "0392": 392,
+            "0488": 488,
+            "0607": 607,
+            "0655": 655,
+            "0668": 668,
+            "0685": 685,
+            "0729": 729,
+            "0786": 786,
+            "0844": 844,
+            "0975": 975,
+            "1060": 1060
+          },
+          "ticks": 1080
+        },
+        {
+          "count": 120,
+          "id": "ch02_sc02_alley_children",
+          "samples": {
+            "0000": 0,
+            "0080": 80,
+            "0106": 106,
+            "0141": 141,
+            "0216": 216,
+            "0239": 239,
+            "0271": 271,
+            "0282": 282,
+            "0320": 320,
+            "0333": 333,
+            "0349": 349,
+            "0379": 379,
+            "0439": 439,
+            "0485": 485,
+            "0534": 534,
+            "0609": 609,
+            "0704": 704
+          },
+          "ticks": 720
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1920.0,
+        1080.0
+      ]
+    }
+  },
+  "exports": {
+    "fps": 10,
+    "frames": [
+      180,
+      120
+    ],
+    "seconds": [
+      18,
+      12
+    ],
+    "audio": false,
+    "notes": "T 为各关 60 Hz 步号。双档录屏和两份全幅 GIF 每 6 步取一次。同步动图上下两排按 1080p 宽度取中下段，最近邻缩至 768×268。区间为 10 fps 帧号，含起不含止。",
+    "extract": [
+      {
+        "y": 330,
+        "h": 670,
+        "ranges": [
+          [
+            24,
+            51
+          ],
+          [
+            83,
+            176
+          ]
+        ]
+      },
+      {
+        "y": 330,
+        "h": 670,
+        "ranges": [
+          [
+            0,
+            120
+          ]
+        ]
+      }
+    ],
+    "board": [
+      [
+        607,
+        668,
+        975
+      ],
+      [
+        271,
+        333,
+        609
+      ]
+    ],
+    "detail_1080p_2x": {
+      "2-1_607": [
+        300,
+        590,
+        400,
+        260
+      ],
+      "2-1_685": [
+        300,
+        590,
+        400,
+        260
+      ],
+      "2-1_975": [
+        1015,
+        676,
+        400,
+        260
+      ],
+      "2-2_271": [
+        1389,
+        646,
+        400,
+        260
+      ],
+      "2-2_349": [
+        1389,
+        646,
+        400,
+        260
+      ],
+      "2-2_609": [
+        606,
+        696,
+        400,
+        260
+      ]
+    }
+  },
+  "media": {
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/G2_幼魂_守望回头与跟走实机局部.png": {
+      "sha256": "21367b225edd983921fef08d8b1514c99f0ce963f2b7c60f01289f286a963e71",
+      "bytes": 396680,
+      "size": [
+        2520,
+        1389
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/G2_纸扎铺与巷口_两关实机对照.png": {
+      "sha256": "747db4e578c580c0f89aaca5c92fdc3b8a182ae7e78cbc1e95a5c2587f6e41f7",
+      "bytes": 1624008,
+      "size": [
+        2040,
+        1069
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/动图/2-1_纸扎铺_实机全幅_推门与纸房边叫名.gif": {
+      "sha256": "b7ec2a76923b6695a024d3c7f9d07d8e44b802e64e19fd0a8a41eb7467a2f37c",
+      "bytes": 23034749,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 180,
+      "seconds": 18.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/动图/2-2_巷口_实机全幅_看陀螺与回头跟走.gif": {
+      "sha256": "d93b59788b9ab9b238b8f4756cf2c2b3581be978689bc3a6750811f74b212197",
+      "bytes": 21327511,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 120,
+      "seconds": 12.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/动图/G2_两关实机节选_守望叫名与跟走.gif": {
+      "sha256": "bfade4d9d5aeaddf12ec45c2d53ce97f2f94c713e2582828ec218fa4a3ca01e3",
+      "bytes": 10837795,
+      "size": [
+        768,
+        540
+      ],
+      "frames": 120,
+      "seconds": 12.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0000_1080p.png": {
+      "sha256": "5ca15babb2fa23577e9e16ce7660c630f87b27d5963cf700b11c2cbae8d0c837",
+      "bytes": 578756,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0107_1080p.png": {
+      "sha256": "9c73372bca8ee2d866f6b6a59229f555210da4a891520b8caba4842c64905562",
+      "bytes": 577859,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0152_1080p.png": {
+      "sha256": "28762067a08d4b9839fead46ce4ea1bd46fa8b13e46f08e5a0e94646187d14ef",
+      "bytes": 577064,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0192_1080p.png": {
+      "sha256": "b8f62a10387f71e7fca8a73f6418da52fdbacbd0cf5055665a6e741b309c54cf",
+      "bytes": 487245,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0219_1080p.png": {
+      "sha256": "7c995feb9532ee46e0b4c402ddb61fa3cc5279ad71474e515342be182f3fb09c",
+      "bytes": 493615,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0238_1080p.png": {
+      "sha256": "d9d38bb4598c0824142c4f899344e37d6254cea15be186ba1ed056843442d526",
+      "bytes": 629251,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0302_1080p.png": {
+      "sha256": "62efae214ea87e8ccd614e419a5b84daa9a92a7ce4706e8dbe88eb9d55a5f404",
+      "bytes": 688394,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0392_1080p.png": {
+      "sha256": "dfdb4e201248b1d42f0bf527fcdb5b2af1d57eab84071b38606e8909860b1798",
+      "bytes": 686530,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0488_1080p.png": {
+      "sha256": "caf52372388e0276d24b4044677de1a4c4324350f14011830fb7891195268678",
+      "bytes": 678656,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0607_1080p.png": {
+      "sha256": "b821b7d56f869f00163e700d88b3555821bd8f909db203db67a956995f06b423",
+      "bytes": 678086,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0655_1080p.png": {
+      "sha256": "b438320af291c0f4704c25fef3210984da71edecae808e7cbd1baba6af01b732",
+      "bytes": 568077,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0668_1080p.png": {
+      "sha256": "3306f05a115bab9cfa6e35c58fe0a94fe526a9a2ae0b8e3c248f24ff4e3f1303",
+      "bytes": 567447,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0685_1080p.png": {
+      "sha256": "a80f43a16def6211b3456898a7db3041397596b845d18d563ceab77b38b1d099",
+      "bytes": 567504,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0729_1080p.png": {
+      "sha256": "d6a82e86ca00d96d41f1f4afe498075daeebea56940bc0c95c3a0fe15a1dd3e6",
+      "bytes": 677789,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0786_1080p.png": {
+      "sha256": "8d1773890589edbe0e13f0c0a4a7294b4da60dc94268b8950d405149ad6ecf68",
+      "bytes": 676573,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0844_1080p.png": {
+      "sha256": "c71a03494134eef729e4e6c11997d974552649e8917e37c2136c747ff633e0e9",
+      "bytes": 677338,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T0975_1080p.png": {
+      "sha256": "d85c1909ad84090817746974211f135ae3ac2d42a6f248e000b391b62e7c651e",
+      "bytes": 705970,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-1_纸扎铺_T1060_1080p.png": {
+      "sha256": "c82f9aeaaf397f3b96c2b8a55d3b05bf2fcf0b5bc98b98c48203a8373cb2e1f8",
+      "bytes": 706787,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0000_1080p.png": {
+      "sha256": "29b391b43810789cf6c5239c0d3a8034b8e895eeaeb9ad1cc3d5eaf1c6d79aec",
+      "bytes": 593266,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0080_1080p.png": {
+      "sha256": "835ee0f5a3f6be0b5c4fdbb0f8a9e2a9ed8759120d9f3baa390bdfe7188af10b",
+      "bytes": 587142,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0106_1080p.png": {
+      "sha256": "dfd7a85b0a7496b8ed0e51771d6a41449e3532caf2d880f2a4f419ff02c02823",
+      "bytes": 581394,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0141_1080p.png": {
+      "sha256": "4e6ff425ea1ea6e37ddf5f6719b16fcc133f71ddeeb178cd1d284aca17223168",
+      "bytes": 571565,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0216_1080p.png": {
+      "sha256": "ff022d8160ddc7bd91e8ab5e64e5f8aaaa403705fa9d3f4a7d8bf85bc1b0ccd5",
+      "bytes": 562235,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0239_1080p.png": {
+      "sha256": "1927603894afc6e1f69038883363277f4f1767060201f1116318208bb35cb451",
+      "bytes": 563438,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0271_1080p.png": {
+      "sha256": "b9fd991b8e722caa56096c6a80489cbad45f0df85c01edb200de9ff9c455bdb5",
+      "bytes": 561779,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0282_1080p.png": {
+      "sha256": "0509c42c08c3c8e12a75541ff1c37dadd223da2511bb07820d2e99234e6a064e",
+      "bytes": 561921,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0320_1080p.png": {
+      "sha256": "7b82ff669afc766c15c1dc2c84a5f9897ad7567583c0f4e988598fa1efc7d6f6",
+      "bytes": 471159,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0333_1080p.png": {
+      "sha256": "abfd330c4029fca71e1ed2530fb94f45b89e67effb92fc6c5af66df831001e97",
+      "bytes": 470955,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0349_1080p.png": {
+      "sha256": "63fc5c2c52a361da9c7743470919458de215b1460078ff2b670fca8424db6efb",
+      "bytes": 470698,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0379_1080p.png": {
+      "sha256": "da3a4f519ce045d10bf34e0a472827aba5fe0794e33f2d5dae8d37f39d39360b",
+      "bytes": 547220,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0439_1080p.png": {
+      "sha256": "9a8987642ab7a7cf8ac332d2b42b0a13e9596a9d1dd57f0a298f365f1a2b4211",
+      "bytes": 533863,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0485_1080p.png": {
+      "sha256": "4f0a77c6f4b0042633776fab6c44d5bca3af385d942d5a271e430f24aef16a98",
+      "bytes": 534609,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0534_1080p.png": {
+      "sha256": "b422a9b0facadab1d0b2b8461d6efb3ee111c5da2bb99ba992f56157469693f3",
+      "bytes": 535430,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0609_1080p.png": {
+      "sha256": "d957171a3f2bb9c61227559ae38a669ec043cdb32429b3860cd684166785530c",
+      "bytes": 524900,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-1080p/2-2_巷口_T0704_1080p.png": {
+      "sha256": "b320b3db43411c12567e34bb4a2123a9f391d7a757faf2ec66dedb6f113821cc",
+      "bytes": 504241,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0000_720p.png": {
+      "sha256": "04ec740700dae7692e7ec91c21c030c8c0244d8f7012d8df5ec5a9ac8aa24496",
+      "bytes": 452755,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0107_720p.png": {
+      "sha256": "9000a9a6723901e9753892c03a10f9216f7f188592e5ed8b3484dd2a696a8d30",
+      "bytes": 450201,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0152_720p.png": {
+      "sha256": "f9cff9df9cd6c0d4790e6bd24f599dd9855116f5ad2fc6b9627f7e5238f4de5a",
+      "bytes": 450868,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0192_720p.png": {
+      "sha256": "f26380d558a66ebd2d72934da02dc5df3968c418b2e9df64da30d236a88b2424",
+      "bytes": 392916,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0219_720p.png": {
+      "sha256": "b78902bebf7faab0c14421354f099402a28f2070bfdcce2ac56c0b2f4fc9cb98",
+      "bytes": 397394,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0238_720p.png": {
+      "sha256": "cabde78df5e4bc9692ff764f1b037192a8adeca0aa793e83af24ccc09be94740",
+      "bytes": 491986,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0302_720p.png": {
+      "sha256": "403fe8a1f57d8b4c33e5e980903247f4fa5b787314fc12c4f59bbf5b3a317011",
+      "bytes": 540532,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0392_720p.png": {
+      "sha256": "3be42f665a7a1942110e2f1571d0fbd67ab7eb292263b719476663e6d4450bd1",
+      "bytes": 541164,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0488_720p.png": {
+      "sha256": "34eace49cd68d35ade7c98f8f6d9b759ec535e5dd0ef5b547392dd30b3cabdf3",
+      "bytes": 531835,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0607_720p.png": {
+      "sha256": "b48e3d816816d3ea6a97784472d1c1a79a317eabcbe4b9fc0b24b3adc94ead13",
+      "bytes": 534051,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0655_720p.png": {
+      "sha256": "b1c31c70f2fca36698e05f3fd7b1b52d84bf7d2c16d29b46f54c861bf0e3d6ce",
+      "bytes": 460017,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0668_720p.png": {
+      "sha256": "4088d9878bf00cd054a5410a511ddd2c92dc8a7934e7306ba0c120fb9adbd8a1",
+      "bytes": 459113,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0685_720p.png": {
+      "sha256": "b7ea959962d4b44162667e1d738d63e1656ee21342ce70eb4118a0ff191b91a4",
+      "bytes": 459286,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0729_720p.png": {
+      "sha256": "58de974f9703ca1e7f2a519cd2bdac99e38f5da5a2426df9a3e938376bfb108c",
+      "bytes": 533365,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0786_720p.png": {
+      "sha256": "9be88669db26698693cdcf9157e87465b920f88a7a18e921a0d08eea210113a1",
+      "bytes": 531326,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0844_720p.png": {
+      "sha256": "573008b369aeb1e27e424e2b7a79782ecb7837ad7e553ec0e9d92ce1f33d2655",
+      "bytes": 530651,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T0975_720p.png": {
+      "sha256": "51e3f1367bafd868369e6fd559da59168381ec07737ca042edfc9dfb32ffdefe",
+      "bytes": 552943,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-1_纸扎铺_T1060_720p.png": {
+      "sha256": "dd878917286203f89d8b84c7e9924dbdab0f5e1c13afc3f4b6405e7fdb11b516",
+      "bytes": 550816,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0000_720p.png": {
+      "sha256": "2e92cdc54e6fce87091c4818753e8a2457de34e1b3275e23e19fbbdd8c30ae30",
+      "bytes": 467920,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0080_720p.png": {
+      "sha256": "d056c2314753fb3d8352d09499dc9fa3c5bfebbb267494c91f95e9d7860ff491",
+      "bytes": 462117,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0106_720p.png": {
+      "sha256": "b4b05d60d1aef39d1309c0981a67c2f003a14bca18512b74d71da34ed08941e4",
+      "bytes": 456745,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0141_720p.png": {
+      "sha256": "204021e5539d3204586ffea661e32281b9682c85d3f795049a4b61ada3b0dd1e",
+      "bytes": 448537,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0216_720p.png": {
+      "sha256": "0cb02c515bcb1f3af8ae6f23fbbc3430a7b8cd012c50e970a613265a0e08dfb7",
+      "bytes": 441506,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0239_720p.png": {
+      "sha256": "d2c2248073f3c1a8f1fc056a3873995e1e790fe1a516db6e44f92b7c1b54956b",
+      "bytes": 442364,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0271_720p.png": {
+      "sha256": "2927aef652e6277b25cf04e04c5715a87025c711b48c0e3a27cb5dc7e519aa8f",
+      "bytes": 441948,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0282_720p.png": {
+      "sha256": "d1828934b592ef55e7a06ed895ee9c542f792d664a129993eda7fd1bb089fe4a",
+      "bytes": 441676,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0320_720p.png": {
+      "sha256": "ec9c4a6f9dcaf3ee40f50f2924200fdda70c5e7b98b7ab83a01c6e2e0f7c9a02",
+      "bytes": 380949,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0333_720p.png": {
+      "sha256": "08beafb099a0265d2bd6f4279f7ff7aee3132569bd76e51b7de13ed81d0bd47b",
+      "bytes": 380447,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0349_720p.png": {
+      "sha256": "c5296bfcdff6f0b9f740c079274870b99e9990388ea535e0cea678ae5f3e7321",
+      "bytes": 380420,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0379_720p.png": {
+      "sha256": "0109c2de09dd70b824396a2b77e350558cea439ba35645b31ed0d92b7836cca4",
+      "bytes": 428852,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0439_720p.png": {
+      "sha256": "9267f57a8ac8e5ab8cc236c8952173451a4bfc60b85c7bb7b8c4c6d05d43d85e",
+      "bytes": 417619,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0485_720p.png": {
+      "sha256": "3758ae1412c3a5a8143f8b9ee5885b0de28c25016ed7f1d35598276e7ed1f6fd",
+      "bytes": 417478,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0534_720p.png": {
+      "sha256": "7d1bda386ea7042479466fbfeeb08164a101754b98d27c8f9c1f38c949165085",
+      "bytes": 417895,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0609_720p.png": {
+      "sha256": "203ae1bf1243e8c7f1df16fa301be48c3b4972c0b5610d8bb2646733b46c7de3",
+      "bytes": 410421,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/实机-720p/2-2_巷口_T0704_720p.png": {
+      "sha256": "7fbb5e46d3c33d1ef58879921acf0abd4e05e6882571f48738ae98a61fbbcd59",
+      "bytes": 394938,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/录屏/2-1_纸扎铺_实机全幅_1080p.mp4": {
+      "sha256": "684d09255e1efb7b30b19a5de7dfe045bf511e6bbdf8bedb964f990c82bf861f",
+      "bytes": 14723416,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 180,
+      "seconds": 18.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/录屏/2-1_纸扎铺_实机全幅_720p.mp4": {
+      "sha256": "37ff59cba50a8196984f3f1e568b76ce4188346c599c78ac118abbbc0bec6fc2",
+      "bytes": 7035649,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 180,
+      "seconds": 18.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/录屏/2-2_巷口_实机全幅_1080p.mp4": {
+      "sha256": "66fb531170ea6f2981f767aabb5e4f8a4a24944cd75d8ed0bbc28e3cee026971",
+      "bytes": 12165188,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 120,
+      "seconds": 12.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-纸扎铺与巷口实机-v0.0.1/录屏/2-2_巷口_实机全幅_720p.mp4": {
+      "sha256": "9840b21627bf413acdfd7a51cfa11f5dfa46cbe1aeb954df20cdba4f5587ae9a",
+      "bytes": 6280205,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 120,
+      "seconds": 12.0,
+      "fps": 10,
+      "audio": false
+    }
+  },
+  "runtime": {
+    "assets/art/g2/lane/alley_child_play.png": "9f682d3dc9aabbe673d89a8e863a4a673f27cff661e22c9f7ebfdf859c3f5a4e",
+    "assets/art/g2/lane/alley_child_play.png.import": "64e76700622d9439f4fc8fd8347974a8babba35223897d6c84eef498f89ea732",
+    "assets/art/g2/lane/alley_plate.png": "aa1c26fc29cd5ca80867ae406b85657b7e768efd0e39dd6d2a205fec357da835",
+    "assets/art/g2/lane/alley_plate.png.import": "b2b6ddf369e5e15af0e7982d99472583195b026b6d9964ad5b6ad4519583472f",
+    "assets/art/g2/lane/alley_spinning_top.png": "275387b7a0b1b0347326718262fcfb5a3381e0a5cccc3d1511a32492ce80d6e0",
+    "assets/art/g2/lane/alley_spinning_top.png.import": "95f85e03aacb63896adfdc4b7f2dfa7843d62b71a8c35766da0244a16c37a6ab",
+    "assets/art/g2/lane/alley_top_cord.png": "946ed424d969be1a17ed7f5bc94e8054d4507e816b20759e1efe08491ca5a5d7",
+    "assets/art/g2/lane/alley_top_cord.png.import": "fb4568a23c944754d47152ec0202aaf2aa90d158be981f772fd0ef854655d724",
+    "assets/art/g2/lane/paper_base_shadow.png": "a22a798ab31f616c8f3d90882e440539daa0160853ce9a81377e233aa772c3b8",
+    "assets/art/g2/lane/paper_base_shadow.png.import": "bda7a42d4de459db1373a21741d35d181859816419d8446d4cd2ca3b7b411ce3",
+    "assets/art/g2/lane/paper_house_unfinished.png": "d04432bfa80c7bee1ee34d0849c124bcb2d5792dbf26e6b0e8dae658347ec066",
+    "assets/art/g2/lane/paper_house_unfinished.png.import": "51c99bcdd17b11a01f053944483dbeaaff968a3c47a655ff9dab2fbb9e43ca0b",
+    "assets/art/g2/lane/shop_interior.png": "082ba861a96c2c947d73645c7967900cbff8b5725ba312e39a25b2717860f3e5",
+    "assets/art/g2/lane/shop_interior.png.import": "42f04bc098ecefda2f9d9327a09e61a5cea4a7918621163b4d4b3b3762c5283d",
+    "assets/art/g2/lane/tile_shadow.png": "7ff3ffd0b0467c3680010f4da0e8074f87e049c95c5a82418806f025cc35933c",
+    "assets/art/g2/lane/tile_shadow.png.import": "c3a7c34008965779c6c7f7329c883e10033c0d2d035900c44c6a020d7fc4df84",
+    "assets/art/g2/lane/tile_wall.png": "080ad7d22347b3924135f2eecc8910c14fb4eb0d025a695fba5d198e7fb5eb6b",
+    "assets/art/g2/lane/tile_wall.png.import": "9ee26cb43e2f0bb48ee17d064d96c7133080ed3e50cacd9ed87f86d99265ca1b",
+    "assets/art/g2/lane/window.gdshader": "4aacb3b8cf92ec1c30d3154d478b81273ef97ec3dd6ed8ba2979663f2d62f7be",
+    "assets/art/g2/lane/window.gdshader.uid": "3d16f3c2050331924831283b89dc408513c890ddcec34b9df47acea76f9bc3d8",
+    "scenes/level/g2/lane/ch02_sc01_paper_shop.tscn": "17cea9084b4ea0e142c005ccd46f2606a3688200f6af6b652756dcaf4bac2541",
+    "scenes/level/g2/lane/ch02_sc02_alley_children.tscn": "ba0344e375ae81c15386a17632f41883d23acc8fd7486b9fc1d28a921492c313",
+    "scripts/level/g2/lane/alley.gd": "29c2fe8be635bd9353aa0e13c45cf66dca1f0255657fa6a8c0d8127127cd3836",
+    "scripts/level/g2/lane/alley.gd.uid": "181cf7c3f6d6b6c5476df9a27d47398c983655c57b22800fcc10def084ed35fb",
+    "scripts/level/g2/lane/lane.gd": "85d7f99292ace048861088659547d6c746d55f6238909a570a7683a3fe57cdf7",
+    "scripts/level/g2/lane/lane.gd.uid": "594993e36a0c7e0593ab95c03070cf1b50dd628c69a4a94a02944ba1682c2105",
+    "scripts/level/g2/lane/papershop.gd": "91ab5e669f38498191b7ec54c902afc271487abffbdbc218f370fe6ca2e486bd",
+    "scripts/level/g2/lane/papershop.gd.uid": "80e2ac81bc304a1cad3a60f6bdd38c47135cd227734d9e46d60b6dee2e8e1ded",
+    "scripts/level/g2/lane/shutters.gd": "3795ac7c627aa77378a90999f1c62940a7eed21f5d69d9125317903e76ca6584",
+    "scripts/level/g2/lane/shutters.gd.uid": "c3eee6f4c3f84b8cb1aba467044f091e952c83ed4540b6a986a2229c563eecb8"
+  }
+}

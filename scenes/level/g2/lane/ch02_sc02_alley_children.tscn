@@ -1,0 +1,164 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/g2/lane/alley.gd" id="run"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Shader" path="res://assets/art/g2/lane/window.gdshader" id="shade"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/riverbank.png" id="riverbank"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/lane/shop_interior.png" id="shop_interior"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/lane/alley_plate.png" id="alley_plate"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/lane/tile_shadow.png" id="tile_shadow"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/lane/tile_wall.png" id="tile_wall"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/lane/alley_child_play.png" id="alley_child_play"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/lane/alley_top_cord.png" id="alley_top_cord"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/lane/alley_spinning_top.png" id="alley_spinning_top"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/child/apprentice_soul_wait.png" id="apprentice_soul_wait"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/child/apprentice_soul_turn.png" id="apprentice_soul_turn"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/child/player_call_name.png" id="player_call_name"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/gate/keeper_lamp_halo.png" id="keeper_lamp_halo"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/gate/keeper_lamp_lit.png" id="keeper_lamp_lit"]
+
+[sub_resource type="ShaderMaterial" id="Window"]
+shader = ExtResource("shade")
+
+[sub_resource type="RectangleShape2D" id="Block"]
+size = Vector2(40, 1500)
+
+[node name="Alley" type="Node2D"]
+script = ExtResource("run")
+
+[node name="Art" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="Night" type="Sprite2D" parent="Art"]
+position = Vector2(0, 68)
+scale = Vector2(1.08, 1.08)
+z_index = -20
+texture = ExtResource("riverbank")
+centered = false
+
+[node name="Road" type="Sprite2D" parent="Art"]
+position = Vector2(0, 421)
+z_index = -17
+texture = ExtResource("shop_interior")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 421, 960, 119)
+flip_h = true
+
+[node name="Courtyard" type="Polygon2D" parent="Art"]
+position = Vector2(334, 164)
+scale = Vector2(0.61, 0.61)
+z_index = -14
+texture = ExtResource("alley_plate")
+polygon = PackedVector2Array(410, 430, 425, 393, 467, 365, 487, 319, 489, 172, 469, 169, 462, 150, 442, 149, 438, 136, 462, 117, 482, 105, 502, 103, 531, 59, 554, 42, 553, 23, 604, 27, 641, 29, 726, 27, 870, 26, 960, 20, 960, 454, 856, 457, 797, 465, 755, 467, 700, 464, 642, 464, 608, 460, 575, 456, 543, 447, 510, 443, 462, 441)
+uv = PackedVector2Array(410, 430, 425, 393, 467, 365, 487, 319, 489, 172, 469, 169, 462, 150, 442, 149, 438, 136, 462, 117, 482, 105, 502, 103, 531, 59, 554, 42, 553, 23, 604, 27, 641, 29, 726, 27, 870, 26, 960, 20, 960, 454, 856, 457, 797, 465, 755, 467, 700, 464, 642, 464, 608, 460, 575, 456, 543, 447, 510, 443, 462, 441)
+material = SubResource("Window")
+
+[node name="UnderWall" type="Sprite2D" parent="Art"]
+position = Vector2(0, 416)
+scale = Vector2(1.31, 1.31)
+z_index = -12
+texture = ExtResource("tile_shadow")
+centered = false
+
+[node name="Wall" type="Sprite2D" parent="Art"]
+position = Vector2(0, 215)
+scale = Vector2(1.28, 1.28)
+z_index = -11
+texture = ExtResource("tile_wall")
+centered = false
+
+[node name="Yard" type="Node2D" parent="Art"]
+position = Vector2(334, 164)
+scale = Vector2(0.61, 0.61)
+
+[node name="Play" type="Sprite2D" parent="Art/Yard"]
+position = Vector2(692, 443)
+z_index = -4
+texture = ExtResource("alley_child_play")
+centered = false
+offset = Vector2(-48, -86)
+hframes = 2
+
+[node name="Cord" type="Sprite2D" parent="Art/Yard"]
+position = Vector2(667, 416)
+z_index = -5
+texture = ExtResource("alley_top_cord")
+centered = false
+offset = Vector2(-3, -3)
+hframes = 2
+
+[node name="Top" type="Sprite2D" parent="Art/Yard"]
+position = Vector2(742, 445)
+scale = Vector2(1.15, 1.15)
+z_index = -3
+texture = ExtResource("alley_spinning_top")
+centered = false
+offset = Vector2(-12, -21)
+hframes = 3
+
+[node name="Child" type="Node2D" parent="Art"]
+position = Vector2(626, 445)
+scale = Vector2(0.8, 0.8)
+z_index = 4
+
+[node name="Wait" type="Sprite2D" parent="Art/Child"]
+position = Vector2(0, 0)
+texture = ExtResource("apprentice_soul_wait")
+centered = false
+offset = Vector2(-24, -68)
+
+[node name="Step" type="Sprite2D" parent="Art/Child"]
+position = Vector2(0, 0)
+visible = false
+texture = ExtResource("apprentice_soul_turn")
+centered = false
+offset = Vector2(-24, -68)
+hframes = 4
+
+[node name="Call" type="Sprite2D" parent="Art"]
+position = Vector2(190, 417)
+scale = Vector2(1.2, 1.2)
+z_index = 6
+visible = false
+texture = ExtResource("player_call_name")
+centered = false
+offset = Vector2(-48, -79)
+
+[node name="Hand" type="Node2D" parent="Art"]
+position = Vector2(191, 395)
+visible = false
+
+[node name="Glow" type="Sprite2D" parent="Art/Hand"]
+position = Vector2(0, 6)
+scale = Vector2(1.15, 1.15)
+z_index = 3
+texture = ExtResource("keeper_lamp_halo")
+centered = false
+offset = Vector2(-42, -17)
+
+[node name="Lamp" type="Sprite2D" parent="Art/Hand"]
+position = Vector2(0, 0)
+scale = Vector2(1.5, 1.5)
+z_index = 8
+texture = ExtResource("keeper_lamp_lit")
+centered = false
+offset = Vector2(-5, 0)
+hframes = 2
+
+[node name="Player" parent="." instance=ExtResource("player")]
+
+[node name="Stops" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Stops"]
+position = Vector2(244, 540)
+shape = SubResource("Block")
+
+[node name="Right" type="CollisionShape2D" parent="Stops"]
+position = Vector2(1490, 540)
+shape = SubResource("Block")
+
+[node name="Lens" type="Camera2D" parent="."]
+position = Vector2(768, 585)
+zoom = Vector2(1.25, 1.25)
+position_smoothing_enabled = false
