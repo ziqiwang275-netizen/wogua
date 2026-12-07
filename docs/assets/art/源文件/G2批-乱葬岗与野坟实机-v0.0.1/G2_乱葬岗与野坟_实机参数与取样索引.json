@@ -1,0 +1,2823 @@
+{
+  "batch": "G2批-乱葬岗与野坟实机-v0.0.1",
+  "branch": "art/asset-integration",
+  "base_commit": "51f6c5e",
+  "date": "2026-12-07",
+  "engine": "4.7.2-stable (steam)",
+  "entries": [
+    "res://scenes/level/g2/graves/ch02_sc06_mass_graves.tscn",
+    "res://scenes/level/g2/graves/ch02_sc07_lonely_grave.tscn"
+  ],
+  "controls": "F6 运行。1、2 切关，R 重开，A/D 横移，Shift 冲刺。乱葬岗空格叫名，左出口 E。野坟等门合上后 E 放灯，特写结束后 E 重看。",
+  "scope": "D07 §5、D06-A02 独立试装。保留 D06 §13.1 Demo 入口。离队回铺仅做出口分支。未接怨念、存档、对白、正式串关或第三章跳转。",
+  "space": "左上原点。960×540 A 乘 2 转 1920×1080 W。提灯人 2.4 W，幼魂 1.6 W，横版镜头 1.25×。仅入门后缩小。xy 为原图层位置，anchor 是单格锚点。source_ms 为来源帧时长，试装按操作和位移换格。",
+  "art": "D09 夜路32色 v0.0.7。原件 26 张，23 透明、3 整底。新增 21 张原稿导出，沿用 5 张工程贴图。另引 G0 行走、待机和 Player 手灯。",
+  "family": {
+    "base": "docs/assets/art/源文件/全篇共用分件/apprentice_soul_wait/v0.0.1/apprentice_soul_wait.png",
+    "turn": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/apprentice_soul_turn/apprentice_soul_turn_sheet.png"
+  },
+  "sources": [
+    "docs/assets/art/源文件/B批-第二章幼魂四关动作-v0.0.1/manifest.json",
+    "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/manifest.json",
+    "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/manifest.json"
+  ],
+  "shared": {
+    "call_seconds": 0.85,
+    "listen_hold_s": 0.23,
+    "turn_cells": [
+      2,
+      3
+    ],
+    "walk_cells": [
+      0,
+      1
+    ],
+    "foot": [
+      24,
+      68
+    ],
+    "step_A": 7.5,
+    "gap_W": 58,
+    "cooldown_s": 12
+  },
+  "scenes": {
+    "2-6": {
+      "name": "乱葬岗",
+      "order": [
+        {
+          "beat": "arrive",
+          "tick": 0,
+          "hero_A": [
+            424.0,
+            430.0
+          ],
+          "child_A": [
+            453.0,
+            430.0
+          ]
+        },
+        {
+          "beat": "notice",
+          "tick": 75,
+          "hero_A": [
+            375.3798,
+            430.0
+          ],
+          "child_A": [
+            404.3798,
+            430.0
+          ]
+        },
+        {
+          "beat": "back",
+          "tick": 101,
+          "hero_A": [
+            351.5468,
+            430.0
+          ],
+          "child_A": [
+            404.3798,
+            430.0
+          ]
+        },
+        {
+          "beat": "orbit",
+          "tick": 137,
+          "hero_A": [
+            318.5471,
+            430.0
+          ],
+          "child_A": [
+            440.0,
+            384.0
+          ]
+        },
+        {
+          "beat": "name",
+          "tick": 533,
+          "hero_A": [
+            285.5475,
+            430.0
+          ],
+          "child_A": [
+            450.3665,
+            368.4503
+          ]
+        },
+        {
+          "beat": "rim",
+          "tick": 583,
+          "hero_A": [
+            285.5475,
+            430.0
+          ],
+          "child_A": [
+            450.3665,
+            368.4503
+          ]
+        },
+        {
+          "beat": "return",
+          "tick": 591,
+          "hero_A": [
+            285.5475,
+            430.0
+          ],
+          "child_A": [
+            440.0,
+            384.0
+          ]
+        },
+        {
+          "beat": "first",
+          "tick": 657,
+          "hero_A": [
+            285.5475,
+            430.0
+          ],
+          "child_A": [
+            314.5475,
+            430.0
+          ]
+        },
+        {
+          "beat": "notice",
+          "tick": 741,
+          "hero_A": [
+            239.7144,
+            430.0
+          ],
+          "child_A": [
+            268.7144,
+            430.0
+          ]
+        },
+        {
+          "beat": "back",
+          "tick": 767,
+          "hero_A": [
+            215.8809,
+            430.0
+          ],
+          "child_A": [
+            268.7144,
+            430.0
+          ]
+        },
+        {
+          "beat": "orbit",
+          "tick": 875,
+          "hero_A": [
+            214.0476,
+            430.0
+          ],
+          "child_A": [
+            440.0,
+            384.0
+          ]
+        },
+        {
+          "beat": "name",
+          "tick": 1318,
+          "hero_A": [
+            214.0476,
+            430.0
+          ],
+          "child_A": [
+            528.919,
+            348.6296
+          ]
+        },
+        {
+          "beat": "rim",
+          "tick": 1368,
+          "hero_A": [
+            214.0476,
+            430.0
+          ],
+          "child_A": [
+            528.919,
+            348.6296
+          ]
+        },
+        {
+          "beat": "return",
+          "tick": 1411,
+          "hero_A": [
+            214.0476,
+            430.0
+          ],
+          "child_A": [
+            440.0,
+            384.0
+          ]
+        },
+        {
+          "beat": "follow",
+          "tick": 1511,
+          "hero_A": [
+            214.0476,
+            430.0
+          ],
+          "child_A": [
+            243.0476,
+            430.0
+          ]
+        }
+      ],
+      "spawn_A": [
+        424,
+        430
+      ],
+      "child_A": [
+        453,
+        430
+      ],
+      "grave_A": [
+        598,
+        398
+      ],
+      "rim_A": [
+        440,
+        384
+      ],
+      "layer_z": {
+        "front": 4,
+        "back": -2,
+        "grave": 0
+      },
+      "walk": "向左行，绕坟后由空格叫名。第一次走出 45 A 或停留两秒后折返。第二次会合后一路向左。在左出口按 E 同行去野坟，独自离开回纸扎铺。",
+      "press": [
+        533,
+        1318
+      ],
+      "orbit_speed_A_s": 105,
+      "leave_arc_A_s": 143,
+      "return_A_s": 122,
+      "follow_A_s": 106,
+      "success_exit_max_A": 110
+    },
+    "2-7": {
+      "name": "野坟",
+      "order": [
+        {
+          "beat": "arrive",
+          "tick": 0,
+          "hero_A": [
+            231.0,
+            430.0
+          ],
+          "child_A": [
+            260.0,
+            430.0
+          ]
+        },
+        {
+          "beat": "wait_door",
+          "tick": 359,
+          "hero_A": [
+            537.9971,
+            430.0
+          ],
+          "child_A": [
+            607.9971,
+            417.0
+          ]
+        },
+        {
+          "beat": "open",
+          "tick": 398,
+          "hero_A": [
+            537.9971,
+            430.0
+          ],
+          "child_A": [
+            608.0,
+            417.0
+          ]
+        },
+        {
+          "beat": "cross",
+          "tick": 412,
+          "hero_A": [
+            537.9971,
+            430.0
+          ],
+          "child_A": [
+            608.0,
+            417.0
+          ]
+        },
+        {
+          "beat": "sill",
+          "tick": 466,
+          "hero_A": [
+            537.9971,
+            430.0
+          ],
+          "child_A": [
+            680.0,
+            395.0
+          ]
+        },
+        {
+          "beat": "enter",
+          "tick": 496,
+          "hero_A": [
+            537.9971,
+            430.0
+          ],
+          "child_A": [
+            708.0,
+            381.0
+          ]
+        },
+        {
+          "beat": "shut",
+          "tick": 565,
+          "hero_A": [
+            537.9971,
+            430.0
+          ],
+          "child_A": [
+            769.0,
+            358.0
+          ]
+        },
+        {
+          "beat": "quiet",
+          "tick": 594,
+          "hero_A": [
+            537.9971,
+            430.0
+          ],
+          "child_A": [
+            769.0,
+            358.0
+          ]
+        },
+        {
+          "beat": "lower",
+          "tick": 625,
+          "hero_A": [
+            537.9971,
+            430.0
+          ],
+          "child_A": [
+            769.0,
+            358.0
+          ]
+        },
+        {
+          "beat": "inspect",
+          "tick": 671,
+          "hero_A": [
+            537.9971,
+            430.0
+          ],
+          "child_A": [
+            769.0,
+            358.0
+          ]
+        },
+        {
+          "beat": "closeup",
+          "tick": 771,
+          "hero_A": [
+            537.9971,
+            430.0
+          ],
+          "child_A": [
+            769.0,
+            358.0
+          ]
+        },
+        {
+          "beat": "rest",
+          "tick": 958,
+          "hero_A": [
+            537.9971,
+            430.0
+          ],
+          "child_A": [
+            769.0,
+            358.0
+          ]
+        }
+      ],
+      "spawn_A": [
+        231,
+        430
+      ],
+      "child_A": [
+        260,
+        430
+      ],
+      "foot_A": [
+        538,
+        430
+      ],
+      "wait_A": [
+        608,
+        417
+      ],
+      "sill_A": [
+        680,
+        395
+      ],
+      "inside_A": [
+        [
+          708,
+          381
+        ],
+        [
+          769,
+          358
+        ]
+      ],
+      "door_cells": [
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "door_A": [
+        719,
+        371
+      ],
+      "jamb_A": [
+        751,
+        244
+      ],
+      "inside_world_scale": [
+        1.6,
+        1.04
+      ],
+      "stone_A": [
+        510.4,
+        443.2
+      ],
+      "lamp_A": [
+        510.4,
+        425.2
+      ],
+      "grip_in_cell": [
+        25,
+        75
+      ],
+      "lamp_scale_A": 1.5,
+      "lamp_bottom_A": 443.2,
+      "hand_stamp_A": [
+        551.2,
+        384.4
+      ],
+      "stamp_scale_A": 0.23,
+      "insert": {
+        "palm_A": [
+          530,
+          368
+        ],
+        "palm_scale_A": 2.02,
+        "stamp_A": [
+          511,
+          338
+        ],
+        "stamp_scale_A": 1.36,
+        "father_A": [
+          493,
+          263
+        ],
+        "node": "Insert/Close/Inscription/FatherName",
+        "type": "Label",
+        "text": "",
+        "editable_svg": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/特写/earth_seal_father_name.svg",
+        "svg_group": "father-name",
+        "svg_text": "father-name-value",
+        "template_sha256": "e55c25f7c5de9efd449cb7c17be93edae65d3c031d9ac1f1b8ea9aa9418b9025",
+        "note": "父名暂未定，图上留白。可直接在场景修改 Label 的 text。原 SVG 为独立编辑稿，改字需同步至场景。",
+        "rotation_rad": 0.1293
+      },
+      "frames_60Hz": {
+        "kneel": [
+          625,
+          671
+        ],
+        "inspect": [
+          671,
+          771
+        ],
+        "insert": [
+          771,
+          958
+        ]
+      }
+    }
+  },
+  "parts": {
+    "near_weeds": {
+      "file": "assets/art/g2/graves/near_weeds.png",
+      "label": "近坡荒草",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分层/ch02_sc06_mass_graves.ora",
+      "member": "data/layer0.png",
+      "xy": [
+        0,
+        459
+      ],
+      "size": [
+        388,
+        81
+      ],
+      "cell": [
+        388,
+        81
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "0af44e64d1101ea52c4c565a16cbce86f25e48266ec65ebf2d9d2bb90f3ff712",
+      "visible_colors": 13,
+      "outside_D09": 0
+    },
+    "old_stela": {
+      "file": "assets/art/g2/graves/old_stela.png",
+      "label": "左坡旧残碑",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分层/ch02_sc06_mass_graves.ora",
+      "member": "data/layer6.png",
+      "xy": [
+        24,
+        303
+      ],
+      "size": [
+        151,
+        58
+      ],
+      "cell": [
+        151,
+        58
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "e0eee4a94e12e2c37ab2a75a9db4a4eb4f5c0892b91a9c6f45aace55aa5620c8",
+      "visible_colors": 10,
+      "outside_D09": 0
+    },
+    "burial_path": {
+      "file": "assets/art/g2/graves/burial_path.png",
+      "label": "墓丘与收暗的环路",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分层/ch02_sc06_mass_graves.ora",
+      "member": "data/layer7.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "4c2271cd262e84a36a7b3f9887882682af7c1ab502b88808aafaebd582ad755e",
+      "visible_colors": 19,
+      "outside_D09": 0
+    },
+    "door_slit": {
+      "file": "assets/art/g2/graves/door_slit.png",
+      "label": "合门后的一线灯光",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分层/ch02_sc07_lonely_grave.ora",
+      "member": "data/layer10.png",
+      "xy": [
+        677,
+        289
+      ],
+      "size": [
+        84,
+        104
+      ],
+      "cell": [
+        84,
+        104
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "a06bf78fcf94e0f46002a7bf873a3a06223d6a086e9f25b274a108edf294dd12",
+      "visible_colors": 17,
+      "outside_D09": 0
+    },
+    "threshold": {
+      "file": "assets/art/g2/graves/threshold.png",
+      "label": "庙门双层石槛",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分层/ch02_sc07_lonely_grave.ora",
+      "member": "data/layer12.png",
+      "xy": [
+        664,
+        386
+      ],
+      "size": [
+        109,
+        15
+      ],
+      "cell": [
+        109,
+        15
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "717c2398c301616ef354ff60b15bfa17a44ec9d75e9574d0eb78f856c8631f98",
+      "visible_colors": 10,
+      "outside_D09": 0
+    },
+    "sill_light": {
+      "file": "assets/art/g2/graves/sill_light.png",
+      "label": "石槛余光",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分层/ch02_sc07_lonely_grave.ora",
+      "member": "data/layer13.png",
+      "xy": [
+        668,
+        378
+      ],
+      "size": [
+        93,
+        33
+      ],
+      "cell": [
+        93,
+        33
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "481ae2493b7b3d0645aadfed4c208e9c93f3db77ce4b101101cac11a1fa6dc38",
+      "visible_colors": 18,
+      "outside_D09": 0
+    },
+    "shrine": {
+      "file": "assets/art/g2/graves/shrine.png",
+      "label": "村东土地庙",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分层/ch02_sc07_lonely_grave.ora",
+      "member": "data/layer14.png",
+      "xy": [
+        538,
+        153
+      ],
+      "size": [
+        362,
+        242
+      ],
+      "cell": [
+        362,
+        242
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "f5d8e90a5110be4b166c87866ac8e7e567c2b663d91f55aeb58333bdf6a5b02a",
+      "visible_colors": 26,
+      "outside_D09": 0
+    },
+    "shrine_shadow": {
+      "file": "assets/art/g2/graves/shrine_shadow.png",
+      "label": "庙身落影",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分层/ch02_sc07_lonely_grave.ora",
+      "member": "data/layer15.png",
+      "xy": [
+        522,
+        367
+      ],
+      "size": [
+        399,
+        41
+      ],
+      "cell": [
+        399,
+        41
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "7e346d25b5bc866af442d20a0e79c9acf591a471579ec090a63242a0a4541a23",
+      "visible_colors": 17,
+      "outside_D09": 0
+    },
+    "lone_stone": {
+      "file": "assets/art/g2/graves/lone_stone.png",
+      "label": "野坟旧碑",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分层/ch02_sc07_lonely_grave.ora",
+      "member": "data/layer16.png",
+      "xy": [
+        183,
+        337
+      ],
+      "size": [
+        42,
+        66
+      ],
+      "cell": [
+        42,
+        66
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "6232f22bacbd91715570977ae6d6aca7e4f7e38198ca71caed61ac4e89b6c412",
+      "visible_colors": 11,
+      "outside_D09": 0
+    },
+    "shrine_path": {
+      "file": "assets/art/g2/graves/shrine_path.png",
+      "label": "山脚与庙前空场",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分层/ch02_sc07_lonely_grave.ora",
+      "member": "data/layer17.png",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "9c13a378dcd59ed209785d9b95dec76aa67b12a41ad2b568eae0bb1d45af1a8d",
+      "visible_colors": 17,
+      "outside_D09": 0
+    },
+    "apprentice_soul_wait": {
+      "file": "assets/art/g2/child/apprentice_soul_wait.png",
+      "label": "纸扎学徒 · 守望",
+      "source": "assets/art/g2/child/apprentice_soul_wait.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        48,
+        72
+      ],
+      "cell": [
+        48,
+        72
+      ],
+      "frames": 1,
+      "anchor": [
+        24,
+        68
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "2da54ea666cc4798390af7e2f9983598e61a6b0034aa6cb6ae2ad9fbde6155b4",
+      "visible_colors": 10,
+      "outside_D09": 0
+    },
+    "apprentice_soul_turn": {
+      "file": "assets/art/g2/child/apprentice_soul_turn.png",
+      "label": "纸扎学徒 · 走步与回头",
+      "source": "assets/art/g2/child/apprentice_soul_turn.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        192,
+        72
+      ],
+      "cell": [
+        48,
+        72
+      ],
+      "frames": 4,
+      "anchor": [
+        24,
+        68
+      ],
+      "source_ms": [
+        130,
+        130,
+        190,
+        180
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "f0b2f9d509694896e0957a5f41c04966346d5789295ef8bff72054181adc477a",
+      "visible_colors": 12,
+      "outside_D09": 0
+    },
+    "player_call_name": {
+      "file": "assets/art/g2/child/player_call_name.png",
+      "label": "提灯人 · 拢口叫名",
+      "source": "assets/art/g2/child/player_call_name.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [
+        850
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "64113cfcfaf39ab47402c2adbe0cf1d330e0f6378c0e263d46a30b0216ab8848",
+      "visible_colors": 15,
+      "outside_D09": 0
+    },
+    "keeper_lamp_lit": {
+      "file": "assets/art/g1/gate/keeper_lamp_lit.png",
+      "label": "手灯 · 暖芯",
+      "source": "assets/art/g1/gate/keeper_lamp_lit.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        20,
+        12
+      ],
+      "cell": [
+        10,
+        12
+      ],
+      "frames": 2,
+      "anchor": [
+        5,
+        0
+      ],
+      "source_ms": [
+        220,
+        220
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8e98b24005c24d5677084d3e5a8394d4b0720dbabbc9b4d4b2a286e41edda7e2",
+      "visible_colors": 4,
+      "outside_D09": 0
+    },
+    "keeper_lamp_halo": {
+      "file": "assets/art/g1/gate/keeper_lamp_halo.png",
+      "label": "灯侧暖光",
+      "source": "assets/art/g1/gate/keeper_lamp_halo.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        84,
+        56
+      ],
+      "cell": [
+        84,
+        56
+      ],
+      "frames": 1,
+      "anchor": [
+        42,
+        17
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        56
+      ],
+      "sha256": "b02c21b65cf07d5994ed207fa389297388c477ba561f68459337f7880a12838e",
+      "visible_colors": 1,
+      "outside_D09": 0
+    },
+    "player_inspect_seal": {
+      "file": "assets/art/g2/graves/player_inspect_seal.png",
+      "label": "提灯人 · 垂目捧印",
+      "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/player_inspect_seal/player_inspect_seal.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "e194899119b296c355cdc5a37c7303113c23d6f33f6f2b157d037eebb8aa2793",
+      "visible_colors": 12,
+      "outside_D09": 0
+    },
+    "earth_seal": {
+      "file": "assets/art/g2/graves/earth_seal.png",
+      "label": "土地印 · 远镜",
+      "source": "docs/assets/art/源文件/第二章乱葬岗与野坟-v0.0.1/分件/earth_seal/earth_seal.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        72,
+        72
+      ],
+      "cell": [
+        72,
+        72
+      ],
+      "frames": 1,
+      "anchor": [
+        36,
+        68
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "9944c47e5b7f55bd53c15056d0524bcdb120c1f0d7556ddc9621c4da5ca45df5",
+      "visible_colors": 10,
+      "outside_D09": 0
+    },
+    "keeper_lamp_ground": {
+      "file": "assets/art/g2/graves/keeper_lamp_ground.png",
+      "label": "脚前地光",
+      "source": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        126,
+        22
+      ],
+      "cell": [
+        126,
+        22
+      ],
+      "frames": 1,
+      "anchor": [
+        63,
+        11
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        79
+      ],
+      "sha256": "18c752b36db6e4e87b5f3af2ae96fe5798017d946ffc5b5e0ccfbf0c254b3cbb",
+      "visible_colors": 1,
+      "outside_D09": 0
+    },
+    "apprentice_grave_foreground": {
+      "file": "assets/art/g2/graves/apprentice_grave_foreground.png",
+      "label": "幼魂自己的坟丘与斜木标 · 前挡",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分件/apprentice_grave_foreground/apprentice_grave_foreground.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        220,
+        106
+      ],
+      "cell": [
+        220,
+        106
+      ],
+      "frames": 1,
+      "anchor": [
+        111,
+        100
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "cb8ead1a8ddf435ff135773a85c892762b5a176f4cc6d07d9bc66e70de5abd59",
+      "visible_colors": 18,
+      "outside_D09": 0
+    },
+    "keeper_lower_lamp": {
+      "file": "assets/art/g2/graves/keeper_lower_lamp.png",
+      "label": "提灯人 · 屈膝放灯",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分件/keeper_lower_lamp/keeper_lower_lamp.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [
+        640
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "270881a5ea4cd90d3215721c16eed65a0fd3c23297598c866eecf8aedfd6d4a5",
+      "visible_colors": 15,
+      "outside_D09": 0
+    },
+    "keeper_seal_palm": {
+      "file": "assets/art/g2/graves/keeper_seal_palm.png",
+      "label": "掌中看印 · 手掌与袖口",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分件/keeper_seal_palm/keeper_seal_palm.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        384,
+        256
+      ],
+      "cell": [
+        384,
+        256
+      ],
+      "frames": 1,
+      "anchor": [
+        146,
+        144
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "277cff431ed472f2b85cab25b6c439037c2e8c0771de397156cce8814773fb01",
+      "visible_colors": 16,
+      "outside_D09": 0
+    },
+    "earth_seal_close": {
+      "file": "assets/art/g2/graves/earth_seal_close.png",
+      "label": "土地印 · 掌中近景原石",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分件/earth_seal_close/earth_seal_close.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        160,
+        184
+      ],
+      "cell": [
+        160,
+        184
+      ],
+      "frames": 1,
+      "anchor": [
+        80,
+        173
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "0f091ba04736a23865c38a76648dc170920a571792c679646fb3655f5398d107",
+      "visible_colors": 15,
+      "outside_D09": 0
+    },
+    "earth_temple_portal": {
+      "file": "assets/art/g2/graves/earth_temple_portal.png",
+      "label": "土地庙 · 合门、半开、敞开",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分件/earth_temple_portal/earth_temple_portal_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        216,
+        105
+      ],
+      "cell": [
+        72,
+        105
+      ],
+      "frames": 3,
+      "anchor": [
+        36,
+        103
+      ],
+      "source_ms": [
+        0,
+        180,
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "7f14f8f11f18219e72642b94a96a6ba4dac22df28e5b6d985666f9840a78adc9",
+      "visible_colors": 16,
+      "outside_D09": 0
+    },
+    "keeper_lamp_rest_stone": {
+      "file": "assets/art/g2/graves/keeper_lamp_rest_stone.png",
+      "label": "搁灯矮石 · 石面中心",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/分件/keeper_lamp_rest_stone/keeper_lamp_rest_stone.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        60,
+        16
+      ],
+      "cell": [
+        60,
+        16
+      ],
+      "frames": 1,
+      "anchor": [
+        29,
+        4
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "4eb077142ccda806f0c64b12008dac68835c21e2250a7eaa30d11623881d477d",
+      "visible_colors": 11,
+      "outside_D09": 0
+    },
+    "earth_temple_jamb": {
+      "file": "assets/art/g2/graves/earth_temple_jamb.png",
+      "label": "门内右框遮挡",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/场景构件/earth_temple_jamb.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        39,
+        148
+      ],
+      "cell": [
+        39,
+        148
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8a40b2ddcfa138da934a149eec696550b3583a613a215e619d928d7467d365e9",
+      "visible_colors": 18,
+      "outside_D09": 0
+    },
+    "earth_seal_courtyard_back": {
+      "file": "assets/art/g2/graves/earth_seal_courtyard_back.png",
+      "label": "掌中印焦外底板",
+      "source": "docs/assets/art/源文件/C批-第二章叫名与土地印-v0.0.1/特写/earth_seal_courtyard_back.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "ce1ede5b9bcbf793a6de7880eb83aa4e62de0f3ad21f0d1958f089407d0ae47a",
+      "visible_colors": 12,
+      "outside_D09": 0
+    },
+    "player_walk": {
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 8,
+      "anchor": [
+        48,
+        79
+      ],
+      "world_scale": 2.4,
+      "reuse": "G0",
+      "files": {
+        "assets/art/chr/player/player_walk_00.png": "203d3c7c0b187fff75086dae909d95650165efb0b90e9bccc0b1410537c48eb6",
+        "assets/art/chr/player/player_walk_01.png": "f8283b1faeea2a761237a935a8724cf321f8deca3d5e31cf2cde0c3e9470aa58",
+        "assets/art/chr/player/player_walk_02.png": "fa8d038bd8020413d6c757997c6b4c279b3266203701294876f8058fcc67d3b8",
+        "assets/art/chr/player/player_walk_03.png": "32aaa8e0cf617c5f849ed1fee437c81280d9137d3ecfb71d4fc48ca5cbc3e03f",
+        "assets/art/chr/player/player_walk_04.png": "48be67af2503911ac24c10eb83d17d946cda9e452fb383c94b8ce68eb8cd1f7c",
+        "assets/art/chr/player/player_walk_05.png": "5232f0e845d625d3140cfd9f6dde11500a9609d9eab98f4865f7a22783f90f38",
+        "assets/art/chr/player/player_walk_06.png": "bd49ce3ea3493cee9ae8c2785b75f91f2f9718713ea9d6fbd394e8cf769e4c64",
+        "assets/art/chr/player/player_walk_07.png": "f4215277a1a20943b4aa5a69ebeee4307c5a5b0a10996617fc0b31b6e6c87978"
+      }
+    },
+    "player_idle": {
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "anchor": [
+        48,
+        79
+      ],
+      "world_scale": 2.4,
+      "reuse": "G0",
+      "files": {
+        "assets/art/chr/player/player_idle_00.png": "3cc934cb4dfe704f4ee6c0ca57c08e74a16f7bea2fd399b8aaebfa4243e518d7",
+        "assets/art/chr/player/player_idle_01.png": "16c81376654d00688d3afe2d6438fafc44257b1be9cf17fc8ae150ff13cf3a5a",
+        "assets/art/chr/player/player_idle_02.png": "76a207e1dac8e90a725a16545965173f465b9155e161c98e3277fbb20ddb6501",
+        "assets/art/chr/player/player_idle_03.png": "d1e2c049d025cb8abf043a7097bd05cfd6d59e64587f11971d06f77787a7cf21"
+      }
+    }
+  },
+  "verification": {
+    "inputs": 40,
+    "samples": 5400,
+    "renderer": "OpenGL compatibility",
+    "hz": 60,
+    "comparison": "双档逐步核对输入、镜头、动作、遮挡与灯的位置。另测竖排试字后清空，未将测试文字收入成片。"
+  },
+  "takes": {
+    "720": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          23,
+          "move_left",
+          true
+        ],
+        [
+          0,
+          174,
+          "move_left",
+          false
+        ],
+        [
+          0,
+          533,
+          "bell",
+          true
+        ],
+        [
+          0,
+          537,
+          "bell",
+          false
+        ],
+        [
+          0,
+          692,
+          "move_left",
+          true
+        ],
+        [
+          0,
+          770,
+          "move_left",
+          false
+        ],
+        [
+          0,
+          1318,
+          "bell",
+          true
+        ],
+        [
+          0,
+          1322,
+          "bell",
+          false
+        ],
+        [
+          0,
+          1514,
+          "move_left",
+          true
+        ],
+        [
+          0,
+          1641,
+          "move_left",
+          false
+        ],
+        [
+          1,
+          25,
+          "move_right",
+          true
+        ],
+        [
+          1,
+          390,
+          "move_right",
+          false
+        ],
+        [
+          1,
+          625,
+          "interact",
+          true
+        ],
+        [
+          1,
+          629,
+          "interact",
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 280,
+          "id": "ch02_sc06_mass_graves",
+          "samples": {
+            "0000": 0,
+            "0120": 120,
+            "0198": 198,
+            "0224": 224,
+            "0246": 246,
+            "0302": 302,
+            "0407": 407,
+            "0481": 481,
+            "0521": 521,
+            "0551": 551,
+            "0575": 575,
+            "0619": 619,
+            "0655": 655,
+            "0704": 704,
+            "0786": 786,
+            "0832": 832,
+            "0890": 890,
+            "0994": 994,
+            "1194": 1194,
+            "1307": 1307,
+            "1336": 1336,
+            "1364": 1364,
+            "1460": 1460,
+            "1514": 1514,
+            "1546": 1546,
+            "1666": 1666
+          },
+          "ticks": 1680
+        },
+        {
+          "count": 170,
+          "id": "ch02_sc07_lonely_grave",
+          "samples": {
+            "0000": 0,
+            "0128": 128,
+            "0272": 272,
+            "0376": 376,
+            "0404": 404,
+            "0438": 438,
+            "0467": 467,
+            "0489": 489,
+            "0508": 508,
+            "0516": 516,
+            "0522": 522,
+            "0541": 541,
+            "0556": 556,
+            "0594": 594,
+            "0635": 635,
+            "0660": 660,
+            "0676": 676,
+            "0725": 725,
+            "0826": 826,
+            "0992": 992
+          },
+          "ticks": 1020
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1280.0,
+        720.0
+      ]
+    },
+    "1080": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          23,
+          "move_left",
+          true
+        ],
+        [
+          0,
+          174,
+          "move_left",
+          false
+        ],
+        [
+          0,
+          533,
+          "bell",
+          true
+        ],
+        [
+          0,
+          537,
+          "bell",
+          false
+        ],
+        [
+          0,
+          692,
+          "move_left",
+          true
+        ],
+        [
+          0,
+          770,
+          "move_left",
+          false
+        ],
+        [
+          0,
+          1318,
+          "bell",
+          true
+        ],
+        [
+          0,
+          1322,
+          "bell",
+          false
+        ],
+        [
+          0,
+          1514,
+          "move_left",
+          true
+        ],
+        [
+          0,
+          1641,
+          "move_left",
+          false
+        ],
+        [
+          1,
+          25,
+          "move_right",
+          true
+        ],
+        [
+          1,
+          390,
+          "move_right",
+          false
+        ],
+        [
+          1,
+          625,
+          "interact",
+          true
+        ],
+        [
+          1,
+          629,
+          "interact",
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 280,
+          "id": "ch02_sc06_mass_graves",
+          "samples": {
+            "0000": 0,
+            "0120": 120,
+            "0198": 198,
+            "0224": 224,
+            "0246": 246,
+            "0302": 302,
+            "0407": 407,
+            "0481": 481,
+            "0521": 521,
+            "0551": 551,
+            "0575": 575,
+            "0619": 619,
+            "0655": 655,
+            "0704": 704,
+            "0786": 786,
+            "0832": 832,
+            "0890": 890,
+            "0994": 994,
+            "1194": 1194,
+            "1307": 1307,
+            "1336": 1336,
+            "1364": 1364,
+            "1460": 1460,
+            "1514": 1514,
+            "1546": 1546,
+            "1666": 1666
+          },
+          "ticks": 1680
+        },
+        {
+          "count": 170,
+          "id": "ch02_sc07_lonely_grave",
+          "samples": {
+            "0000": 0,
+            "0128": 128,
+            "0272": 272,
+            "0376": 376,
+            "0404": 404,
+            "0438": 438,
+            "0467": 467,
+            "0489": 489,
+            "0508": 508,
+            "0516": 516,
+            "0522": 522,
+            "0541": 541,
+            "0556": 556,
+            "0594": 594,
+            "0635": 635,
+            "0660": 660,
+            "0676": 676,
+            "0725": 725,
+            "0826": 826,
+            "0992": 992
+          },
+          "ticks": 1020
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1920.0,
+        1080.0
+      ]
+    }
+  },
+  "exports": {
+    "fps": 10,
+    "frames": [
+      280,
+      170
+    ],
+    "seconds": [
+      28,
+      17
+    ],
+    "audio": false,
+    "notes": "T 为各关 60 Hz 步号。每 6 步取一帧。两关节选由 1080p 全幅最近邻缩放并上下排列。剪辑区间为 10 fps 帧号，含起不含止。",
+    "extract": [
+      {
+        "ranges": [
+          [
+            28,
+            74
+          ],
+          [
+            84,
+            143
+          ],
+          [
+            215,
+            280
+          ]
+        ]
+      },
+      {
+        "ranges": [
+          [
+            0,
+            170
+          ]
+        ]
+      }
+    ],
+    "board": [
+      [
+        575,
+        832,
+        1546
+      ],
+      [
+        508,
+        635,
+        826
+      ]
+    ],
+    "detail_1080p_2x": {
+      "2-6_224": [
+        1181,
+        477,
+        400,
+        260
+      ],
+      "2-6_407": [
+        1175,
+        668,
+        400,
+        260
+      ],
+      "2-6_704": [
+        375,
+        692,
+        400,
+        260
+      ],
+      "2-7_508": [
+        1121,
+        549,
+        400,
+        260
+      ],
+      "2-7_635": [
+        625,
+        682,
+        400,
+        260
+      ],
+      "2-7_725": [
+        625,
+        682,
+        400,
+        260
+      ]
+    }
+  },
+  "media": {
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/G2_乱葬岗与野坟_两关实机对照.png": {
+      "sha256": "a8c3323075f17fda7b4dd77dc2ccc0c3c9f4d96dd353277e30065e47a5143944",
+      "bytes": 1699404,
+      "size": [
+        2040,
+        1069
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/G2_幼魂_绕坟跟走与放灯看印实机局部.png": {
+      "sha256": "b67363cf5238c611aa2c5a4cb34f31f4fc42dabdfb69b49ebfb000bf40d0b889",
+      "bytes": 371776,
+      "size": [
+        2520,
+        1389
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/动图/2-6_乱葬岗_实机全幅_绕坟与两次跟走.gif": {
+      "sha256": "cad71dedcb17388d8ae41ec298be9009069a6a78437c640de02c6566772398aa",
+      "bytes": 20860255,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 280,
+      "seconds": 28.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/动图/2-7_野坟_实机全幅_进门放灯与土地印.gif": {
+      "sha256": "239f97ac485efd16070d654cca70354048369edc368e48e2c5a3990384aa9172",
+      "bytes": 20146334,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 170,
+      "seconds": 17.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/动图/G2_两关实机节选_两次叫名与进门看印.gif": {
+      "sha256": "45785e7113f2902a95dec3c47e95cfd5a03bf0214ae972b4e8ade5ebf31275b9",
+      "bytes": 12371924,
+      "size": [
+        768,
+        868
+      ],
+      "frames": 170,
+      "seconds": 17.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0000_1080p.png": {
+      "sha256": "79c4110240d6c92720c591c2218409560d18d146a5cbcac07d0f38e42e39e689",
+      "bytes": 415954,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0120_1080p.png": {
+      "sha256": "0dd2833586ffb00fd320710efed687f7f7c8e3547f7590890cf9ae7ab190bf46",
+      "bytes": 414403,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0198_1080p.png": {
+      "sha256": "513fe99cb5bdce8466810cdc80c6e2fda2787053dc495399eb9a67da4ab95555",
+      "bytes": 413571,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0224_1080p.png": {
+      "sha256": "11d2a7a22385faea96492a1ac3df8ba65de6257315a7a90bc9a9591bd1d496f3",
+      "bytes": 414264,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0246_1080p.png": {
+      "sha256": "caff4a106349fa57faffaf19e2ae0ff31d45f8c45d27922a839b27d30679f3ae",
+      "bytes": 413301,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0302_1080p.png": {
+      "sha256": "a400a76767cfcccb708e28036fa476b8699e22735cd417150cdf92ebfcdbfa1b",
+      "bytes": 413910,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0407_1080p.png": {
+      "sha256": "c9c7c9417ccf3835b670e0a8b9de43e8f42da10e5c2c35ecc42dbed3db3a5526",
+      "bytes": 413282,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0481_1080p.png": {
+      "sha256": "9bc15764784ce2326ebfba73aceaa26f0290bc38e5cea5d89d87e9054b8bfdef",
+      "bytes": 413433,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0521_1080p.png": {
+      "sha256": "51d8b4ccc26c112132e3a59494032e3e43439b19c335acd48d2f21c7c9270aad",
+      "bytes": 414053,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0551_1080p.png": {
+      "sha256": "edd69003c55ce0085c1a1df95732ffd37f9cab00261c3a2e336ff5dd67dd2dc4",
+      "bytes": 408398,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0575_1080p.png": {
+      "sha256": "335e120bacf4b135ab18046e5218cb5cb9dad27ae3aba83fd691e14e456e2203",
+      "bytes": 409139,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0619_1080p.png": {
+      "sha256": "5a1d948962840bc5468b2037875d6b746b8355669745ced64fde13ef509a0b6d",
+      "bytes": 414284,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0655_1080p.png": {
+      "sha256": "f439e74971352dd8a33a0c942755647621508a25a9040626263c697bbb353d62",
+      "bytes": 414619,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0704_1080p.png": {
+      "sha256": "9f13a34ac704c2c5357d78b2e934ab64aeff9bb26a84da3f13d8d08b88e1ba63",
+      "bytes": 413671,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0786_1080p.png": {
+      "sha256": "2330202ef48753b855a8bcf8f8fa34f26904c899ddb9f4c1228b9f93f4f53643",
+      "bytes": 414157,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0832_1080p.png": {
+      "sha256": "fb14e274530333d36af1ddf184f39de3ba4fbe552f6b633d7d6ab2032afc614b",
+      "bytes": 414339,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0890_1080p.png": {
+      "sha256": "abda6ac7d863135aa560ef76b0f079ed59973d41524dfadfab2aca87956c6909",
+      "bytes": 413737,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T0994_1080p.png": {
+      "sha256": "023f0c9612ca59318aca09b5e6a34e9ed1da4ec121812f47d3ac73bdc51d320b",
+      "bytes": 412607,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T1194_1080p.png": {
+      "sha256": "4b11dbd61ef4a60dd4e2922a1b2d6a786b378cc55e5934ded6e3e75c94d283bf",
+      "bytes": 413352,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T1307_1080p.png": {
+      "sha256": "d9a5349d208eb9d72121c83a05952700dcd156048787e7a3ea88e6116af594fe",
+      "bytes": 414692,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T1336_1080p.png": {
+      "sha256": "ac4b0ef2485d2f06e8f5313b85851c666f8dbbdb1a883ccadf6f2cabb7277327",
+      "bytes": 410805,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T1364_1080p.png": {
+      "sha256": "3084010b7e4098fd19136c28a63ede0fa8103dd01db4a80e732a561c29e7a661",
+      "bytes": 411023,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T1460_1080p.png": {
+      "sha256": "e221b04a1463a0aae2130d27f7d9bc23714c35723c397fed49b113f26359c29e",
+      "bytes": 415091,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T1514_1080p.png": {
+      "sha256": "dc7ca4ee521c06c35e7f0e86c7e011fcd09ebe625b18e2557ecd13f02fa5490a",
+      "bytes": 414831,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T1546_1080p.png": {
+      "sha256": "7a1129744ae69988b66be5b9b21bc4cae3de75564bf868f96e7e813fb5ace650",
+      "bytes": 412013,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-6_乱葬岗_T1666_1080p.png": {
+      "sha256": "bc2879a31f749bcccd4c26864fe1d0e2c6878493525a8a32ece970e7cf753a90",
+      "bytes": 399397,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0000_1080p.png": {
+      "sha256": "f69fa7900afdbbe85f6b5c682d1f97b77f1c6911d8045054df89e7d0fb180de6",
+      "bytes": 428301,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0128_1080p.png": {
+      "sha256": "44f39ac44be53f2c6d42d6c8fd5876809f370bbd56ad8d5355a8196c41175ab4",
+      "bytes": 427676,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0272_1080p.png": {
+      "sha256": "889d1309a33078d7919090fb7d525f13e9d4a489b2ad1e5b505804babc672b59",
+      "bytes": 432723,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0376_1080p.png": {
+      "sha256": "23928e7c54af095e58542231f6f3c79cf71bfb4fe49d9d26f7badb83fca5ac5b",
+      "bytes": 433801,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0404_1080p.png": {
+      "sha256": "fdc71eba8aad7036d75366cab50995eafb42e02f5b2c10c2d4268b5830907ecc",
+      "bytes": 434092,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0438_1080p.png": {
+      "sha256": "a63d3137d478c22bfad59224d36044683b8f442b9177023585590b1b64c386d9",
+      "bytes": 432713,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0467_1080p.png": {
+      "sha256": "bcaa6e349b1f64898273f8057820fca7b32951c82113f0594a246b3dc0447248",
+      "bytes": 432955,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0489_1080p.png": {
+      "sha256": "f7357b2ebc81a86a9707141f5dab238029882673c5fd53d50501128877ad1859",
+      "bytes": 433557,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0508_1080p.png": {
+      "sha256": "89f7a33c12b6286ea2b6c76e8bf9c210d7d25c9a73670436d5b4c968930c7fba",
+      "bytes": 432313,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0516_1080p.png": {
+      "sha256": "ecc5285314254d27763b71db17e84092cc591aaf93017dd849ac49a2fcf937e7",
+      "bytes": 432439,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0522_1080p.png": {
+      "sha256": "08f22e0175cd3db7dc9e4be34ad683dd89f66f6bfbd869267d1d30f5d73a2279",
+      "bytes": 432488,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0541_1080p.png": {
+      "sha256": "90c387b3087f4d7cd9ee6b9015b22da024e776ba61f9e1bfd205f4dc433ec5aa",
+      "bytes": 432605,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0556_1080p.png": {
+      "sha256": "d6b4603f93e77c9d51067c993173d17ce515a86bb594d70097852e3b216767c5",
+      "bytes": 430339,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0594_1080p.png": {
+      "sha256": "7cd7f119ff03f3f4dd48689068e6f3ffc6495afc2d7f7566cdf9459983699695",
+      "bytes": 430038,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0635_1080p.png": {
+      "sha256": "cf7f7e6a11e841f87eef77af59e0b6ebaeb028d673e58d4fc276c403cfe46047",
+      "bytes": 411179,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0660_1080p.png": {
+      "sha256": "d57ea0bb29ecd7e94267d1f13633cdcbc51d520f53a37ae90648be99835c1b82",
+      "bytes": 410932,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0676_1080p.png": {
+      "sha256": "7f3a31e3030274dad38a432646e16fc701f04022a544d3e313166596280f894a",
+      "bytes": 410107,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0725_1080p.png": {
+      "sha256": "a2af7aa24c576539804e849e477438539af5f4ff24994fd40b11e25a6377698b",
+      "bytes": 410179,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0826_1080p.png": {
+      "sha256": "ff9e384eb9c867b1719eecd496672288ddec9984aa2469b0de8fe1d8d5419fe2",
+      "bytes": 112637,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-1080p/2-7_野坟_T0992_1080p.png": {
+      "sha256": "89838671f8b9605812396bf526af892c5148d5e1b222a49a2369e6182b15b968",
+      "bytes": 410095,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0000_720p.png": {
+      "sha256": "92e405a0bc5d42eb9c9904d5264cd62bb14a5294c857efecea68cb7d5ef0627a",
+      "bytes": 332147,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0120_720p.png": {
+      "sha256": "1cfd318038baf275fddff3c0d78247e4960052100d83dfd230b2c41eb1951815",
+      "bytes": 331067,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0198_720p.png": {
+      "sha256": "7397d6b464a8cf061074affa801692e430296e63c90a1b93de34241947761164",
+      "bytes": 329714,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0224_720p.png": {
+      "sha256": "c93cb18bae7bbd9358d5dc2375400cb0cacd3bfcefb93e257c4d010a8e9dddcc",
+      "bytes": 330752,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0246_720p.png": {
+      "sha256": "05cafc5b52d7048921d7283391fd465bb657236923a4f2f477774f0ae96b9ad5",
+      "bytes": 329532,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0302_720p.png": {
+      "sha256": "d0e728f03cd0607de6d0650ab43c51d317b35107100683ce69869f5ad33f3ea0",
+      "bytes": 330337,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0407_720p.png": {
+      "sha256": "7c2f8797a614f3761642d41bf873f609bc10f0fd4df1d7f87a1710bb17d5dcde",
+      "bytes": 328760,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0481_720p.png": {
+      "sha256": "1715891652c338d187e37b27afeab943640aa01779660a844874e98f0217341d",
+      "bytes": 328597,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0521_720p.png": {
+      "sha256": "9e26d2739431749af54d9e683b53526c6e5de2235bd9c44fff95b7444253d7f0",
+      "bytes": 328895,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0551_720p.png": {
+      "sha256": "f805666e3023b2b2c7c35e9afe37f6f523d722b47b8eb2c802c07eb007a12476",
+      "bytes": 327490,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0575_720p.png": {
+      "sha256": "1a189c31aa30a6cef4140206bc003d95563ff78c81017067f2ea91ebc7e025d4",
+      "bytes": 328287,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0619_720p.png": {
+      "sha256": "52d95bd3ebdf561432a8dbff2f9bebd7d4608152e51059f91a482f36646e3bcd",
+      "bytes": 330397,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0655_720p.png": {
+      "sha256": "da2f1044c36f8a35262e8b166b5188334b9934ce42af1d018d437b099cf7c722",
+      "bytes": 329910,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0704_720p.png": {
+      "sha256": "905a17201bcb42e54bbe04f510f3c88a87013adc98592d05a5074d275f21871c",
+      "bytes": 330009,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0786_720p.png": {
+      "sha256": "d07081f41bb5cdabcd80903b8f396d8989784a9cb49a414c6946602bae0ed975",
+      "bytes": 330483,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0832_720p.png": {
+      "sha256": "f84b0a8527e4b5dd5b9f79fa2ae16f72f6d0762c10dc33fce35614e956590bbc",
+      "bytes": 329918,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0890_720p.png": {
+      "sha256": "f0ea7f6da494638105fdc2f622618dfbde6d8f04314b0c8a486c655fb00d653f",
+      "bytes": 331192,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T0994_720p.png": {
+      "sha256": "3b6ae8ac6004f9be7380a66b252455178323505fa875cc560871772ecb4b79a2",
+      "bytes": 329257,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T1194_720p.png": {
+      "sha256": "c16020720f54d9178bf4cf0a0d455df3a8290eab09bfe7d60f638ae8305ba7ff",
+      "bytes": 330354,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T1307_720p.png": {
+      "sha256": "afcb5ab01c755024aa6334bb3feba6cc79999082995630618e3d85e0e89d75f4",
+      "bytes": 331404,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T1336_720p.png": {
+      "sha256": "758217d33b7d5e5bc9f6daa9adecf3d2786f3f219c5f8cc8462fca4cd5b743c5",
+      "bytes": 330236,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T1364_720p.png": {
+      "sha256": "b92abd6ef13fb54c5ad1e48d0b2ac9a62c705eb0b3fc0e8e334bdfeaa9e6ea84",
+      "bytes": 330646,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T1460_720p.png": {
+      "sha256": "8303973ac0a9288fc8c498144cda35338c069982a5bbce252e1ae47f2649af75",
+      "bytes": 331395,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T1514_720p.png": {
+      "sha256": "9c87d9d695682c01a0e7f1b1e9d8d520109cfc2d76d6cf98c7e7197f2b9246e5",
+      "bytes": 331343,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T1546_720p.png": {
+      "sha256": "dffe6215b63d111d3d252e1d262869ea7f266dc5527df93dba4f0dfbecfc187e",
+      "bytes": 328863,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-6_乱葬岗_T1666_720p.png": {
+      "sha256": "abb6e15015b1781fdc56d31c6f9ec40b441959e0680074c2d78a563deaf7ca82",
+      "bytes": 319851,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0000_720p.png": {
+      "sha256": "1d0b8d086fee76336c13d68afe7e9576b758c72e4ad33ba32376720a763197d0",
+      "bytes": 342446,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0128_720p.png": {
+      "sha256": "dbf46bc458ad66021fceb5f29b6a36a02b7e0c62b7f1b8f589e7bdebc225fa1b",
+      "bytes": 343651,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0272_720p.png": {
+      "sha256": "c4b274c11f191c2435fb0235d50ebbfdd39d9096443ded166be04d760cc17563",
+      "bytes": 348468,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0376_720p.png": {
+      "sha256": "a8d33aa9ec7577ed31a65b1ec33c9023cac170d01fab3e54208adc752a0b012c",
+      "bytes": 347899,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0404_720p.png": {
+      "sha256": "bf8ecbaa75545fc7dda0d94bab65e93276c93fe7926ba7a24d6df3ad8f25a526",
+      "bytes": 348136,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0438_720p.png": {
+      "sha256": "6f9046978660411fb76beb9809a7f81518bbed85742403584c4ad7e116469542",
+      "bytes": 347586,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0467_720p.png": {
+      "sha256": "84fce22b40b6d112fbda20c2848897242d51118eeb16feb55d17cafe68bde998",
+      "bytes": 347397,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0489_720p.png": {
+      "sha256": "74b2f459a6f68bbb942d7e3925d2726ad00cd326976754bdf86d91bbb42135a3",
+      "bytes": 347750,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0508_720p.png": {
+      "sha256": "5fd5691ac2de352beae9697e9a447ad4bc160cc4f23e941465af411ab904f38d",
+      "bytes": 347300,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0516_720p.png": {
+      "sha256": "61333082756673afbe56dcace2e6a48608b9f45b040c7bb7340a67c4dd64e37e",
+      "bytes": 347410,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0522_720p.png": {
+      "sha256": "20d0fc5a860d03c71e739ce737d01a2b094e5dd6d3b9394bd5f88cd7ebfa360c",
+      "bytes": 347464,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0541_720p.png": {
+      "sha256": "a5f7bcb26c8152ecde271887908db03d58369f5561bfd84db6331abf84185188",
+      "bytes": 347298,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0556_720p.png": {
+      "sha256": "ba836d69d55b7c8ff89306c9a64afeb2f2897fb65759d8ac1954f4b6d336612a",
+      "bytes": 345575,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0594_720p.png": {
+      "sha256": "a5a1dbeec7f40073aad1dce6dd4775062cc79df064264a19c0acbd1a88253142",
+      "bytes": 345896,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0635_720p.png": {
+      "sha256": "d546330c89de6019afa588911a4506a39efd172344f78afd1eb9acb71f7fbebf",
+      "bytes": 334689,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0660_720p.png": {
+      "sha256": "ce6f71a128e53506b96f09f7e3a0f97c13cb7427ea69c3109286b19133600242",
+      "bytes": 334558,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0676_720p.png": {
+      "sha256": "af1f246f18433ba39365f20fd0ff12d8064a005026c53c2ddb386dec4127d168",
+      "bytes": 333343,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0725_720p.png": {
+      "sha256": "aef9729232bf68330d54f9bfd57dce9388768d95a4f6af1143bca6d6ac08f11c",
+      "bytes": 333535,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0826_720p.png": {
+      "sha256": "8a837d3acb80c14bfbbfeed83ebc39c6a2c4b92df3f70056a1b05961f5583e3f",
+      "bytes": 106749,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/实机-720p/2-7_野坟_T0992_720p.png": {
+      "sha256": "98d24d4e57c340e90eff0b7627ee4a532799778ccbccf1aa948e03ffd6e4fb9f",
+      "bytes": 333322,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/录屏/2-6_乱葬岗_实机全幅_1080p.mp4": {
+      "sha256": "1aaf3145ec6f8bbdb40cdfe1bd7137b0851d6bdf2c31fb365207a857f5a590c7",
+      "bytes": 13176200,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 280,
+      "seconds": 28.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/录屏/2-6_乱葬岗_实机全幅_720p.mp4": {
+      "sha256": "2f5569af866faea3ee6de27d3b38f4a786e5deca07da8a507d747a72459492a1",
+      "bytes": 8222573,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 280,
+      "seconds": 28.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/录屏/2-7_野坟_实机全幅_1080p.mp4": {
+      "sha256": "4e1aeafc8947324dedc954eb32060896e456f5ba4dcc35541c08b79242cdd3e3",
+      "bytes": 10098926,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 170,
+      "seconds": 17.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G2批-乱葬岗与野坟实机-v0.0.1/录屏/2-7_野坟_实机全幅_720p.mp4": {
+      "sha256": "1ceecf40d2d11f22e770ae52922b4531ddfad38c5ba008e6b949c46707d5f223",
+      "bytes": 7008360,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 170,
+      "seconds": 17.0,
+      "fps": 10,
+      "audio": false
+    }
+  },
+  "runtime": {
+    "assets/art/g2/graves/apprentice_grave_foreground.png": "cb8ead1a8ddf435ff135773a85c892762b5a176f4cc6d07d9bc66e70de5abd59",
+    "assets/art/g2/graves/apprentice_grave_foreground.png.import": "a066e1c10c86819cb854efb165a98753f328b2f8efa2843fd4b61eca65da8415",
+    "assets/art/g2/graves/burial_path.png": "4c2271cd262e84a36a7b3f9887882682af7c1ab502b88808aafaebd582ad755e",
+    "assets/art/g2/graves/burial_path.png.import": "a685e017b6e4967c4b033df763e129948cdb295766c9edb93799b97bc190fbd1",
+    "assets/art/g2/graves/door_slit.png": "a06bf78fcf94e0f46002a7bf873a3a06223d6a086e9f25b274a108edf294dd12",
+    "assets/art/g2/graves/door_slit.png.import": "ca13cbf2938baa8bd5e3e46f94b073989ccb419cbd465855f7934717c6e50f89",
+    "assets/art/g2/graves/earth_seal.png": "9944c47e5b7f55bd53c15056d0524bcdb120c1f0d7556ddc9621c4da5ca45df5",
+    "assets/art/g2/graves/earth_seal.png.import": "4ee72877bde043cf8d7690609b886ad5f800a7844fdaa078f7305c1719a5d141",
+    "assets/art/g2/graves/earth_seal_close.png": "0f091ba04736a23865c38a76648dc170920a571792c679646fb3655f5398d107",
+    "assets/art/g2/graves/earth_seal_close.png.import": "e893e8d6beb6839de7b3f4168cb9f6eb5aca2e6025f96485935a08dab83026fc",
+    "assets/art/g2/graves/earth_seal_courtyard_back.png": "ce1ede5b9bcbf793a6de7880eb83aa4e62de0f3ad21f0d1958f089407d0ae47a",
+    "assets/art/g2/graves/earth_seal_courtyard_back.png.import": "434a09a15cf41e87dab2beab117fd4e071a6677d01ea51318efb6a2009be421b",
+    "assets/art/g2/graves/earth_temple_jamb.png": "8a40b2ddcfa138da934a149eec696550b3583a613a215e619d928d7467d365e9",
+    "assets/art/g2/graves/earth_temple_jamb.png.import": "9cc9ab5b59baceb6e5cb220b497fe3ca8671e82d3c7e4609813fd0ddb56aceb5",
+    "assets/art/g2/graves/earth_temple_portal.png": "7f14f8f11f18219e72642b94a96a6ba4dac22df28e5b6d985666f9840a78adc9",
+    "assets/art/g2/graves/earth_temple_portal.png.import": "f2938755552d7660e801d8be230bda932bc8c811fcb9fe40829b6b69c1661344",
+    "assets/art/g2/graves/keeper_lamp_ground.png": "18c752b36db6e4e87b5f3af2ae96fe5798017d946ffc5b5e0ccfbf0c254b3cbb",
+    "assets/art/g2/graves/keeper_lamp_ground.png.import": "cdb92d143be85d05eb83161e87bc65a478a13eb2f2aaa6406a9798185d8592f1",
+    "assets/art/g2/graves/keeper_lamp_rest_stone.png": "4eb077142ccda806f0c64b12008dac68835c21e2250a7eaa30d11623881d477d",
+    "assets/art/g2/graves/keeper_lamp_rest_stone.png.import": "93a38a50563abd1bb40f0fddc005a4c56e06be4cd19902d4335d253b0fe65868",
+    "assets/art/g2/graves/keeper_lower_lamp.png": "270881a5ea4cd90d3215721c16eed65a0fd3c23297598c866eecf8aedfd6d4a5",
+    "assets/art/g2/graves/keeper_lower_lamp.png.import": "88a98d69c65453c2f5cbd72faa82512443a0f074846711f427d432909275238d",
+    "assets/art/g2/graves/keeper_seal_palm.png": "277cff431ed472f2b85cab25b6c439037c2e8c0771de397156cce8814773fb01",
+    "assets/art/g2/graves/keeper_seal_palm.png.import": "184997d6b95a397bc347f21082c0f51c4af5da80101011bf39b2abe88584cf75",
+    "assets/art/g2/graves/lone_stone.png": "6232f22bacbd91715570977ae6d6aca7e4f7e38198ca71caed61ac4e89b6c412",
+    "assets/art/g2/graves/lone_stone.png.import": "21c1abce88565b2d7278e81d58fdc431b9bdb452bd8068e7a13574bb2d3f6bd2",
+    "assets/art/g2/graves/near_weeds.png": "0af44e64d1101ea52c4c565a16cbce86f25e48266ec65ebf2d9d2bb90f3ff712",
+    "assets/art/g2/graves/near_weeds.png.import": "9b133ec09dbf88d81fc96238ce1c16a869c3f19a64ccb36a3088e5a9ff215e3f",
+    "assets/art/g2/graves/old_stela.png": "e0eee4a94e12e2c37ab2a75a9db4a4eb4f5c0892b91a9c6f45aace55aa5620c8",
+    "assets/art/g2/graves/old_stela.png.import": "0a778c9119879161453393c7b9916cd1e2fc4e4f02e3b014f2b95545998d282d",
+    "assets/art/g2/graves/player_inspect_seal.png": "e194899119b296c355cdc5a37c7303113c23d6f33f6f2b157d037eebb8aa2793",
+    "assets/art/g2/graves/player_inspect_seal.png.import": "b3677afbf36d264b3c8110fe2f955186fff3f8b8a85a1462097e4e8d97cdcf07",
+    "assets/art/g2/graves/shrine.png": "f5d8e90a5110be4b166c87866ac8e7e567c2b663d91f55aeb58333bdf6a5b02a",
+    "assets/art/g2/graves/shrine.png.import": "38c1e330455c9d0bbdb528271d6aa587bedec8447589a95ae4ef930742c1c305",
+    "assets/art/g2/graves/shrine_path.png": "9c13a378dcd59ed209785d9b95dec76aa67b12a41ad2b568eae0bb1d45af1a8d",
+    "assets/art/g2/graves/shrine_path.png.import": "a9ac61a8db7aa32c1a953ba76a6982114cc5c61252e872a1acf3b1f098774047",
+    "assets/art/g2/graves/shrine_shadow.png": "7e346d25b5bc866af442d20a0e79c9acf591a471579ec090a63242a0a4541a23",
+    "assets/art/g2/graves/shrine_shadow.png.import": "7120ac3c899a776f64c100fa98ccb5af9bd5df52de439445e9fae0d3472091a2",
+    "assets/art/g2/graves/sill_light.png": "481ae2493b7b3d0645aadfed4c208e9c93f3db77ce4b101101cac11a1fa6dc38",
+    "assets/art/g2/graves/sill_light.png.import": "e748d6d7680621fb33d8badb108f92a7642959cdfa6dc3bf589d232baac38bfb",
+    "assets/art/g2/graves/threshold.png": "717c2398c301616ef354ff60b15bfa17a44ec9d75e9574d0eb78f856c8631f98",
+    "assets/art/g2/graves/threshold.png.import": "7e819a93d6e00a31867e4bd60895da49c3b6e3c598de2a8a627fbb5e79c7ef22",
+    "scenes/level/g2/graves/ch02_sc06_mass_graves.tscn": "e88dd0f579ba5fe8c6f76cdcb04b6e8c81fddc2198791e1ec4351aba55ead3f1",
+    "scenes/level/g2/graves/ch02_sc07_lonely_grave.tscn": "02da7bffaf65227bea6107dc218d1631c390e0f0acf2cadfaf49a0ab0836dcd1",
+    "scripts/level/g2/graves/burial.gd": "194f74a4e0ee84fc6bfeb0175b7aab8ab4b155f2bdedacc0997ddc4db8be5ae7",
+    "scripts/level/g2/graves/burial.gd.uid": "72a006d7739d48d34cb6800b00404d07990416057db2b2dea961486dc9c2e27f",
+    "scripts/level/g2/graves/pair.gd": "a207b71e4d4d691c5b4f7aeea5f752e4bcf58369949b1bd0cb32b28b2bddcbb0",
+    "scripts/level/g2/graves/pair.gd.uid": "4eb9a18fdef890f0da0df566723a1e4a4a661b6f2fa2c5995acbd9479b2edaca",
+    "scripts/level/g2/graves/shrine.gd": "cbd22d4d619bd659fe019c07cada2cba378bf42bfff14776ae722a97251cf184",
+    "scripts/level/g2/graves/shrine.gd.uid": "f9b7cffe9ebddc43dea013220318b119f57080ceace8218f530678f0748e2574"
+  }
+}

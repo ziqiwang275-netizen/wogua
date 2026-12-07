@@ -1,0 +1,255 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/level/g2/graves/shrine.gd" id="run"]
+[ext_resource type="PackedScene" path="res://scenes/player/player.tscn" id="player"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/shrine_path.png" id="shrine_path"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/lone_stone.png" id="lone_stone"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/shrine_shadow.png" id="shrine_shadow"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/shrine.png" id="shrine"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/threshold.png" id="threshold"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/sill_light.png" id="sill_light"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/earth_temple_portal.png" id="earth_temple_portal"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/door_slit.png" id="door_slit"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/earth_temple_jamb.png" id="earth_temple_jamb"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/keeper_lamp_rest_stone.png" id="keeper_lamp_rest_stone"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/keeper_lamp_ground.png" id="keeper_lamp_ground"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/keeper_lower_lamp.png" id="keeper_lower_lamp"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/player_inspect_seal.png" id="player_inspect_seal"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/earth_seal.png" id="earth_seal"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/earth_seal_courtyard_back.png" id="earth_seal_courtyard_back"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/keeper_seal_palm.png" id="keeper_seal_palm"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/earth_seal_close.png" id="earth_seal_close"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/child/apprentice_soul_wait.png" id="apprentice_soul_wait"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/child/apprentice_soul_turn.png" id="apprentice_soul_turn"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/child/player_call_name.png" id="player_call_name"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/gate/keeper_lamp_halo.png" id="keeper_lamp_halo"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/gate/keeper_lamp_lit.png" id="keeper_lamp_lit"]
+
+[sub_resource type="SystemFont" id="NameFont"]
+font_names = PackedStringArray("SimSun", "Songti SC", "Noto Serif CJK SC")
+font_weight = 700
+antialiasing = 0
+multichannel_signed_distance_field = false
+
+[sub_resource type="RectangleShape2D" id="Block"]
+size = Vector2(40, 1500)
+
+[node name="Shrine" type="Node2D"]
+script = ExtResource("run")
+
+[node name="Art" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="Hill" type="Sprite2D" parent="Art"]
+position = Vector2(0, 0)
+z_index = -15
+texture = ExtResource("shrine_path")
+centered = false
+
+[node name="Grave" type="Sprite2D" parent="Art"]
+position = Vector2(183, 337)
+z_index = -12
+texture = ExtResource("lone_stone")
+centered = false
+
+[node name="Shade" type="Sprite2D" parent="Art"]
+position = Vector2(522, 367)
+z_index = -10
+texture = ExtResource("shrine_shadow")
+centered = false
+
+[node name="Temple" type="Sprite2D" parent="Art"]
+position = Vector2(538, 153)
+z_index = -9
+texture = ExtResource("shrine")
+centered = false
+
+[node name="Steps" type="Sprite2D" parent="Art"]
+position = Vector2(664, 386)
+z_index = -7
+texture = ExtResource("threshold")
+centered = false
+
+[node name="ThresholdGlow" type="Sprite2D" parent="Art"]
+position = Vector2(668, 378)
+z_index = -6
+texture = ExtResource("sill_light")
+centered = false
+
+[node name="Door" type="Sprite2D" parent="Art"]
+position = Vector2(719, 371)
+z_index = -5
+texture = ExtResource("earth_temple_portal")
+centered = false
+offset = Vector2(-36, -103)
+hframes = 3
+
+[node name="Slit" type="Sprite2D" parent="Art"]
+position = Vector2(677, 289)
+z_index = -4
+texture = ExtResource("door_slit")
+centered = false
+
+[node name="Jamb" type="Sprite2D" parent="Art"]
+position = Vector2(751, 244)
+z_index = 5
+texture = ExtResource("earth_temple_jamb")
+centered = false
+
+[node name="Stone" type="Sprite2D" parent="Art"]
+position = Vector2(510.4, 443.2)
+z_index = -1
+texture = ExtResource("keeper_lamp_rest_stone")
+centered = false
+offset = Vector2(-29, -4)
+
+[node name="Pool" type="Sprite2D" parent="Art"]
+position = Vector2(510.4, 443)
+scale = Vector2(1.15, 1.15)
+z_index = 1
+visible = false
+texture = ExtResource("keeper_lamp_ground")
+centered = false
+offset = Vector2(-63, -11)
+
+[node name="Kneel" type="Sprite2D" parent="Art"]
+position = Vector2(538, 430)
+scale = Vector2(1.2, 1.2)
+z_index = 6
+visible = false
+texture = ExtResource("keeper_lower_lamp")
+centered = false
+offset = Vector2(-48, -79)
+
+[node name="Inspect" type="Sprite2D" parent="Art"]
+position = Vector2(538, 430)
+scale = Vector2(1.2, 1.2)
+z_index = 6
+visible = false
+texture = ExtResource("player_inspect_seal")
+centered = false
+offset = Vector2(-48, -79)
+
+[node name="Seal" type="Sprite2D" parent="Art"]
+position = Vector2(551.2, 384.4)
+scale = Vector2(0.23, 0.23)
+z_index = 7
+visible = false
+texture = ExtResource("earth_seal")
+centered = false
+offset = Vector2(-36, -68)
+
+[node name="Insert" type="CanvasLayer" parent="."]
+visible = false
+layer = 10
+
+[node name="Close" type="Node2D" parent="Insert"]
+scale = Vector2(2, 2)
+
+[node name="Backdrop" type="Sprite2D" parent="Insert/Close"]
+position = Vector2(0, 0)
+texture = ExtResource("earth_seal_courtyard_back")
+centered = false
+
+[node name="Palm" type="Sprite2D" parent="Insert/Close"]
+position = Vector2(530, 368)
+scale = Vector2(2.02, 2.02)
+z_index = 1
+texture = ExtResource("keeper_seal_palm")
+centered = false
+offset = Vector2(-146, -144)
+
+[node name="Seal" type="Sprite2D" parent="Insert/Close"]
+position = Vector2(511, 338)
+scale = Vector2(1.36, 1.36)
+z_index = 2
+texture = ExtResource("earth_seal_close")
+centered = false
+offset = Vector2(-80, -173)
+
+[node name="Inscription" type="Node2D" parent="Insert/Close"]
+position = Vector2(493, 263)
+z_index = 3
+rotation = 0.1293
+
+[node name="FatherName" type="Label" parent="Insert/Close/Inscription"]
+offset_left = -14.0
+offset_top = -39.0
+offset_right = 14.0
+offset_bottom = 39.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.462745, 0.215686, 0.266667, 1)
+theme_override_fonts/font = SubResource("NameFont")
+theme_override_font_sizes/font_size = 19
+theme_override_constants/line_spacing = -2
+text = ""
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 1
+clip_text = true
+
+[node name="Child" type="Node2D" parent="Art"]
+position = Vector2(260, 430)
+scale = Vector2(0.8, 0.8)
+z_index = 4
+
+[node name="Wait" type="Sprite2D" parent="Art/Child"]
+position = Vector2(0, 0)
+texture = ExtResource("apprentice_soul_wait")
+centered = false
+offset = Vector2(-24, -68)
+
+[node name="Step" type="Sprite2D" parent="Art/Child"]
+position = Vector2(0, 0)
+visible = false
+texture = ExtResource("apprentice_soul_turn")
+centered = false
+offset = Vector2(-24, -68)
+hframes = 4
+
+[node name="Call" type="Sprite2D" parent="Art"]
+position = Vector2(190, 417)
+scale = Vector2(1.2, 1.2)
+z_index = 6
+visible = false
+texture = ExtResource("player_call_name")
+centered = false
+offset = Vector2(-48, -79)
+
+[node name="Hand" type="Node2D" parent="Art"]
+position = Vector2(191, 395)
+visible = false
+
+[node name="Glow" type="Sprite2D" parent="Art/Hand"]
+position = Vector2(0, 6)
+scale = Vector2(1.15, 1.15)
+z_index = 3
+texture = ExtResource("keeper_lamp_halo")
+centered = false
+offset = Vector2(-42, -17)
+
+[node name="Lamp" type="Sprite2D" parent="Art/Hand"]
+position = Vector2(0, 0)
+scale = Vector2(1.5, 1.5)
+z_index = 8
+texture = ExtResource("keeper_lamp_lit")
+centered = false
+offset = Vector2(-5, 0)
+hframes = 2
+
+[node name="Player" parent="." instance=ExtResource("player")]
+
+[node name="Stops" type="StaticBody2D" parent="."]
+
+[node name="Left" type="CollisionShape2D" parent="Stops"]
+position = Vector2(248, 540)
+shape = SubResource("Block")
+
+[node name="Right" type="CollisionShape2D" parent="Stops"]
+position = Vector2(1118, 540)
+shape = SubResource("Block")
+
+[node name="Lens" type="Camera2D" parent="."]
+position = Vector2(768, 585)
+zoom = Vector2(1.25, 1.25)
+position_smoothing_enabled = false
