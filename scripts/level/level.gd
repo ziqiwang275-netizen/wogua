@@ -50,6 +50,8 @@ var _chapters: Array = [
 			{"x0": 2560.0, "x1": 2600.0, "h": 240.0, "kind": "wall"},
 			{"x0": 2640.0, "x1": 2760.0, "h": 360.0, "kind": "eave"},
 			{"x0": 2660.0, "x1": 2720.0, "h": 120.0, "kind": "haystack"},
+			## 2240–2300 的矮墙旁边没有一级台阶：必须把箱子推过来垫脚（箱 110 + 跳 140 ≥ 240）
+			{"x0": 2240.0, "x1": 2300.0, "h": 240.0, "kind": "wall"},
 		],
 		## 补给点：都放在必须离开魂才拿得到的高处。wick = 屋檐灯芯，flask = 油壶
 		"wicks": [
@@ -59,6 +61,15 @@ var _chapters: Array = [
 		],
 		## 篝火 = 复活点 + 存档快照 + 一次性油缸
 		"bonfires": [1300.0, 2300.0, 3300.0],
+		## 箱子：初始在 2400（离矮墙 70 px），要推到墙边才能垫上去
+		"crates": [{"x": 2400.0}],
+		## 遗物：拿到后必须带回魂身边 60 px 内交付才生效
+		"relics": [
+			{"x": 2270.0, "h": 240.0, "name": "一只鞋"},
+			{"x": 1240.0, "h": 360.0, "name": "半块饼"},
+		],
+		## 执念点：把魂带进圈里待 2 s → 牵引 +40 且本章门禁免供品
+		"obsession": {"x": 1650.0, "name": "老槐树"},
 		"landmarks": [
 			# [名称, 中心 x, 宽, 高, 旧色（留档）, 建筑类型, 牌面文字（可选）]
 			# 起点路牌（2026-11-19 用户指令）：图一的起点读作「墓地」入口。
@@ -114,6 +125,10 @@ var _chapters: Array = [
 			{"x0": 2010.0, "x1": 2130.0, "h": 360.0, "kind": "eave"},
 			{"x0": 2380.0, "x1": 2430.0, "h": 120.0, "kind": "step"},
 			{"x0": 2440.0, "x1": 2480.0, "h": 240.0, "kind": "wall"},
+			## 溪上踏石（险路）：跳着过溪不涉水、不降速，但灯离地 → 魂冻结，只有 3 秒
+			{"x0": 460.0, "x1": 500.0, "h": 120.0, "kind": "step"},
+			{"x0": 520.0, "x1": 560.0, "h": 120.0, "kind": "step"},
+			{"x0": 580.0, "x1": 620.0, "h": 120.0, "kind": "step"},
 		],
 		"wicks": [
 			{"x": 990.0, "h": 120.0, "oil": 15.0, "kind": "flask"},
@@ -121,6 +136,12 @@ var _chapters: Array = [
 			{"x": 2460.0, "h": 240.0, "oil": 30.0, "kind": "wick"},
 		],
 		"bonfires": [1100.0, 1800.0, 2700.0],
+		"crates": [],
+		"relics": [
+			{"x": 2450.0, "h": 240.0, "name": "一枚顶针"},
+			{"x": 2110.0, "h": 360.0, "name": "一封信"},
+		],
+		"obsession": {"x": 1400.0, "name": "祠堂"},
 		"landmarks": [
 			# 起点路牌（2026-11-19 用户指令）：图二的起点读作「村口」。
 			# 图二是祠堂/牌坊/土地庙一段，进村语义成立；名称留空 = 不画浮动标签。
@@ -221,6 +242,19 @@ var _platforms: Array = []      ## 本章平台：{"x0","x1","h","kind","body"}
 var _wicks: Array = []          ## 本章补给点：{"x","h","oil","kind","node","key"}
 var _bonfires: Array = []       ## 本章篝火：{"x","key","root","flame"}
 var _wicks_taken := {}          ## 已拿走的补给点（跨章、跨复活保留）
+## --- 抓 / 推 / 拉、遗物与执念（2026-12-07 第二轮）---
+var _crates: Array = []         ## 本章箱子：{"x","w","h","body","node","key"}
+var _crate_x := {}              ## 箱子位置（跨章 / 跨复活保留：推好的垫脚石不会复位）
+var _grabbed: Dictionary = {}   ## 当前抓着的箱子（空 = 没抓）
+var _last_px := 0.0             ## 上一物理帧的玩家 x（用来同步箱子位移）
+var _relics: Array = []         ## 本章遗物：{"x","h","name","node","key"}
+var _relics_taken := {}         ## 已拾取的遗物
+var _relics_carried: Array = [] ## 身上还没交给魂的遗物 key
+var _relics_given := {}         ## 已交付的遗物
+var _obsession: Dictionary = {} ## 本章执念点：{"x","name","t","done","key"}
+var _obsessions_done := {}      ## 已满足的执念
+var _gate_free := {}            ## 执念满足后免供品的章
+var _lightened := false         ## 魂是否已变轻（油耗 ×0.85 只生效一次）
 var _bonfire_lit := {}          ## 已点亮的篝火
 var _bonfire_refilled := {}     ## 已用掉的油缸（每座一次性）
 var _gates_opened := {}         ## 已交过供品的门禁（复活后不必重交）
@@ -286,6 +320,14 @@ func _load_chapter(idx: int) -> void:
 	_platforms = []
 	_wicks = []
 	_bonfires = []
+	_crates = []
+	_grabbed = {}
+	_relics = []
+	_obsession = {}
+	_crates = []
+	_grabbed = {}
+	_relics = []
+	_obsession = {}
 	_recover_t = 0.0
 	## 溪流边界：本章没有 river 键时置 -1，_in_river() 恒 false
 	var river: Dictionary = _data.get("river", {})
@@ -297,6 +339,9 @@ func _load_chapter(idx: int) -> void:
 	_build_platforms()
 	_build_wicks()
 	_build_bonfires()
+	_build_crates()
+	_build_relics()
+	_build_obsession()
 	_build_rule_tablets()
 
 	_spawn_offerings()
@@ -478,6 +523,12 @@ func _process(delta: float) -> void:
 
 	# 补给点：灯芯 / 油壶都在高处，走近即取
 	_check_wicks()
+	# 抓握：按住 K / 鼠标右键抓住箱子（推拉同步在 _physics_process）
+	_update_grab()
+	# 遗物：拾取 → 必须带回魂身边交付；执念点：魂进圈待够时间
+	_check_relics()
+	_check_delivery()
+	_update_obsession(delta)
 	# 扶灯：被鬼撞翻后要站定 LAMP_RECOVER_TIME 才扶得起来
 	_update_recover(delta)
 
@@ -515,7 +566,7 @@ func _process(delta: float) -> void:
 		if player.global_position.x > goal_x:
 			player.global_position.x = goal_x
 		if soul.global_position.x >= float(_data["goal_soul_x"]):
-			_finish("WIN")
+			_finish("WIN_HIDDEN" if _hidden_ending_ready() else "WIN")
 			return
 	elif cut_x > 0.0 and player.global_position.x >= cut_x \
 			and soul.global_position.x >= cut_x - GameConfig.FOLLOW_STOP - 24.0:
@@ -2134,13 +2185,14 @@ func _update_interact_hint() -> void:
 
 ## 当前可交供品的门禁（未开、已到触发线、供品够）；没有则返回空字典
 func _gate_ready() -> Dictionary:
+	var free := _gate_free.has(_chapter)  # 执念满足：魂自己肯走，这一章的门不再收供品
 	for gate in _gates:
 		if bool(gate["opened"]):
 			continue
 		var def: Dictionary = gate["def"]
 		if player.global_position.x < float(def["x"]) + 10.0:
 			continue
-		if _total_offerings() < int(def.get("need", GameConfig.OFFERING_GATE)):
+		if not free and _total_offerings() < int(def.get("need", GameConfig.OFFERING_GATE)):
 			continue
 		return gate
 	return {}
@@ -2340,10 +2392,13 @@ func _offer_at_gate() -> void:
 	var def: Dictionary = gate["def"]
 	# 供品 = 素供 + 红烛（红烛隶属供品）；先扣素供，不足再扣红烛
 	var need := int(def.get("need", GameConfig.OFFERING_GATE))
-	var from_offerings := mini(_offerings, need)
-	_offerings -= from_offerings
-	var from_candles := need - from_offerings
-	_candles -= from_candles
+	var from_offerings := 0
+	var from_candles := 0
+	if not _gate_free.has(_chapter):
+		from_offerings = mini(_offerings, need)
+		_offerings -= from_offerings
+		from_candles = need - from_offerings
+		_candles -= from_candles
 	hud.set_offering(_offerings, _candles)
 	gate["opened"] = true
 	_gates_opened[_gate_key(def)] = true   # 复活后不必重交
@@ -2762,6 +2817,8 @@ func _check_wicks() -> void:
 	var px := player.global_position.x
 	var py := player.global_position.y
 	for w in _wicks:
+		if _wicks_taken.has(String(w["key"])):
+			continue
 		if absf(px - float(w["x"])) > GameConfig.WICK_PICKUP_R:
 			continue
 		if absf(py - (GROUND_Y - float(w["h"]))) > 40.0:
@@ -2934,6 +2991,10 @@ func _on_player_landed() -> void:
 	if _on_soft_spot():
 		_log_event("land", "soft x=%.0f" % px)
 		return
+	# 只判落在地面上的那一次：平台上落地不出声（否则「险路」不成立）
+	if absf(player.global_position.y - GROUND_Y) > 20.0:
+		_log_event("land", "high x=%.0f y=%.0f" % [px, player.global_position.y])
+		return
 	if _data.get("shards") != null:
 		var from_x: float = _data["shards"][0]
 		var to_x: float = _data["shards"][1]
@@ -2957,7 +3018,233 @@ func _on_soft_spot() -> bool:
 	return false
 
 
+# ============================================================
+# 抓 / 推 / 拉、遗物与执念、险路（2026-12-07 第二轮，D08 切片 B / C）
+# ============================================================
+
+## 箱子：可移动的单向平台。横向不挡路（与其它平台一致），作用是垫脚上二级高度。
+func _build_crates() -> void:
+	_crates = []
+	for def in _data.get("crates", []):
+		var x := float(def["x"])
+		var key := "%d_%d" % [_chapter, int(x)]
+		if _crate_x.has(key):
+			x = float(_crate_x[key])   # 推过的位置跨复活保留
+		var w := GameConfig.CRATE_W
+		var h := GameConfig.CRATE_H
+		var body := StaticBody2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = Vector2(w, 16.0)
+		var shape := CollisionShape2D.new()
+		shape.shape = rect
+		shape.one_way_collision = true
+		shape.one_way_collision_margin = 10.0
+		body.add_child(shape)
+		body.position = Vector2(x, GROUND_Y - h + 8.0)
+		_landmarks.add_child(body)
+		var node := Node2D.new()
+		node.position = Vector2(x, GROUND_Y)
+		_landmarks.add_child(node)
+		_pl(node, [Vector2(-w * 0.5, 0), Vector2(-w * 0.5, -h), Vector2(w * 0.5, -h), Vector2(w * 0.5, 0)], Color(0.42, 0.31, 0.22), 6)
+		_pl(node, [Vector2(-w * 0.5, -h), Vector2(w * 0.5, -h), Vector2(w * 0.5, -h + 8.0), Vector2(-w * 0.5, -h + 8.0)], Color(0.54, 0.41, 0.28), 6)
+		_pl(node, [Vector2(-w * 0.5 + 8.0, -h + 8.0), Vector2(-w * 0.5 + 14.0, -h + 8.0), Vector2(-w * 0.5 + 14.0, 0), Vector2(-w * 0.5 + 8.0, 0)], Color(0.33, 0.24, 0.17), 6)
+		_pl(node, [Vector2(w * 0.5 - 14.0, -h + 8.0), Vector2(w * 0.5 - 8.0, -h + 8.0), Vector2(w * 0.5 - 8.0, 0), Vector2(w * 0.5 - 14.0, 0)], Color(0.33, 0.24, 0.17), 6)
+		_crates.append({"x": x, "w": w, "h": h, "body": body, "node": node, "key": key})
+
+
+## 抓握：按住 K / 鼠标右键，够得到箱子就抓住；松手 / 起跳 / 离太远即放开
+func _update_grab() -> void:
+	var want := Input.is_action_pressed("grab")
+	var px := player.global_position.x
+	var on_ground := absf(player.global_position.y - GROUND_Y) <= 20.0
+	if not want or not on_ground:
+		if not _grabbed.is_empty():
+			_grabbed = {}
+			_log_event("grab_release", "x=%.0f" % px)
+		player.grabbing = false
+		return
+	if _grabbed.is_empty():
+		var best: Dictionary = {}
+		var best_d := GameConfig.GRAB_R
+		for c in _crates:
+			var near_edge := absf(px - float(c["x"])) - float(c["w"]) * 0.5
+			if near_edge <= best_d:
+				best_d = near_edge
+				best = c
+		if best.is_empty():
+			player.grabbing = false
+			return
+		_grabbed = best
+		_log_event("grab", "crate=%.0f x=%.0f" % [float(best["x"]), px])
+	else:
+		var near_edge := absf(px - float(_grabbed["x"])) - float(_grabbed["w"]) * 0.5
+		if near_edge > GameConfig.GRAB_R * 1.8:
+			_grabbed = {}
+	player.grabbing = not _grabbed.is_empty()
+
+
+## 箱子跟着人走：按玩家本帧的实际位移推拉；被挡住就把人拽回去
+func _physics_process(_delta: float) -> void:
+	var px := player.global_position.x
+	if _finished or _respawning or _switching:
+		_last_px = px
+		return
+	if not _grabbed.is_empty():
+		var dx := px - _last_px
+		if absf(dx) > 0.001 and not _try_move_crate(_grabbed, dx):
+			player.global_position.x -= dx
+	_last_px = player.global_position.x
+
+
+func _try_move_crate(crate: Dictionary, dx: float) -> bool:
+	var w := float(crate["w"])
+	var nx := float(crate["x"]) + dx
+	var length := float(_data["length"])
+	if nx - w * 0.5 < 20.0 or nx + w * 0.5 > length - 20.0:
+		return false
+	# 未开的门禁墙与断桥墙挡箱子
+	for gate in _gates:
+		if bool(gate["opened"]):
+			continue
+		var gx := float((gate["def"] as Dictionary)["x"]) + 60.0
+		if nx + w * 0.5 > gx - 12.0 and nx - w * 0.5 < gx + 12.0:
+			return false
+	if _bridge_wall != null and is_instance_valid(_bridge_wall):
+		var bx := _bridge_wall.global_position.x
+		if nx + w * 0.5 > bx - 12.0 and nx - w * 0.5 < bx + 12.0:
+			return false
+	for other in _crates:
+		if other == crate:
+			continue
+		if absf(nx - float(other["x"])) < (w + float(other["w"])) * 0.5:
+			return false
+	crate["x"] = nx
+	_crate_x[String(crate["key"])] = nx
+	var body := crate["body"] as StaticBody2D
+	var node := crate["node"] as Node2D
+	if is_instance_valid(body):
+		body.position.x = nx
+	if is_instance_valid(node):
+		node.position.x = nx
+	return true
+
+
+## 遗物：都放在必须离开魂才拿得到的地方；拿到后必须带回魂身边才生效
+func _build_relics() -> void:
+	_relics = []
+	for def in _data.get("relics", []):
+		var x: float = def["x"]
+		var h: float = def["h"]
+		var key := _relic_key(x, h)
+		if _relics_taken.has(key):
+			continue
+		var node := Node2D.new()
+		node.position = Vector2(x, GROUND_Y - h)
+		_landmarks.add_child(node)
+		# 一只小布包：颜色与灯芯/油壶区分（冷白），暗处也读得出来
+		_pl(node, [Vector2(-10, -18), Vector2(10, -18), Vector2(13, -6), Vector2(8, 0), Vector2(-8, 0), Vector2(-13, -6)], Color(0.86, 0.88, 0.92), 6)
+		_pl(node, [Vector2(-4, -24), Vector2(4, -24), Vector2(6, -18), Vector2(-6, -18)], Color(0.70, 0.72, 0.78), 6)
+		_relics.append({"x": x, "h": h, "name": String(def["name"]), "node": node, "key": key})
+
+
+func _relic_key(x: float, h: float) -> String:
+	return "%d_%d_%d" % [_chapter, int(x), int(h)]
+
+
+func _check_relics() -> void:
+	var px := player.global_position.x
+	var py := player.global_position.y
+	for r in _relics:
+		if _relics_taken.has(String(r["key"])):
+			continue
+		if absf(px - float(r["x"])) > GameConfig.RELIC_PICKUP_R:
+			continue
+		if absf(py - (GROUND_Y - float(r["h"]))) > 40.0:
+			continue
+		_take_relic(r)
+		return
+
+
+func _take_relic(r: Dictionary) -> void:
+	var key := String(r["key"])
+	_relics_taken[key] = true
+	_relics_carried.append(key)
+	var node := r["node"] as Node2D
+	if is_instance_valid(node):
+		node.queue_free()
+	hud.flash_bell_notice("拾得　%s" % String(r["name"]))
+	_log_event("relic_pickup", "%s x=%.0f" % [String(r["name"]), float(r["x"])])
+
+
+## 交付：走到魂身边才生效——「带它去看」而不是「自己去看」
+func _check_delivery() -> void:
+	if _relics_carried.is_empty():
+		return
+	if soul.held or soul.captured:
+		return
+	if absf(player.global_position.x - soul.global_position.x) > GameConfig.RELIC_GIVE_R:
+		return
+	var n := _relics_carried.size()
+	for key in _relics_carried:
+		_relics_given[key] = true
+	_relics_carried.clear()
+	soul.lead_bonus += GameConfig.RELIC_LEAD_BONUS * float(n)
+	_lighten_soul()
+	hud.flash_bell_notice("魂认下了")
+	_log_event("relic_give", "n=%d lead_bonus=%.0f" % [n, soul.lead_bonus])
+
+
+## 执念点：把魂带进圈里待够时间，它「看够了」——牵引 +40，且本章门禁不再收供品
+func _build_obsession() -> void:
+	_obsession = {}
+	var def: Dictionary = _data.get("obsession", {})
+	if def.is_empty():
+		return
+	var x := float(def["x"])
+	var key := "%d_%d" % [_chapter, int(x)]
+	_obsession = {"x": x, "name": String(def.get("name", "")), "t": 0.0, "key": key,
+		"done": _obsessions_done.has(key)}
+
+
+func _update_obsession(delta: float) -> void:
+	if _obsession.is_empty() or bool(_obsession["done"]):
+		return
+	if soul.held or soul.captured or soul.state != Soul.State.FOLLOW:
+		_obsession["t"] = 0.0
+		return
+	var ox := float(_obsession["x"])
+	if absf(soul.global_position.x - ox) > GameConfig.OBSESSION_RADIUS \
+			or absf(player.global_position.x - ox) > GameConfig.OBSESSION_RADIUS:
+		_obsession["t"] = 0.0
+		return
+	var t := float(_obsession["t"]) + delta
+	_obsession["t"] = t
+	if t < GameConfig.OBSESSION_TIME:
+		return
+	var key := String(_obsession["key"])
+	_obsession["done"] = true
+	_obsessions_done[key] = true
+	_gate_free[_chapter] = true
+	soul.lead_bonus += GameConfig.OBSESSION_LEAD_BONUS
+	_lighten_soul()
+	hud.flash_bell_notice("魂看够了")
+	_log_event("obsession", "%s x=%.0f gate_free=true" % [String(_obsession["name"]), float(_obsession["x"])])
+
+
+func _lighten_soul() -> void:
+	if _lightened:
+		return
+	_lightened = true
+	player.lamp.rate_scale = GameConfig.LIGHTEN_OIL_SCALE
+
+
+## 隐藏结局：四件遗物全部交付 + 两个执念全部满足
+func _hidden_ending_ready() -> bool:
+	return _relics_given.size() >= 4 and _obsessions_done.size() >= 2
+
+
 # --- 篝火快照与复活 ---
+
 
 func _save_checkpoint(x: float) -> void:
 	_checkpoint = {

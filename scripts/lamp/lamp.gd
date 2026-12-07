@@ -46,6 +46,8 @@ var placed := false
 var knocked := false
 var base_y := 0.0
 var _cone_dir := 1.0  ## 光锥朝向缓存：放灯后不再跟随玩家朝向
+## 油耗倍率：魂变轻（交付遗物 / 满足执念）后由 Level 写成 0.85
+var rate_scale := 1.0
 
 var _base_energy := 1.0  ## 油量档位决定的基准亮度，fade 在它之上做乘法
 
@@ -67,7 +69,7 @@ func _process(delta: float) -> void:
 	if oil <= 0.0:
 		return
 	var rate := GameConfig.DARK_OIL_RATE if in_dark else GameConfig.OIL_RATE
-	_set_oil(oil - rate * delta)
+	_set_oil(oil - rate * rate_scale * delta)
 
 
 ## 扣油；油不足返回 false 且不改变任何状态（FR-06 的"不可触发"）
@@ -141,12 +143,16 @@ func recover() -> void:
 	_apply_fade()
 
 
-## 某个世界 x 是否被这盏灯照到。放灯后是圆形光域（无方向），在手时仍只照朝向一侧。
+## 某个世界坐标是否被这盏灯照到。放灯后是圆形光域（无方向），在手时仍只照朝向一侧。
+## 高度也算：站到二级（240）以上的高处，灯光照不到地面上的东西 ——
+## 这是「险路」成立的前提（从平台上越过纸人阵，纸人不会被照亮）。
 ## 判定方（纸人活化、拦路鬼灼退）一律走这里，不要自己拼「距离 + 朝向」。
-func covers(target_x: float) -> bool:
+func covers(target_x: float, target_y: float = 0.0) -> bool:
 	if knocked:
 		return false
 	if absf(target_x - global_position.x) > effective_reach():
+		return false
+	if target_y != 0.0 and absf(target_y - global_position.y) > GameConfig.LIGHT_Y_TOL:
 		return false
 	if placed:
 		return true

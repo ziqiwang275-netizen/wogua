@@ -93,7 +93,7 @@ func _is_lit() -> bool:
 		return false  # 暗区里没有光，照不到（灯光照不进暗区）
 	if _lamp.placed:
 		return false  # 放灯后不灼退：鬼会直接来撞翻它（见 _physics_process）
-	return _lamp.covers(global_position.x)
+	return _lamp.covers(global_position.x, global_position.y)
 
 
 ## 抓住魂：把魂往后拖，自己退开冷静一会儿

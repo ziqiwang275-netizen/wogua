@@ -117,11 +117,27 @@ var LEAD_GROUND_TOL := 60.0       # 灯的落脚高度与魂所在地面相差�
 var LAMP_PICKUP_R := 70.0         # 提灯距离（px）
 var LAMP_RECOVER_TIME := 0.5      # 扶起被撞翻的灯所需时间（s）
 var LAMP_KNOCK_R := 50.0          # 鬼贴到灯这么近就把灯撞翻（px）
+var LIGHT_Y_TOL := 240.0         # 灯与目标的高度差超过此值即照不到（一级平台 206 仍照得到，二级 326 照不到）
 
 # --- 平台三级高度（2026-12-07，D08 §2.5）---
 var STEP_H1 := 120.0              # 一级：单跳可达
 var STEP_H2 := 240.0              # 二级：需一级平台垫脚
 var STEP_H3 := 360.0              # 三级：屋檐 / 牌坊横梁
+
+# --- 抓 / 推 / 拉（2026-12-07 第二轮，D08 切片 B）---
+var PUSH_SPEED := 70.0           # 抓着箱子时的移动速度（= 慢走档）
+var GRAB_R := 44.0               # 手够得到箱子的水平距离（px，从玩家中心到箱子近边）
+var CRATE_W := 60.0              # 箱子宽
+var CRATE_H := 110.0             # 箱子高：垫一级（120）差一点，必须再垫平台才能上二级
+
+# --- 遗物与执念（2026-12-07 第二轮，D08 §2.8 收益侧）---
+var RELIC_PICKUP_R := 56.0       # 拾取遗物的距离（px）
+var RELIC_GIVE_R := 60.0         # 把遗物交到魂身边的距离（px）
+var RELIC_LEAD_BONUS := 20.0     # 每件遗物交付后牵引半径 +20
+var OBSESSION_RADIUS := 80.0     # 执念点的圈半径（px）：走穿只要 1.5 s，必须停下等魂才凑得满 2 s
+var OBSESSION_TIME := 3.0        # 魂要在圈里待多久才算「看够了」（s）：慢走穿圈只要 2.3 s，必须真的停下
+var OBSESSION_LEAD_BONUS := 40.0 # 执念满足后牵引半径 +40
+var LIGHTEN_OIL_SCALE := 0.85    # 任一交付后灯油耗速 ×0.85（魂变轻）
 
 # --- 篝火与补给（2026-12-07，D08 §2.6 / §2.8）---
 var BONFIRE_OIL_REFILL := 120.0   # 篝火油缸补满量（每座一次性）

@@ -19,6 +19,10 @@ func show_result(result: String, reason: String) -> void:
 			_title.text = "已 抵 土 地 庙"
 			_title.modulate = Color(0.96, 0.88, 0.66, 1)
 			_reason.text = "魂归其所"
+		"WIN_HIDDEN":
+			_title.text = "它 回 头 看 了 你 一 眼"
+			_title.modulate = Color(0.86, 0.94, 1.0, 1)
+			_reason.text = "四件遗物都认了，两处执念都看够了"
 		_:
 			_title.text = "天 已 亮"
 			_title.modulate = Color(0.74, 0.8, 0.92, 1)

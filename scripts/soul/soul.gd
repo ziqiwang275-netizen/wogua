@@ -13,6 +13,7 @@ enum State { FOLLOW, STRAGGLE, DISPERSE, RECALL }
 var state: State = State.FOLLOW
 var t_lost := 0.0
 var lead_scale := 1.0  ## 暗区压缩系数，由 Level 每帧写入（C07）
+var lead_bonus := 0.0  ## 魂变轻后的牵引加成（交付遗物 / 满足执念），由 Level 累加
 var in_dark := false   ## 暗区内基础速度降到 DARK_SOUL_SPEED，由 Level 每帧写入
 
 ## 亮灯的屋子（用户指令）：门缝的光会把魂吸住。
@@ -81,7 +82,7 @@ func lamp_grounded() -> bool:
 func current_lead() -> float:
 	if _lamp == null:
 		return 0.0
-	return GameConfig.lead_radius(_lamp.oil) * lead_scale
+	return GameConfig.lead_radius(_lamp.oil) * lead_scale + lead_bonus
 
 
 func _physics_process(delta: float) -> void:

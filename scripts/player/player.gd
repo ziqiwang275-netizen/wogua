@@ -75,6 +75,8 @@ var _jumping := false       ## 上升中且未松手（可变跳高用）
 var _land_stun := 0.0       ## 落地硬直剩余时间
 var _was_on_floor := true
 var airborne := false       ## 是否在空中（表现与灯离地判定用）
+## 抓握中（按住 K / 鼠标右键抓住箱子）：移动降到 PUSH_SPEED，由 Level 同步推拉箱子
+var grabbing := false
 
 
 func _ready() -> void:
@@ -125,6 +127,8 @@ func _physics_process(delta: float) -> void:
 		speed = GameConfig.V_SLOW
 	elif sprinting:
 		speed = GameConfig.V_FAST
+	if grabbing:
+		speed = GameConfig.PUSH_SPEED  # 抓着箱子：推拉同速，不吃冲刺也不吃慢走
 
 	# --- 跳跃（2026-12-07）：重力始终施加，靠 move_and_slide 落地 ---
 	var on_floor := is_on_floor()
