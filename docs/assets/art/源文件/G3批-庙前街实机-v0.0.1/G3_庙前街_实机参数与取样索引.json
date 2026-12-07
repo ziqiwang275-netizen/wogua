@@ -1,0 +1,3764 @@
+{
+  "batch": "G3批-庙前街实机-v0.0.1",
+  "branch": "art/asset-integration",
+  "base_commit": "51f6c5e",
+  "date": "2026-12-07",
+  "engine": "4.7.2-stable (steam)",
+  "scene": "res://scenes/level/g3/street/ch03_sc04_temple_street.tscn",
+  "keys": "F6 独立场景。E 或 1 老人先到，2 对换前两队起点，R 重开。",
+  "scope": "D07 第三章及 D06-A02 的三队候行试装。未接错灯、争印、正式入口、存档或连续剧情。",
+  "space": "原画 960×540 A，横卷 1800×540 A，世界 3600×1080 W。1 A 对应 2 W。镜头 1.25 倍，主角等候 8 秒，队尾前移 60.8 A 即 76 个 960×540 样板显示像素。",
+  "art": "D09 夜路32色 v0.0.7。35 透明分件、1 张月夜净底。原始贴图、抓握点与帧数对照 D 批。沿用 3-3 的双髻幼魂收尾。",
+  "sources": [
+    "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/manifest.json",
+    "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/环境/ch03_sc04_temple_street_layout.json",
+    "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/时序/ch03_sc04_temple_street_queue.json"
+  ],
+  "environment": [
+    {
+      "id": "night_ridge_02_far",
+      "layer": "远景 · 三层视差",
+      "anchor_a": [
+        0.0,
+        86.0
+      ],
+      "anchor_w": [
+        0.0,
+        172.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 0.15,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "night_ridge_02_far",
+      "layer": "远景 · 三层视差",
+      "anchor_a": [
+        1280.0,
+        86.0
+      ],
+      "anchor_w": [
+        2560.0,
+        172.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 0.15,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "night_ridge_01_mid",
+      "layer": "远景 · 三层视差",
+      "anchor_a": [
+        0.0,
+        86.0
+      ],
+      "anchor_w": [
+        0.0,
+        172.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 0.3,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "night_ridge_01_mid",
+      "layer": "远景 · 三层视差",
+      "anchor_a": [
+        1280.0,
+        86.0
+      ],
+      "anchor_w": [
+        2560.0,
+        172.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 0.3,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "night_ridge_00_woods",
+      "layer": "远景 · 三层视差",
+      "anchor_a": [
+        0.0,
+        86.0
+      ],
+      "anchor_w": [
+        0.0,
+        172.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 0.46,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "night_ridge_00_woods",
+      "layer": "远景 · 三层视差",
+      "anchor_a": [
+        1280.0,
+        86.0
+      ],
+      "anchor_w": [
+        2560.0,
+        172.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 0.46,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "院后 · 低瓦巷",
+      "anchor_a": [
+        248.0,
+        450.0
+      ],
+      "anchor_w": [
+        496.0,
+        900.0
+      ],
+      "scale_native": 0.684,
+      "parallax": 0.84,
+      "mirror": false,
+      "opacity": 0.88,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "院后 · 低瓦巷",
+      "anchor_a": [
+        796.0,
+        450.0
+      ],
+      "anchor_w": [
+        1592.0,
+        900.0
+      ],
+      "scale_native": 0.684,
+      "parallax": 0.84,
+      "mirror": false,
+      "opacity": 0.88,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "院后 · 低瓦巷",
+      "anchor_a": [
+        1340.0,
+        450.0
+      ],
+      "anchor_w": [
+        2680.0,
+        900.0
+      ],
+      "scale_native": 0.684,
+      "parallax": 0.84,
+      "mirror": false,
+      "opacity": 0.88,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "院后 · 低瓦巷",
+      "anchor_a": [
+        1892.0,
+        450.0
+      ],
+      "anchor_w": [
+        3784.0,
+        900.0
+      ],
+      "scale_native": 0.684,
+      "parallax": 0.84,
+      "mirror": false,
+      "opacity": 0.88,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "街屋 · 水平立面",
+      "anchor_a": [
+        24.0,
+        442.8
+      ],
+      "anchor_w": [
+        48.0,
+        885.6
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "街屋 · 水平立面",
+      "anchor_a": [
+        843.2,
+        442.8
+      ],
+      "anchor_w": [
+        1686.4,
+        885.6
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_shops",
+      "layer": "街屋 · 水平立面",
+      "anchor_a": [
+        1902.4,
+        442.8
+      ],
+      "anchor_w": [
+        3804.8,
+        885.6
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_paving",
+      "layer": "沿街 · 青石板",
+      "anchor_a": [
+        0.0,
+        470.0
+      ],
+      "anchor_w": [
+        0.0,
+        940.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_paving",
+      "layer": "沿街 · 青石板",
+      "anchor_a": [
+        1536.0,
+        470.0
+      ],
+      "anchor_w": [
+        3072.0,
+        940.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_paving",
+      "layer": "沿街 · 青石板",
+      "anchor_a": [
+        1536.0,
+        470.0
+      ],
+      "anchor_w": [
+        3072.0,
+        940.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_gate_back",
+      "layer": "城隍庙 · 后层",
+      "anchor_a": [
+        1376.0,
+        470.0
+      ],
+      "anchor_w": [
+        2752.0,
+        940.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "elder_guide_light_halo",
+      "layer": "街屋 · 固定檐灯",
+      "anchor_a": [
+        614.4,
+        333.2
+      ],
+      "anchor_w": [
+        1228.8,
+        666.4
+      ],
+      "scale_native": 0.64,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.54,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_eave_lamp",
+      "layer": "街屋 · 固定檐灯",
+      "anchor_a": [
+        614.4,
+        324.4
+      ],
+      "anchor_w": [
+        1228.8,
+        648.8
+      ],
+      "scale_native": 0.656,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.82,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "elder_guide_light_halo",
+      "layer": "街屋 · 固定檐灯",
+      "anchor_a": [
+        1113.6,
+        333.2
+      ],
+      "anchor_w": [
+        2227.2,
+        666.4
+      ],
+      "scale_native": 0.64,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.54,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_eave_lamp",
+      "layer": "街屋 · 固定檐灯",
+      "anchor_a": [
+        1113.6,
+        324.4
+      ],
+      "anchor_w": [
+        2227.2,
+        648.8
+      ],
+      "scale_native": 0.656,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.82,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "elder_guide_light_pool",
+      "layer": "城隍庙 · 后层",
+      "anchor_a": [
+        1376.0,
+        470.0
+      ],
+      "anchor_w": [
+        2752.0,
+        940.0
+      ],
+      "scale_native": 0.936,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.31,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_gate_post",
+      "layer": "城隍庙 · 遮挡",
+      "anchor_a": [
+        1376.0,
+        470.0
+      ],
+      "anchor_w": [
+        2752.0,
+        940.0
+      ],
+      "scale_native": 1.0,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "elder_guide_light_halo",
+      "layer": "城隍庙 · 固定檐灯",
+      "anchor_a": [
+        1309.6,
+        363.6
+      ],
+      "anchor_w": [
+        2619.2,
+        727.2
+      ],
+      "scale_native": 0.832,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.67,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_eave_lamp",
+      "layer": "城隍庙 · 固定檐灯",
+      "anchor_a": [
+        1309.6,
+        351.6
+      ],
+      "anchor_w": [
+        2619.2,
+        703.2
+      ],
+      "scale_native": 0.776,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.91,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "elder_guide_light_halo",
+      "layer": "城隍庙 · 固定檐灯",
+      "anchor_a": [
+        1442.4,
+        363.6
+      ],
+      "anchor_w": [
+        2884.8,
+        727.2
+      ],
+      "scale_native": 0.832,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.77,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_eave_lamp",
+      "layer": "城隍庙 · 固定檐灯",
+      "anchor_a": [
+        1442.4,
+        351.6
+      ],
+      "anchor_w": [
+        2884.8,
+        703.2
+      ],
+      "scale_native": 0.776,
+      "parallax": 1,
+      "mirror": false,
+      "opacity": 0.91,
+      "frame_at_reference": 1
+    },
+    {
+      "id": "temple_street_bough",
+      "layer": "近景 · 槐枝",
+      "anchor_a": [
+        456.8,
+        60.4
+      ],
+      "anchor_w": [
+        913.6,
+        120.8
+      ],
+      "scale_native": 1.184,
+      "parallax": 1.18,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_bough",
+      "layer": "近景 · 槐枝",
+      "anchor_a": [
+        953.6,
+        86.8
+      ],
+      "anchor_w": [
+        1907.2,
+        173.6
+      ],
+      "scale_native": 1.024,
+      "parallax": 1.18,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "temple_street_bough",
+      "layer": "近景 · 槐枝",
+      "anchor_a": [
+        1631.2,
+        67.6
+      ],
+      "anchor_w": [
+        3262.4,
+        135.2
+      ],
+      "scale_native": 1.176,
+      "parallax": 1.18,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "road_grasses",
+      "layer": "近景 · 石缝草",
+      "anchor_a": [
+        425.6,
+        539.6
+      ],
+      "anchor_w": [
+        851.2,
+        1079.2
+      ],
+      "scale_native": 1.016,
+      "parallax": 1.12,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "road_grasses",
+      "layer": "近景 · 石缝草",
+      "anchor_a": [
+        801.6,
+        542.0
+      ],
+      "anchor_w": [
+        1603.2,
+        1084.0
+      ],
+      "scale_native": 1.184,
+      "parallax": 1.12,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "road_grasses",
+      "layer": "近景 · 石缝草",
+      "anchor_a": [
+        902.4,
+        546.8
+      ],
+      "anchor_w": [
+        1804.8,
+        1093.6
+      ],
+      "scale_native": 0.824,
+      "parallax": 1.12,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "road_grasses",
+      "layer": "近景 · 石缝草",
+      "anchor_a": [
+        1558.4,
+        538.0
+      ],
+      "anchor_w": [
+        3116.8,
+        1076.0
+      ],
+      "scale_native": 1.144,
+      "parallax": 1.12,
+      "mirror": false,
+      "opacity": 1,
+      "frame_at_reference": 0
+    },
+    {
+      "id": "road_grasses",
+      "layer": "近景 · 石缝草",
+      "anchor_a": [
+        1688.8,
+        540.4
+      ],
+      "anchor_w": [
+        3377.6,
+        1080.8
+      ],
+      "scale_native": 0.912,
+      "parallax": 1.12,
+      "mirror": true,
+      "opacity": 1,
+      "frame_at_reference": 0
+    }
+  ],
+  "gate": {
+    "door_A": 1376,
+    "post_A": 1431,
+    "clip_A": 1438,
+    "clear_tail_A": 1461,
+    "slots_A": [
+      1376,
+      1155,
+      937
+    ],
+    "foot_y_A": 470,
+    "street_entry_A": 900,
+    "after_clear_s": 0.4
+  },
+  "cast": {
+    "elder": {
+      "lamp": "elder_weathered_lantern",
+      "souls": [
+        "road_soul_bent",
+        "road_soul_hood",
+        "road_soul_topknot",
+        "road_soul_bent",
+        "road_soul_topknot",
+        "road_soul_hood"
+      ]
+    },
+    "young": {
+      "lamp": "young_paper_lantern",
+      "souls": [
+        "road_soul_shawl",
+        "road_soul_headwrap",
+        "road_soul_shawl",
+        "road_soul_headwrap",
+        "road_soul_child"
+      ]
+    },
+    "keeper": {
+      "lamp": "keeper_lamp_lit",
+      "souls": [
+        "temple_soul_basket",
+        "temple_soul_braid",
+        "temple_soul_straw",
+        "temple_soul_braid",
+        "temple_soul_basket",
+        "temple_soul_straw"
+      ]
+    }
+  },
+  "scale_W": {
+    "elder": 1.536,
+    "young": 1.504,
+    "keeper": 2.4,
+    "child": 1.84
+  },
+  "timing": "走姿按位移切换，主角每格 8.6 A，老人和年轻人每格 13.3 A。魂格 345 ms。三灯仅播点亮的 00、01 格。source_ms 为原稿时长。",
+  "routes": {
+    "ch03_sc04_temple_street_procession": {
+      "elder": [
+        {
+          "beat": "approach",
+          "tick": 0,
+          "foot_A": [
+            1073.2667,
+            470.0
+          ],
+          "tail_A": 895.266723632813
+        },
+        {
+          "beat": "door",
+          "tick": 240,
+          "foot_A": [
+            1376.0,
+            470.0
+          ],
+          "tail_A": 1198.0
+        },
+        {
+          "beat": "enter",
+          "tick": 331,
+          "foot_A": [
+            1377.4,
+            470.0
+          ],
+          "tail_A": 1199.40002441406
+        },
+        {
+          "beat": "clear",
+          "tick": 518,
+          "foot_A": [
+            1639.2046,
+            470.0
+          ],
+          "tail_A": 1461.20458984375
+        }
+      ],
+      "young": [
+        {
+          "beat": "approach",
+          "tick": 0,
+          "foot_A": [
+            854.0958,
+            470.0
+          ],
+          "tail_A": 695.095825195313
+        },
+        {
+          "beat": "hold_mid",
+          "tick": 262,
+          "foot_A": [
+            1155.0,
+            470.0
+          ],
+          "tail_A": 996.126663208008
+        },
+        {
+          "beat": "next",
+          "tick": 542,
+          "foot_A": [
+            1156.4,
+            470.0
+          ],
+          "tail_A": 1032.85612487793
+        },
+        {
+          "beat": "door",
+          "tick": 700,
+          "foot_A": [
+            1376.0,
+            470.0
+          ],
+          "tail_A": 1217.0
+        },
+        {
+          "beat": "enter",
+          "tick": 757,
+          "foot_A": [
+            1377.4,
+            470.0
+          ],
+          "tail_A": 1218.40002441406
+        },
+        {
+          "beat": "clear",
+          "tick": 931,
+          "foot_A": [
+            1621.0043,
+            470.0
+          ],
+          "tail_A": 1462.00427246094
+        }
+      ],
+      "keeper": [
+        {
+          "beat": "approach",
+          "tick": 0,
+          "foot_A": [
+            633.0958,
+            470.0
+          ],
+          "tail_A": 455.095825195313
+        },
+        {
+          "beat": "hold_back",
+          "tick": 279,
+          "foot_A": [
+            937.0,
+            470.0
+          ],
+          "tail_A": 759.126663208008
+        },
+        {
+          "beat": "advance",
+          "tick": 759,
+          "foot_A": [
+            938.4,
+            470.0
+          ],
+          "tail_A": 821.181907653809
+        },
+        {
+          "beat": "hold_mid",
+          "tick": 913,
+          "foot_A": [
+            1155.0,
+            470.0
+          ],
+          "tail_A": 977.126663208008
+        },
+        {
+          "beat": "next",
+          "tick": 958,
+          "foot_A": [
+            1156.4,
+            470.0
+          ],
+          "tail_A": 984.098327636719
+        },
+        {
+          "beat": "door",
+          "tick": 1116,
+          "foot_A": [
+            1376.0,
+            470.0
+          ],
+          "tail_A": 1198.0
+        },
+        {
+          "beat": "enter",
+          "tick": 1173,
+          "foot_A": [
+            1377.4,
+            470.0
+          ],
+          "tail_A": 1199.40002441406
+        },
+        {
+          "beat": "clear",
+          "tick": 1360,
+          "foot_A": [
+            1639.2046,
+            470.0
+          ],
+          "tail_A": 1461.20458984375
+        }
+      ]
+    },
+    "ch03_sc04_temple_street_alternate": {
+      "young": [
+        {
+          "beat": "approach",
+          "tick": 0,
+          "foot_A": [
+            1073.2667,
+            470.0
+          ],
+          "tail_A": 914.266723632813
+        },
+        {
+          "beat": "door",
+          "tick": 240,
+          "foot_A": [
+            1376.0,
+            470.0
+          ],
+          "tail_A": 1217.0
+        },
+        {
+          "beat": "enter",
+          "tick": 331,
+          "foot_A": [
+            1377.4,
+            470.0
+          ],
+          "tail_A": 1218.40002441406
+        },
+        {
+          "beat": "clear",
+          "tick": 505,
+          "foot_A": [
+            1621.0043,
+            470.0
+          ],
+          "tail_A": 1462.00427246094
+        }
+      ],
+      "elder": [
+        {
+          "beat": "approach",
+          "tick": 0,
+          "foot_A": [
+            854.0958,
+            470.0
+          ],
+          "tail_A": 676.095825195313
+        },
+        {
+          "beat": "hold_mid",
+          "tick": 262,
+          "foot_A": [
+            1155.0,
+            470.0
+          ],
+          "tail_A": 977.126663208008
+        },
+        {
+          "beat": "next",
+          "tick": 529,
+          "foot_A": [
+            1156.4,
+            470.0
+          ],
+          "tail_A": 1012.20994567871
+        },
+        {
+          "beat": "door",
+          "tick": 687,
+          "foot_A": [
+            1376.0,
+            470.0
+          ],
+          "tail_A": 1198.0
+        },
+        {
+          "beat": "enter",
+          "tick": 744,
+          "foot_A": [
+            1377.4,
+            470.0
+          ],
+          "tail_A": 1199.40002441406
+        },
+        {
+          "beat": "clear",
+          "tick": 931,
+          "foot_A": [
+            1639.2046,
+            470.0
+          ],
+          "tail_A": 1461.20458984375
+        }
+      ],
+      "keeper": [
+        {
+          "beat": "approach",
+          "tick": 0,
+          "foot_A": [
+            633.0958,
+            470.0
+          ],
+          "tail_A": 455.095825195313
+        },
+        {
+          "beat": "hold_back",
+          "tick": 279,
+          "foot_A": [
+            937.0,
+            470.0
+          ],
+          "tail_A": 759.126663208008
+        },
+        {
+          "beat": "advance",
+          "tick": 759,
+          "foot_A": [
+            938.4,
+            470.0
+          ],
+          "tail_A": 821.181907653809
+        },
+        {
+          "beat": "hold_mid",
+          "tick": 913,
+          "foot_A": [
+            1155.0,
+            470.0
+          ],
+          "tail_A": 977.126663208008
+        },
+        {
+          "beat": "next",
+          "tick": 958,
+          "foot_A": [
+            1156.4,
+            470.0
+          ],
+          "tail_A": 984.098327636719
+        },
+        {
+          "beat": "door",
+          "tick": 1116,
+          "foot_A": [
+            1376.0,
+            470.0
+          ],
+          "tail_A": 1198.0
+        },
+        {
+          "beat": "enter",
+          "tick": 1173,
+          "foot_A": [
+            1377.4,
+            470.0
+          ],
+          "tail_A": 1199.40002441406
+        },
+        {
+          "beat": "clear",
+          "tick": 1360,
+          "foot_A": [
+            1639.2046,
+            470.0
+          ],
+          "tail_A": 1461.20458984375
+        }
+      ]
+    }
+  },
+  "parts": {
+    "elder_guide_stand": {
+      "file": "assets/art/g3/bridge/elder_guide_stand.png",
+      "label": "老人停候",
+      "source": "assets/art/g3/bridge/elder_guide_stand.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        88,
+        112
+      ],
+      "cell": [
+        88,
+        112
+      ],
+      "frames": 1,
+      "anchor": [
+        44,
+        106
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "d566b0a1c03c3c7810f319803e14c8957c4ea79bf00ee9e8aa0c0f946d1387ee",
+      "visible_colors": 21,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          73,
+          44
+        ]
+      ],
+      "bell_grip": [
+        [
+          37,
+          79
+        ]
+      ],
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/全篇共用分件/elder_guide_stand/v0.0.1/elder_guide_stand.png"
+    },
+    "elder_guide_walk": {
+      "file": "assets/art/g3/bridge/elder_guide_walk.png",
+      "label": "老人迈步",
+      "source": "assets/art/g3/bridge/elder_guide_walk.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        352,
+        112
+      ],
+      "cell": [
+        88,
+        112
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        106
+      ],
+      "source_ms": [
+        170,
+        155,
+        170,
+        155
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "2a2059b38102e7d74dd588d20c28d181441642e0526e11989613eba3319159c7",
+      "visible_colors": 21,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          73,
+          46
+        ],
+        [
+          72,
+          45
+        ],
+        [
+          75,
+          46
+        ],
+        [
+          73,
+          44
+        ]
+      ],
+      "bell_grip": [
+        [
+          34,
+          80
+        ],
+        [
+          40,
+          80
+        ],
+        [
+          39,
+          80
+        ],
+        [
+          37,
+          79
+        ]
+      ],
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_sheet.png"
+    },
+    "young_guide_stand": {
+      "file": "assets/art/g3/bridge/young_guide_stand.png",
+      "label": "年轻人停候",
+      "source": "assets/art/g3/bridge/young_guide_stand.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        88,
+        112
+      ],
+      "cell": [
+        88,
+        112
+      ],
+      "frames": 1,
+      "anchor": [
+        44,
+        106
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "6eae99228a88d7109fcb54756e41d820a4304d555652f1b0fec7106cffce0b8d",
+      "visible_colors": 20,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          24,
+          48
+        ]
+      ],
+      "mirrored_here": true,
+      "original": "docs/assets/art/源文件/全篇共用分件/young_guide_stand/v0.0.1/young_guide_stand.png"
+    },
+    "young_guide_walk": {
+      "file": "assets/art/g3/bridge/young_guide_walk.png",
+      "label": "年轻人迈步",
+      "source": "assets/art/g3/bridge/young_guide_walk.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        352,
+        112
+      ],
+      "cell": [
+        88,
+        112
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        106
+      ],
+      "source_ms": [
+        150,
+        145,
+        150,
+        145
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "84c54f4ecc99938fcd667e44e39dc11ccd9d04f8ca62213e07ed32721bef2896",
+      "visible_colors": 20,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          22,
+          48
+        ],
+        [
+          24,
+          48
+        ],
+        [
+          24,
+          50
+        ],
+        [
+          24,
+          48
+        ]
+      ],
+      "mirrored_here": true,
+      "original": "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_sheet.png"
+    },
+    "elder_weathered_lantern": {
+      "file": "assets/art/g3/bridge/elder_weathered_lantern.png",
+      "label": "老人旧方灯",
+      "source": "assets/art/g3/bridge/elder_weathered_lantern.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "cell": [
+        24,
+        32
+      ],
+      "frames": 2,
+      "anchor": [
+        12,
+        3
+      ],
+      "source_ms": [
+        270,
+        300
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "1a62662280c263ce6f3e005280436d5f63fca70d9413a7a77f199d56150653b3",
+      "visible_colors": 13,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png"
+    },
+    "young_paper_lantern": {
+      "file": "assets/art/g3/bridge/young_paper_lantern.png",
+      "label": "年轻人新六角灯",
+      "source": "assets/art/g3/bridge/young_paper_lantern.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        84,
+        36
+      ],
+      "cell": [
+        28,
+        36
+      ],
+      "frames": 3,
+      "anchor": [
+        14,
+        3
+      ],
+      "source_ms": [
+        270,
+        300,
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "aa083a913b5d3e9e6ccc7ccfc428a1eed5ad8bbc261c3acd9626a55bfae7521d",
+      "visible_colors": 11,
+      "outside_D09": 0,
+      "mirrored_here": true,
+      "original": "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_sheet.png"
+    },
+    "elder_bamboo_bell": {
+      "file": "assets/art/g3/bridge/elder_bamboo_bell.png",
+      "label": "老人的竹铃",
+      "source": "assets/art/g3/bridge/elder_bamboo_bell.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        32,
+        22
+      ],
+      "cell": [
+        16,
+        22
+      ],
+      "frames": 2,
+      "anchor": [
+        8,
+        2
+      ],
+      "source_ms": [
+        360,
+        260
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "66065061637d77841131e800452da1ba534bde54972cfa40d7d581b94ab24ffb",
+      "visible_colors": 7,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/全篇共用分件/elder_bamboo_bell/v0.0.1/elder_bamboo_bell_sheet.png"
+    },
+    "road_soul_hood": {
+      "file": "assets/art/g3/bridge/road_soul_hood.png",
+      "label": "披衣长魂",
+      "source": "assets/art/g3/bridge/road_soul_hood.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "7646d7c76a61060e5877defac1ecc1eecc00e6e6d9cd3152452cdb13936ba91f",
+      "visible_colors": 6,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/全篇共用分件/road_soul_hood/v0.0.1/road_soul_hood_sheet.png"
+    },
+    "road_soul_topknot": {
+      "file": "assets/art/g3/bridge/road_soul_topknot.png",
+      "label": "束发魂",
+      "source": "assets/art/g3/bridge/road_soul_topknot.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8fefff00e388efee110ec5a1a990c94acfd063c04eb74b77da8e4fadc71be030",
+      "visible_colors": 6,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/全篇共用分件/road_soul_topknot/v0.0.1/road_soul_topknot_sheet.png"
+    },
+    "road_soul_bent": {
+      "file": "assets/art/g3/bridge/road_soul_bent.png",
+      "label": "佝偻魂",
+      "source": "assets/art/g3/bridge/road_soul_bent.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "3857ea57ae060d7f3831efa4ba3e5eb427a592db6db05c03801752a187a6e358",
+      "visible_colors": 6,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/全篇共用分件/road_soul_bent/v0.0.1/road_soul_bent_sheet.png"
+    },
+    "road_soul_shawl": {
+      "file": "assets/art/g3/bridge/road_soul_shawl.png",
+      "label": "披巾魂",
+      "source": "assets/art/g3/bridge/road_soul_shawl.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "cca119764caa4e8fee7850a26908e1b06759d419954d02749ed7373d47b6394a",
+      "visible_colors": 8,
+      "outside_D09": 0,
+      "mirrored_here": true,
+      "original": "docs/assets/art/源文件/全篇共用分件/road_soul_shawl/v0.0.1/road_soul_shawl_sheet.png"
+    },
+    "road_soul_headwrap": {
+      "file": "assets/art/g3/bridge/road_soul_headwrap.png",
+      "label": "包头布魂",
+      "source": "assets/art/g3/bridge/road_soul_headwrap.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8eb25568cafcb8774944f6864d8fa67367a75c2f35e832b580230f55432bbf01",
+      "visible_colors": 8,
+      "outside_D09": 0,
+      "mirrored_here": true,
+      "original": "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_sheet.png"
+    },
+    "road_soul_child": {
+      "file": "assets/art/g3/bridge/road_soul_child.png",
+      "label": "双髻幼魂",
+      "source": "assets/art/g3/bridge/road_soul_child.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "afaacda94be0250a7a494f5558e371f5e67288a81afa7356aa0287f43751bb56",
+      "visible_colors": 8,
+      "outside_D09": 0,
+      "mirrored_here": true,
+      "original": "docs/assets/art/源文件/全篇共用分件/road_soul_child/v0.0.1/road_soul_child_sheet.png"
+    },
+    "elder_guide_light_pool": {
+      "file": "assets/art/g3/bridge/elder_guide_light_pool.png",
+      "label": "旧灯地面光池",
+      "source": "assets/art/g3/bridge/elder_guide_light_pool.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        150,
+        22
+      ],
+      "cell": [
+        150,
+        22
+      ],
+      "frames": 1,
+      "anchor": [
+        75,
+        11
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        152
+      ],
+      "sha256": "a252fcf29b3be7177b3e686c29c36e89262596eeac89a21e8f8c516906c64db2",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_pool/v0.0.1/elder_guide_light_pool.png"
+    },
+    "elder_guide_light_halo": {
+      "file": "assets/art/g3/bridge/elder_guide_light_halo.png",
+      "label": "旧灯纸罩近光",
+      "source": "assets/art/g3/bridge/elder_guide_light_halo.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        54,
+        58
+      ],
+      "cell": [
+        54,
+        58
+      ],
+      "frames": 1,
+      "anchor": [
+        27,
+        29
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        126
+      ],
+      "sha256": "83d2fc0791d259de71a4d63b6570ff72870a23c679e7155a9d0bbdbe4078e5e3",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_halo/v0.0.1/elder_guide_light_halo.png"
+    },
+    "young_guide_light_pool": {
+      "file": "assets/art/g3/bridge/young_guide_light_pool.png",
+      "label": "新灯地面光池",
+      "source": "assets/art/g3/bridge/young_guide_light_pool.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        180,
+        28
+      ],
+      "cell": [
+        180,
+        28
+      ],
+      "frames": 1,
+      "anchor": [
+        90,
+        14
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        185
+      ],
+      "sha256": "2474e20c5678c5d5da3b332cec2a9705d3f578ca0b7114c382cdad04cd00402b",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/全篇共用分件/young_guide_light_pool/v0.0.1/young_guide_light_pool.png"
+    },
+    "young_guide_light_halo": {
+      "file": "assets/art/g3/bridge/young_guide_light_halo.png",
+      "label": "新灯纸罩近光",
+      "source": "assets/art/g3/bridge/young_guide_light_halo.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        68,
+        74
+      ],
+      "cell": [
+        68,
+        74
+      ],
+      "frames": 1,
+      "anchor": [
+        34,
+        37
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        144
+      ],
+      "sha256": "1b54409a11746c71adcab66ce68665d98d18bbfe31e978cf2695fc092de43975",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/全篇共用分件/young_guide_light_halo/v0.0.1/young_guide_light_halo.png"
+    },
+    "temple_keeper_idle": {
+      "file": "assets/art/g3/street/temple_keeper_idle.png",
+      "label": "提灯人停步 · D09",
+      "source": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_idle/temple_keeper_idle.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "97bf224d3b6b6ca86b8cabded6e4f4e7f6d99c5be6ba841d8e16f12202e3f4ca",
+      "visible_colors": 9,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          53,
+          52
+        ]
+      ],
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_idle/temple_keeper_idle.png"
+    },
+    "temple_keeper_walk": {
+      "file": "assets/art/g3/street/temple_keeper_walk.png",
+      "label": "提灯人走路 · D09",
+      "source": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        768,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 8,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "77127b9c662ee1846ba94b111c0ad6fff0fad69f8bda5709d88dce4966255e08",
+      "visible_colors": 10,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          55,
+          50
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          55,
+          53
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          55,
+          50
+        ],
+        [
+          56,
+          46
+        ],
+        [
+          56,
+          44
+        ],
+        [
+          55,
+          48
+        ]
+      ],
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_keeper_walk/temple_keeper_walk_sheet.png"
+    },
+    "keeper_lamp_lit": {
+      "file": "assets/art/g1/gate/keeper_lamp_lit.png",
+      "label": "手灯 · 暖芯",
+      "source": "assets/art/g1/gate/keeper_lamp_lit.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        20,
+        12
+      ],
+      "cell": [
+        10,
+        12
+      ],
+      "frames": 2,
+      "anchor": [
+        5,
+        0
+      ],
+      "source_ms": [
+        220,
+        220
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8e98b24005c24d5677084d3e5a8394d4b0720dbabbc9b4d4b2a286e41edda7e2",
+      "visible_colors": 4,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_lit/keeper_lamp_lit_sheet.png"
+    },
+    "keeper_lamp_halo": {
+      "file": "assets/art/g1/gate/keeper_lamp_halo.png",
+      "label": "灯侧暖光",
+      "source": "assets/art/g1/gate/keeper_lamp_halo.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        84,
+        56
+      ],
+      "cell": [
+        84,
+        56
+      ],
+      "frames": 1,
+      "anchor": [
+        42,
+        17
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        56
+      ],
+      "sha256": "b02c21b65cf07d5994ed207fa389297388c477ba561f68459337f7880a12838e",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_halo/keeper_lamp_halo.png"
+    },
+    "keeper_lamp_ground": {
+      "file": "assets/art/g2/graves/keeper_lamp_ground.png",
+      "label": "脚前地光",
+      "source": "assets/art/g2/graves/keeper_lamp_ground.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        126,
+        22
+      ],
+      "cell": [
+        126,
+        22
+      ],
+      "frames": 1,
+      "anchor": [
+        63,
+        11
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        79
+      ],
+      "sha256": "18c752b36db6e4e87b5f3af2ae96fe5798017d946ffc5b5e0ccfbf0c254b3cbb",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分件/keeper_lamp_ground/keeper_lamp_ground.png"
+    },
+    "temple_soul_straw": {
+      "file": "assets/art/g3/street/temple_soul_straw.png",
+      "label": "主角魂列 · 斗笠蓑衣",
+      "source": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_straw/temple_soul_straw_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "57cb21b2b1de90c94aaa739e17622069d084a194de4309d54a049df863e04f6a",
+      "visible_colors": 9,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_straw/temple_soul_straw_sheet.png"
+    },
+    "temple_soul_braid": {
+      "file": "assets/art/g3/street/temple_soul_braid.png",
+      "label": "主角魂列 · 低辫交袖",
+      "source": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_braid/temple_soul_braid_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "a4e42d5431737bdd181d044b5d0f186a666330e36994d813a4fa9fbd255fd3a7",
+      "visible_colors": 8,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_braid/temple_soul_braid_sheet.png"
+    },
+    "temple_soul_basket": {
+      "file": "assets/art/g3/street/temple_soul_basket.png",
+      "label": "主角魂列 · 背篓布帽",
+      "source": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_basket/temple_soul_basket_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "e0ecf74d087f5889a5a2e1e7dd52b0f8a297721d3b472ef181bd7f9632c8b5e8",
+      "visible_colors": 8,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_soul_basket/temple_soul_basket_sheet.png"
+    },
+    "temple_eave_lamp": {
+      "file": "assets/art/g3/street/temple_eave_lamp.png",
+      "label": "檐灯 · 暗火与微明",
+      "source": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_eave_lamp/temple_eave_lamp_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        40,
+        36
+      ],
+      "cell": [
+        20,
+        36
+      ],
+      "frames": 2,
+      "anchor": [
+        10,
+        3
+      ],
+      "source_ms": [
+        800,
+        400
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "80abc68263697767a6f7171ed42637078106bbbd6cfedda9a9ea1756a24e06b6",
+      "visible_colors": 15,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_eave_lamp/temple_eave_lamp_sheet.png"
+    },
+    "temple_street_shops": {
+      "file": "assets/art/g3/street/temple_street_shops.png",
+      "label": "布棚街铺 · 四开间",
+      "source": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_shops/temple_street_shops.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        832,
+        198
+      ],
+      "cell": [
+        832,
+        198
+      ],
+      "frames": 1,
+      "anchor": [
+        416,
+        191
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "45a01dfe784a0a808a897bb256304d4abb06cef1f74b2ad5ea0047893a5bb3d2",
+      "visible_colors": 22,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_shops/temple_street_shops.png"
+    },
+    "temple_gate_back": {
+      "file": "assets/art/g3/street/temple_gate_back.png",
+      "label": "庙门 · 门楣与过道",
+      "source": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_gate_back/temple_gate_back.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        272,
+        212
+      ],
+      "cell": [
+        272,
+        212
+      ],
+      "frames": 1,
+      "anchor": [
+        136,
+        202
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "6130b373887be5ec1a59330572b5ac9775595561220309e7b3cb607d8cd6e7b1",
+      "visible_colors": 24,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_gate_back/temple_gate_back.png"
+    },
+    "temple_gate_post": {
+      "file": "assets/art/g3/street/temple_gate_post.png",
+      "label": "庙门 · 右柱与石狮",
+      "source": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_gate_post/temple_gate_post.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        272,
+        212
+      ],
+      "cell": [
+        272,
+        212
+      ],
+      "frames": 1,
+      "anchor": [
+        136,
+        202
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "6945e366bbad6bea33be050d95e2ece9ca01b52c9f34aa058dca58c3ba057611",
+      "visible_colors": 23,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_gate_post/temple_gate_post.png"
+    },
+    "temple_street_paving": {
+      "file": "assets/art/g3/street/temple_street_paving.png",
+      "label": "青石街面 · 水平镜像接续",
+      "source": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_paving/temple_street_paving.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        768,
+        104
+      ],
+      "cell": [
+        768,
+        104
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        32
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "eed1af217dd0160972f94f895a97af5e83f8f957a1c9e6c02341b9840254b961",
+      "visible_colors": 15,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_paving/temple_street_paving.png"
+    },
+    "temple_street_bough": {
+      "file": "assets/art/g3/street/temple_street_bough.png",
+      "label": "槐枝 · 前景",
+      "source": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_bough/temple_street_bough.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        384,
+        124
+      ],
+      "cell": [
+        384,
+        124
+      ],
+      "frames": 1,
+      "anchor": [
+        192,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "0611365649ddd439c8d361db7d7514ee28d3da39c6549c77cb041cee94f5ad1d",
+      "visible_colors": 5,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/分件/temple_street_bough/temple_street_bough.png"
+    },
+    "road_grasses": {
+      "file": "assets/art/env/roadside/road_grasses.png",
+      "label": "草丛 · 路沿",
+      "source": "assets/art/env/roadside/road_grasses.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        207,
+        41
+      ],
+      "cell": [
+        207,
+        41
+      ],
+      "frames": 1,
+      "anchor": [
+        104,
+        41
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "b2fdc66a15eb6892dd5918ce2a63b2be846a9359fd65e8969bf5ff76b9307d43",
+      "visible_colors": 8,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "assets/art/env/roadside/road_grasses.png"
+    },
+    "night_ridge_02_far": {
+      "file": "assets/art/env/parallax/night_ridge_02_far.png",
+      "label": "远山",
+      "source": "assets/art/env/parallax/night_ridge_02_far.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        1280,
+        384
+      ],
+      "cell": [
+        1280,
+        384
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "419349fc6521862e7354a14265cd3cae2b1c140aabe77650a498132d5f457170",
+      "visible_colors": 7,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "assets/art/env/parallax/night_ridge_02_far.png"
+    },
+    "night_ridge_01_mid": {
+      "file": "assets/art/env/parallax/night_ridge_01_mid.png",
+      "label": "中景山影",
+      "source": "assets/art/env/parallax/night_ridge_01_mid.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        1280,
+        384
+      ],
+      "cell": [
+        1280,
+        384
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "2b80d25df7cc076825946ff363f40ffb1d6a3fc891f5edb3be5068343708da16",
+      "visible_colors": 9,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "assets/art/env/parallax/night_ridge_01_mid.png"
+    },
+    "night_ridge_00_woods": {
+      "file": "assets/art/env/parallax/night_ridge_00_woods.png",
+      "label": "近林",
+      "source": "assets/art/env/parallax/night_ridge_00_woods.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        1280,
+        384
+      ],
+      "cell": [
+        1280,
+        384
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "3c2f28232bd37b7edc9ecbfb3e1f4b71011e294fbc784bfec17626e153985158",
+      "visible_colors": 9,
+      "outside_D09": 0,
+      "mirrored_here": false,
+      "original": "assets/art/env/parallax/night_ridge_00_woods.png"
+    },
+    "sky": {
+      "file": "assets/art/g3/street/sky.png",
+      "label": "月夜底图",
+      "source": "docs/assets/art/源文件/D批-庙前街三队候行-v0.0.1/环境/ch03_sc04_temple_street_sky.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "c6fbaf1c0632993b2d329468e043772dd48720c3a25382bcb7a5ae0b88020104",
+      "visible_colors": 15,
+      "outside_D09": 0
+    }
+  },
+  "verification": {
+    "inputs": 42,
+    "samples": 6000,
+    "hz": 60,
+    "renderer": "OpenGL compatibility",
+    "release": "两档同机位逐步核对到达、候行、过门、灯握点和队尾。更换前队后第二队起步相差 13 步。"
+  },
+  "takes": {
+    "720": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          0,
+          1,
+          true
+        ],
+        [
+          0,
+          3,
+          1,
+          false
+        ],
+        [
+          1,
+          0,
+          2,
+          true
+        ],
+        [
+          1,
+          3,
+          2,
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 250,
+          "id": "ch03_sc04_temple_street_procession",
+          "samples": {
+            "0000": 0,
+            "0070": 70,
+            "0154": 154,
+            "0241": 241,
+            "0279": 279,
+            "0309": 309,
+            "0341": 341,
+            "0419": 419,
+            "0486": 486,
+            "0510": 510,
+            "0537": 537,
+            "0550": 550,
+            "0634": 634,
+            "0708": 708,
+            "0758": 758,
+            "0770": 770,
+            "0843": 843,
+            "0907": 907,
+            "0940": 940,
+            "0963": 963,
+            "1012": 1012,
+            "1100": 1100,
+            "1189": 1189,
+            "1260": 1260,
+            "1333": 1333,
+            "1400": 1400
+          },
+          "ticks": 1500
+        },
+        {
+          "count": 250,
+          "id": "ch03_sc04_temple_street_alternate",
+          "samples": {
+            "0000": 0,
+            "0070": 70,
+            "0154": 154,
+            "0241": 241,
+            "0279": 279,
+            "0309": 309,
+            "0341": 341,
+            "0419": 419,
+            "0486": 486,
+            "0510": 510,
+            "0537": 537,
+            "0550": 550,
+            "0634": 634,
+            "0708": 708,
+            "0758": 758,
+            "0770": 770,
+            "0843": 843,
+            "0907": 907,
+            "0940": 940,
+            "0963": 963,
+            "1012": 1012,
+            "1100": 1100,
+            "1189": 1189,
+            "1260": 1260,
+            "1333": 1333,
+            "1400": 1400
+          },
+          "ticks": 1500
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1280.0,
+        720.0
+      ]
+    },
+    "1080": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          0,
+          1,
+          true
+        ],
+        [
+          0,
+          3,
+          1,
+          false
+        ],
+        [
+          1,
+          0,
+          2,
+          true
+        ],
+        [
+          1,
+          3,
+          2,
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 250,
+          "id": "ch03_sc04_temple_street_procession",
+          "samples": {
+            "0000": 0,
+            "0070": 70,
+            "0154": 154,
+            "0241": 241,
+            "0279": 279,
+            "0309": 309,
+            "0341": 341,
+            "0419": 419,
+            "0486": 486,
+            "0510": 510,
+            "0537": 537,
+            "0550": 550,
+            "0634": 634,
+            "0708": 708,
+            "0758": 758,
+            "0770": 770,
+            "0843": 843,
+            "0907": 907,
+            "0940": 940,
+            "0963": 963,
+            "1012": 1012,
+            "1100": 1100,
+            "1189": 1189,
+            "1260": 1260,
+            "1333": 1333,
+            "1400": 1400
+          },
+          "ticks": 1500
+        },
+        {
+          "count": 250,
+          "id": "ch03_sc04_temple_street_alternate",
+          "samples": {
+            "0000": 0,
+            "0070": 70,
+            "0154": 154,
+            "0241": 241,
+            "0279": 279,
+            "0309": 309,
+            "0341": 341,
+            "0419": 419,
+            "0486": 486,
+            "0510": 510,
+            "0537": 537,
+            "0550": 550,
+            "0634": 634,
+            "0708": 708,
+            "0758": 758,
+            "0770": 770,
+            "0843": 843,
+            "0907": 907,
+            "0940": 940,
+            "0963": 963,
+            "1012": 1012,
+            "1100": 1100,
+            "1189": 1189,
+            "1260": 1260,
+            "1333": 1333,
+            "1400": 1400
+          },
+          "ticks": 1500
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1920.0,
+        1080.0
+      ]
+    }
+  },
+  "exports": {
+    "fps": 10,
+    "frames": [
+      250,
+      250
+    ],
+    "seconds": [
+      25,
+      25
+    ],
+    "audio": false,
+    "notes": "上下同步回放两次实机，无跳切。上为老人，下为年轻人先到。",
+    "board": [
+      [
+        309,
+        550,
+        758
+      ],
+      [
+        309,
+        550,
+        758
+      ]
+    ],
+    "detail_1080p_2x": {
+      "3-4_庙前街_老人先到_T309_x1360": [
+        1360,
+        685,
+        400,
+        312
+      ],
+      "3-4_庙前街_老人先到_T309_x822": [
+        822,
+        685,
+        400,
+        312
+      ],
+      "3-4_庙前街_老人先到_T309_x262": [
+        262,
+        685,
+        400,
+        312
+      ],
+      "3-4_庙前街_老人先到_T486_x1450": [
+        1450,
+        685,
+        400,
+        312
+      ],
+      "3-4_庙前街_老人先到_T907_x1190": [
+        1190,
+        685,
+        400,
+        312
+      ],
+      "3-4_庙前街_老人先到_T1333_x854": [
+        854,
+        685,
+        400,
+        312
+      ]
+    }
+  },
+  "media": {
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/G3_庙前街_三队候行实机对照.png": {
+      "sha256": "28a143801e36e5be9f7d02e22f3b3f4288ee9773ad97802965265ca0dc41e9bc",
+      "bytes": 888666,
+      "size": [
+        2040,
+        1069
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/G3_庙前街_手灯与过柱实机局部.png": {
+      "sha256": "ef08eda77ba7c4e646e76589dc17f651724fae7d523d6cfff2d92e58fbf6d5b9",
+      "bytes": 289385,
+      "size": [
+        2520,
+        1597
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/动图/3-4_庙前街_年轻人先到_实机全幅_六角灯先行.gif": {
+      "sha256": "edcd93e6fc32e8ebaf549762e936c490de4306c68bdf8133ae5c9afa91780c67",
+      "bytes": 29656183,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 250,
+      "seconds": 25.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/动图/3-4_庙前街_老人先到_实机全幅_旧方灯先行.gif": {
+      "sha256": "1d610172529ae13a05981f6dbbf7ebfa78a6085f0c3f81b6496c9e01cd25ac22",
+      "bytes": 29440266,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 250,
+      "seconds": 25.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/动图/G3_庙前街_三队候行同步实机.gif": {
+      "sha256": "ebf0ff848001ef09a07620546939d75119abe8e7bbfbfbc3e778991c9df7fb2c",
+      "bytes": 24445500,
+      "size": [
+        768,
+        868
+      ],
+      "frames": 250,
+      "seconds": 25.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0000_1080p.png": {
+      "sha256": "6e0140b2095a1a6b8fde65acf894e8652e1c8b66349746892de754151ca76703",
+      "bytes": 401006,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0070_1080p.png": {
+      "sha256": "19fc92073bfafc1c4e37750c08627167d1a7edae9ba0291a528ce81c7c3137dc",
+      "bytes": 406418,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0154_1080p.png": {
+      "sha256": "83094ca8bca8df6e1b4b4fc27b1a06adc425daabd2954bb44f363218f308f32b",
+      "bytes": 411466,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0241_1080p.png": {
+      "sha256": "9dfb5667c4729a8254a7497253c0f0acc9f1d45db225d89434cf04088a308d02",
+      "bytes": 412399,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0279_1080p.png": {
+      "sha256": "5f357c1ed43d093aaf4ab045045c45d5072224f0f20037736e458fc635dc0d10",
+      "bytes": 423705,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0309_1080p.png": {
+      "sha256": "a616f98394fa51f7119b2b35ffc9080ec07f7dc15c1638ce930ea6c9c0be6817",
+      "bytes": 423419,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0341_1080p.png": {
+      "sha256": "4516fde2930540f3fb17ad3aa64df357607624d8038e8e8c9ca611ef160de9b7",
+      "bytes": 421656,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0419_1080p.png": {
+      "sha256": "168abd1513ff70ca3c522f5ddfa22159c5d85d7f7ef35b848f038c666fa9b325",
+      "bytes": 403909,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0486_1080p.png": {
+      "sha256": "688071e02309c03fc1fdb095a2dbf83cd229aef3114cd0bfe063662954159fb3",
+      "bytes": 396892,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0510_1080p.png": {
+      "sha256": "d8b32a06c7267054dc03f4508be680533f2a1da81d2b6b15ccdfa44aff7a2d70",
+      "bytes": 396440,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0537_1080p.png": {
+      "sha256": "a8daefdd4d9f0056ee8036b19bf57b7a3c6529a34c53ce425dc055d3438de1fe",
+      "bytes": 398189,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0550_1080p.png": {
+      "sha256": "94d54a386dbf7caa1c02c0971122bafffe0fed89a8fa3c3817cf65b50175f4b5",
+      "bytes": 396824,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0634_1080p.png": {
+      "sha256": "425f9515ba86c34615d8cb8fa497cf2ebcb0cc80b2c06049745477cf3e10fbcb",
+      "bytes": 395459,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0708_1080p.png": {
+      "sha256": "a3d0841136b92f95c0ba4e2e61588683e798f6b586f9891e255f200c4c178425",
+      "bytes": 399411,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0758_1080p.png": {
+      "sha256": "0cc80849de40086c5bf03619df8f739800147d7f565d459c7f7dec99ded48cd8",
+      "bytes": 396353,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0770_1080p.png": {
+      "sha256": "f911f3c6be41d6f2eab57f2709b2129e69c68e0e54853eb0cae63fc83c4335c9",
+      "bytes": 389040,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0843_1080p.png": {
+      "sha256": "6daa2f27c2ce8d2f1782b4f4495b618e0e20470cb3d07b98eb0951e1c92af5ec",
+      "bytes": 372445,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0907_1080p.png": {
+      "sha256": "653d72e70f6b47044ac49fd8e48e89359354dcd0a94fa01fb3bdf2d03bce6edd",
+      "bytes": 359627,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0940_1080p.png": {
+      "sha256": "397fdc4d974b4f771f4cdc2607035406fa0425a6639f5a5212669412427e6185",
+      "bytes": 356965,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T0963_1080p.png": {
+      "sha256": "29ebba848f4351df8501c9a6e040720bd8c29cfab7787a690260cae91f4ece02",
+      "bytes": 356663,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T1012_1080p.png": {
+      "sha256": "1fffa23686e5455144f13c72c0e2e071fd7e151bedccacf7cf5131c4ecc42ddb",
+      "bytes": 359729,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T1100_1080p.png": {
+      "sha256": "1fae13388e2441ce679a376f39ac8d0cb1aee97556528b5a482135ae6ca0f803",
+      "bytes": 357832,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T1189_1080p.png": {
+      "sha256": "9d6c88b2fef80f17a1ea34143072948866ab5bc3f712bfc42e4badd27b9aad94",
+      "bytes": 359337,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T1260_1080p.png": {
+      "sha256": "d3b04874b36521c8079a3f4927fb0bcece3854af470df4b09043dd154ca0316c",
+      "bytes": 344543,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T1333_1080p.png": {
+      "sha256": "bad2840c9d4ced678aecbddd5b3b2d572b6bb943f6b8e0aca983422f699a9909",
+      "bytes": 332746,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_年轻人先到_T1400_1080p.png": {
+      "sha256": "3f650dc5a7c768dcfa51c3664aa007dabf197ca358c597bd3bdf2238b12ec1b6",
+      "bytes": 329984,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0000_1080p.png": {
+      "sha256": "70c231643b0b6b7029c2b825611f1cdc2955c862d093dfbc4823b4e32025f568",
+      "bytes": 402207,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0070_1080p.png": {
+      "sha256": "3edfc32009a7eb986e9caceb035023f49c2289e81c3ad28fcfdebff8ec48bfc8",
+      "bytes": 406096,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0154_1080p.png": {
+      "sha256": "c1ee3c4f85cc66e60535e0f4c3c994f0b80a63f84f011350edd45c697bf3ad50",
+      "bytes": 411603,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0241_1080p.png": {
+      "sha256": "28ae771dc13a635877fd9804995d0c7db9ce7404c426ab4754986185f7f255df",
+      "bytes": 415634,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0279_1080p.png": {
+      "sha256": "ba2e9a5b5671803b18f677e197742cf77c62922b50008fedb4dd1f4d1fc36f56",
+      "bytes": 425184,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0309_1080p.png": {
+      "sha256": "55a88824c97e6dc3b5206c3340605c80145f79953a9814b86c30036bbeca38cd",
+      "bytes": 424152,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0341_1080p.png": {
+      "sha256": "deb0dd52d65ed56cd0eeb0a984558d073d15c019b98966130ad1806556fddee2",
+      "bytes": 424522,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0419_1080p.png": {
+      "sha256": "7c46b26693f93069438973adbb6c71a80970265dda3af5a92d52eef4d6b46027",
+      "bytes": 407973,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0486_1080p.png": {
+      "sha256": "185cc2c903558ea493c8beca7839321a24a98f4f33755e3e36ef88e2aabf01cb",
+      "bytes": 401665,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0510_1080p.png": {
+      "sha256": "621ca80ba3a1689918553da56fdbcb61b803f5faed76bea36962b678a3019fa2",
+      "bytes": 399029,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0537_1080p.png": {
+      "sha256": "4fe0713191a72502ade5dc1eb54817b08125e4e2fff9c6ba8f561a714867c17f",
+      "bytes": 399497,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0550_1080p.png": {
+      "sha256": "13f97b930d5704f9f5aacfa147b0f2295a1907bd13be4d03bb4bb3c955296e05",
+      "bytes": 399350,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0634_1080p.png": {
+      "sha256": "86231fd6bd012f631038140c71fd00fdce38cf66383b2bb0dd2772ea4c51341c",
+      "bytes": 396122,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0708_1080p.png": {
+      "sha256": "b0a6e899e3260379de83d085756dec2c93e887da064f0a791a556f588e8ef54e",
+      "bytes": 399281,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0758_1080p.png": {
+      "sha256": "a53e1f7823809365e9d1b13bac33bb1534e31bacc8046586e79f16514ef414df",
+      "bytes": 399005,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0770_1080p.png": {
+      "sha256": "ec86d93daf4b8e9a6d9088651ac25e569f207b5261b3df055e908cf03e9397ea",
+      "bytes": 394990,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0843_1080p.png": {
+      "sha256": "ecd407aeac56d026411f15efbb137d4b2ec1ab687734b2a9adcd36fcea83ff97",
+      "bytes": 371540,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0907_1080p.png": {
+      "sha256": "52052a8a1deb003a22cc6912c70a41cfed4178dd9f798d56113d922b6af0bdb8",
+      "bytes": 359391,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0940_1080p.png": {
+      "sha256": "397fdc4d974b4f771f4cdc2607035406fa0425a6639f5a5212669412427e6185",
+      "bytes": 356965,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T0963_1080p.png": {
+      "sha256": "29ebba848f4351df8501c9a6e040720bd8c29cfab7787a690260cae91f4ece02",
+      "bytes": 356663,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T1012_1080p.png": {
+      "sha256": "1fffa23686e5455144f13c72c0e2e071fd7e151bedccacf7cf5131c4ecc42ddb",
+      "bytes": 359729,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T1100_1080p.png": {
+      "sha256": "1fae13388e2441ce679a376f39ac8d0cb1aee97556528b5a482135ae6ca0f803",
+      "bytes": 357832,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T1189_1080p.png": {
+      "sha256": "9d6c88b2fef80f17a1ea34143072948866ab5bc3f712bfc42e4badd27b9aad94",
+      "bytes": 359337,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T1260_1080p.png": {
+      "sha256": "d3b04874b36521c8079a3f4927fb0bcece3854af470df4b09043dd154ca0316c",
+      "bytes": 344543,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T1333_1080p.png": {
+      "sha256": "bad2840c9d4ced678aecbddd5b3b2d572b6bb943f6b8e0aca983422f699a9909",
+      "bytes": 332746,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-1080p/3-4_庙前街_老人先到_T1400_1080p.png": {
+      "sha256": "3f650dc5a7c768dcfa51c3664aa007dabf197ca358c597bd3bdf2238b12ec1b6",
+      "bytes": 329984,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0000_720p.png": {
+      "sha256": "4a73ecea1c8a4e69928388a47cdefe0f053f4d9c1fe0bb2e3d0d615093439113",
+      "bytes": 336777,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0070_720p.png": {
+      "sha256": "398fd6caf95d51575a6af9593458bd7825cf96e75e5f831c08e188902bdb16ca",
+      "bytes": 340476,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0154_720p.png": {
+      "sha256": "e004f16601183b1b47d26d99e0c434b4c9025ded1f5fe2e98fe900013117a82c",
+      "bytes": 345298,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0241_720p.png": {
+      "sha256": "4b90064037fb9a4adc9dcce10beac8a720203aa89c1d1266e6955728b27b795a",
+      "bytes": 345489,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0279_720p.png": {
+      "sha256": "bdf5096877025a59ad218982cd3e622477bf737d7b63de474eec585477d14f31",
+      "bytes": 350337,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0309_720p.png": {
+      "sha256": "77229933e686af31cd068db5d1f76d8794218ba970814308ee5dadafb9fe331d",
+      "bytes": 348986,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0341_720p.png": {
+      "sha256": "d174e01b205f62d82b6ee7717b689995f1683270e8edb886c2255f78444cc7cb",
+      "bytes": 350118,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0419_720p.png": {
+      "sha256": "def521cf3c6cc6f0dcf136136173bc3af2e38198f2d81672329f7759c59dc0d7",
+      "bytes": 337436,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0486_720p.png": {
+      "sha256": "2c3e95cf199ddfd46f3b70a77e442d9afb5e487c7b4f1c31fda12fc1e19721f8",
+      "bytes": 330490,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0510_720p.png": {
+      "sha256": "7387707a19819c52a6951262c278fc4ed10cb18dfa93bc0be86a73d4e50e6c4b",
+      "bytes": 330011,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0537_720p.png": {
+      "sha256": "91baa7e2fa31e2ac1ccb71a1e326add2ea6bec92832150bcf953f5f8b7b85d29",
+      "bytes": 331329,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0550_720p.png": {
+      "sha256": "9cff6eb16658cbff8a8e51dab77cd2de3bfcc2647cb5cdd6b3d54952cd24b9a1",
+      "bytes": 330450,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0634_720p.png": {
+      "sha256": "863921d9320b3d428046c182052f3432d8f82e03957382d59dbad17cad3e6b06",
+      "bytes": 329589,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0708_720p.png": {
+      "sha256": "7184e1f7ab6321d8f9e33f557b3e6f3a4a0f177ef9840dd5107a020b685824ec",
+      "bytes": 332492,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0758_720p.png": {
+      "sha256": "b2753d5b07137bbbda61a6687c011f31e3c592a2c24f3e236a41519930c7fb0a",
+      "bytes": 331613,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0770_720p.png": {
+      "sha256": "6910ca88bae21cf3e6257bcd93699fe206edcd0f298df9d97db9d22616900801",
+      "bytes": 327520,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0843_720p.png": {
+      "sha256": "cb3aa500f4c9c8da02c36a16ff94c111b97d277d5f84d57272791bceab76dfa7",
+      "bytes": 314568,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0907_720p.png": {
+      "sha256": "50d3711a6a91ff18961f413efee0d0ed6126996abf502fb154f9404367c9a144",
+      "bytes": 304738,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0940_720p.png": {
+      "sha256": "720d7e81b2fecf5f30d4f908855d9a78db75ac3548f1c737eb8d7fb53f62b449",
+      "bytes": 302532,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T0963_720p.png": {
+      "sha256": "29b58065b5b8c05f0004b46f0c194ff9a8497e29961201c7aee1f308d7e4ae54",
+      "bytes": 302577,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T1012_720p.png": {
+      "sha256": "8e908cceb4357f5db24d13e3978504d9377f3bc18eb67dc1abe77373db6bbf79",
+      "bytes": 302900,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T1100_720p.png": {
+      "sha256": "8893cfa58352cc03ebfb173abd326f6b0149e0df91ad8f5cdf145ad18cd38235",
+      "bytes": 302461,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T1189_720p.png": {
+      "sha256": "cc8d9ab7b94d0a387dc9b01daac07a7e4b5ee4891e40cc6b5588361523bdd2c4",
+      "bytes": 301405,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T1260_720p.png": {
+      "sha256": "6cf1a9f29142d147e7751746cc548b5494bd99f2017e13c0ffe9a51f119d70af",
+      "bytes": 291344,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T1333_720p.png": {
+      "sha256": "75c433e66e1dc6d84a21ca1e9e158eaa5f7bf3232fcf9c5a6866968b2c2aca98",
+      "bytes": 282578,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_年轻人先到_T1400_720p.png": {
+      "sha256": "d3e3c704fbcf5388a66a5ad2c4647281a61e075a8c86c2eb1dc1746d773a3fa5",
+      "bytes": 279997,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0000_720p.png": {
+      "sha256": "942bd35c2a7d290e729a694f6725d628cb0459226416f7083439fc3dbcdab844",
+      "bytes": 337342,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0070_720p.png": {
+      "sha256": "67dc5fd0e1f76ed2992318ccb513b56bfe388cf60d0999cbf9a720785273b0a0",
+      "bytes": 340150,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0154_720p.png": {
+      "sha256": "72a89c6827983e9a8c1bd62ef0f65ccca04982a9c719e107157ad366fcc85e68",
+      "bytes": 345704,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0241_720p.png": {
+      "sha256": "4ec5c630a0240f8e21826bf950863f5e5a38548fb52af389615b5e7eaa57c27e",
+      "bytes": 346787,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0279_720p.png": {
+      "sha256": "5f71b8c6a94491dc5ffb0bc0a141a359da57159e35225d79495e468b8aba914d",
+      "bytes": 352005,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0309_720p.png": {
+      "sha256": "0ec2ffd85da8eb3512ba1e4cea9b6910acce47c3d9f3b1507b32fdf56b8f7d78",
+      "bytes": 350805,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0341_720p.png": {
+      "sha256": "c91f4f0b44d7964e7ca9892849b979ab58fe82798aafc8b0f7399460a9d7850c",
+      "bytes": 351262,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0419_720p.png": {
+      "sha256": "b40e9fa07206c55abdc5b3c76dbba33e990a9bd3e30b730cb399ced00d8d88d0",
+      "bytes": 339529,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0486_720p.png": {
+      "sha256": "2f607d4cd592b4ed8a02509c25d49d57f9c99c61c26601b21e485f7ce5104981",
+      "bytes": 333420,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0510_720p.png": {
+      "sha256": "a266d647ea90f4f4287b490a2601a71c7851c5798f33e931ab28c18c7a9856af",
+      "bytes": 331292,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0537_720p.png": {
+      "sha256": "b81e42b9665a5dc9c056ef05c6f7dc9408c99f4ed25708392aba13ef68ac38eb",
+      "bytes": 331059,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0550_720p.png": {
+      "sha256": "1a166ef7786f160b0ff1e1ab85ef084432caaeea786c631a5a812b87b0e1c791",
+      "bytes": 332624,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0634_720p.png": {
+      "sha256": "23bc1780015ded12911308f570c73ff7623f966f463d4c3f75e773d506ac4e57",
+      "bytes": 328827,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0708_720p.png": {
+      "sha256": "e9bc180dfb69e20b0d6fd7997655bb5aee127b1002ccb9d66609bf7aa762d5de",
+      "bytes": 330521,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0758_720p.png": {
+      "sha256": "919a311ee6f7476b90731f0a8c2a63e26ba8b3cef3428a653d5d547349757104",
+      "bytes": 332172,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0770_720p.png": {
+      "sha256": "76f9075a38d6f5cb6553636deb939e76732ab1925d1dfc7dc7b477a1fc01b9ef",
+      "bytes": 331314,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0843_720p.png": {
+      "sha256": "fcc4b0483aad83e4b383a9beeafd5e202255881ece3d71163aba42cb49df18d3",
+      "bytes": 313875,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0907_720p.png": {
+      "sha256": "fd54c468f2e558e6a1188d02c81576d151be6119fa7f9bad2974873897805c8d",
+      "bytes": 304904,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0940_720p.png": {
+      "sha256": "720d7e81b2fecf5f30d4f908855d9a78db75ac3548f1c737eb8d7fb53f62b449",
+      "bytes": 302532,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T0963_720p.png": {
+      "sha256": "29b58065b5b8c05f0004b46f0c194ff9a8497e29961201c7aee1f308d7e4ae54",
+      "bytes": 302577,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T1012_720p.png": {
+      "sha256": "8e908cceb4357f5db24d13e3978504d9377f3bc18eb67dc1abe77373db6bbf79",
+      "bytes": 302900,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T1100_720p.png": {
+      "sha256": "8893cfa58352cc03ebfb173abd326f6b0149e0df91ad8f5cdf145ad18cd38235",
+      "bytes": 302461,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T1189_720p.png": {
+      "sha256": "cc8d9ab7b94d0a387dc9b01daac07a7e4b5ee4891e40cc6b5588361523bdd2c4",
+      "bytes": 301405,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T1260_720p.png": {
+      "sha256": "6cf1a9f29142d147e7751746cc548b5494bd99f2017e13c0ffe9a51f119d70af",
+      "bytes": 291344,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T1333_720p.png": {
+      "sha256": "75c433e66e1dc6d84a21ca1e9e158eaa5f7bf3232fcf9c5a6866968b2c2aca98",
+      "bytes": 282578,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/实机-720p/3-4_庙前街_老人先到_T1400_720p.png": {
+      "sha256": "d3e3c704fbcf5388a66a5ad2c4647281a61e075a8c86c2eb1dc1746d773a3fa5",
+      "bytes": 279997,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/录屏/3-4_庙前街_年轻人先到_实机全幅_1080p.mp4": {
+      "sha256": "5f8fae65e19976ef06faf8f09dea8bc5ef0f69e32576773bb40f613ee6de3b5f",
+      "bytes": 16889958,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 250,
+      "seconds": 25.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/录屏/3-4_庙前街_年轻人先到_实机全幅_720p.mp4": {
+      "sha256": "7e8e063cd44e28ad72b1096504e0067825a1b65cd41e0a108cbc3419087c0035",
+      "bytes": 11736904,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 250,
+      "seconds": 25.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/录屏/3-4_庙前街_老人先到_实机全幅_1080p.mp4": {
+      "sha256": "10af794aa89f591bb439c39a0539a2f7299e29b42b5d2960b69866268ce5c233",
+      "bytes": 17015909,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 250,
+      "seconds": 25.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-庙前街实机-v0.0.1/录屏/3-4_庙前街_老人先到_实机全幅_720p.mp4": {
+      "sha256": "f52cbb5bc045bddc695b9608e269ae91c9c2b63d61ca20c4e065abc30e9aa6df",
+      "bytes": 11548949,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 250,
+      "seconds": 25.0,
+      "fps": 10,
+      "audio": false
+    }
+  },
+  "runtime": {
+    "assets/art/g3/street/sky.png": "c6fbaf1c0632993b2d329468e043772dd48720c3a25382bcb7a5ae0b88020104",
+    "assets/art/g3/street/sky.png.import": "c246b970bfd8c765bfe6538bc3982b87ea815b61f240ff902fdcf9c0dd1d9754",
+    "assets/art/g3/street/temple_eave_lamp.png": "80abc68263697767a6f7171ed42637078106bbbd6cfedda9a9ea1756a24e06b6",
+    "assets/art/g3/street/temple_eave_lamp.png.import": "d97efdd0d0b23d9a56db7c8a1eb4a104e9b1b44601de6b3699bcc21a23b65e51",
+    "assets/art/g3/street/temple_gate_back.png": "6130b373887be5ec1a59330572b5ac9775595561220309e7b3cb607d8cd6e7b1",
+    "assets/art/g3/street/temple_gate_back.png.import": "286a60ad4557032517c4c05e34aa813bcff573a3b6bc924c382c160b14ceef35",
+    "assets/art/g3/street/temple_gate_post.png": "6945e366bbad6bea33be050d95e2ece9ca01b52c9f34aa058dca58c3ba057611",
+    "assets/art/g3/street/temple_gate_post.png.import": "ed971d74fc792de9740a6d1a21890edbb7133f0a3b15e892ac1f1730bf80b0a6",
+    "assets/art/g3/street/temple_keeper_idle.png": "97bf224d3b6b6ca86b8cabded6e4f4e7f6d99c5be6ba841d8e16f12202e3f4ca",
+    "assets/art/g3/street/temple_keeper_idle.png.import": "0e0e0173775e805582ad3859b4b4406b65314ac8878c2b1403e57014999ac18d",
+    "assets/art/g3/street/temple_keeper_walk.png": "77127b9c662ee1846ba94b111c0ad6fff0fad69f8bda5709d88dce4966255e08",
+    "assets/art/g3/street/temple_keeper_walk.png.import": "17fcef4031c8a0dfe07fcedc8dd6470a4cf9debba449efc6ed1fd8520bd4f11f",
+    "assets/art/g3/street/temple_soul_basket.png": "e0ecf74d087f5889a5a2e1e7dd52b0f8a297721d3b472ef181bd7f9632c8b5e8",
+    "assets/art/g3/street/temple_soul_basket.png.import": "ae1793f1bd614369e26e3aeda6d8064b59e720683017efe442c4f6cdadc8d33f",
+    "assets/art/g3/street/temple_soul_braid.png": "a4e42d5431737bdd181d044b5d0f186a666330e36994d813a4fa9fbd255fd3a7",
+    "assets/art/g3/street/temple_soul_braid.png.import": "ebcc6c35d8f7146b5cb9923b822930b04967447ee224067eeb4dec3485cf24b1",
+    "assets/art/g3/street/temple_soul_straw.png": "57cb21b2b1de90c94aaa739e17622069d084a194de4309d54a049df863e04f6a",
+    "assets/art/g3/street/temple_soul_straw.png.import": "dac6a4f4726a728abebe76bd67fa49d5fd8225c6aa9d47536a3d90ec7e8306e8",
+    "assets/art/g3/street/temple_street_bough.png": "0611365649ddd439c8d361db7d7514ee28d3da39c6549c77cb041cee94f5ad1d",
+    "assets/art/g3/street/temple_street_bough.png.import": "97eed60b3d118dffad43d065c86a74ef9761c62d7111ae533829e224ffde800f",
+    "assets/art/g3/street/temple_street_paving.png": "eed1af217dd0160972f94f895a97af5e83f8f957a1c9e6c02341b9840254b961",
+    "assets/art/g3/street/temple_street_paving.png.import": "823eee40400a1fbf4395865011f2c5d9ba1c2f6824150c43d9605729bd0f292f",
+    "assets/art/g3/street/temple_street_shops.png": "45a01dfe784a0a808a897bb256304d4abb06cef1f74b2ad5ea0047893a5bb3d2",
+    "assets/art/g3/street/temple_street_shops.png.import": "aa4ed6e0f618c1d4d01c854054c055835c5582ccda626dbb26c1a68e0d404dce",
+    "scenes/level/g3/street/ch03_sc04_temple_street.tscn": "f57474960b66bf21e55df0d4623a136b12757c3b3f82c91f0baa143e8979cccc",
+    "scripts/level/g3/street/line.gd": "eca8e563d8f112f7cf47426c13e7789ef6aab6b6b204ded9acd7f9d9e702ebb0",
+    "scripts/level/g3/street/line.gd.uid": "f3dfa25624c9d1f574a9a5002175af4de5146101da045f440fc1daa831e8da49",
+    "scripts/level/g3/street/post.gdshader": "7c33cb98bdeef6036b604e0256f425a8e30bbcc9825677a20cd660e19973d2c2",
+    "scripts/level/g3/street/post.gdshader.uid": "b0da5d40ac36bd0c269f670a155f5d6ddf144485893c76c13862b14329989419",
+    "scripts/level/g3/street/street.gd": "869c6a1a89ec04940cf5a4f6426bfb76164b6aeeadd2fbea65856bc05688ad98",
+    "scripts/level/g3/street/street.gd.uid": "768807d0598ee2bb631f742549032c00a271f786e44eb0619810d2137438a4b2"
+  }
+}
