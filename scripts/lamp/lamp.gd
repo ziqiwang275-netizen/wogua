@@ -37,6 +37,16 @@ var flame_blue := false  ## 灯焰是否转青
 ## 光锥与点光按同一比例衰减，判定方（纸人 / 拦路鬼）读 effective_reach()。
 var light_fade := 0.0
 
+## --- 灯可离手（2026-12-07，D08 §2.2）---
+## placed：灯被放在地上。牵引目标永远是灯，所以放灯后魂留在光域里，人可以走开。
+## knocked：被鬼撞翻。光域消失、魂失去牵引，人要跑回去扶灯（LAMP_RECOVER_TIME）。
+## base_y：灯的「落脚高度」——在手时由 Player 每帧写入脚底 y，放在地上时是放置面 y。
+## 魂用它判断「灯是否还在地面高度」：相差超过 LEAD_GROUND_TOL 即牵引失效。
+var placed := false
+var knocked := false
+var base_y := 0.0
+var _cone_dir := 1.0  ## 光锥朝向缓存：放灯后不再跟随玩家朝向
+
 var _base_energy := 1.0  ## 油量档位决定的基准亮度，fade 在它之上做乘法
 
 @onready var _light: PointLight2D = $Light
@@ -75,6 +85,11 @@ func add_oil(amount: float) -> void:
 	_set_oil(oil + amount)
 
 
+## 复活 / 读档时直接设定油量（Level 用）
+func set_oil(value: float) -> void:
+	_set_oil(value)
+
+
 ## 强制扣油（魂魄从屋里出来的代价）：油不足也照扣，扣到 0 为止
 func drain(amount: float) -> void:
 	if amount <= 0.0:
@@ -82,9 +97,60 @@ func drain(amount: float) -> void:
 	_set_oil(oil - amount)
 
 
-## 光锥朝向（1 = 右，-1 = 左）；只翻转锥体，不移动灯位
+## 光锥朝向（1 = 右，-1 = 左）；只翻转锥体，不移动灯位。放灯后朝向冻结。
 func set_facing(dir: float) -> void:
-	_cone.scale.x = -1.0 if dir < 0.0 else 1.0
+	_cone_dir = -1.0 if dir < 0.0 else 1.0
+	if placed:
+		return
+	_cone.scale.x = _cone_dir
+
+
+## 放在地上：灯脱离玩家，固定在 pos（世界坐标），光锥改成一个圆形光域。
+## ground_y 是放置面的高度：魂靠它判断灯是否还在地面高度（放在平台上魂够不着）。
+## top_level 让它不再跟随 Player 的位移；提灯时再关掉。
+func place_at(pos: Vector2, ground_y: float) -> void:
+	placed = true
+	knocked = false
+	top_level = true
+	global_position = pos
+	base_y = ground_y
+	_refresh()
+
+
+## 提灯：回到玩家手上（Player 随后用 _apply_side 复位局部坐标）。
+func pickup() -> void:
+	placed = false
+	knocked = false
+	top_level = false
+	_refresh()
+
+
+## 被鬼撞翻：光域消失。灯油照常流逝，魂立刻失去牵引。
+func knock() -> void:
+	if not placed or knocked:
+		return
+	knocked = true
+	_apply_fade()
+
+
+## 扶起：恢复光域。
+func recover() -> void:
+	if not knocked:
+		return
+	knocked = false
+	_apply_fade()
+
+
+## 某个世界 x 是否被这盏灯照到。放灯后是圆形光域（无方向），在手时仍只照朝向一侧。
+## 判定方（纸人活化、拦路鬼灼退）一律走这里，不要自己拼「距离 + 朝向」。
+func covers(target_x: float) -> bool:
+	if knocked:
+		return false
+	if absf(target_x - global_position.x) > effective_reach():
+		return false
+	if placed:
+		return true
+	return signf(target_x - global_position.x) == signf(_cone_dir)
 
 
 ## 灯焰转青（槐下摇铃的禁忌表现）：只换光色，不改半径、不影响任何判定
@@ -109,9 +175,11 @@ func set_light_fade(value: float) -> void:
 	_apply_fade()
 
 
-## 当前实际照得到的距离：暗区压光按比例收窄。
+## 当前实际照得到的距离：暗区压光按比例收窄；被撞翻时归零。
 ## 判定方（纸人活化、拦路鬼灼退）一律读这个，不要直接读 GameConfig.light_radius。
 func effective_reach() -> float:
+	if knocked:
+		return 0.0
 	return GameConfig.light_radius(oil) * (1.0 - light_fade)
 
 
@@ -119,10 +187,10 @@ func effective_reach() -> float:
 func _apply_fade() -> void:
 	var keep := 1.0 - light_fade
 	_cone.modulate.a = keep
-	_light.energy = _base_energy * keep
+	_light.energy = _base_energy * keep * (0.12 if knocked else 1.0)
 	var on := oil > 0.0 and keep > 0.01
 	_light.visible = on
-	_cone.visible = on
+	_cone.visible = on and not knocked
 
 
 func _set_oil(value: float) -> void:
@@ -143,13 +211,24 @@ func _refresh() -> void:
 	_flame_core.scale = Vector2(fs, fs)
 	_light.texture_scale = r / 128.0
 	_base_energy = 0.85 + 0.22 * float(step)
-	var half := deg_to_rad(CONE_HALF_DEG)
-	_cone.polygon = PackedVector2Array([
-		Vector2.ZERO,
-		Vector2(r * cos(-half), r * sin(-half)),
-		Vector2(r * cos(half), r * sin(half)),
-	])
-	_apply_fade()  # 亮度与可见性统一在 fade 里结算（油尽 / 暗区压光都会走到这里）
+	if placed:
+		# 放灯：光锥改成一个圆形光域（凸 24 边形，无方向）
+		var pts := PackedVector2Array()
+		var n := 24
+		for i in range(n):
+			var a := TAU * float(i) / float(n)
+			pts.append(Vector2(r * cos(a), r * sin(a)))
+		_cone.polygon = pts
+		_cone.scale.x = 1.0
+	else:
+		var half := deg_to_rad(CONE_HALF_DEG)
+		_cone.polygon = PackedVector2Array([
+			Vector2.ZERO,
+			Vector2(r * cos(-half), r * sin(-half)),
+			Vector2(r * cos(half), r * sin(half)),
+		])
+		_cone.scale.x = _cone_dir
+	_apply_fade()  # 亮度与可见性统一在 fade 里结算（油尽 / 暗区压光 / 被撞翻都会走到这里）
 
 
 

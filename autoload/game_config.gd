@@ -37,7 +37,8 @@ var FOLLOW_STOP := 24.0        # P15 魂魄跟随的停靠距离（px）：贴�
 # --- 灯油与时间 ---
 var OIL_INIT := 120.0          # P06 初始灯油
 var OIL_BELL := 8.0            # P07 每次摇铃扣油（固定值）
-var T_LIMIT := 72.0            # P08 单局时间上限（s），唯一时间口径（2026-11-18 两场景版：总行进 6200 px，过场暂停不计时；实测老手 59.8 s，余 12.2 s ≈ 17%；受 D01「60–90 s」约束）
+## 倒计时已于 2026-12-07 按用户指令删除：灯油是唯一时钟，油耗尽 = 天亮 = 整局失败。
+## 旧的 T_LIMIT=72 已移除；任何「已用时间」一律由 Level 自己累加（_elapsed）。
 var OIL_RATE := 1.0            # P09 每秒灯油消耗（暗区外）
 var DARK_OIL_RATE := 3.9       # P17 暗区内每秒灯油消耗（"磨蹭"的代价）
 var FINISH_DELAY := 0.6        # 失败后停画面观察的时长（s），再弹结算面板
@@ -98,6 +99,38 @@ var SOUL_SEND_DWELL := 0.25       # P31 魂在机括前停留多久才算「认�
 # 不能更长：桥前的停立会让拦路鬼/纸人追上来，实测 1.0 s 时老手局多花 4.75 s、20 油（雪崩）
 var BRIDGE_FALL_TIME := 0.35      # P32 桥板落下的时长（s，纯表现，判定在落完那刻）
 
+# --- 跳跃（2026-12-07 按用户指令新增，D08 §2.4）---
+# 沉重型：低跳、重落地、落地必出声。跳跃期间灯离地 → 牵引失效 → 魂冻结，
+# 所以跳跃天然是「离开魂」的动作，不能用来赶路。
+var GRAVITY := 2400.0            # 重力（px/s²）
+var JUMP_V := -820.0              # 起跳初速：最高 140 px，一级平台 120 留 20 px 余量
+var JUMP_CUT := 0.45              # 松手时上升速度乘此系数 → 可变跳高
+var COYOTE := 0.10                # 土狼时间（s）：离开地面后仍可起跳
+var JUMP_BUFFER := 0.12           # 跳跃缓冲（s）：落地前提前按跳也算
+var LAND_STUN_WALK := 0.10        # 走速落地硬直（s）
+var LAND_STUN_SPRINT := 0.14      # 冲刺落地硬直（s）
+var AIR_SPEED_SCALE := 0.9        # 空中水平速度系数：空中不能加速到冲刺
+
+# --- 灯可离手（2026-12-07 按用户指令新增，D08 §2.2 / §2.3）---
+# 牵引目标从「人」改为「灯」。放灯零额外代价：灯油照常随时间流逝。
+var LEAD_GROUND_TOL := 60.0       # 灯的落脚高度与魂所在地面相差超过此值 → 牵引失效
+var LAMP_PICKUP_R := 70.0         # 提灯距离（px）
+var LAMP_RECOVER_TIME := 0.5      # 扶起被撞翻的灯所需时间（s）
+var LAMP_KNOCK_R := 50.0          # 鬼贴到灯这么近就把灯撞翻（px）
+
+# --- 平台三级高度（2026-12-07，D08 §2.5）---
+var STEP_H1 := 120.0              # 一级：单跳可达
+var STEP_H2 := 240.0              # 二级：需一级平台垫脚
+var STEP_H3 := 360.0              # 三级：屋檐 / 牌坊横梁
+
+# --- 篝火与补给（2026-12-07，D08 §2.6 / §2.8）---
+var BONFIRE_OIL_REFILL := 120.0   # 篝火油缸补满量（每座一次性）
+var BONFIRE_RANGE := 80.0         # 点亮 / 补油的距离（px）
+var RESPAWN_FADE := 1.2           # 复活黑场时长（s）
+var LAMP_WICK_OIL := 30.0         # 屋檐灯芯补油
+var OIL_FLASK_OIL := 15.0         # 井底油壶补油
+var WICK_PICKUP_R := 60.0         # 拾取灯芯 / 油壶的距离（px）
+
 
 ## 暗区内的牵引压缩比例：随油位插值（P14）
 func dark_lead_scale(oil: float) -> float:
@@ -125,13 +158,15 @@ func light_radius(oil: float) -> float:
 
 
 ## 一局可安全摇铃的次数（向下取整）；再多一次即灯油归零 → 离散
+## 倒计时删除后不再有「时间预留」，这里按「满油全用来摇铃」计，只作参考。
 func bell_budget() -> int:
-	return int(floor((OIL_INIT - T_LIMIT * OIL_RATE) / OIL_BELL))
+	return int(floor(OIL_INIT / OIL_BELL))
 
 
-# --- 自检（改值后三条必须同时成立） ---
+# --- 自检（改值后必须同时成立） ---
 # 1. V_SOUL > V_WALK → 正常走不掉队        170 > 110  ✓
 # 2. V_SOUL < V_FAST → 冲刺必然拉开距离    170 < 200  ✓
-# 3. bell_budget() > 0 → 存在「再撑一段」空间  (120-72)/8 = 6  ✓
-# 4. V_SLOW < DARK_SOUL_SPEED → 暗区内慢走时距离会缓慢缩小（更安全，但不免费）70 < 80  ✓
-# 5. V_SLOW < V_WALK → 慢走是降速档，不是第四种加速  70 < 110  ✓
+# 3. V_SLOW < DARK_SOUL_SPEED → 暗区内慢走时距离会缓慢缩小  70 < 80  ✓
+# 4. V_SLOW < V_WALK → 慢走是降速档  70 < 110  ✓
+# 5. JUMP_V² / (2·GRAVITY) = 140 → 一级平台 120 留 20 px 余量；二级 240 不可达（必须垫脚）  ✓
+# 6. LEAD_GROUND_TOL(60) < STEP_H1(120) → 站上一级平台即牵引失效  ✓

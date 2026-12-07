@@ -70,6 +70,14 @@ func distance_to_lamp() -> float:
 	return absf(global_position.x - _lamp.global_position.x)
 
 
+## 灯是否还在地面高度。魂不会跳：人提灯上了高处（灯离地）时牵引失效，
+## 魂冻结在原地、掉队计时照走 —— 这就是「高处只有 3 秒」的来源。
+func lamp_grounded() -> bool:
+	if _lamp == null:
+		return true
+	return absf(_lamp.base_y - global_position.y) <= GameConfig.LEAD_GROUND_TOL
+
+
 func current_lead() -> float:
 	if _lamp == null:
 		return 0.0
@@ -82,9 +90,12 @@ func _physics_process(delta: float) -> void:
 
 	var lead := current_lead()
 	var d := distance_to_lamp()
+	## 出圈有两个来源：水平距离超了牵引半径；或灯离地（人在高处 / 灯被放在平台上）。
+	## 两者后果相同 —— 魂冻结、掉队计时照走，3 秒到点一样散。
+	var out := d > lead or not lamp_grounded()
 
 	# 距离超过牵引半径即掉队；暗区不改判定量，只让魂走得更慢（见下方速度选择）
-	if d > lead:
+	if out:
 		t_lost += delta
 		if state != State.STRAGGLE:
 			_set_state(State.STRAGGLE)
@@ -183,7 +194,8 @@ func _animate(delta: float) -> void:
 
 ## 摇铃归位：落到灯身后 D_RECALL 处，清零计时，进入一帧过渡态
 ## 只有「魂正被这束光吸住」时，铃响才驱散它——暗区等别处的摇铃不该关掉屋子的光
-func recall(facing: float) -> void:
+## anchor_x >= 0 时以它为基准（灯被放在地上时，铃在人身上：魂被拽回人身边，而不是拽回灯边）
+func recall(facing: float, anchor_x: float = -1.0) -> void:
 	if _lamp == null:
 		return
 	if lure_x >= 0.0 and absf(global_position.x - lure_x) <= lure_radius:
@@ -192,7 +204,8 @@ func recall(facing: float) -> void:
 	# 落点必须在牵引半径「里面」：低油时 lead 可能小于 D_RECALL(48)，
 	# 那样摇铃反而把魂放到圈外、当场判掉队（实测油 < 26 时铃彻底失效）。留 12 px 余量。
 	var back := minf(GameConfig.D_RECALL, maxf(12.0, current_lead() - 12.0))
-	global_position.x = _lamp.global_position.x - facing * back
+	var base_x := _lamp.global_position.x if anchor_x < 0.0 else anchor_x
+	global_position.x = base_x - facing * back
 	t_lost = 0.0
 	held = false
 	_set_state(State.RECALL)
@@ -211,6 +224,21 @@ func capture_into_house(house_x: float) -> void:
 func release_from_house() -> void:
 	captured = false
 	visible = true
+
+
+## 复活：魂散后回到篝火时调用。状态、计时、淡出与上飘全部复位。
+func revive() -> void:
+	state = State.FOLLOW
+	t_lost = 0.0
+	held = false
+	captured = false
+	visible = true
+	send_x = -1.0
+	lure_x = -1.0
+	pulling = false
+	_rise = 0.0
+	modulate.a = 1.0
+	_set_state(State.FOLLOW)
 
 
 func _set_state(next: State) -> void:

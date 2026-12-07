@@ -23,16 +23,6 @@ theme_override_colors/font_color = Color(0.93, 0.88, 0.76, 1)
 theme_override_font_sizes/font_size = 26
 text = "灯油 120 / 120　·　灯焰 4 档"
 
-[node name="Timer" type="Label" parent="."]
-offset_left = 1560.0
-offset_top = 36.0
-offset_right = 1876.0
-offset_bottom = 92.0
-theme_override_colors/font_color = Color(0.93, 0.88, 0.76, 1)
-theme_override_font_sizes/font_size = 44
-text = "01:30"
-horizontal_alignment = 2
-
 [node name="Warn" type="Label" parent="."]
 visible = false
 offset_left = 660.0

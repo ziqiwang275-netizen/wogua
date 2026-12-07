@@ -1,6 +1,7 @@
 extends CanvasLayer
 class_name HUD
-## HUD（I7 / D02 §2.6）：灯油、倒计时、掉队警告。只订阅信号，不改任何状态。
+## HUD（I7 / D02 §2.6）：灯油、掉队警告、供品、怨念。只订阅信号，不改任何状态。
+## 倒计时已于 2026-12-07 删除（灯油是唯一时钟）；规则句已改场景碑刻。
 ## 数值 HUD 是原型脚手架（D02 C14）：正式版应改为只看灯焰与天色。
 
 var _warn_active := false
@@ -10,7 +11,6 @@ var _pulse := 0.0
 @onready var _oil_bar: ProgressBar = $OilBar
 @onready var _oil_text: Label = $OilText
 @onready var _offering_text: Label = $OfferingText
-@onready var _timer: Label = $Timer
 @onready var _warn: Label = $Warn
 @onready var _bell_hint: Label = $BellHint
 @onready var _resentment_text: Label = $ResentmentText
@@ -21,7 +21,6 @@ var _pulse := 0.0
 
 func _ready() -> void:
 	set_oil(GameConfig.OIL_INIT, GameConfig.flame_step(GameConfig.OIL_INIT))
-	set_time(GameConfig.T_LIMIT)
 	set_offering(0)
 	set_resentment(0.0, GameConfig.RESENTMENT_THRESHOLD)
 	set_warning(false, false)
@@ -34,11 +33,6 @@ func set_oil(oil: float, step: int) -> void:
 	_oil_text.text = "灯油 %d / %d　·　灯焰 %d 档" % [
 		int(round(oil)), int(GameConfig.OIL_INIT), step + 1,
 	]
-
-
-func set_time(left: float) -> void:
-	var total := int(ceilf(maxf(left, 0.0)))
-	_timer.text = "%02d:%02d" % [total / 60, total % 60]
 
 
 ## 供品计数：红烛隶属供品（用户指令），两类分开显示，便于判断门禁够不够与祠堂能补多少

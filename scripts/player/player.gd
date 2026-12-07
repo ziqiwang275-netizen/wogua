@@ -10,7 +10,9 @@ class_name Player
 
 signal bell_used          ## 短按铃：瞬移召魂（Level 扣 OIL_BELL）
 signal bell_hold_started  ## 按住铃转为「收铃」：魂被拽向灯，持续耗油
-signal interact_pressed   ## 交互键（E）：目前只用于「同意提交供品」
+signal interact_pressed   ## 交互键（E）：上供 / 遣魂 / 点烛台 / 点篝火
+signal lamp_pressed       ## 放灯 / 提灯（F）：由 Level 判定当前是放还是提
+signal landed             ## 跳跃落地：Level 据此判定「出声」（碎瓦 / 槐树禁忌 / 软落点）
 
 ## ---- 贴图接入参数（D06 v0.4.1 §4.2 / §11.1）----
 const STRIDE_W := 66.0          ## 一个行走循环的世界步程（W px）
@@ -66,6 +68,14 @@ var holding_bell := false   ## 是否正在「收铃」（按住铃超过 BELL_H
 var _bell_down := false
 var _bell_held_time := 0.0
 
+## --- 跳跃（2026-12-07，D08 §2.4）---
+var _coyote := 0.0          ## 离地后仍可起跳的剩余时间
+var _jump_buffer := 0.0     ## 提前按跳的缓冲剩余时间
+var _jumping := false       ## 上升中且未松手（可变跳高用）
+var _land_stun := 0.0       ## 落地硬直剩余时间
+var _was_on_floor := true
+var airborne := false       ## 是否在空中（表现与灯离地判定用）
+
 
 func _ready() -> void:
 	# 贴图接入后人物变高：灯体按同一比例放大，保持原有「灯 / 人」的视觉比例。
@@ -78,9 +88,24 @@ func _ready() -> void:
 
 ## 灯与铃整体随朝向换边：朝右时灯在右手、铃在左腰后；朝左时全部镜像。
 ## 只改位置符号，不碰贴图 flip 与光锥方向（锥由 Lamp.set_facing 处理）。
+## 灯被放在地上时（placed）不改位置：它已经脱离玩家，位置由 Lamp 自己持有。
 func _apply_side(dir: float) -> void:
+	if lamp.placed:
+		return
 	var f := -1.0 if dir < 0.0 else 1.0
 	lamp.position = Vector2(LAMP_REST.x * f, LAMP_REST.y)
+
+
+## 提灯后把灯复位到手上（Level 在 pickup / 复活 / 过门后调用）
+func restore_lamp() -> void:
+	_apply_side(facing_dir)
+	lamp.set_facing(facing_dir)
+
+
+## 灯的「落脚高度」：在手时就是脚底 y。魂用它判断灯是否还在地面高度
+func _update_lamp_base() -> void:
+	if not lamp.placed:
+		lamp.base_y = global_position.y
 
 
 ## 铃的静止基准位置（按当前朝向镜像），_shake_bell 每帧从这里起算
@@ -100,8 +125,53 @@ func _physics_process(delta: float) -> void:
 		speed = GameConfig.V_SLOW
 	elif sprinting:
 		speed = GameConfig.V_FAST
+
+	# --- 跳跃（2026-12-07）：重力始终施加，靠 move_and_slide 落地 ---
+	var on_floor := is_on_floor()
+	airborne = not on_floor
+	if not on_floor:
+		speed *= GameConfig.AIR_SPEED_SCALE   # 空中不能加速到冲刺
+	if _land_stun > 0.0:
+		_land_stun -= delta
+		speed *= 0.35                        # 落地硬直：几乎走不动
 	velocity.x = dir * speed
+	velocity.y += GameConfig.GRAVITY * delta
+
+	if on_floor:
+		_coyote = GameConfig.COYOTE
+	else:
+		_coyote = maxf(_coyote - delta, 0.0)
+
+	if Input.is_action_just_pressed("jump"):
+		_jump_buffer = GameConfig.JUMP_BUFFER
+	else:
+		_jump_buffer = maxf(_jump_buffer - delta, 0.0)
+
+	if _jump_buffer > 0.0 and _coyote > 0.0 and _land_stun <= 0.0:
+		velocity.y = GameConfig.JUMP_V
+		_jump_buffer = 0.0
+		_coyote = 0.0
+		_jumping = true
+
+	# 可变跳高：上升途中松手就把上升速度截断一次
+	if _jumping and velocity.y < 0.0 and not Input.is_action_pressed("jump"):
+		velocity.y *= GameConfig.JUMP_CUT
+		_jumping = false
+	if velocity.y >= 0.0:
+		_jumping = false
+
 	move_and_slide()
+
+	# 落地：发信号（Level 判定出声），并进入硬直
+	var now_floor := is_on_floor()
+	if now_floor and not _was_on_floor:
+		_land_stun = GameConfig.LAND_STUN_SPRINT if sprinting else GameConfig.LAND_STUN_WALK
+		landed.emit()
+	_was_on_floor = now_floor
+	airborne = not now_floor
+
+	# 灯的「落脚高度」：在手时就是脚底 y。魂用它判断灯是否还在地面高度
+	_update_lamp_base()
 
 	if not is_zero_approx(dir):
 		if signf(dir) != facing_dir:
@@ -127,6 +197,8 @@ func _unhandled_input(event: InputEvent) -> void:
 		holding_bell = false
 	elif event.is_action_pressed("interact"):
 		interact_pressed.emit()
+	elif event.is_action_pressed("lamp"):
+		lamp_pressed.emit()
 
 
 ## 按住判定：超过 BELL_HOLD_TIME 由「准备摇铃」转为「收铃」

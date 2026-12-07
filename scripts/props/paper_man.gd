@@ -62,9 +62,9 @@ func _physics_process(delta: float) -> void:
 	var d := absf(global_position.x - _lamp.global_position.x)
 
 	if not _awake:
-		var in_front := signf(global_position.x - _lamp.global_position.x) == signf(_player.facing_dir)
-		# 暗区里没有光：既照不到（in_dark），实际照射距离也随压光收窄
-		var lit := not in_dark and d <= _lamp.effective_reach() and in_front
+		# 暗区里没有光：既照不到（in_dark），实际照射距离也随压光收窄。
+		# 灯放在地上时是圆形光域（无方向）：纸人照样会被照满活化，所以灯不能放在纸人旁。
+		var lit := not in_dark and _lamp.covers(global_position.x)
 		_lit_time = _lit_time + delta if lit else 0.0
 		if _lit_time >= AWAKEN_TIME:
 			_awake = true

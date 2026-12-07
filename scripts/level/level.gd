@@ -32,13 +32,33 @@ var _chapters: Array = [
 		"banner_x": 1700.0,
 		"huai_x": 1650.0,
 		"paper_x": 2600.0,
-		"lit_house_x": 0.0,       ## 0 = 本章无亮灯的屋（§9.50 只放在图二空档）
 		"offerings": [840.0, 900.0, 960.0],
 		"shrine_x": 0.0,          ## 0 = 本章无此机制
 		"ancestral_x": 0.0,
 		"altar_x": 0.0,
 		"bridge": null,
 		"shards": [3000.0, 3140.0],
+		## --- 跳跃与放灯（2026-12-07，D08 §2.5）：三级高度 120 / 240 / 360 ---
+		## 全部是单向平台：可以从下方穿过跳上去，横向不挡路。
+		## kind = haystack 是软落点（唯一消音落地处）；step / wall / eave 是硬平台。
+		"platforms": [
+			{"x0": 980.0, "x1": 1040.0, "h": 120.0, "kind": "haystack"},
+			{"x0": 1060.0, "x1": 1120.0, "h": 240.0, "kind": "wall"},
+			{"x0": 1140.0, "x1": 1260.0, "h": 360.0, "kind": "eave"},
+			{"x0": 1960.0, "x1": 2020.0, "h": 120.0, "kind": "step"},
+			{"x0": 2480.0, "x1": 2540.0, "h": 120.0, "kind": "haystack"},
+			{"x0": 2560.0, "x1": 2600.0, "h": 240.0, "kind": "wall"},
+			{"x0": 2640.0, "x1": 2760.0, "h": 360.0, "kind": "eave"},
+			{"x0": 2660.0, "x1": 2720.0, "h": 120.0, "kind": "haystack"},
+		],
+		## 补给点：都放在必须离开魂才拿得到的高处。wick = 屋檐灯芯，flask = 油壶
+		"wicks": [
+			{"x": 1200.0, "h": 360.0, "oil": 30.0, "kind": "wick"},
+			{"x": 1990.0, "h": 120.0, "oil": 15.0, "kind": "flask"},
+			{"x": 2700.0, "h": 360.0, "oil": 30.0, "kind": "wick"},
+		],
+		## 篝火 = 复活点 + 存档快照 + 一次性油缸
+		"bonfires": [1300.0, 2300.0, 3300.0],
 		"landmarks": [
 			# [名称, 中心 x, 宽, 高, 旧色（留档）, 建筑类型, 牌面文字（可选）]
 			# 起点路牌（2026-11-19 用户指令）：图一的起点读作「墓地」入口。
@@ -74,9 +94,7 @@ var _chapters: Array = [
 		"banner_x": 0.0,
 		"huai_x": 0.0,
 		"paper_x": 0.0,
-		## 亮灯的屋子（§9.50）：放在烛台 1650 与暗区③ 2350 之间的空档，
-		## 门缝中心 1980，屋子占 1830–2130。门缝的光把魂吸住，是图二唯一「魂主动离开你」的地方。
-		"lit_house_x": 1980.0,
+		## 亮灯的屋已于 2026-12-07 按 D08 §2.9 删除：它与「放灯」是同一母题（魂被光留住），只留放灯。
 		"offerings": [],          ## 素供在图一已捡完，图二不再补
 		## 村口小溪：浅水可涉，不挡路、不改碰撞。水中摇铃招河童（§9.49）
 		"river": {"from": 450.0, "to": 630.0},
@@ -85,6 +103,24 @@ var _chapters: Array = [
 		"altar_x": 1650.0,
 		"bridge": {"gap_from": 2850.0, "gap_to": 2970.0, "wall": 2850.0, "switch": 2985.0},
 		"shards": null,
+		## --- 跳跃与放灯（2026-12-07）：1830–2130 的空档做成第一个教学房间 ---
+		## 柴垛（120，软落点）→ 矮墙（240）→ 屋檐（360，灯芯 +30）。
+		## 提灯上去只有 3 秒；先放灯再上去就没有时间压力——玩家第一次必失败，自己得出「要放灯」。
+		## 牌坊一段在暗区③里：暗区不能放灯，只能提灯抢 3 秒。
+		"platforms": [
+			{"x0": 960.0, "x1": 1020.0, "h": 120.0, "kind": "step"},
+			{"x0": 1850.0, "x1": 1910.0, "h": 120.0, "kind": "haystack"},
+			{"x0": 1930.0, "x1": 1990.0, "h": 240.0, "kind": "wall"},
+			{"x0": 2010.0, "x1": 2130.0, "h": 360.0, "kind": "eave"},
+			{"x0": 2380.0, "x1": 2430.0, "h": 120.0, "kind": "step"},
+			{"x0": 2440.0, "x1": 2480.0, "h": 240.0, "kind": "wall"},
+		],
+		"wicks": [
+			{"x": 990.0, "h": 120.0, "oil": 15.0, "kind": "flask"},
+			{"x": 2070.0, "h": 360.0, "oil": 30.0, "kind": "wick"},
+			{"x": 2460.0, "h": 240.0, "oil": 30.0, "kind": "wick"},
+		],
+		"bonfires": [1100.0, 1800.0, 2700.0],
 		"landmarks": [
 			# 起点路牌（2026-11-19 用户指令）：图二的起点读作「村口」。
 			# 图二是祠堂/牌坊/土地庙一段，进村语义成立；名称留空 = 不画浮动标签。
@@ -116,24 +152,15 @@ const KAPPA_GRAB_RANGE := 100.0  ## 河童抱魂的判定距离（px）：贴住
 const KAPPA_DEPTH := 72.0        ## 冒头/沉回时身体的垂直行程（px，纯表现，不参与判定）
 const KAPPA_BASE_Y := 10.0       ## 完全冒头后身体相对地面下沉的深度：让水面没过腹部，读作「在水里」
 
-## --- 亮灯的屋子（§9.50，2026-11-22 复活）---
-## 原版 2026-11-18 因「与来时路幻境重复」停用；幻境已于 2026-11-21 按用户指令删除，
-## 冲突消失，遂挂到图二空档（烛台 1650 → 暗区③ 2350）。坐标由数据表 lit_house_x 驱动，0 = 本章无此屋。
-## 只保留「门缝光吸」；「敲门抓魂进屋」按指令砍掉（那 38 油是主动作死，没人会按）。
-const LURE_RADIUS := 120.0        ## 门缝光的吸魂半径：魂进此范围就朝门走，停在门口不肯跟灯
-const LURE_STOP_BACK := 100.0     ## 吸附点比门中心后退 100 px。
-## 为什么是 100 而不是 40：魂的 Visual 会朝「离灯更远那一侧」让位约 40 px（避免被玩家挡住），
-## 所以判定位置与画面位置差 40。留 100 才能在画面上把魂放在门槛外，而不是正好压在门缝上。
-const LURE_PATIENT_RANGE := 60.0  ## 「站定接魂」的距离：灯要停在门口这个范围内
-const LURE_PATIENT_TIME := 1.2    ## 站定多久魂才回神。免费解法存在，代价是时间而不是油
-const DOOR_INTERACT_RANGE := 90.0  ## 敲门已停用，保留给将来「递供品」一类的交互
+## --- 亮灯的屋子：已于 2026-12-07 按 D08 §2.9 删除 ---
+## 它与「放灯」是同一母题的两个实现（魂被光留住），只留放灯。原 LURE_* 常量与
+## _build_lit_house / _can_knock_door / _knock_door 一并移除；Soul 里的 lure 字段保留但不再被写入。
 
 ## 当前章索引与派生坐标（_ready 里由 _load_chapter 填充）
 var _chapter := 0
 var _data: Dictionary = {}
 var _dark_zones: Array = []
 var _gates: Array = []   ## 每个门禁：{"def": 定义, "wall": 墙节点, "opened": 是否已开}
-var _rule_zones: Array = []
 
 @onready var player: Player = $Player
 @onready var soul: Soul = $Soul
@@ -148,14 +175,11 @@ var _finished := false
 var _sample_accum := 0.0
 var _offerings := 0
 var _candles := 0
-var _hint_key := ""  ## 当前交互提示的种类："gate" / "candle" / "house" / ""（空 = 不显示）
-var _rule_key := ""  ## 当前民俗规则提示的种类："dark" / "stone" / "ancestral" / "house" / ""
-var _rule_done := {}  ## 已在该地标做过动作的 key：规则提示用一次就够，不再闪回
-var _rule_from := 0.0 ## 当前规则提示带（迟滞用）
+var _hint_key := ""  ## 当前交互提示的种类："bonfire" / "gate" / "candle" / "pickup" / ""（空 = 不显示）
+var _rule_key := ""
+var _rule_done := {}  ## 已在该地标做过动作的 key（规则句已改场景碑刻，这里只留作埋点）
+var _rule_from := 0.0
 var _rule_to := 0.0
-var _door_knocked := false
-var _lure_noticed := false  ## 「魂被光吸住」只提示一次
-var _lure_patient := 0.0    ## 玩家在门前站定的累计时长（§9.50 的免费解法）
 var _ghost_triggers: Array = []
 var _ghosts: Array = []
 var _paper: Node2D = null  ## 纸人引用：只为写 in_dark（暗区无光），不参与其它判定
@@ -191,10 +215,24 @@ var _banner_ribbon_l: Node2D = null
 var _banner_ribbon_r: Node2D = null
 var _banner_reveal := 0.0   ## 显现进度 0→1（自上方飘落淡入）
 var _banner_sway := 0.0
+
+## --- 跳跃与放灯（2026-12-07 按用户指令，D08 §2.2–§2.8）---
+var _platforms: Array = []      ## 本章平台：{"x0","x1","h","kind","body"}
+var _wicks: Array = []          ## 本章补给点：{"x","h","oil","kind","node","key"}
+var _bonfires: Array = []       ## 本章篝火：{"x","key","root","flame"}
+var _wicks_taken := {}          ## 已拿走的补给点（跨章、跨复活保留）
+var _bonfire_lit := {}          ## 已点亮的篝火
+var _bonfire_refilled := {}     ## 已用掉的油缸（每座一次性）
+var _gates_opened := {}         ## 已交过供品的门禁（复活后不必重交）
+var _checkpoint := {}           ## 最近一座已点亮篝火的快照
+var _elapsed := 0.0             ## 本局已用时间（倒计时删除后的唯一计时口径，只进埋点）
+var _respawning := false        ## 复活过场中：暂停一切判定
+var _recover_t := 0.0           ## 扶灯剩余时间（>0 表示正在扶）
+
 var _log: PackedStringArray = PackedStringArray()
 
 ## 夜空与时辰（2026-11-19）：屏幕空间背景层，月亮/天色/星随倒计时变化。
-## 一局 = 一夜，t=0 深夜 → t=1 拂晓（结算「天亮鸡鸣」）。纯表现，只读 GameClock。
+## 一局 = 一夜，t=0 深夜 → t=1 拂晓（结算「天亮鸡鸣」）。纯表现，只读灯油比例。
 var _sky_layer: CanvasLayer = null
 var _sky_base: Polygon2D = null
 var _sky_stars: Array = []
@@ -240,13 +278,15 @@ func _load_chapter(idx: int) -> void:
 	_shard_polys = []
 	_shard_armed = true
 	_hold_taboo_cd = 0.0
-	_lure_noticed = false
-	_lure_patient = 0.0
 	_bell_mute_timer = 0.0
 	_kappa = null
 	_kappa_state = 0
 	_kappa_t = 0.0
 	_kappa_cd = 0.0
+	_platforms = []
+	_wicks = []
+	_bonfires = []
+	_recover_t = 0.0
 	## 溪流边界：本章没有 river 键时置 -1，_in_river() 恒 false
 	var river: Dictionary = _data.get("river", {})
 	_river_from = float(river.get("from", -1.0))
@@ -254,36 +294,34 @@ func _load_chapter(idx: int) -> void:
 
 	_build_dark_shades()
 	_build_landmarks()
-
-	# 亮灯的屋子（§9.50）：每章重新武装。上一章若已被摇铃/站定解除，这里必须复位，
-	# 否则「一间屋子只吸一次」会变成「一局只吸一次」。0 = 本章无此屋。
-	var house_x := float(_data.get("lit_house_x", 0.0))
-	if house_x > 0.0:
-		# 吸附点取门前 40 px：魂停在门槛外，否则魂火正好压在门缝上，两者都读不清
-		soul.lure_x = house_x - LURE_STOP_BACK
-		soul.lure_radius = LURE_RADIUS
-	else:
-		soul.lure_x = -1.0
+	_build_platforms()
+	_build_wicks()
+	_build_bonfires()
+	_build_rule_tablets()
 
 	_spawn_offerings()
 	_build_gates()
+	_restore_opened_gates()
 	_build_bridge()
 	_ghost_triggers = (_data.get("ghost_triggers", []) as Array).duplicate()
 
-	# 规则提示带：按本章地标位置取，离开的章不带过来
-	_rule_zones = _data.get("rules", [])
 	_rule_key = ""
 	_hint_key = ""
 
 	# 玩家与魂回到本章起点：魂置于身后 FOLLOW_STOP 处，不触发掉队
 	var spawn_x := 300.0
+	if player.lamp.placed:
+		player.lamp.pickup()  # 灯不能带着过门：先收回手上
+	player.restore_lamp()
 	player.global_position = Vector2(spawn_x, GROUND_Y)
+	player.velocity = Vector2.ZERO
 	player.in_water = false  # 出生点不在溪里：不让上一章的状态带进来
 	player.lamp.set_light_fade(0.0)  # 出生点不在暗区：不让上一章的压光状态带进来
 	soul.global_position = Vector2(spawn_x - GameConfig.FOLLOW_STOP, GROUND_Y)
 	soul.t_lost = 0.0
 	soul.in_dark = false
 	soul.lead_scale = 1.0
+	soul.lure_x = -1.0
 	soul.set_held(false)
 	soul.send_to(-1.0)
 	# captured 只在停用的亮灯屋子里出现；为真也一并释放，避免带着旧图的状态进新图
@@ -306,7 +344,6 @@ func _load_chapter(idx: int) -> void:
 	hud.set_warning(false, false)
 	hud.set_interact_hint(false)
 	hud.set_rule_hint(false)
-
 	# 跟过门的鬼：放到玩家身后重新开始追（必须在玩家复位之后）
 	_resume_carried_ghost()
 
@@ -324,17 +361,19 @@ func _clear_chapter() -> void:
 	_paper = null
 	_shard_polys = []
 	_bridge_planks = []
+	_platforms = []
+	_wicks = []
+	_bonfires = []
 
 
-## 图一过门：黑幕淡入 → 暂停计时 → 装载图二 → 淡出 → 恢复计时
+## 图一过门：黑幕淡入 → 暂停耗油 → 装载图二 → 淡出 → 恢复耗油
 func _switch_chapter() -> void:
 	if _switching or _chapter + 1 >= _chapters.size():
 		return
 	_switching = true
-	GameClock.stop()  # 过场不计时：暂停的是时钟，灯油在 Lamp 里也随时钟停（见下）
 	player.lamp.set_process(false)  # 过场不耗油、不烧灯
 	_log_event("chapter_end", "name=%s t=%.2f oil=%.1f" % [
-		_data["name"], GameConfig.T_LIMIT - GameClock.time_left, player.lamp.oil,
+		_data["name"], _elapsed, player.lamp.oil,
 	])
 
 	_fade = ColorRect.new()
@@ -365,7 +404,6 @@ func _switch_chapter() -> void:
 	_fade = null
 
 	player.lamp.set_process(true)
-	GameClock.running = true  # 恢复而非 restart：剩余时间、累计耗油都保留
 	_switching = false
 
 
@@ -376,22 +414,22 @@ func _ready() -> void:
 	soul.setup(player.lamp)
 	player.bell_used.connect(_on_bell_used)
 	player.interact_pressed.connect(_on_player_interact)
+	player.lamp_pressed.connect(_on_lamp_pressed)
+	player.landed.connect(_on_player_landed)
 	soul.dispersed.connect(_on_dispersed)
 	soul.state_changed.connect(_on_soul_state_changed)
 	player.lamp.oil_changed.connect(hud.set_oil)
 	player.lamp.oil_depleted.connect(_on_oil_depleted)
-	GameClock.time_changed.connect(hud.set_time)
-	GameClock.time_up.connect(_on_time_up)
 
-	GameClock.start(GameConfig.T_LIMIT)
 	_log_event("start", "oil=%.1f lead=%.1f" % [player.lamp.oil, soul.current_lead()])
 
 
 func _process(delta: float) -> void:
-	_update_sky()  # 时辰推进：月亮西沉 + 天色渐亮；只读倒计时，不参与任何判定
+	_update_sky()  # 时辰推进：月亮西沉 + 天色渐亮；只读灯油，不参与任何判定
 	_update_banner(delta)  # 魂幡显现动画与飘摆；只改自身 transform
-	if _finished or _switching:
+	if _finished or _switching or _respawning:
 		return
+	_elapsed += delta
 
 	# 暗区：光锥被遮挡（视觉）+ 魂魄基础速度降低（判定）+ 腰间铃铛剧烈抖动（表现）
 	var in_dark := _in_dark(player.global_position)
@@ -438,25 +476,10 @@ func _process(delta: float) -> void:
 	var straggling := soul.state == Soul.State.STRAGGLE
 	hud.set_warning(straggling, straggling and soul.t_lost >= GameConfig.T_WARN)
 
-	# 魂被门缝的光吸住：它停在门口不再跟随，HUD 不掉队、铃不抖，没有任何其它线索。
-	# 实测（2026-11-17）停走型玩法会在门前静止 17.6 s 等一个不会回来的魂，故补一条文字。
-	if not _lure_noticed and soul.lure_x >= 0.0 \
-			and absf(soul.global_position.x - soul.lure_x) <= 6.0:
-		_lure_noticed = true
-		hud.flash_bell_notice("魂被光吸住")
-
-	# 站定接魂（§9.50）：灯停在门前不动，魂自己会回神。这是免费解法，代价是时间不是油。
-	# 判定要求玩家真的停住（velocity≈0）——「走过去」不算，这一点决定了它是不是真取舍。
-	if soul.lure_x >= 0.0 and absf(player.velocity.x) <= 8.0 \
-			and absf(player.global_position.x - soul.lure_x) <= LURE_PATIENT_RANGE:
-		_lure_patient += delta
-		if _lure_patient >= LURE_PATIENT_TIME:
-			_lure_patient = 0.0
-			soul.lure_x = -1.0
-			hud.flash_bell_notice("魂回神了")
-			_log_event("lure_patient", "x=%.0f" % player.global_position.x)
-	else:
-		_lure_patient = 0.0
+	# 补给点：灯芯 / 油壶都在高处，走近即取
+	_check_wicks()
+	# 扶灯：被鬼撞翻后要站定 LAMP_RECOVER_TIME 才扶得起来
+	_update_recover(delta)
 
 	# 灯焰转青：计时结束自动恢复暖黄（只影响表现，不影响判定）
 	if _blue_timer > 0.0:
@@ -480,10 +503,8 @@ func _process(delta: float) -> void:
 	# 跟过门的鬼：追到祠堂门口就被香火挡住
 	_update_carried_ghost()
 
-	# 交互提示：墓碑交供品、祠堂上供红烛，都只提示，等玩家按 E 同意
+	# 交互提示：墓碑交供品、祠堂上供红烛、点篝火，都只提示，等玩家按 E 同意
 	_update_interact_hint()
-	# 民俗规则提示：地标前先给「忌/宜」，让玩家能用常识推断，而不是靠试错
-	_update_rule_hint()
 
 	# 图一：走到过门线切场景（玩家先到、魂跟上才切，避免把魂甩在旧图）。
 	# 图二：魂抵达才算（人先到不算）。玩家到门口自动停住等魂，
@@ -524,16 +545,18 @@ func _on_bell_used() -> void:
 		# 油 >0 但不足 8：允许透支一次，代价是把油扣到 0
 		player.lamp.drain(player.lamp.oil)
 		hud.flash_bell_notice("铃 已 透 支")
+	# 灯放在地上时，铃在人身上：魂被拽回人身边（放弃寄存），而不是拽回灯边
+	var anchor := player.global_position.x if player.lamp.placed else -1.0
 	if soul.captured:
 		# 魂在屋里：先让它出来、归位，再强制扣一笔灯油
 		soul.release_from_house()
-		soul.recall(player.facing_dir)
+		soul.recall(player.facing_dir, anchor)
 		player.lamp.drain(GameConfig.HOUSE_CAPTURE_OIL)
 		_log_event("soul_released", "oil_penalty=%.1f oil_after=%.1f" % [
 			GameConfig.HOUSE_CAPTURE_OIL, player.lamp.oil,
 		])
 	else:
-		soul.recall(player.facing_dir)
+		soul.recall(player.facing_dir, anchor)
 
 	# 溪中摇铃：铃声招河童（§9.49）。放在归位之后——同一次摇铃的 recall() 会清 held，
 	# 所以河童要延迟到 KAPPA_EMERGE_TIME 之后才抓，否则会被自己这一声当场解除
@@ -558,24 +581,22 @@ func _on_soul_state_changed(from_state: int, to_state: int) -> void:
 
 
 func _on_dispersed() -> void:
-	_finish("DISPERSED")
+	# 魂散 = 软失败：不再整局结算，回最近一座已点亮的篝火（2026-12-07，D08 §2.7）
+	_respawn()
 
 
 func _on_oil_depleted() -> void:
+	# 灯油耗尽 = 天亮 = 唯一的硬失败（用户裁决：灯油随时间流逝，耗尽即失败）
 	_log_event("oil_depleted", "d=%.1f" % soul.distance_to_lamp())
-
-
-func _on_time_up() -> void:
 	_finish("TIMEOUT")
 
 
-# --- 结算：判定只有三种，文案保留副归因（C04） ---
+# --- 结算：只剩两种出口 —— 天亮（油耗尽）与抵达（WIN） ---
 
 func _finish(result: String) -> void:
 	if _finished:
 		return
 	_finished = true
-	GameClock.stop()
 	player.set_physics_process(false)
 	soul.set_physics_process(false)
 	get_tree().call_group("hazards", "set_physics_process", false)
@@ -584,17 +605,15 @@ func _finish(result: String) -> void:
 	_hint_key = ""
 	_rule_key = ""
 
-	var reason := "离灯太久，魂散于夜路"
-	if result == "DISPERSED" and player.lamp.oil <= 0.0:
-		reason = "灯油耗尽"
-	elif result == "TIMEOUT":
-		reason = "未在鸡鸣前抵达土地庙"
+	var reason := "灯油耗尽，天光已起"
+	if result == "WIN":
+		reason = "魂归其所"
 
 	_log_event("result", result)
 	_flush_log()
 	run_finished.emit(result)
 
-	# 观察窗口：先让画面停住（魂淡出上飘、鬼与纸人定格），再弹结算
+	# 观察窗口：先让画面停住，再弹结算
 	if result != "WIN":
 		await get_tree().create_timer(GameConfig.FINISH_DELAY).timeout
 		if not is_instance_valid(result_panel):
@@ -778,8 +797,6 @@ func _build_landmarks() -> void:
 		_add_paper_man()
 	if float(_data.get("shrine_x", 0.0)) > 0.0:
 		_add_shrine()
-	if float(_data.get("lit_house_x", 0.0)) > 0.0:
-		_build_lit_house(float(_data["lit_house_x"]))
 	if float(_data.get("banner_x", 0.0)) > 0.0:
 		_add_soul_banner()
 	if float(_data.get("altar_x", 0.0)) > 0.0:
@@ -810,7 +827,7 @@ func _add_paper_man() -> void:
 
 
 func _on_paper_awakened() -> void:
-	_log_event("paper_awake", "t=%.1f" % (GameConfig.T_LIMIT - GameClock.time_left))
+	_log_event("paper_awake", "t=%.1f" % _elapsed)
 
 
 func _on_soul_grabbed() -> void:
@@ -831,6 +848,7 @@ func _check_ghost_spawn() -> void:
 	_landmarks.add_child(ghost)
 	ghost.call("setup", player.lamp, player, soul)
 	ghost.connect("caught", _on_ghost_caught)
+	ghost.connect("lamp_knocked", _on_lamp_knocked)
 	_ghosts.append(ghost)
 	_log_event("ghost_spawn", "x=%.0f" % trigger_x)
 
@@ -1078,7 +1096,7 @@ func _on_ghost_caught() -> void:
 
 # --- 跨章追击：图一那只拦路鬼跟着过门，追到祠堂门口被香火挡住 ---
 # 三条约束：① 不能留在 _landmarks 下（_clear_chapter 会 free 掉）；
-# ② 过场 0.7 s 里 GameClock 停了但 _physics_process 照跑，必须冻结；
+# ② 过场 0.7 s 里灯油停了但 _physics_process 照跑，必须冻结；
 # ③ 只带走「还在追」的，被甩到 800 px 外的视为甩脱，不带（甩掉这个玩法才有回报）。
 
 ## 过门移交（切场景全黑时调用）：把还在追的鬼从章内层摘到持久层。
@@ -1241,11 +1259,12 @@ func _add_ridge(base_y: float, color: Color, segments: int, phase: float) -> voi
 	_sky_layer.add_child(ridge)
 
 
-## 每帧按剩余时间推进时辰：月亮由右上向西沉到左下，天色渐亮、星渐隐、月转暖白。
+## 每帧按灯油推进时辰：月亮由右上向西沉到左下，天色渐亮、星渐隐、月转暖白。
+## 倒计时已于 2026-12-07 删除，时辰改由灯油推进：油满 = 深夜，油尽 = 拂晓。
 func _update_sky() -> void:
-	if _sky_layer == null or GameConfig.T_LIMIT <= 0.0:
+	if _sky_layer == null:
 		return
-	var t := clampf(1.0 - GameClock.time_left / GameConfig.T_LIMIT, 0.0, 1.0)
+	var t := clampf(1.0 - player.lamp.oil / GameConfig.OIL_INIT, 0.0, 1.0)
 	if _sky_base != null:
 		_sky_base.color = SKY_NIGHT.lerp(SKY_DAWN, t)
 	if _moon != null:
@@ -1719,53 +1738,7 @@ func _add_altar() -> void:
 
 # --- 亮灯的屋子（§9.50）：一间还点着灯的民居，门缝的光会把魂吸住 ---
 
-## 民居：台基 + 土墙 + 瓦顶 + 两扇亮窗 + 门缝暖光 + 洒到地上的光斑。
-## 与祠堂/土地庙同一套视觉语言，但更矮更窄——民居不该比祠堂气派。
-## 窗口与门缝的暖光是本机制唯一的视觉诱因：「屋里有人」→ 魂不肯走。
-## 全部 z=6（与地标同层），门缝最后加所以压在门洞与门框之上；地面光斑 z=5，让玩家踩在光上。
-func _build_lit_house(cx: float) -> void:
-	var w := 300.0
-	var wall_h := 188.0
-	var wall_bottom := GROUND_Y - 18.0
-	var wall_top := wall_bottom - wall_h
-	# 台基 + 土墙 + 两根木柱
-	_rect(_landmarks, cx - w * 0.5 - 10.0, GROUND_Y - 18.0, w + 20.0, 18.0, C_STONE_DARK)
-	_rect(_landmarks, cx - w * 0.5, wall_top, w, wall_h, C_WALL)
-	_rect(_landmarks, cx - w * 0.5 + 2.0, wall_top, 13.0, wall_h, C_WOOD)
-	_rect(_landmarks, cx + w * 0.5 - 15.0, wall_top, 13.0, wall_h, C_WOOD)
-	# 瓦顶：檐口压在墙顶
-	_roof(_landmarks, cx, wall_top, w + 28.0, 64.0)
-	# 门洞 + 三边门框 + 门楣。`_wall()` 会顺带画暗窗与门钉，这里自己画以便把窗换成亮窗
-	var dh := wall_h * 0.56
-	var dw := 76.0
-	_rect(_landmarks, cx - dw * 0.5, wall_bottom - dh, dw, dh, C_DOOR)
-	# 两扇门板虚掩，中间留 5 px 缝——只看一条亮线会读成「门板中间的缝」，
-	# 配上门板才读得成「一扇没关严的门」
-	var leaf_w := (dw - 5.0) * 0.5
-	_rect(_landmarks, cx - dw * 0.5, wall_bottom - dh, leaf_w, dh, C_WOOD)
-	_rect(_landmarks, cx + 2.5, wall_bottom - dh, leaf_w, dh, C_WOOD)
-	_rect(_landmarks, cx - dw * 0.5 - 5.0, wall_bottom - dh - 5.0, 5.0, dh + 5.0, C_WOOD_DARK)
-	_rect(_landmarks, cx + dw * 0.5, wall_bottom - dh - 5.0, 5.0, dh + 5.0, C_WOOD_DARK)
-	_rect(_landmarks, cx - dw * 0.5 - 5.0, wall_bottom - dh - 5.0, dw + 10.0, 5.0, C_WOOD_DARK)
-	_rect(_landmarks, cx - dw * 0.5 - 14.0, wall_bottom - dh - 18.0, dw + 28.0, 9.0, C_WOOD)
-	# 两扇亮窗：暖黄窗纸 + 十字窗棂。alpha 压在 0.75——太亮会过曝成白块，读不出窗棂
-	for side in [-1.0, 1.0]:
-		var dir: float = float(side)
-		var wx: float = cx + dir * 92.0
-		var cy := wall_top + wall_h * 0.34
-		_rect(_landmarks, wx - 21.0, cy - 23.0, 42.0, 46.0, C_WOOD_DARK)
-		_rect(_landmarks, wx - 18.0, cy - 20.0, 36.0, 40.0, Color(0.96, 0.74, 0.42, 0.75))
-		_rect(_landmarks, wx - 1.5, cy - 20.0, 3.0, 40.0, C_WOOD)
-		_rect(_landmarks, wx - 18.0, cy - 1.5, 36.0, 3.0, C_WOOD)
-	# 门缝的光：从两扇门板之间漏出来
-	_rect(_landmarks, cx - 2.5, wall_bottom - dh, 5.0, dh, Color(0.98, 0.78, 0.46, 0.72))
-	# 亮芯：比整条更亮，让它在夜里读成「里面点着灯」而不是「一条黄线」
-	_rect(_landmarks, cx - 0.7, wall_bottom - dh + 6.0, 1.4, dh - 12.0, Color(1.0, 0.92, 0.70, 0.78))
-	# 洒到地上的光斑：朝玩家来向（左）铺开，是「门就在这」的第二条线索
-	_pl(_landmarks, [
-		Vector2(cx - 4.0, wall_bottom), Vector2(cx + 4.0, wall_bottom),
-		Vector2(cx + 4.0, GROUND_Y), Vector2(cx - 186.0, GROUND_Y),
-	], Color(0.98, 0.78, 0.46, 0.13), 5)
+## 民居（亮灯的屋）已于 2026-12-07 按 D08 §2.9 删除：与「放灯」同母题，只留放灯。
 
 
 # --- 槐树禁忌：槐下摇铃 → 铃声闷响、灯焰转青、怨念增加、魂幡显现 ---
@@ -2122,34 +2095,39 @@ func _build_bridge() -> void:
 func _update_interact_hint() -> void:
 	var key := ""
 	if not _finished:
-		if _can_light_altar():
+		if not _near_bonfire().is_empty():
+			key = "bonfire"
+		elif _can_light_altar():
 			key = "altar"
 		elif _can_offer_candles():
 			key = "candle"
-		elif _can_knock_door():
-			key = "house"
 		elif _can_pass_gate():
 			key = "gate"
 		elif _can_send_soul():
 			key = "send"
+		elif player.lamp.placed and not player.lamp.knocked \
+				and absf(player.global_position.x - player.lamp.global_position.x) <= GameConfig.LAMP_PICKUP_R:
+			key = "pickup"
 		elif _in_dark(player.global_position):
 			key = "slow"
 	if key == _hint_key:
 		return
 	_hint_key = key
 	match key:
+		"bonfire":
+			hud.set_interact_hint(true, "按 E 点篝火")
 		"altar":
 			hud.set_interact_hint(true, "按 E 点灯（站定）")
 		"slow":
 			hud.set_interact_hint(true, "Ctrl　缓行")
 		"candle":
 			hud.set_interact_hint(true, "按 E 上供香烛")
-		"house":
-			hud.set_interact_hint(true, "莫敲门")
 		"gate":
 			hud.set_interact_hint(true, "按 E 上供")
 		"send":
 			hud.set_interact_hint(true, "按 E 遣魂")
+		"pickup":
+			hud.set_interact_hint(true, "按 F 提灯")
 		_:
 			hud.set_interact_hint(false)
 
@@ -2272,13 +2250,7 @@ func _can_offer_candles() -> bool:
 	return absf(player.global_position.x - float(_data["ancestral_x"])) <= ANCESTRAL_HALF
 
 
-## 敲门：§9.50 已停用。原版按 E 让魂穿门消失、代价 38 油，属于「主动作死」——没人会按，
-## 真正有压力的是被动光吸。函数与下方的 _knock_door() 保留，将来若做「递供品进屋」可在此外接。
-func _can_knock_door() -> bool:
-	return false
-
-
-## 玩家按 E：祠堂香案 → 亮灯屋子 → 墓碑门禁（位置互不重叠）
+## 玩家按 E：篝火 → 烛台 → 祠堂香案 → 墓碑门禁 → 遣魂（位置互不重叠）
 # --- 遣魂：断桥对岸的门环只有魂够得着 ---
 
 ## 站在断口前、桥还没落、且这次遣魂还没出发 → 可以按 E
@@ -2341,16 +2313,17 @@ func _trigger_bridge() -> void:
 
 
 func _on_player_interact() -> void:
-	if _finished:
+	if _finished or _respawning:
+		return
+	var bonfire := _near_bonfire()
+	if not bonfire.is_empty():
+		_light_bonfire(bonfire)
 		return
 	if _can_light_altar():
 		_start_altar_charge()
 		return
 	if _can_offer_candles():
 		_offer_candles()
-		return
-	if _can_knock_door():
-		_knock_door()
 		return
 	if _can_pass_gate():
 		_offer_at_gate()
@@ -2373,6 +2346,7 @@ func _offer_at_gate() -> void:
 	_candles -= from_candles
 	hud.set_offering(_offerings, _candles)
 	gate["opened"] = true
+	_gates_opened[_gate_key(def)] = true   # 复活后不必重交
 	var wall: StaticBody2D = gate["wall"]
 	if is_instance_valid(wall):
 		wall.queue_free()
@@ -2405,48 +2379,12 @@ func _offer_candles() -> void:
 	_log_event("offered_candles", "n=%d oil_gain=%.1f oil=%.1f" % [count, gain, player.lamp.oil])
 
 
-## 规则句提示位：一个地标前只显示一句。与按键提示分占屏幕上下两处（规则在上、按键在下），
-## 互不遮挡，因此不需要互相让位——让位反而会在按键提示出现/消失时造成规则提示闪回。
-func _update_rule_hint() -> void:
-	var key := ""
-	var text := ""
-	# 迟滞：当前这条规则在自己的区间外 30 px 内仍然保持。
-	# 玩家会在两条规则的交界处来回走（例如牌坊前转身驱鬼），没有迟滞的话文字会逐帧闪。
-	var px := player.global_position.x
-	if _rule_key != "" and _rule_from - 30.0 <= px and px <= _rule_to + 30.0:
-		return
-	if not _finished:
-		for zone in _rule_zones:
-			if _rule_done.has(String(zone["key"])):
-				continue
-			if (player.global_position.x >= float(zone["from"])
-					and player.global_position.x <= float(zone["to"])):
-				key = String(zone["key"])
-				text = String(zone["text"])
-				_rule_from = float(zone["from"])
-				_rule_to = float(zone["to"])
-				break
-	if key == _rule_key:
-		return
-	_rule_key = key
-	hud.set_rule_hint(key != "", text)
-	if key != "":
-		_log_event("rule_hint", key)
+## 规则句已改场景碑刻（_build_rule_tablets），HUD 不再显示。
 
 
 func _clear_interact_hint() -> void:
 	_hint_key = ""
 	hud.set_interact_hint(false)
-
-
-# --- 亮灯的屋子：敲门 → 魂穿门消失，必须摇铃才回来 ---
-
-func _knock_door() -> void:
-	_door_knocked = true
-	_rule_done["house"] = true
-	soul.capture_into_house(float(_data.get("lit_house_x", 0.0)))
-	_clear_interact_hint()
-	_log_event("door_knock", "x=%.0f" % player.global_position.x)
 
 
 ## 树冠叶团：一颗凸椭圆的叶簇，按绝对坐标落位（纯表现，z=6）
@@ -2748,11 +2686,362 @@ func _on_offering_picked(offering: Offering) -> void:
 	_log_event("offering", "count=%d x=%.0f" % [_offerings, offering.position.x])
 
 
+# ============================================================
+# 跳跃与放灯（2026-12-07 按用户指令，D08 §2.2–§2.8）
+# 平台全部单向：可以从下方穿过跳上去，横向不挡路，主线不会被堵。
+# 魂不会跳：所有高处都是死路，拿完必须回来。
+# ============================================================
+
+func _build_platforms() -> void:
+	_platforms = []
+	for def in _data.get("platforms", []):
+		var x0: float = def["x0"]
+		var x1: float = def["x1"]
+		var h: float = def["h"]
+		var kind: String = def["kind"]
+		var top_y := GROUND_Y - h
+		var body := StaticBody2D.new()
+		var rect := RectangleShape2D.new()
+		rect.size = Vector2(x1 - x0, 16.0)
+		var shape := CollisionShape2D.new()
+		shape.shape = rect
+		shape.one_way_collision = true
+		shape.one_way_collision_margin = 10.0
+		body.add_child(shape)
+		body.position = Vector2((x0 + x1) * 0.5, top_y + 8.0)
+		_landmarks.add_child(body)
+		_platforms.append({"x0": x0, "x1": x1, "h": h, "kind": kind, "body": body})
+		_draw_platform(x0, x1, top_y, kind)
+
+
+## 平台视觉：草垛（软落点）/ 石阶与矮墙 / 屋檐。全部凸多边形，z=6。
+func _draw_platform(x0: float, x1: float, top_y: float, kind: String) -> void:
+	var w := x1 - x0
+	var cx := (x0 + x1) * 0.5
+	var col_h := GROUND_Y - top_y
+	match kind:
+		"haystack":
+			_ellipse_at(_landmarks, cx, GROUND_Y - col_h * 0.5, w * 0.5, col_h * 0.5, Color(0.44, 0.40, 0.25), 6)
+			_rect(_landmarks, x0 + 4.0, top_y, w - 8.0, 6.0, Color(0.56, 0.51, 0.32), 6)
+		"eave":
+			_rect(_landmarks, x0, top_y, w, 14.0, Color(0.30, 0.28, 0.33), 6)
+			_rect(_landmarks, x0 - 12.0, top_y - 7.0, w + 24.0, 8.0, Color(0.22, 0.21, 0.26), 6)
+			_rect(_landmarks, x0 + 8.0, top_y + 14.0, 10.0, col_h - 14.0, Color(0.26, 0.20, 0.18), 6)
+			_rect(_landmarks, x1 - 18.0, top_y + 14.0, 10.0, col_h - 14.0, Color(0.26, 0.20, 0.18), 6)
+		_:
+			_rect(_landmarks, x0, top_y, w, col_h, Color(0.33, 0.32, 0.36), 6)
+			_rect(_landmarks, x0, top_y, w, 8.0, Color(0.45, 0.44, 0.48), 6)
+
+
+## 补给点：灯芯（+30）与油壶（+15），都放在必须离开魂才拿得到的高处
+func _build_wicks() -> void:
+	_wicks = []
+	for def in _data.get("wicks", []):
+		var x: float = def["x"]
+		var h: float = def["h"]
+		var key := _wick_key(x, h)
+		if _wicks_taken.has(key):
+			continue
+		var node := Node2D.new()
+		node.position = Vector2(x, GROUND_Y - h)
+		_landmarks.add_child(node)
+		if String(def["kind"]) == "flask":
+			_pl(node, [Vector2(-9, -20), Vector2(9, -20), Vector2(11, -6), Vector2(7, 0), Vector2(-7, 0), Vector2(-11, -6)], Color(0.48, 0.34, 0.24), 6)
+			_pl(node, [Vector2(-4, -27), Vector2(4, -27), Vector2(4, -20), Vector2(-4, -20)], Color(0.36, 0.26, 0.20), 6)
+		else:
+			_pl(node, [Vector2(0, -30), Vector2(6, -14), Vector2(4, 0), Vector2(-4, 0), Vector2(-6, -14)], Color(0.98, 0.80, 0.42), 6)
+			_pl(node, [Vector2(0, -18), Vector2(3, -8), Vector2(0, 0), Vector2(-3, -8)], Color(1.0, 0.96, 0.78), 6)
+		_wicks.append({"x": x, "h": h, "oil": float(def["oil"]), "node": node, "key": key})
+
+
+func _wick_key(x: float, h: float) -> String:
+	return "%d_%d_%d" % [_chapter, int(x), int(h)]
+
+
+func _check_wicks() -> void:
+	var px := player.global_position.x
+	var py := player.global_position.y
+	for w in _wicks:
+		if absf(px - float(w["x"])) > GameConfig.WICK_PICKUP_R:
+			continue
+		if absf(py - (GROUND_Y - float(w["h"]))) > 40.0:
+			continue
+		_take_wick(w)
+		return
+
+
+func _take_wick(w: Dictionary) -> void:
+	_wicks_taken[String(w["key"])] = true
+	var node := w["node"] as Node2D
+	if is_instance_valid(node):
+		node.queue_free()
+	player.lamp.add_oil(float(w["oil"]))
+	hud.flash_bell_notice("灯油 +%d" % int(w["oil"]))
+	_log_event("wick", "x=%.0f oil_gain=%.0f oil=%.1f" % [
+		float(w["x"]), float(w["oil"]), player.lamp.oil,
+	])
+
+
+## 篝火：复活点 + 存档快照 + 一次性油缸
+func _build_bonfires() -> void:
+	_bonfires = []
+	for bx in _data.get("bonfires", []):
+		var x := float(bx)
+		var key := _bonfire_key(x)
+		var root := Node2D.new()
+		root.position = Vector2(x, GROUND_Y)
+		_landmarks.add_child(root)
+		_pl(root, [Vector2(-28, 0), Vector2(-22, -12), Vector2(22, -12), Vector2(28, 0)], Color(0.36, 0.35, 0.38), 6)
+		_pl(root, [Vector2(-15, -12), Vector2(15, -12), Vector2(10, -22), Vector2(-10, -22)], Color(0.30, 0.22, 0.16), 6)
+		var flame := Polygon2D.new()
+		flame.polygon = PackedVector2Array([
+			Vector2(0, -60), Vector2(11, -34), Vector2(8, -14), Vector2(-8, -14), Vector2(-11, -34),
+		])
+		flame.color = Color(0.98, 0.72, 0.34, 0.95)
+		flame.z_index = 7
+		flame.visible = _bonfire_lit.has(key)
+		root.add_child(flame)
+		_bonfires.append({"x": x, "key": key, "root": root, "flame": flame})
+
+
+func _bonfire_key(x: float) -> String:
+	return "%d_%d" % [_chapter, int(x)]
+
+
+func _gate_key(def: Dictionary) -> String:
+	return "%d_%d" % [_chapter, int(def["x"])]
+
+
+## 脚边有篝火（必须站在地面高度）
+func _near_bonfire() -> Dictionary:
+	if absf(player.global_position.y - GROUND_Y) > 20.0:
+		return {}
+	for b in _bonfires:
+		if absf(player.global_position.x - float(b["x"])) <= GameConfig.BONFIRE_RANGE:
+			return b
+	return {}
+
+
+func _light_bonfire(b: Dictionary) -> void:
+	var key := String(b["key"])
+	var first := not _bonfire_lit.has(key)
+	_bonfire_lit[key] = true
+	var flame := b["flame"] as Polygon2D
+	if is_instance_valid(flame):
+		flame.visible = true
+	if first and not _bonfire_refilled.has(key):
+		_bonfire_refilled[key] = true
+		player.lamp.add_oil(GameConfig.BONFIRE_OIL_REFILL)
+		hud.flash_bell_notice("篝火　灯油补满")
+	else:
+		hud.flash_bell_notice("篝火　已燃")
+	_save_checkpoint(float(b["x"]))
+	_log_event("bonfire", "x=%.0f first=%s oil=%.1f" % [float(b["x"]), str(first), player.lamp.oil])
+
+
+## 民俗规则句：不再进 HUD，改成场景里的碑刻（D08 §2.9 第 19 条）
+func _build_rule_tablets() -> void:
+	for zone in _data.get("rules", []):
+		var x := float(zone["from"]) + 40.0
+		var root := Node2D.new()
+		root.position = Vector2(x, GROUND_Y)
+		_landmarks.add_child(root)
+		_pl(root, [Vector2(-34, 0), Vector2(-30, -78), Vector2(30, -78), Vector2(34, 0)], Color(0.31, 0.30, 0.33), 6)
+		_pl(root, [Vector2(-40, 0), Vector2(-40, -10), Vector2(40, -10), Vector2(40, 0)], Color(0.24, 0.23, 0.26), 6)
+		var label := Label.new()
+		label.text = String(zone["text"])
+		label.z_as_relative = false
+		label.z_index = 7
+		label.size = Vector2(260, 32)
+		label.position = Vector2(-130.0, -122.0)
+		label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		label.add_theme_font_size_override("font_size", 24)
+		label.add_theme_color_override("font_color", Color(0.88, 0.84, 0.74, 0.95))
+		root.add_child(label)
+
+
+# --- 放灯 / 提灯 / 扶灯 ---
+
+func _on_lamp_pressed() -> void:
+	if _finished or _respawning or _switching:
+		return
+	var lamp := player.lamp
+	if lamp.placed:
+		if absf(player.global_position.x - lamp.global_position.x) > GameConfig.LAMP_PICKUP_R \
+				or absf(player.global_position.y - lamp.base_y) > 40.0:
+			hud.flash_bell_notice("够不着灯")
+			return
+		if lamp.knocked:
+			# 被撞翻：站定扶起，不是瞬时
+			_recover_t = GameConfig.LAMP_RECOVER_TIME
+			hud.flash_bell_notice("扶灯……")
+			return
+		lamp.pickup()
+		player.restore_lamp()
+		hud.flash_bell_notice("提灯")
+		_log_event("lamp_pickup", "x=%.0f oil=%.1f" % [player.global_position.x, lamp.oil])
+		return
+
+	# 放灯：必须站在地面、魂已在牵引半径内、不在暗区、不在溪里
+	if not player.is_on_floor() or absf(player.global_position.y - GROUND_Y) > 20.0:
+		hud.flash_bell_notice("灯只能放在地上")
+		return
+	if _in_dark(player.global_position):
+		hud.flash_bell_notice("暗处　放不住灯")
+		return
+	if _in_river(player.global_position.x):
+		hud.flash_bell_notice("灯不能落水")
+		return
+	if soul.distance_to_lamp() > soul.current_lead():
+		hud.flash_bell_notice("魂不在灯边")
+		return
+	lamp.place_at(Vector2(player.global_position.x + player.facing_dir * 28.0, GROUND_Y - 86.0), GROUND_Y)
+	hud.flash_bell_notice("放灯")
+	_log_event("lamp_place", "x=%.0f oil=%.1f" % [player.global_position.x, lamp.oil])
+
+
+## 扶灯：站定 LAMP_RECOVER_TIME 才扶得起来；中途走开就白按
+func _update_recover(delta: float) -> void:
+	if _recover_t <= 0.0:
+		return
+	var lamp := player.lamp
+	if not lamp.placed or not lamp.knocked:
+		_recover_t = 0.0
+		return
+	if absf(player.velocity.x) > 8.0 \
+			or absf(player.global_position.x - lamp.global_position.x) > GameConfig.LAMP_PICKUP_R:
+		_recover_t = 0.0
+		hud.flash_bell_notice("手滑了")
+		return
+	_recover_t -= delta
+	if _recover_t <= 0.0:
+		lamp.recover()
+		hud.flash_bell_notice("灯扶起来了")
+		_log_event("lamp_recover", "x=%.0f" % player.global_position.x)
+
+
+func _on_lamp_knocked() -> void:
+	hud.flash_bell_notice("灯被撞翻了")
+	_log_event("lamp_knocked", "x=%.0f" % player.lamp.global_position.x)
+
+
+# --- 落地：凡跳跃落地必出声，软落点除外 ---
+
+func _on_player_landed() -> void:
+	if _finished or _respawning or _switching:
+		return
+	var px := player.global_position.x
+	if _on_soft_spot():
+		_log_event("land", "soft x=%.0f" % px)
+		return
+	if _data.get("shards") != null:
+		var from_x: float = _data["shards"][0]
+		var to_x: float = _data["shards"][1]
+		if px >= from_x and px <= to_x:
+			_trigger_shard()
+	if _in_dark(player.global_position):
+		_trigger_huai_taboo("land")
+	_log_event("land", "x=%.0f" % px)
+
+
+func _on_soft_spot() -> bool:
+	var px := player.global_position.x
+	var py := player.global_position.y
+	for p in _platforms:
+		if String(p["kind"]) != "haystack":
+			continue
+		if px < float(p["x0"]) - 8.0 or px > float(p["x1"]) + 8.0:
+			continue
+		if absf(py - (GROUND_Y - float(p["h"]))) <= 14.0:
+			return true
+	return false
+
+
+# --- 篝火快照与复活 ---
+
+func _save_checkpoint(x: float) -> void:
+	_checkpoint = {
+		"chapter": _chapter,
+		"x": x,
+		"oil": player.lamp.oil,
+		"offerings": _offerings,
+		"candles": _candles,
+		"resentment": _resentment,
+		"bell_mute_seen": _bell_mute_seen,
+	}
+	_log_event("checkpoint", "x=%.0f oil=%.1f" % [x, player.lamp.oil])
+
+
+func _respawn() -> void:
+	if _respawning or _finished:
+		return
+	_respawning = true
+	hud.set_warning(false, false)
+	hud.set_interact_hint(false)
+	_log_event("respawn", "x=%.0f" % player.global_position.x)
+
+	var layer := CanvasLayer.new()
+	layer.layer = 100
+	var fade := ColorRect.new()
+	fade.color = Color(0, 0, 0, 1)
+	fade.set_anchors_preset(Control.PRESET_FULL_RECT)
+	fade.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layer.add_child(fade)
+	add_child(layer)
+	fade.modulate.a = 0.0
+
+	var tw := create_tween()
+	tw.tween_property(fade, "modulate:a", 1.0, GameConfig.RESPAWN_FADE * 0.5)
+	await tw.finished
+
+	_restore_checkpoint()
+
+	var tw2 := create_tween()
+	tw2.tween_property(fade, "modulate:a", 0.0, GameConfig.RESPAWN_FADE * 0.5)
+	await tw2.finished
+	layer.queue_free()
+	_respawning = false
+
+
+## 复活：整章重建（避免残留状态），再把快照里的数值与「已开过的门 / 已拿的补给 / 已点的篝火」套回去
+func _restore_checkpoint() -> void:
+	var cp := _checkpoint
+	var chapter := int(cp.get("chapter", 0))
+	var x := float(cp.get("x", 300.0))
+	_load_chapter(chapter)
+	player.global_position = Vector2(x, GROUND_Y)
+	player.velocity = Vector2.ZERO
+	soul.global_position = Vector2(x - GameConfig.FOLLOW_STOP, GROUND_Y)
+	soul.revive()
+	player.lamp.set_oil(float(cp.get("oil", GameConfig.OIL_INIT)))
+	_offerings = int(cp.get("offerings", 0))
+	_candles = int(cp.get("candles", 0))
+	hud.set_offering(_offerings, _candles)
+	_resentment = float(cp.get("resentment", 0.0))
+	hud.set_resentment(_resentment, GameConfig.RESENTMENT_THRESHOLD)
+	_bell_mute_seen = bool(cp.get("bell_mute_seen", false))
+	_bell_mute_timer = 0.0
+	_log_event("respawn_done", "x=%.0f oil=%.1f" % [x, player.lamp.oil])
+
+
+## 章内重建后，把已交过供品的门重新打开（否则复活后要再交一次）
+func _restore_opened_gates() -> void:
+	for gate in _gates:
+		var def: Dictionary = gate["def"]
+		if not _gates_opened.has(_gate_key(def)):
+			continue
+		gate["opened"] = true
+		var wall: StaticBody2D = gate["wall"]
+		if is_instance_valid(wall):
+			wall.queue_free()
+		gate["wall"] = null
+
+
 # --- 埋点（FR-10）：0.5s 采样 + 事件行，结算时落盘 ---
 
 func _sample() -> void:
 	_log.append('{"t":%.2f,"oil":%.1f,"d":%.1f,"lead":%.1f,"state":%d}' % [
-		GameConfig.T_LIMIT - GameClock.time_left,
+		_elapsed,
 		player.lamp.oil,
 		soul.distance_to_lamp(),
 		soul.current_lead(),
@@ -2762,7 +3051,7 @@ func _sample() -> void:
 
 func _log_event(kind: String, detail: String) -> void:
 	_log.append('{"t":%.2f,"event":"%s","detail":"%s"}' % [
-		GameConfig.T_LIMIT - GameClock.time_left, kind, detail,
+		_elapsed, kind, detail,
 	])
 
 

@@ -5,6 +5,7 @@ extends Node2D
 ## 两条都有代价——转身等于后退，冲刺会拉开魂与灯的距离。
 
 signal caught
+signal lamp_knocked        ## 把放在地上的灯撞翻（Level 据此提示并让魂失去牵引）
 
 const CHASE_SPEED := 150.0    ## 追击速度（快于走速 110、慢于冲刺 200）
 const RETREAT_SPEED := 90.0   ## 被灼退时后退速度
@@ -49,7 +50,17 @@ func _physics_process(delta: float) -> void:
 			_set_visual(false)
 		return
 
-	# 被灯照到 → 灼退（FR-04：只在灯照到的方向有效）
+	# 灯放在地上：鬼不会绕开光域，而是直接把灯撞翻（D08 §2.3）。
+	# 放灯因此是「一次性路障」——挡住一次，自己也要跑回去扶灯。
+	if _lamp.placed and not _lamp.knocked \
+			and absf(global_position.x - _lamp.global_position.x) <= GameConfig.LAMP_KNOCK_R:
+		_lamp.knock()
+		_retreat_timer = RETREAT_TIME
+		_set_visual(true)
+		lamp_knocked.emit()
+		return
+
+	# 被灯照到 → 灼退（FR-04：只在灯照到的方向有效；放灯后是圆形光域，见 Lamp.covers）
 	if _is_lit():
 		_retreat_timer = RETREAT_TIME
 		_set_visual(true)
@@ -80,10 +91,9 @@ func _soul_distance() -> float:
 func _is_lit() -> bool:
 	if in_dark:
 		return false  # 暗区里没有光，照不到（灯光照不进暗区）
-	var d := absf(global_position.x - _lamp.global_position.x)
-	if d > _lamp.effective_reach():  # 暗区压光按比例收窄实际照射距离
-		return false
-	return signf(global_position.x - _lamp.global_position.x) == signf(_player.facing_dir)
+	if _lamp.placed:
+		return false  # 放灯后不灼退：鬼会直接来撞翻它（见 _physics_process）
+	return _lamp.covers(global_position.x)
 
 
 ## 抓住魂：把魂往后拖，自己退开冷静一会儿
