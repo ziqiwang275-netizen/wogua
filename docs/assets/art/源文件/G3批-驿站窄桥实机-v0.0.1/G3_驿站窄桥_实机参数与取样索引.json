@@ -1,0 +1,2680 @@
+{
+  "batch": "G3批-驿站窄桥实机-v0.0.1",
+  "branch": "art/asset-integration",
+  "base_commit": "51f6c5e",
+  "date": "2026-12-07",
+  "engine": "4.7.2-stable (steam)",
+  "scene": "res://scenes/level/g3/bridge/ch03_sc03_post_bridge.tscn",
+  "keys": "F6 运行独立场景。两队停下后 D 或右方向键抢行，E 让行，R 重新开始。",
+  "scope": "D07 第三章、D06-A02 独立过桥动作验证。年轻人与老人两队对照。未接主角六魂、错灯与熄灯、正式计时失败、连续任务和存档。",
+  "space": "左上原点，原画 960×540 A，世界 1920×1080 W，A × 2 = W。1.25× 水平跟镜，桥头锁定中心 (900,538) W。T 为 60 Hz 录制步，输入 T0120。",
+  "art": "夜路 32 色 v0.0.7。21 件透明分件和 1 张空景。共享原件逐项核对 SHA-256。source_ms 是来源节奏，试装由状态、步距和运行时钟驱动。",
+  "sources": [
+    "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/manifest.json",
+    "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/manifest.json"
+  ],
+  "bridge": {
+    "anchor_world": [
+      450,
+      340
+    ],
+    "deck_xy": [
+      274,
+      328
+    ],
+    "walk_y": 340,
+    "walk_x_inclusive": [
+      280,
+      619
+    ],
+    "fascia_y_min": 342,
+    "anchor_span_boundaries": [
+      280,
+      620
+    ],
+    "note": "桥身有色像素 x=280…619。左右岸接缝锚点 x=280 与 620 都算进入桥面。"
+  },
+  "cast": {
+    "young": [
+      "shawl",
+      "headwrap",
+      "shawl",
+      "headwrap",
+      "child"
+    ],
+    "elder": [
+      "bent",
+      "hood",
+      "topknot",
+      "bent",
+      "topknot",
+      "hood"
+    ],
+    "tail": "Art/Young/Followers/TailChild",
+    "difference": "D 批队尾原为包头巾魂，试装按本轮要求把双髻幼魂放在第五位，成人按披巾与头巾交替。",
+    "world_scale": {
+      "young": 1.52,
+      "elder": 1.49,
+      "child": 1.9,
+      "young_lamp": 1.7,
+      "elder_lamp": 1.7,
+      "bell": 1.6,
+      "soul_by_slot": [
+        1.46,
+        1.36,
+        1.46,
+        1.4,
+        1.44,
+        1.42
+      ]
+    },
+    "walk_stride_A": [
+      15,
+      13.65
+    ],
+    "soul_frame_s": 0.345,
+    "lit_frames": [
+      0,
+      1
+    ],
+    "lamp_step_s": [
+      0.19,
+      0.28
+    ],
+    "lamp_grip": "镜像挂点取 (88−原 x, y)，减去脚锚再乘人物倍率，同步手灯与竹铃。"
+  },
+  "routes": {
+    "rush": {
+      "order": [
+        {
+          "beat": "approach",
+          "tick": 0,
+          "phase": -1,
+          "young_A": [
+            177.4695,
+            338.7261
+          ],
+          "child_A": [
+            17.4695,
+            335.7261
+          ],
+          "elder_A": [
+            722.5305,
+            340.863
+          ],
+          "count": [
+            5,
+            6
+          ]
+        },
+        {
+          "beat": "ready",
+          "tick": 82,
+          "phase": -1,
+          "young_A": [
+            250.0,
+            333.0
+          ],
+          "child_A": [
+            90.0,
+            330.0
+          ],
+          "elder_A": [
+            650.0,
+            338.0
+          ],
+          "count": [
+            5,
+            6
+          ]
+        },
+        {
+          "beat": "rush",
+          "tick": 120,
+          "phase": -1,
+          "young_A": [
+            251.7,
+            333.0649
+          ],
+          "child_A": [
+            91.6681,
+            330.0649
+          ],
+          "elder_A": [
+            650.0,
+            338.0
+          ],
+          "count": [
+            5,
+            6
+          ]
+        },
+        {
+          "beat": "scatter",
+          "tick": 240,
+          "phase": 0,
+          "young_A": [
+            455.7,
+            340.0
+          ],
+          "child_A": [
+            250.7,
+            336.4395
+          ],
+          "elder_A": [
+            650.0,
+            338.0
+          ],
+          "count": [
+            5,
+            6
+          ]
+        },
+        {
+          "beat": "scatter",
+          "tick": 250,
+          "phase": 1,
+          "young_A": [
+            472.7,
+            340.0
+          ],
+          "child_A": [
+            246.2224,
+            328.7254
+          ],
+          "elder_A": [
+            650.0,
+            338.0
+          ],
+          "count": [
+            5,
+            6
+          ]
+        },
+        {
+          "beat": "scatter",
+          "tick": 265,
+          "phase": 2,
+          "young_A": [
+            498.2,
+            340.0
+          ],
+          "child_A": [
+            228.2095,
+            299.5616
+          ],
+          "elder_A": [
+            650.0,
+            338.0
+          ],
+          "count": [
+            5,
+            6
+          ]
+        },
+        {
+          "beat": "scatter",
+          "tick": 279,
+          "phase": 3,
+          "young_A": [
+            522.0,
+            340.0
+          ],
+          "child_A": [
+            208.447,
+            272.4402
+          ],
+          "elder_A": [
+            650.0,
+            338.0
+          ],
+          "count": [
+            5,
+            6
+          ]
+        },
+        {
+          "beat": "lost",
+          "tick": 298,
+          "phase": 4,
+          "young_A": [
+            554.3,
+            340.0
+          ],
+          "child_A": [
+            194.7,
+            264.4395
+          ],
+          "elder_A": [
+            650.0,
+            338.0
+          ],
+          "count": [
+            4,
+            6
+          ]
+        },
+        {
+          "beat": "second",
+          "tick": 419,
+          "phase": 4,
+          "young_A": [
+            760.0,
+            361.0
+          ],
+          "child_A": [
+            194.7,
+            264.4395
+          ],
+          "elder_A": [
+            648.6,
+            338.0127
+          ],
+          "count": [
+            4,
+            6
+          ]
+        },
+        {
+          "beat": "done",
+          "tick": 808,
+          "phase": 4,
+          "young_A": [
+            794.0,
+            361.0
+          ],
+          "child_A": [
+            194.7,
+            264.4395
+          ],
+          "elder_A": [
+            106.0,
+            361.0
+          ],
+          "count": [
+            4,
+            6
+          ]
+        }
+      ],
+      "first": "young",
+      "scatter": "幼魂自身两格由材质逐像素消散，原惊散表只取 03 余絮。四段使用 160 / 240 / 240 / 320 ms，第 58 个物理步后隐藏。",
+      "enter": [
+        137,
+        440
+      ],
+      "second_starts": 419,
+      "final": [
+        4,
+        6
+      ]
+    },
+    "yielding": {
+      "order": [
+        {
+          "beat": "approach",
+          "tick": 0,
+          "phase": -1,
+          "young_A": [
+            177.4695,
+            338.7261
+          ],
+          "child_A": [
+            17.4695,
+            335.7261
+          ],
+          "elder_A": [
+            722.5305,
+            340.863
+          ],
+          "count": [
+            5,
+            6
+          ]
+        },
+        {
+          "beat": "ready",
+          "tick": 82,
+          "phase": -1,
+          "young_A": [
+            250.0,
+            333.0
+          ],
+          "child_A": [
+            90.0,
+            330.0
+          ],
+          "elder_A": [
+            650.0,
+            338.0
+          ],
+          "count": [
+            5,
+            6
+          ]
+        },
+        {
+          "beat": "wait",
+          "tick": 120,
+          "phase": -1,
+          "young_A": [
+            250.0,
+            333.0
+          ],
+          "child_A": [
+            90.1583,
+            329.8604
+          ],
+          "elder_A": [
+            648.6,
+            338.0127
+          ],
+          "count": [
+            5,
+            6
+          ]
+        },
+        {
+          "beat": "hold",
+          "tick": 508,
+          "phase": -1,
+          "young_A": [
+            250.0,
+            333.0
+          ],
+          "child_A": [
+            151.5917,
+            275.7021
+          ],
+          "elder_A": [
+            106.0,
+            361.0
+          ],
+          "count": [
+            5,
+            6
+          ]
+        },
+        {
+          "beat": "second",
+          "tick": 600,
+          "phase": -1,
+          "young_A": [
+            251.7,
+            333.0649
+          ],
+          "child_A": [
+            167.6532,
+            263.078
+          ],
+          "elder_A": [
+            106.0,
+            361.0
+          ],
+          "count": [
+            5,
+            6
+          ]
+        },
+        {
+          "beat": "done",
+          "tick": 921,
+          "phase": -1,
+          "young_A": [
+            794.0,
+            361.0
+          ],
+          "child_A": [
+            634.0,
+            358.7617
+          ],
+          "elder_A": [
+            106.0,
+            361.0
+          ],
+          "count": [
+            5,
+            6
+          ]
+        }
+      ],
+      "first": "elder",
+      "wait_steps": 480,
+      "wait_s": 8,
+      "tail_from_A": [
+        90,
+        330
+      ],
+      "tail_to_A": [
+        166,
+        263
+      ],
+      "delta_A": [
+        76,
+        -67
+      ],
+      "enter": [
+        141,
+        617
+      ],
+      "second_starts": 600,
+      "final": [
+        5,
+        6
+      ]
+    }
+  },
+  "parts": {
+    "elder_guide_stand": {
+      "file": "assets/art/g3/bridge/elder_guide_stand.png",
+      "label": "老人停候",
+      "source": "docs/assets/art/源文件/全篇共用分件/elder_guide_stand/v0.0.1/elder_guide_stand.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        88,
+        112
+      ],
+      "cell": [
+        88,
+        112
+      ],
+      "frames": 1,
+      "anchor": [
+        44,
+        106
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "d566b0a1c03c3c7810f319803e14c8957c4ea79bf00ee9e8aa0c0f946d1387ee",
+      "visible_colors": 21,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          73,
+          44
+        ]
+      ],
+      "bell_grip": [
+        [
+          37,
+          79
+        ]
+      ],
+      "mirrored_here": true
+    },
+    "elder_guide_walk": {
+      "file": "assets/art/g3/bridge/elder_guide_walk.png",
+      "label": "老人迈步",
+      "source": "docs/assets/art/源文件/全篇共用分件/elder_guide_walk/v0.0.1/elder_guide_walk_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        352,
+        112
+      ],
+      "cell": [
+        88,
+        112
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        106
+      ],
+      "source_ms": [
+        170,
+        155,
+        170,
+        155
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "2a2059b38102e7d74dd588d20c28d181441642e0526e11989613eba3319159c7",
+      "visible_colors": 21,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          73,
+          46
+        ],
+        [
+          72,
+          45
+        ],
+        [
+          75,
+          46
+        ],
+        [
+          73,
+          44
+        ]
+      ],
+      "bell_grip": [
+        [
+          34,
+          80
+        ],
+        [
+          40,
+          80
+        ],
+        [
+          39,
+          80
+        ],
+        [
+          37,
+          79
+        ]
+      ],
+      "mirrored_here": true
+    },
+    "young_guide_stand": {
+      "file": "assets/art/g3/bridge/young_guide_stand.png",
+      "label": "年轻人停候",
+      "source": "docs/assets/art/源文件/全篇共用分件/young_guide_stand/v0.0.1/young_guide_stand.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        88,
+        112
+      ],
+      "cell": [
+        88,
+        112
+      ],
+      "frames": 1,
+      "anchor": [
+        44,
+        106
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "6eae99228a88d7109fcb54756e41d820a4304d555652f1b0fec7106cffce0b8d",
+      "visible_colors": 20,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          24,
+          48
+        ]
+      ],
+      "mirrored_here": true
+    },
+    "young_guide_walk": {
+      "file": "assets/art/g3/bridge/young_guide_walk.png",
+      "label": "年轻人迈步",
+      "source": "docs/assets/art/源文件/全篇共用分件/young_guide_walk/v0.0.1/young_guide_walk_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        352,
+        112
+      ],
+      "cell": [
+        88,
+        112
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        106
+      ],
+      "source_ms": [
+        150,
+        145,
+        150,
+        145
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "84c54f4ecc99938fcd667e44e39dc11ccd9d04f8ca62213e07ed32721bef2896",
+      "visible_colors": 20,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          22,
+          48
+        ],
+        [
+          24,
+          48
+        ],
+        [
+          24,
+          50
+        ],
+        [
+          24,
+          48
+        ]
+      ],
+      "mirrored_here": true
+    },
+    "elder_weathered_lantern": {
+      "file": "assets/art/g3/bridge/elder_weathered_lantern.png",
+      "label": "老人旧方灯",
+      "source": "docs/assets/art/源文件/全篇共用分件/elder_weathered_lantern/v0.0.1/elder_weathered_lantern_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "cell": [
+        24,
+        32
+      ],
+      "frames": 2,
+      "anchor": [
+        12,
+        3
+      ],
+      "source_ms": [
+        270,
+        300
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "1a62662280c263ce6f3e005280436d5f63fca70d9413a7a77f199d56150653b3",
+      "visible_colors": 13,
+      "outside_D09": 0,
+      "mirrored_here": true
+    },
+    "young_paper_lantern": {
+      "file": "assets/art/g3/bridge/young_paper_lantern.png",
+      "label": "年轻人新六角灯",
+      "source": "docs/assets/art/源文件/全篇共用分件/young_paper_lantern/v0.0.1/young_paper_lantern_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        84,
+        36
+      ],
+      "cell": [
+        28,
+        36
+      ],
+      "frames": 3,
+      "anchor": [
+        14,
+        3
+      ],
+      "source_ms": [
+        270,
+        300,
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "aa083a913b5d3e9e6ccc7ccfc428a1eed5ad8bbc261c3acd9626a55bfae7521d",
+      "visible_colors": 11,
+      "outside_D09": 0,
+      "mirrored_here": true
+    },
+    "elder_bamboo_bell": {
+      "file": "assets/art/g3/bridge/elder_bamboo_bell.png",
+      "label": "老人的竹铃",
+      "source": "docs/assets/art/源文件/全篇共用分件/elder_bamboo_bell/v0.0.1/elder_bamboo_bell_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        32,
+        22
+      ],
+      "cell": [
+        16,
+        22
+      ],
+      "frames": 2,
+      "anchor": [
+        8,
+        2
+      ],
+      "source_ms": [
+        360,
+        260
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "66065061637d77841131e800452da1ba534bde54972cfa40d7d581b94ab24ffb",
+      "visible_colors": 7,
+      "outside_D09": 0,
+      "mirrored_here": true
+    },
+    "road_soul_hood": {
+      "file": "assets/art/g3/bridge/road_soul_hood.png",
+      "label": "披衣长魂",
+      "source": "docs/assets/art/源文件/全篇共用分件/road_soul_hood/v0.0.1/road_soul_hood_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "7646d7c76a61060e5877defac1ecc1eecc00e6e6d9cd3152452cdb13936ba91f",
+      "visible_colors": 6,
+      "outside_D09": 0,
+      "mirrored_here": true
+    },
+    "road_soul_topknot": {
+      "file": "assets/art/g3/bridge/road_soul_topknot.png",
+      "label": "束发魂",
+      "source": "docs/assets/art/源文件/全篇共用分件/road_soul_topknot/v0.0.1/road_soul_topknot_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8fefff00e388efee110ec5a1a990c94acfd063c04eb74b77da8e4fadc71be030",
+      "visible_colors": 6,
+      "outside_D09": 0,
+      "mirrored_here": true
+    },
+    "road_soul_bent": {
+      "file": "assets/art/g3/bridge/road_soul_bent.png",
+      "label": "佝偻魂",
+      "source": "docs/assets/art/源文件/全篇共用分件/road_soul_bent/v0.0.1/road_soul_bent_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "3857ea57ae060d7f3831efa4ba3e5eb427a592db6db05c03801752a187a6e358",
+      "visible_colors": 6,
+      "outside_D09": 0,
+      "mirrored_here": true
+    },
+    "road_soul_shawl": {
+      "file": "assets/art/g3/bridge/road_soul_shawl.png",
+      "label": "披巾魂",
+      "source": "docs/assets/art/源文件/全篇共用分件/road_soul_shawl/v0.0.1/road_soul_shawl_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "cca119764caa4e8fee7850a26908e1b06759d419954d02749ed7373d47b6394a",
+      "visible_colors": 8,
+      "outside_D09": 0,
+      "mirrored_here": true
+    },
+    "road_soul_headwrap": {
+      "file": "assets/art/g3/bridge/road_soul_headwrap.png",
+      "label": "包头布魂",
+      "source": "docs/assets/art/源文件/全篇共用分件/road_soul_headwrap/v0.0.1/road_soul_headwrap_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8eb25568cafcb8774944f6864d8fa67367a75c2f35e832b580230f55432bbf01",
+      "visible_colors": 8,
+      "outside_D09": 0,
+      "mirrored_here": true
+    },
+    "road_soul_child": {
+      "file": "assets/art/g3/bridge/road_soul_child.png",
+      "label": "双髻幼魂",
+      "source": "docs/assets/art/源文件/全篇共用分件/road_soul_child/v0.0.1/road_soul_child_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "afaacda94be0250a7a494f5558e371f5e67288a81afa7356aa0287f43751bb56",
+      "visible_colors": 8,
+      "outside_D09": 0,
+      "mirrored_here": true
+    },
+    "elder_guide_light_pool": {
+      "file": "assets/art/g3/bridge/elder_guide_light_pool.png",
+      "label": "旧灯地面光池",
+      "source": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_pool/v0.0.1/elder_guide_light_pool.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        150,
+        22
+      ],
+      "cell": [
+        150,
+        22
+      ],
+      "frames": 1,
+      "anchor": [
+        75,
+        11
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        152
+      ],
+      "sha256": "a252fcf29b3be7177b3e686c29c36e89262596eeac89a21e8f8c516906c64db2",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "mirrored_here": false
+    },
+    "elder_guide_light_halo": {
+      "file": "assets/art/g3/bridge/elder_guide_light_halo.png",
+      "label": "旧灯纸罩近光",
+      "source": "docs/assets/art/源文件/全篇共用分件/elder_guide_light_halo/v0.0.1/elder_guide_light_halo.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        54,
+        58
+      ],
+      "cell": [
+        54,
+        58
+      ],
+      "frames": 1,
+      "anchor": [
+        27,
+        29
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        126
+      ],
+      "sha256": "83d2fc0791d259de71a4d63b6570ff72870a23c679e7155a9d0bbdbe4078e5e3",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "mirrored_here": false
+    },
+    "young_guide_light_pool": {
+      "file": "assets/art/g3/bridge/young_guide_light_pool.png",
+      "label": "新灯地面光池",
+      "source": "docs/assets/art/源文件/全篇共用分件/young_guide_light_pool/v0.0.1/young_guide_light_pool.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        180,
+        28
+      ],
+      "cell": [
+        180,
+        28
+      ],
+      "frames": 1,
+      "anchor": [
+        90,
+        14
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        185
+      ],
+      "sha256": "2474e20c5678c5d5da3b332cec2a9705d3f578ca0b7114c382cdad04cd00402b",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "mirrored_here": false
+    },
+    "young_guide_light_halo": {
+      "file": "assets/art/g3/bridge/young_guide_light_halo.png",
+      "label": "新灯纸罩近光",
+      "source": "docs/assets/art/源文件/全篇共用分件/young_guide_light_halo/v0.0.1/young_guide_light_halo.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        68,
+        74
+      ],
+      "cell": [
+        68,
+        74
+      ],
+      "frames": 1,
+      "anchor": [
+        34,
+        37
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        144
+      ],
+      "sha256": "1b54409a11746c71adcab66ce68665d98d18bbfe31e978cf2695fc092de43975",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "mirrored_here": false
+    },
+    "lamp_reflection": {
+      "file": "assets/art/village/lamp_reflection.png",
+      "label": "水面灯影",
+      "source": "assets/art/village/lamp_reflection.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        48,
+        24
+      ],
+      "cell": [
+        48,
+        24
+      ],
+      "frames": 1,
+      "anchor": [
+        24,
+        12
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "463434d9e4c9c4e9feb1b94c7aceb96e3d29efba91f58f2aa6c0645d9c6dd3d1",
+      "visible_colors": 2,
+      "outside_D09": 0,
+      "mirrored_here": false
+    },
+    "post_bridge_deck": {
+      "file": "assets/art/g3/bridge/post_bridge_deck.png",
+      "label": "窄桥 · 可走木面",
+      "source": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分件/post_bridge_deck/post_bridge_deck.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        352,
+        32
+      ],
+      "cell": [
+        352,
+        32
+      ],
+      "frames": 1,
+      "anchor": [
+        176,
+        12
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "f81523464071856387b53eda5c188a0d52638f9a3c3805595a5d36eb9de7fb0a",
+      "visible_colors": 18,
+      "outside_D09": 0,
+      "mirrored_here": false
+    },
+    "post_bridge_fascia": {
+      "file": "assets/art/g3/bridge/post_bridge_fascia.png",
+      "label": "窄桥 · 近侧板沿与绑绳",
+      "source": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分件/post_bridge_fascia/post_bridge_fascia.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        352,
+        32
+      ],
+      "cell": [
+        352,
+        32
+      ],
+      "frames": 1,
+      "anchor": [
+        176,
+        12
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "bf1addef48ea0431d0a1ff16cbc80c5c5c8e446d87def78da44cb991985005e6",
+      "visible_colors": 10,
+      "outside_D09": 0,
+      "mirrored_here": false
+    },
+    "post_bridge_soul_startle": {
+      "file": "assets/art/g3/bridge/post_bridge_soul_startle.png",
+      "label": "包头巾魂 · 惊起至散尽",
+      "source": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/分件/post_bridge_soul_startle/post_bridge_soul_startle_sheet.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        352,
+        104
+      ],
+      "cell": [
+        88,
+        104
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        92
+      ],
+      "source_ms": [
+        160,
+        240,
+        240,
+        320
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "842804b15be9eb14700f59374debce2eb4ccfbb84f0b8820388dbde66f2a6184",
+      "visible_colors": 8,
+      "outside_D09": 0,
+      "mirrored_here": true
+    },
+    "post_bridge_banks": {
+      "file": "assets/art/g3/bridge/post_bridge_banks.png",
+      "label": "驿站两岸与河谷净底",
+      "source": "docs/assets/art/源文件/D批-驿站窄桥抢行与让行-v0.0.1/环境/ch03_sc03_post_bridge_banks.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "18c1dd87397cdd7f34cd9cd4cafa574b56fb73c94bfe26e734c5f33b2c1c4122",
+      "visible_colors": 27,
+      "outside_D09": 0
+    }
+  },
+  "verification": {
+    "inputs": 40,
+    "samples": 3840,
+    "original_opening_pairs": 6,
+    "concurrent_occupancy": 0,
+    "hz": 60,
+    "renderer": "OpenGL compatibility",
+    "snapshot": "逐步核对两档输入、走停、队序、挂点、镜头、桥面占用和魂数，双路起步前六对原帧相同。"
+  },
+  "takes": {
+    "720": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          120,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          125,
+          "move_right",
+          false
+        ],
+        [
+          1,
+          120,
+          "interact",
+          true
+        ],
+        [
+          1,
+          125,
+          "interact",
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 160,
+          "id": "ch03_sc03_post_bridge_rush",
+          "samples": {
+            "0000": 0,
+            "0048": 48,
+            "0105": 105,
+            "0145": 145,
+            "0190": 190,
+            "0231": 231,
+            "0240": 240,
+            "0246": 246,
+            "0255": 255,
+            "0264": 264,
+            "0276": 276,
+            "0285": 285,
+            "0292": 292,
+            "0325": 325,
+            "0375": 375,
+            "0427": 427,
+            "0466": 466,
+            "0508": 508,
+            "0555": 555,
+            "0599": 599,
+            "0600": 600,
+            "0649": 649,
+            "0720": 720,
+            "0805": 805,
+            "0887": 887,
+            "0945": 945
+          },
+          "ticks": 960
+        },
+        {
+          "count": 160,
+          "id": "ch03_sc03_post_bridge_yield",
+          "samples": {
+            "0000": 0,
+            "0048": 48,
+            "0105": 105,
+            "0145": 145,
+            "0190": 190,
+            "0231": 231,
+            "0240": 240,
+            "0246": 246,
+            "0255": 255,
+            "0264": 264,
+            "0276": 276,
+            "0285": 285,
+            "0292": 292,
+            "0325": 325,
+            "0375": 375,
+            "0427": 427,
+            "0466": 466,
+            "0508": 508,
+            "0555": 555,
+            "0599": 599,
+            "0600": 600,
+            "0649": 649,
+            "0720": 720,
+            "0805": 805,
+            "0887": 887,
+            "0945": 945
+          },
+          "ticks": 960
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1280.0,
+        720.0
+      ]
+    },
+    "1080": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          120,
+          "move_right",
+          true
+        ],
+        [
+          0,
+          125,
+          "move_right",
+          false
+        ],
+        [
+          1,
+          120,
+          "interact",
+          true
+        ],
+        [
+          1,
+          125,
+          "interact",
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 160,
+          "id": "ch03_sc03_post_bridge_rush",
+          "samples": {
+            "0000": 0,
+            "0048": 48,
+            "0105": 105,
+            "0145": 145,
+            "0190": 190,
+            "0231": 231,
+            "0240": 240,
+            "0246": 246,
+            "0255": 255,
+            "0264": 264,
+            "0276": 276,
+            "0285": 285,
+            "0292": 292,
+            "0325": 325,
+            "0375": 375,
+            "0427": 427,
+            "0466": 466,
+            "0508": 508,
+            "0555": 555,
+            "0599": 599,
+            "0600": 600,
+            "0649": 649,
+            "0720": 720,
+            "0805": 805,
+            "0887": 887,
+            "0945": 945
+          },
+          "ticks": 960
+        },
+        {
+          "count": 160,
+          "id": "ch03_sc03_post_bridge_yield",
+          "samples": {
+            "0000": 0,
+            "0048": 48,
+            "0105": 105,
+            "0145": 145,
+            "0190": 190,
+            "0231": 231,
+            "0240": 240,
+            "0246": 246,
+            "0255": 255,
+            "0264": 264,
+            "0276": 276,
+            "0285": 285,
+            "0292": 292,
+            "0325": 325,
+            "0375": 375,
+            "0427": 427,
+            "0466": 466,
+            "0508": 508,
+            "0555": 555,
+            "0599": 599,
+            "0600": 600,
+            "0649": 649,
+            "0720": 720,
+            "0805": 805,
+            "0887": 887,
+            "0945": 945
+          },
+          "ticks": 960
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1920.0,
+        1080.0
+      ]
+    }
+  },
+  "exports": {
+    "fps": 10,
+    "frames": [
+      160,
+      160
+    ],
+    "seconds": [
+      16,
+      16
+    ],
+    "audio": false,
+    "notes": "两路共用一次按键时点，10 fps 全程同速，无跳切。上下动图每格 768×432，留 4 像素分隔。",
+    "board": [
+      [
+        190,
+        264,
+        945
+      ],
+      [
+        190,
+        599,
+        945
+      ]
+    ],
+    "detail_1080p_2x": {
+      "3-3_驿站窄桥_抢行_T231": [
+        220,
+        430,
+        400,
+        312
+      ],
+      "3-3_驿站窄桥_抢行_T264": [
+        220,
+        430,
+        400,
+        312
+      ],
+      "3-3_驿站窄桥_抢行_T276": [
+        220,
+        430,
+        400,
+        312
+      ],
+      "3-3_驿站窄桥_让行_T105": [
+        0,
+        390,
+        400,
+        312
+      ],
+      "3-3_驿站窄桥_让行_T599": [
+        0,
+        390,
+        400,
+        312
+      ],
+      "3-3_驿站窄桥_让行_T805": [
+        714,
+        430,
+        400,
+        312
+      ]
+    }
+  },
+  "media": {
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/G3_驿站窄桥_抢行与让行实机对照.png": {
+      "sha256": "ffa4f84d3290377e4395eb281f8e9ab32aa02ab7e3bebb149e7c88d51f60c386",
+      "bytes": 939784,
+      "size": [
+        2040,
+        1069
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/G3_驿站窄桥_队尾幼魂实机局部.png": {
+      "sha256": "f526e87eb77849b0465439221269a7794ffff6fb0fa2ec45a527701311406960",
+      "bytes": 271634,
+      "size": [
+        2520,
+        1597
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/动图/3-3_驿站窄桥_抢行_实机全幅_队尾惊散.gif": {
+      "sha256": "32ab97d06a56155ac36bd72689867ac656c9f31785eb79c5a53689923e958e7c",
+      "bytes": 8937241,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 160,
+      "seconds": 16.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/动图/3-3_驿站窄桥_让行_实机全幅_八秒前漂.gif": {
+      "sha256": "806cddcca7caec5b62db0de40a3a8e55bdaf063b1b459b90a187e05e9bcd634b",
+      "bytes": 9145019,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 160,
+      "seconds": 16.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/动图/G3_驿站窄桥_抢行与让行同步实机.gif": {
+      "sha256": "032ce2b817383283a2bda35415dae304d605eb805ac922f31362d62dbe0cb7c4",
+      "bytes": 7070168,
+      "size": [
+        768,
+        868
+      ],
+      "frames": 160,
+      "seconds": 16.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0000_1080p.png": {
+      "sha256": "489a5ac54a0b1e44b38903565e1f97c402bd6b0a87240ec15ecb0992649ca259",
+      "bytes": 354607,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0048_1080p.png": {
+      "sha256": "9f7380de04743f01f241c57cdf8ad7d2895e1151900a7793fe4372c589351fde",
+      "bytes": 367241,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0105_1080p.png": {
+      "sha256": "f3d0432ff34d1384eb32c81976b900764cd21c88b9e8560f2da8491320c5984a",
+      "bytes": 372659,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0145_1080p.png": {
+      "sha256": "55a16f2d6f001886ff71f3d2ae4dde774fe930fd936f3ad8374704aec37ba780",
+      "bytes": 370019,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0190_1080p.png": {
+      "sha256": "f417b007cf560cceaa89a6aa13a9129e3fc7cbf674e5de99d2e30352af798c47",
+      "bytes": 371703,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0231_1080p.png": {
+      "sha256": "616b32c933b6fb4f0effb5b6354741814eee4c4219114f119c817b917dcdd198",
+      "bytes": 373591,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0240_1080p.png": {
+      "sha256": "7eaef2ce7d30c7a79fa0659f5fe9e35553798d8fd7581d1b68353efe2a46f435",
+      "bytes": 373082,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0246_1080p.png": {
+      "sha256": "3666d434aa29e1dcb92be1547bfe9ed7798c681920048fae5a14d142c78ae5ed",
+      "bytes": 372359,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0255_1080p.png": {
+      "sha256": "d42b0d68b337075476080e5dae97d91b2926388928e74c47ef630187fc7bd9b5",
+      "bytes": 371941,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0264_1080p.png": {
+      "sha256": "5d814bb4305815e2bfe082dcb6efa941aec5fbefcdef6cefc030161c402ed942",
+      "bytes": 373923,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0276_1080p.png": {
+      "sha256": "11cbd6bec82907bd4a17901bec40a122de84d03074259016390fe40b6fe8066f",
+      "bytes": 371575,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0285_1080p.png": {
+      "sha256": "759b8cdd1dd7179c40f098db69292002efd9bd5e492071d48a55a7cab4c2b8af",
+      "bytes": 371427,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0292_1080p.png": {
+      "sha256": "522597f8fec88cf9b61ae3c0165a2ab6f28d6632712316751d35dd86c6feeb7e",
+      "bytes": 370374,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0325_1080p.png": {
+      "sha256": "db93e0d39ff7f79244d68817d551afb042751b9bfd917c26aa5fe2be90db3f65",
+      "bytes": 360121,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0375_1080p.png": {
+      "sha256": "3db9796c5eea1f1996a2bc916e0379445530f7bc4c9d181247883ca135f80c19",
+      "bytes": 373616,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0427_1080p.png": {
+      "sha256": "2ddd6bdc22e09d4e8bec880157aa115db483067004ca7987f958f540cfc21332",
+      "bytes": 368942,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0466_1080p.png": {
+      "sha256": "b7ce249e2237c1feebc3a64bcbd0f1ba6f97c649c940cd60cf1d53f5e7e6f686",
+      "bytes": 368908,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0508_1080p.png": {
+      "sha256": "3e437569d0d058f4cc0518aa6210349083ba963f5149ce48e31e55f02769a523",
+      "bytes": 366914,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0555_1080p.png": {
+      "sha256": "edb832a7c94087257a3398a5a086923b3e36185763bc82bceb08cf88907e47af",
+      "bytes": 368572,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0599_1080p.png": {
+      "sha256": "b713f19cd82704c86971268a04f01f4ab65d1c5f57cf9b592abbae8a61ecae4c",
+      "bytes": 369552,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0600_1080p.png": {
+      "sha256": "e1a85c80e2934ee5ad54582b90fbb0ee666c462479b0280bdf92398eed991186",
+      "bytes": 369337,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0649_1080p.png": {
+      "sha256": "ef6030ece421b403d6f42e97d3e023325d426597f58d19c77578d4d7c5f81495",
+      "bytes": 370691,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0720_1080p.png": {
+      "sha256": "88a55474aca7d0f4b7fbc0cd6578f4ea81ac1d0f56a0e7e6aeaf6d80560053cb",
+      "bytes": 370195,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0805_1080p.png": {
+      "sha256": "a9099cf3081aecfc322dcccc207c68dad5c58f01d9dedeee382d9df030f9314e",
+      "bytes": 366389,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0887_1080p.png": {
+      "sha256": "e53b54a572bc007ab6b110034e2661d5607684f835c87fb0344bd27e244f3669",
+      "bytes": 365262,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_抢行_T0945_1080p.png": {
+      "sha256": "2fe707c91db72ef55e1ab3217a2a4a1faa083ec2723b5d7aa0e0ad47d2ab6630",
+      "bytes": 365711,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0000_1080p.png": {
+      "sha256": "489a5ac54a0b1e44b38903565e1f97c402bd6b0a87240ec15ecb0992649ca259",
+      "bytes": 354607,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0048_1080p.png": {
+      "sha256": "9f7380de04743f01f241c57cdf8ad7d2895e1151900a7793fe4372c589351fde",
+      "bytes": 367241,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0105_1080p.png": {
+      "sha256": "f3d0432ff34d1384eb32c81976b900764cd21c88b9e8560f2da8491320c5984a",
+      "bytes": 372659,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0145_1080p.png": {
+      "sha256": "ae727f731f8feda13b75572f8b66be32fc72a16d2f37577b422df4158530ead2",
+      "bytes": 371428,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0190_1080p.png": {
+      "sha256": "f5b45b1f63ad4709a1ccb8dfba19aee1c4f4b7fcac76c5fb563be1f3eca1afd8",
+      "bytes": 372619,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0231_1080p.png": {
+      "sha256": "736c9f88b9684a12dd45a7480db684cb56efddd3bc654af9f694a06d49433b7f",
+      "bytes": 373387,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0240_1080p.png": {
+      "sha256": "16f5fea9be0f37d8179b459172e59f216b683e60c614d1a759532a1ba617ec97",
+      "bytes": 374943,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0246_1080p.png": {
+      "sha256": "17593995167b187159bd7505bbea423b49bfd054dd69a6b9974e7a516976abdd",
+      "bytes": 374849,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0255_1080p.png": {
+      "sha256": "06d00d2fb37674740e804e9edea6b27a33c149ccf1e2c0ab84559220fda4717f",
+      "bytes": 373972,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0264_1080p.png": {
+      "sha256": "8e2c7968af8d6b4e80274f8073935d752986a1b033e45489b8a0e47f63fbd7d3",
+      "bytes": 374913,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0276_1080p.png": {
+      "sha256": "859b6343984216ac3b437a5a8448c4e63ed52e5a9c2e54e74b4cb46295f80bb8",
+      "bytes": 374863,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0285_1080p.png": {
+      "sha256": "51008ca3e483d9085a5ba398dee7b51f8256fa426cd735c092dcff298236833a",
+      "bytes": 376188,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0292_1080p.png": {
+      "sha256": "4797f471263e64ac6db9902aacccf87a026f7fcecea63431053bacce457e5210",
+      "bytes": 376149,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0325_1080p.png": {
+      "sha256": "26ae24fc9bfc08eb9edf838c681972cb5511145c5afe86d39dd2eb6e1471f74f",
+      "bytes": 373702,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0375_1080p.png": {
+      "sha256": "57412e0c4fe1afc20d9cfe8ef03eb3e8d07daef432ad36d9c3cbf9fc2c22ee54",
+      "bytes": 363715,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0427_1080p.png": {
+      "sha256": "1eb72bb1d42bb166cf756c1014500e154e22112a2af284613b77afec2beed684",
+      "bytes": 374474,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0466_1080p.png": {
+      "sha256": "431e43c796c41c607f1b10fd02754cc80d438572b8234972a7b1480610a3960a",
+      "bytes": 375930,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0508_1080p.png": {
+      "sha256": "af7a58b79a9226e57a4ed20dff10cfb3795892cb5262faa223a396bb3562a543",
+      "bytes": 372434,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0555_1080p.png": {
+      "sha256": "2f2b3758805bce428e022c4dbcb2841a1072a22a0fb15e18101ad13cce48e362",
+      "bytes": 372479,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0599_1080p.png": {
+      "sha256": "f12a4129e9d903080ddfdef4385da8210f4612f998a3eb4ed1ea3c15f02c2a17",
+      "bytes": 372473,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0600_1080p.png": {
+      "sha256": "970d34ab5f9d0dd9b1296073876813ab68536646a92f842eb9967118e5bfc445",
+      "bytes": 372522,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0649_1080p.png": {
+      "sha256": "bed58630dd1e2afa795da5cff257be2b1a4982d35def78c16de96725bdfb3ba9",
+      "bytes": 373693,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0720_1080p.png": {
+      "sha256": "efe14393f5fe365c92007e62617db3187d96d3a3bf9cbc1cc2b82163c2f82b32",
+      "bytes": 368928,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0805_1080p.png": {
+      "sha256": "2fece6866d31be399decb33df0715883e10eaacbaa451cb5a2eec363fc335093",
+      "bytes": 369980,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0887_1080p.png": {
+      "sha256": "021e2ad9ca5724df6b8bed34e4e62971e87e5a5e096beca7e3019c3335125134",
+      "bytes": 370109,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-1080p/3-3_驿站窄桥_让行_T0945_1080p.png": {
+      "sha256": "041792e9caed5c560beebf183b7bab4926750bacf0f43e8174c82f728d5f68e8",
+      "bytes": 366372,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0000_720p.png": {
+      "sha256": "05931ba2806fb41f38f1be24e8179b417a5e361f67d1d3075a45169ca90e3b6a",
+      "bytes": 283457,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0048_720p.png": {
+      "sha256": "906f55ad891799a251643350720bf99708b8daf87bd42093b3032974ff8bf2fa",
+      "bytes": 293537,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0105_720p.png": {
+      "sha256": "7913be33cd2a4d94c15d28b30f3c907ee9a56ea29ddf17c80adcb566fb6f5bbb",
+      "bytes": 298036,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0145_720p.png": {
+      "sha256": "1562a6f4a2fab6cc7e9ef996dd7d314b3171b7306302e8d4d9f367b233ebc9ca",
+      "bytes": 295943,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0190_720p.png": {
+      "sha256": "6b14809e1d9a56c632337a89fa35caf4e9232b18a14f1421ab410c8a44a773a0",
+      "bytes": 295798,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0231_720p.png": {
+      "sha256": "073587f28e3dcdf9f8b424b6a34ae34cab1d57c68529a49136de1bda7e0b0877",
+      "bytes": 297091,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0240_720p.png": {
+      "sha256": "965a5a5a05600212ef5d489a2df3c73a803126fc8f773110b98470c9a7bdf7b2",
+      "bytes": 296179,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0246_720p.png": {
+      "sha256": "81aeb357a5f8ce73987d8fc1520ef3af2fc9816fff5372ce7c30b6e2c2c789f9",
+      "bytes": 295998,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0255_720p.png": {
+      "sha256": "beb791be3db967a93d4b824f8851584e8dff4aaa2f7ba18583c07943f65f34dd",
+      "bytes": 295871,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0264_720p.png": {
+      "sha256": "daee58f126aabef0aaba9fa3ab960a99163027f7b33cac3c97086f3ad05a4ad7",
+      "bytes": 297279,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0276_720p.png": {
+      "sha256": "f0043daca197a89aff884b1244aa6d64448fe59a2565d03d53d14efe90c90176",
+      "bytes": 295019,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0285_720p.png": {
+      "sha256": "7692d070aa80d5d146da47c4de15c7479ce5b99c6b0d8bdac0498ca3cbddbea5",
+      "bytes": 295482,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0292_720p.png": {
+      "sha256": "9d08fd30590aa1823367e6a8ab81bd502d8908ea5a22464f5edf17837f205dc8",
+      "bytes": 294034,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0325_720p.png": {
+      "sha256": "8e812f6b1f90d3967c728b209f5f53dc1f792453da66cfdbe3ed0741516a5541",
+      "bytes": 286882,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0375_720p.png": {
+      "sha256": "370c6e2b79c5e6d5d26e2718e2d2b5f174a6350d93e814c7a435011a4a94d68a",
+      "bytes": 296097,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0427_720p.png": {
+      "sha256": "f92e2983425b2adb571673e660e7754bc103f0c98524c87ffc1e1ee974f231d8",
+      "bytes": 294112,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0466_720p.png": {
+      "sha256": "39951847600b4c3fd15432d23682a53fa988098d1a2cbb176155f2c0fdbf3764",
+      "bytes": 291884,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0508_720p.png": {
+      "sha256": "b9762db12ad428c6562edb7860fb4ab1862ac65b00c2dcfeb0178272a0b366e2",
+      "bytes": 291957,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0555_720p.png": {
+      "sha256": "b91ba3c0677c8734c3d70d14a0aa0f8dc8820577baa52c96c0a44eeb00f43a59",
+      "bytes": 293416,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0599_720p.png": {
+      "sha256": "852f989e32c8cc08beccb792a0cf73a20d4c0690469873c95bdb6fdf9bc88ce4",
+      "bytes": 293901,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0600_720p.png": {
+      "sha256": "81fc0c610db055c270809eca2ec297bca5c444d20278ed7ed900522bec755e78",
+      "bytes": 294044,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0649_720p.png": {
+      "sha256": "83c6878d0a039d1fac55dd0ccb32dc16671f7cb8333221ef082927f170956e14",
+      "bytes": 294667,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0720_720p.png": {
+      "sha256": "f67b0c4cc381e5b6753abc77dfbc71913dceb98d38ec724ce34eb2e400894d32",
+      "bytes": 295570,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0805_720p.png": {
+      "sha256": "e35feabf4a81e14a6fd3ddf630ee35289e14afddb722e67140227a1caff0c2e0",
+      "bytes": 293044,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0887_720p.png": {
+      "sha256": "af0d54fa5fe3833f4b6a7bddedf6da469f5e8a7ee4d54467064bd58ec42c7148",
+      "bytes": 292866,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_抢行_T0945_720p.png": {
+      "sha256": "bcaab2920c2b488b5dc63fbb0301afb7de5d7ece2dff074f412f235465eec971",
+      "bytes": 292542,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0000_720p.png": {
+      "sha256": "05931ba2806fb41f38f1be24e8179b417a5e361f67d1d3075a45169ca90e3b6a",
+      "bytes": 283457,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0048_720p.png": {
+      "sha256": "906f55ad891799a251643350720bf99708b8daf87bd42093b3032974ff8bf2fa",
+      "bytes": 293537,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0105_720p.png": {
+      "sha256": "7913be33cd2a4d94c15d28b30f3c907ee9a56ea29ddf17c80adcb566fb6f5bbb",
+      "bytes": 298036,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0145_720p.png": {
+      "sha256": "932a62ab7d499ed7a39e11e64fdd56b951e8829c283aa1b9dd18dfd658710977",
+      "bytes": 297939,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0190_720p.png": {
+      "sha256": "3da9f5ba6d772379c643f99510fc49996c7f3d33b988f42e844ab83c3cc33c47",
+      "bytes": 299447,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0231_720p.png": {
+      "sha256": "321c4c38c6d0507af8c8c6364ca0afb44c7a3e6137461cae782ea1bcfbd90d2d",
+      "bytes": 300279,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0240_720p.png": {
+      "sha256": "ff37bf91cdf61caf1b0e3e744b051be56d9d175930bd039f9275f30f73f58cab",
+      "bytes": 300185,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0246_720p.png": {
+      "sha256": "0f008609ef7aeeb53c06578c9b9f5108060015f437204c06c170e08bdab42f72",
+      "bytes": 300410,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0255_720p.png": {
+      "sha256": "8231e1e548915af47d0cb3fe0ce0727fbbae1a58b00d7c4a58851db28a1a73e7",
+      "bytes": 299732,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0264_720p.png": {
+      "sha256": "50d27c90518b5c718898ddb7f578c47d782d182b56fd5910c5fccde98d5861df",
+      "bytes": 299417,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0276_720p.png": {
+      "sha256": "bae63fcbd2bb2b6977fd95b84af5a59469fd33e9c0621b14e4c897eee29edd03",
+      "bytes": 299994,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0285_720p.png": {
+      "sha256": "71adfc6d0cb1f56c756413d7c7c3221769b255edb54913b32d91f8e9f917ce96",
+      "bytes": 300621,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0292_720p.png": {
+      "sha256": "00d81728219f246d740ce39066c0c95afbc87d7845741d196fe1063d0a105a0b",
+      "bytes": 300435,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0325_720p.png": {
+      "sha256": "38960d5a23d1f6e4c3d774a90a79da5ad22c4d7735aa6778ee49fd3b98d51b83",
+      "bytes": 299464,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0375_720p.png": {
+      "sha256": "25cdb28f3b4071601654c276c9697cd63b2b768be65ed97a6fdcbe8b564d7e8c",
+      "bytes": 289068,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0427_720p.png": {
+      "sha256": "6411ad4c4a078431999145db0d8934e169fa4d2f344422454ecfd292f829d447",
+      "bytes": 297783,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0466_720p.png": {
+      "sha256": "b9d85ee253e4e7e445d827a78a6fb7618a02d6ecaeabfcc3c31af6ba896e1afa",
+      "bytes": 297407,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0508_720p.png": {
+      "sha256": "95f1731de46ff43f3e2bae86d27c1c342b5319e83d0464a84029d2f91248adf1",
+      "bytes": 296332,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0555_720p.png": {
+      "sha256": "d0a8c3454708ed2bef43900c5522d18cca9853e74febfced0ed464d8c8c05bd5",
+      "bytes": 297098,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0599_720p.png": {
+      "sha256": "7c3a9598dc18c0e8685d0f6abd076b33d9c3619afb1f08ba7e97d1675fc12f5a",
+      "bytes": 296123,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0600_720p.png": {
+      "sha256": "a869b3997ff8fb59ce709d6d16f36529af2bc86f531a99733074526a6abf9065",
+      "bytes": 296342,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0649_720p.png": {
+      "sha256": "bc476bc3dc0069b7ea51fd624b8da51a22acc2c8d43546ae9c7943487b1d7750",
+      "bytes": 296704,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0720_720p.png": {
+      "sha256": "4d5214b527c7b86d7fb4e3db633ba05873c15e0b324565fdd4769dec6d0d0e39",
+      "bytes": 293854,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0805_720p.png": {
+      "sha256": "3638254bda47b3eebca0a4c7fa11e816caa50b2e862cc9091f6607ccd2c5718d",
+      "bytes": 295137,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0887_720p.png": {
+      "sha256": "cc44e262853a1b6071404d7bd650e043114f9c84a650d9bbc915d7aa6e86f996",
+      "bytes": 296501,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/实机-720p/3-3_驿站窄桥_让行_T0945_720p.png": {
+      "sha256": "5c992aab099ae247df8ecc8d30b820dcc678b066f1cfa7aaf9b36c91d529b9f1",
+      "bytes": 292942,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/录屏/3-3_驿站窄桥_抢行_实机全幅_1080p.mp4": {
+      "sha256": "e595653c1e4e8be2f692574ca06f1861998389f31d0ffd47e91c4ea83310538e",
+      "bytes": 8185222,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 160,
+      "seconds": 16.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/录屏/3-3_驿站窄桥_抢行_实机全幅_720p.mp4": {
+      "sha256": "5163944a07035b818246ddade270052c0edf25b8bee91decf11477423c0a613d",
+      "bytes": 4775558,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 160,
+      "seconds": 16.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/录屏/3-3_驿站窄桥_让行_实机全幅_1080p.mp4": {
+      "sha256": "cc8e3bd55d3daca7532469b279f0345b1bbbca4b48b362188cf80713c2087e64",
+      "bytes": 8424737,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 160,
+      "seconds": 16.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-驿站窄桥实机-v0.0.1/录屏/3-3_驿站窄桥_让行_实机全幅_720p.mp4": {
+      "sha256": "6f780cca0fdd2c340d9965cd1e1b0aef213c63f86f27bffd953084b9f5f45345",
+      "bytes": 4935694,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 160,
+      "seconds": 16.0,
+      "fps": 10,
+      "audio": false
+    }
+  },
+  "runtime": {
+    "assets/art/g3/bridge/elder_bamboo_bell.png": "66065061637d77841131e800452da1ba534bde54972cfa40d7d581b94ab24ffb",
+    "assets/art/g3/bridge/elder_bamboo_bell.png.import": "050b06b8eaaaaef757fa33dfe2f0500bced98473d473a865f18781c45f14b2ba",
+    "assets/art/g3/bridge/elder_guide_light_halo.png": "83d2fc0791d259de71a4d63b6570ff72870a23c679e7155a9d0bbdbe4078e5e3",
+    "assets/art/g3/bridge/elder_guide_light_halo.png.import": "e5df172282f3536d1f5bf07172864f246d8a4157ff4e9161b1bdb9a7061285b3",
+    "assets/art/g3/bridge/elder_guide_light_pool.png": "a252fcf29b3be7177b3e686c29c36e89262596eeac89a21e8f8c516906c64db2",
+    "assets/art/g3/bridge/elder_guide_light_pool.png.import": "1c8e0e6b8664a42d26b9241018a2b9a882a80fd1f05ff2358ca280a70aa354f3",
+    "assets/art/g3/bridge/elder_guide_stand.png": "d566b0a1c03c3c7810f319803e14c8957c4ea79bf00ee9e8aa0c0f946d1387ee",
+    "assets/art/g3/bridge/elder_guide_stand.png.import": "f15c5e22b1fe80c023e9f3ab0945b8768bed66ff1c678926ae8256c677f02580",
+    "assets/art/g3/bridge/elder_guide_walk.png": "2a2059b38102e7d74dd588d20c28d181441642e0526e11989613eba3319159c7",
+    "assets/art/g3/bridge/elder_guide_walk.png.import": "c1c3a0fc0c88866eb9f12cae10ac2bb17533580e991d48eeba737dc9aaaa0960",
+    "assets/art/g3/bridge/elder_weathered_lantern.png": "1a62662280c263ce6f3e005280436d5f63fca70d9413a7a77f199d56150653b3",
+    "assets/art/g3/bridge/elder_weathered_lantern.png.import": "a89981fca07b067f240a7cfa7ca231a10c117066bc37a25f28ca60db33b16968",
+    "assets/art/g3/bridge/post_bridge_banks.png": "18c1dd87397cdd7f34cd9cd4cafa574b56fb73c94bfe26e734c5f33b2c1c4122",
+    "assets/art/g3/bridge/post_bridge_banks.png.import": "b6612bf65cac9f8c17ea6b301040e7245c38b3c5caf380d53deaf59043d8598b",
+    "assets/art/g3/bridge/post_bridge_deck.png": "f81523464071856387b53eda5c188a0d52638f9a3c3805595a5d36eb9de7fb0a",
+    "assets/art/g3/bridge/post_bridge_deck.png.import": "da84cf6f47b5d9e37a0d9618769a9fcf0cbe9aebbd0220224638337473b492d2",
+    "assets/art/g3/bridge/post_bridge_fascia.png": "bf1addef48ea0431d0a1ff16cbc80c5c5c8e446d87def78da44cb991985005e6",
+    "assets/art/g3/bridge/post_bridge_fascia.png.import": "6183fbac9b5e8e1b464eb9422b50a7d427a11d5fc2ba47283765b68c21f91af6",
+    "assets/art/g3/bridge/post_bridge_soul_startle.png": "842804b15be9eb14700f59374debce2eb4ccfbb84f0b8820388dbde66f2a6184",
+    "assets/art/g3/bridge/post_bridge_soul_startle.png.import": "d0c21fbf1d7af8a67de6a5ceabc9aa2a8c13692b7735e49a2895c5b774553a98",
+    "assets/art/g3/bridge/road_soul_bent.png": "3857ea57ae060d7f3831efa4ba3e5eb427a592db6db05c03801752a187a6e358",
+    "assets/art/g3/bridge/road_soul_bent.png.import": "9c1f84b86b7367c0ae6b9fb7794cc97a77c2048d3c767669dada5bb8cade5ec1",
+    "assets/art/g3/bridge/road_soul_child.png": "afaacda94be0250a7a494f5558e371f5e67288a81afa7356aa0287f43751bb56",
+    "assets/art/g3/bridge/road_soul_child.png.import": "e481b89c5222ca57f08bcb20df5c90bd05337ab9c0cdf575f8708c9d4a572320",
+    "assets/art/g3/bridge/road_soul_headwrap.png": "8eb25568cafcb8774944f6864d8fa67367a75c2f35e832b580230f55432bbf01",
+    "assets/art/g3/bridge/road_soul_headwrap.png.import": "3ea3cbf5008d9640492df6fc383d85565d5a4fb1cf32e02b62ce314d48a10508",
+    "assets/art/g3/bridge/road_soul_hood.png": "7646d7c76a61060e5877defac1ecc1eecc00e6e6d9cd3152452cdb13936ba91f",
+    "assets/art/g3/bridge/road_soul_hood.png.import": "0e29efb92c7e44f028fba2bcb7a018b072ef2b7cb854174f0aa74dad8390a155",
+    "assets/art/g3/bridge/road_soul_shawl.png": "cca119764caa4e8fee7850a26908e1b06759d419954d02749ed7373d47b6394a",
+    "assets/art/g3/bridge/road_soul_shawl.png.import": "d601b3fb975d5ad97b02be424be1a8ea68d3d9c37f0cb03d475eedb2faf16030",
+    "assets/art/g3/bridge/road_soul_topknot.png": "8fefff00e388efee110ec5a1a990c94acfd063c04eb74b77da8e4fadc71be030",
+    "assets/art/g3/bridge/road_soul_topknot.png.import": "e2c5aabc67c34875a148e7e8bc3b6090c8f0f0a544e54b9333c3e5af95039a82",
+    "assets/art/g3/bridge/young_guide_light_halo.png": "1b54409a11746c71adcab66ce68665d98d18bbfe31e978cf2695fc092de43975",
+    "assets/art/g3/bridge/young_guide_light_halo.png.import": "b3e090aea09464ba5c9d9193ff4de878b4da01653f8c7d6f2f75a505e831944e",
+    "assets/art/g3/bridge/young_guide_light_pool.png": "2474e20c5678c5d5da3b332cec2a9705d3f578ca0b7114c382cdad04cd00402b",
+    "assets/art/g3/bridge/young_guide_light_pool.png.import": "d73bc63b01f82bca434da50d7df5daa0b7e37f2e780e6ef5e92452e8b63c5888",
+    "assets/art/g3/bridge/young_guide_stand.png": "6eae99228a88d7109fcb54756e41d820a4304d555652f1b0fec7106cffce0b8d",
+    "assets/art/g3/bridge/young_guide_stand.png.import": "26958e49708035b142064a56aeb59311eadd5719de98c502d43cb5f7af9ccbd5",
+    "assets/art/g3/bridge/young_guide_walk.png": "84c54f4ecc99938fcd667e44e39dc11ccd9d04f8ca62213e07ed32721bef2896",
+    "assets/art/g3/bridge/young_guide_walk.png.import": "7efa24c5550440894b4be9695fff4569ba02ab59b87171a6eae54dd702a9e14d",
+    "assets/art/g3/bridge/young_paper_lantern.png": "aa083a913b5d3e9e6ccc7ccfc428a1eed5ad8bbc261c3acd9626a55bfae7521d",
+    "assets/art/g3/bridge/young_paper_lantern.png.import": "4c61f0e7f2c70b865de206393209431993672392bb22f09b3a9606d75723925e",
+    "scenes/level/g3/bridge/ch03_sc03_post_bridge.tscn": "6d6517a00b7f2dee20ac0e4565618cdd9acd1c7c63488e7fec4b54df95b0a97d",
+    "scripts/level/g3/bridge/bridge.gd": "517ef287cdfbc6aa8016b2654a9505fe9c90105ecc297b760f17e44e88360c7a",
+    "scripts/level/g3/bridge/bridge.gd.uid": "e336e5199492c74ea08d68c2cbd6bb7463b3d3ae8d78b275092dfe203835286a",
+    "scripts/level/g3/bridge/procession.gd": "1928b74cf985fbea0e26639527111035d98f9b48da48dcbd06af59894aef7956",
+    "scripts/level/g3/bridge/procession.gd.uid": "cbaa04fd12e01f29f3c0fc72aca5b834063126937a1f821823d6f6f979386613",
+    "scripts/level/g3/bridge/scatter.gdshader": "e3515fdb904252e819808cdd4920aaec0c9c4bae61e0962809878f6a66718f25",
+    "scripts/level/g3/bridge/scatter.gdshader.uid": "2fd6767cb5cbb2ecf63afcf5fd1854b33e64e4236c1cb94f52d6f6424666193d"
+  }
+}
