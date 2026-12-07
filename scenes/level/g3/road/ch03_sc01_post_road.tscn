@@ -1,0 +1,467 @@
+[gd_scene format=3]
+
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/elder_guide_stand.png" id="elder_guide_stand"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/elder_guide_walk.png" id="elder_guide_walk"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/young_guide_stand.png" id="young_guide_stand"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/young_guide_walk.png" id="young_guide_walk"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/elder_weathered_lantern.png" id="elder_weathered_lantern"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/young_paper_lantern.png" id="young_paper_lantern"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/elder_bamboo_bell.png" id="elder_bamboo_bell"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/road_soul_hood.png" id="road_soul_hood"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/road_soul_topknot.png" id="road_soul_topknot"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/road_soul_bent.png" id="road_soul_bent"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/road_soul_shawl.png" id="road_soul_shawl"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/road_soul_headwrap.png" id="road_soul_headwrap"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/road_soul_child.png" id="road_soul_child"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/elder_guide_light_pool.png" id="elder_guide_light_pool"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/elder_guide_light_halo.png" id="elder_guide_light_halo"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/young_guide_light_pool.png" id="young_guide_light_pool"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/bridge/young_guide_light_halo.png" id="young_guide_light_halo"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/street/temple_keeper_idle.png" id="temple_keeper_idle"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/street/temple_keeper_walk.png" id="temple_keeper_walk"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/gate/keeper_lamp_lit.png" id="keeper_lamp_lit"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/gate/keeper_lamp_halo.png" id="keeper_lamp_halo"]
+[ext_resource type="Texture2D" path="res://assets/art/g2/graves/keeper_lamp_ground.png" id="keeper_lamp_ground"]
+[ext_resource type="Texture2D" path="res://assets/art/g1/passage/alley_tiled_wall_passage.png" id="winter_lane"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/road/road_empty.png" id="road_empty"]
+[ext_resource type="Texture2D" path="res://assets/art/g3/road/winter_couplet.png" id="winter_couplet"]
+[ext_resource type="Script" path="res://scripts/level/g3/road/road.gd" id="road"]
+[ext_resource type="Script" path="res://scripts/level/g3/road/team.gd" id="team"]
+
+[node name="PostRoad" type="Node2D"]
+script = ExtResource("road")
+
+[node name="Art" type="Node2D" parent="."]
+scale = Vector2(2, 2)
+
+[node name="MoonRoad" type="Sprite2D" parent="Art"]
+position = Vector2(0, 94)
+z_index = -50
+texture = ExtResource("road_empty")
+centered = false
+offset = Vector2(0, 0)
+scale = Vector2(0.8, 0.8)
+
+[node name="Village" type="Node2D" parent="Art"]
+modulate = Color(0.83, 0.86, 0.90, 1)
+
+[node name="Wall0" type="Sprite2D" parent="Art/Village"]
+position = Vector2(-180, 271)
+z_index = -12
+texture = ExtResource("winter_lane")
+centered = false
+offset = Vector2(0, 0)
+scale = Vector2(1.28, 1.28)
+
+[node name="Paper00" type="Sprite2D" parent="Art/Village"]
+position = Vector2(131.04000000000002, 346)
+z_index = -10
+texture = ExtResource("winter_couplet")
+centered = false
+offset = Vector2(0, 0)
+scale = Vector2(1.28, 1.28)
+hframes = 2
+
+[node name="Fold00" type="Sprite2D" parent="Art/Village"]
+position = Vector2(138.72000000000003, 346)
+z_index = -11
+texture = ExtResource("winter_couplet")
+centered = false
+offset = Vector2(0, 0)
+scale = Vector2(1.28, 1.28)
+hframes = 2
+frame = 1
+
+[node name="Paper01" type="Sprite2D" parent="Art/Village"]
+position = Vector2(247.51999999999998, 346)
+z_index = -10
+texture = ExtResource("winter_couplet")
+centered = false
+offset = Vector2(-12, 0)
+scale = Vector2(1.28, 1.28)
+flip_h = true
+hframes = 2
+
+[node name="Fold01" type="Sprite2D" parent="Art/Village"]
+position = Vector2(239.84000000000003, 346)
+z_index = -11
+texture = ExtResource("winter_couplet")
+centered = false
+offset = Vector2(-12, 0)
+scale = Vector2(1.28, 1.28)
+flip_h = true
+hframes = 2
+frame = 1
+
+[node name="Wall1" type="Sprite2D" parent="Art/Village"]
+position = Vector2(312, 271)
+z_index = -12
+texture = ExtResource("winter_lane")
+centered = false
+offset = Vector2(0, 0)
+scale = Vector2(1.28, 1.28)
+
+[node name="Paper10" type="Sprite2D" parent="Art/Village"]
+position = Vector2(623.04, 346)
+z_index = -10
+texture = ExtResource("winter_couplet")
+centered = false
+offset = Vector2(0, 0)
+scale = Vector2(1.28, 1.28)
+hframes = 2
+
+[node name="Fold10" type="Sprite2D" parent="Art/Village"]
+position = Vector2(630.72, 346)
+z_index = -11
+texture = ExtResource("winter_couplet")
+centered = false
+offset = Vector2(0, 0)
+scale = Vector2(1.28, 1.28)
+hframes = 2
+frame = 1
+
+[node name="Paper11" type="Sprite2D" parent="Art/Village"]
+position = Vector2(739.52, 346)
+z_index = -10
+texture = ExtResource("winter_couplet")
+centered = false
+offset = Vector2(-12, 0)
+scale = Vector2(1.28, 1.28)
+flip_h = true
+hframes = 2
+
+[node name="Fold11" type="Sprite2D" parent="Art/Village"]
+position = Vector2(731.84, 346)
+z_index = -11
+texture = ExtResource("winter_couplet")
+centered = false
+offset = Vector2(-12, 0)
+scale = Vector2(1.28, 1.28)
+flip_h = true
+hframes = 2
+frame = 1
+
+[node name="Wall2" type="Sprite2D" parent="Art/Village"]
+position = Vector2(804, 271)
+z_index = -12
+texture = ExtResource("winter_lane")
+centered = false
+offset = Vector2(0, 0)
+scale = Vector2(1.28, 1.28)
+
+[node name="Paper20" type="Sprite2D" parent="Art/Village"]
+position = Vector2(1115.04, 346)
+z_index = -10
+texture = ExtResource("winter_couplet")
+centered = false
+offset = Vector2(0, 0)
+scale = Vector2(1.28, 1.28)
+hframes = 2
+
+[node name="Fold20" type="Sprite2D" parent="Art/Village"]
+position = Vector2(1122.72, 346)
+z_index = -11
+texture = ExtResource("winter_couplet")
+centered = false
+offset = Vector2(0, 0)
+scale = Vector2(1.28, 1.28)
+hframes = 2
+frame = 1
+
+[node name="Paper21" type="Sprite2D" parent="Art/Village"]
+position = Vector2(1231.52, 346)
+z_index = -10
+texture = ExtResource("winter_couplet")
+centered = false
+offset = Vector2(-12, 0)
+scale = Vector2(1.28, 1.28)
+flip_h = true
+hframes = 2
+
+[node name="Fold21" type="Sprite2D" parent="Art/Village"]
+position = Vector2(1223.8400000000001, 346)
+z_index = -11
+texture = ExtResource("winter_couplet")
+centered = false
+offset = Vector2(-12, 0)
+scale = Vector2(1.28, 1.28)
+flip_h = true
+hframes = 2
+frame = 1
+
+[node name="Elder" type="Node2D" parent="Art"]
+script = ExtResource("team")
+identity = "elder"
+position = Vector2(227, 479)
+
+[node name="Stand" type="Sprite2D" parent="Art/Elder"]
+position = Vector2(0, 0)
+z_index = 7
+texture = ExtResource("elder_guide_stand")
+centered = false
+offset = Vector2(-44, -106)
+scale = Vector2(0.768, 0.768)
+metadata/grips = [[73, 44]]
+metadata/bells = [[37, 79]]
+
+[node name="Walk" type="Sprite2D" parent="Art/Elder"]
+position = Vector2(0, 0)
+z_index = 7
+texture = ExtResource("elder_guide_walk")
+centered = false
+offset = Vector2(-44, -106)
+scale = Vector2(0.768, 0.768)
+hframes = 4
+metadata/grips = [[73, 46], [72, 45], [75, 46], [73, 44]]
+metadata/bells = [[34, 80], [40, 80], [39, 80], [37, 79]]
+
+[node name="Lamp" type="Sprite2D" parent="Art/Elder"]
+position = Vector2(0, 0)
+z_index = 9
+texture = ExtResource("elder_weathered_lantern")
+centered = false
+offset = Vector2(-12, -3)
+scale = Vector2(0.832, 0.832)
+hframes = 2
+
+[node name="Bell" type="Sprite2D" parent="Art/Elder"]
+position = Vector2(0, 0)
+z_index = 8
+texture = ExtResource("elder_bamboo_bell")
+centered = false
+offset = Vector2(-8, -2)
+scale = Vector2(0.8, 0.8)
+hframes = 2
+
+[node name="Halo" type="Sprite2D" parent="Art/Elder"]
+position = Vector2(0, 0)
+z_index = 8
+texture = ExtResource("elder_guide_light_halo")
+centered = false
+offset = Vector2(-27, -29)
+scale = Vector2(0.86, 0.86)
+
+[node name="Pool" type="Sprite2D" parent="Art/Elder"]
+position = Vector2(0, 0)
+z_index = -1
+texture = ExtResource("elder_guide_light_pool")
+centered = false
+offset = Vector2(-75, -11)
+scale = Vector2(0.82, 0.82)
+
+[node name="Followers" type="Node2D" parent="Art/Elder"]
+
+[node name="Soul1" type="Sprite2D" parent="Art/Elder/Followers"]
+position = Vector2(0, 0)
+z_index = 2
+texture = ExtResource("road_soul_bent")
+centered = false
+offset = Vector2(-32, -81)
+scale = Vector2(0.68, 0.68)
+hframes = 2
+modulate = Color(1, 1, 1, 0.97)
+
+[node name="Soul2" type="Sprite2D" parent="Art/Elder/Followers"]
+position = Vector2(0, 0)
+z_index = 2
+texture = ExtResource("road_soul_hood")
+centered = false
+offset = Vector2(-32, -81)
+scale = Vector2(0.655, 0.655)
+hframes = 2
+modulate = Color(1, 1, 1, 0.97)
+
+[node name="Soul3" type="Sprite2D" parent="Art/Elder/Followers"]
+position = Vector2(0, 0)
+z_index = 2
+texture = ExtResource("road_soul_topknot")
+centered = false
+offset = Vector2(-32, -81)
+scale = Vector2(0.67, 0.67)
+hframes = 2
+modulate = Color(1, 1, 1, 0.97)
+
+[node name="Soul4" type="Sprite2D" parent="Art/Elder/Followers"]
+position = Vector2(0, 0)
+z_index = 2
+texture = ExtResource("road_soul_bent")
+centered = false
+offset = Vector2(-32, -81)
+scale = Vector2(0.69, 0.69)
+hframes = 2
+modulate = Color(1, 1, 1, 0.97)
+
+[node name="Soul5" type="Sprite2D" parent="Art/Elder/Followers"]
+position = Vector2(0, 0)
+z_index = 2
+texture = ExtResource("road_soul_topknot")
+centered = false
+offset = Vector2(-32, -81)
+scale = Vector2(0.65, 0.65)
+hframes = 2
+modulate = Color(1, 1, 1, 0.97)
+
+[node name="Tail" type="Sprite2D" parent="Art/Elder/Followers"]
+position = Vector2(0, 0)
+z_index = 2
+texture = ExtResource("road_soul_hood")
+centered = false
+offset = Vector2(-32, -81)
+scale = Vector2(0.695, 0.695)
+hframes = 2
+
+[node name="Young" type="Node2D" parent="Art"]
+script = ExtResource("team")
+identity = "young"
+position = Vector2(542, 441)
+
+[node name="Stand" type="Sprite2D" parent="Art/Young"]
+position = Vector2(0, 0)
+z_index = 7
+texture = ExtResource("young_guide_stand")
+centered = false
+offset = Vector2(-44, -106)
+scale = Vector2(0.752, 0.752)
+metadata/grips = [[24, 48]]
+
+[node name="Walk" type="Sprite2D" parent="Art/Young"]
+position = Vector2(0, 0)
+z_index = 7
+texture = ExtResource("young_guide_walk")
+centered = false
+offset = Vector2(-44, -106)
+scale = Vector2(0.752, 0.752)
+hframes = 4
+metadata/grips = [[22, 48], [24, 48], [24, 50], [24, 48]]
+
+[node name="Lamp" type="Sprite2D" parent="Art/Young"]
+position = Vector2(0, 0)
+z_index = 9
+texture = ExtResource("young_paper_lantern")
+centered = false
+offset = Vector2(-14, -3)
+scale = Vector2(0.85, 0.85)
+hframes = 3
+
+[node name="Halo" type="Sprite2D" parent="Art/Young"]
+position = Vector2(0, 0)
+z_index = 8
+texture = ExtResource("young_guide_light_halo")
+centered = false
+offset = Vector2(-34, -37)
+scale = Vector2(0.86, 0.86)
+
+[node name="Pool" type="Sprite2D" parent="Art/Young"]
+position = Vector2(0, 0)
+z_index = -1
+texture = ExtResource("young_guide_light_pool")
+centered = false
+offset = Vector2(-90, -14)
+scale = Vector2(0.75, 0.75)
+
+[node name="Followers" type="Node2D" parent="Art/Young"]
+
+[node name="Soul1" type="Sprite2D" parent="Art/Young/Followers"]
+position = Vector2(0, 0)
+z_index = 1
+texture = ExtResource("road_soul_shawl")
+centered = false
+offset = Vector2(-32, -81)
+scale = Vector2(0.68, 0.68)
+hframes = 2
+modulate = Color(1, 1, 1, 0.97)
+
+[node name="Soul2" type="Sprite2D" parent="Art/Young/Followers"]
+position = Vector2(0, 0)
+z_index = 1
+texture = ExtResource("road_soul_headwrap")
+centered = false
+offset = Vector2(-32, -81)
+scale = Vector2(0.655, 0.655)
+hframes = 2
+modulate = Color(1, 1, 1, 0.97)
+
+[node name="Soul3" type="Sprite2D" parent="Art/Young/Followers"]
+position = Vector2(0, 0)
+z_index = 1
+texture = ExtResource("road_soul_shawl")
+centered = false
+offset = Vector2(-32, -81)
+scale = Vector2(0.67, 0.67)
+hframes = 2
+modulate = Color(1, 1, 1, 0.97)
+
+[node name="Soul4" type="Sprite2D" parent="Art/Young/Followers"]
+position = Vector2(0, 0)
+z_index = 1
+texture = ExtResource("road_soul_headwrap")
+centered = false
+offset = Vector2(-32, -81)
+scale = Vector2(0.69, 0.69)
+hframes = 2
+modulate = Color(1, 1, 1, 0.97)
+
+[node name="Tail" type="Sprite2D" parent="Art/Young/Followers"]
+position = Vector2(0, 0)
+z_index = 1
+texture = ExtResource("road_soul_child")
+centered = false
+offset = Vector2(-32, -81)
+scale = Vector2(0.92, 0.92)
+hframes = 2
+
+[node name="Keeper" type="Node2D" parent="Art"]
+script = ExtResource("team")
+identity = "keeper"
+position = Vector2(208, 473)
+
+[node name="Stand" type="Sprite2D" parent="Art/Keeper"]
+position = Vector2(0, 0)
+z_index = 7
+texture = ExtResource("temple_keeper_idle")
+centered = false
+offset = Vector2(-48, -79)
+scale = Vector2(1.2, 1.2)
+metadata/grips = [[53, 52]]
+
+[node name="Walk" type="Sprite2D" parent="Art/Keeper"]
+position = Vector2(0, 0)
+z_index = 7
+texture = ExtResource("temple_keeper_walk")
+centered = false
+offset = Vector2(-48, -79)
+scale = Vector2(1.2, 1.2)
+hframes = 8
+metadata/grips = [[55, 50], [54, 54], [55, 53], [53, 53], [55, 50], [56, 46], [56, 44], [55, 48]]
+
+[node name="Lamp" type="Sprite2D" parent="Art/Keeper"]
+position = Vector2(0, 0)
+z_index = 9
+texture = ExtResource("keeper_lamp_lit")
+centered = false
+offset = Vector2(-5, 0)
+scale = Vector2(1.5, 1.5)
+hframes = 2
+
+[node name="Halo" type="Sprite2D" parent="Art/Keeper"]
+position = Vector2(0, 0)
+z_index = 8
+texture = ExtResource("keeper_lamp_halo")
+centered = false
+offset = Vector2(-42, -17)
+scale = Vector2(1.14, 1.14)
+
+[node name="Pool" type="Sprite2D" parent="Art/Keeper"]
+position = Vector2(0, 0)
+z_index = -1
+texture = ExtResource("keeper_lamp_ground")
+centered = false
+offset = Vector2(-63, -11)
+scale = Vector2(1.05, 1.05)
+
+[node name="Followers" type="Node2D" parent="Art/Keeper"]
+
+[node name="Lens" type="Camera2D" parent="."]
+position = Vector2(768, 620)
+zoom = Vector2(1.25, 1.25)
+position_smoothing_enabled = false

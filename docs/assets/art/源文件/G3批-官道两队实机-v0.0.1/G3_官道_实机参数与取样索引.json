@@ -1,0 +1,2512 @@
+{
+  "level": "3-1",
+  "scene": "ch03_sc01_post_road",
+  "edition": "G3批-官道两队实机-v0.0.1",
+  "date": "2026-12-07",
+  "kind": "G3 第三组，独立灰盒试装，待人工复审",
+  "basis": [
+    "G0",
+    "D07",
+    "D09 v0.0.7"
+  ],
+  "parts": {
+    "elder_guide_stand": {
+      "file": "assets/art/g3/bridge/elder_guide_stand.png",
+      "label": "老人停候",
+      "source": "assets/art/g3/bridge/elder_guide_stand.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        88,
+        112
+      ],
+      "cell": [
+        88,
+        112
+      ],
+      "frames": 1,
+      "anchor": [
+        44,
+        106
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "d566b0a1c03c3c7810f319803e14c8957c4ea79bf00ee9e8aa0c0f946d1387ee",
+      "visible_colors": 21,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          73,
+          44
+        ]
+      ],
+      "bell_grip": [
+        [
+          37,
+          79
+        ]
+      ],
+      "frame_size": [
+        88,
+        112
+      ]
+    },
+    "elder_guide_walk": {
+      "file": "assets/art/g3/bridge/elder_guide_walk.png",
+      "label": "老人迈步",
+      "source": "assets/art/g3/bridge/elder_guide_walk.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        352,
+        112
+      ],
+      "cell": [
+        88,
+        112
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        106
+      ],
+      "source_ms": [
+        170,
+        155,
+        170,
+        155
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "2a2059b38102e7d74dd588d20c28d181441642e0526e11989613eba3319159c7",
+      "visible_colors": 21,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          73,
+          46
+        ],
+        [
+          72,
+          45
+        ],
+        [
+          75,
+          46
+        ],
+        [
+          73,
+          44
+        ]
+      ],
+      "bell_grip": [
+        [
+          34,
+          80
+        ],
+        [
+          40,
+          80
+        ],
+        [
+          39,
+          80
+        ],
+        [
+          37,
+          79
+        ]
+      ],
+      "frame_size": [
+        88,
+        112
+      ]
+    },
+    "young_guide_stand": {
+      "file": "assets/art/g3/bridge/young_guide_stand.png",
+      "label": "年轻人停候",
+      "source": "assets/art/g3/bridge/young_guide_stand.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        88,
+        112
+      ],
+      "cell": [
+        88,
+        112
+      ],
+      "frames": 1,
+      "anchor": [
+        44,
+        106
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "6eae99228a88d7109fcb54756e41d820a4304d555652f1b0fec7106cffce0b8d",
+      "visible_colors": 20,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          24,
+          48
+        ]
+      ],
+      "frame_size": [
+        88,
+        112
+      ]
+    },
+    "young_guide_walk": {
+      "file": "assets/art/g3/bridge/young_guide_walk.png",
+      "label": "年轻人迈步",
+      "source": "assets/art/g3/bridge/young_guide_walk.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        352,
+        112
+      ],
+      "cell": [
+        88,
+        112
+      ],
+      "frames": 4,
+      "anchor": [
+        44,
+        106
+      ],
+      "source_ms": [
+        150,
+        145,
+        150,
+        145
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "84c54f4ecc99938fcd667e44e39dc11ccd9d04f8ca62213e07ed32721bef2896",
+      "visible_colors": 20,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          22,
+          48
+        ],
+        [
+          24,
+          48
+        ],
+        [
+          24,
+          50
+        ],
+        [
+          24,
+          48
+        ]
+      ],
+      "frame_size": [
+        88,
+        112
+      ]
+    },
+    "elder_weathered_lantern": {
+      "file": "assets/art/g3/bridge/elder_weathered_lantern.png",
+      "label": "老人旧方灯",
+      "source": "assets/art/g3/bridge/elder_weathered_lantern.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        48,
+        32
+      ],
+      "cell": [
+        24,
+        32
+      ],
+      "frames": 2,
+      "anchor": [
+        12,
+        3
+      ],
+      "source_ms": [
+        270,
+        300
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "1a62662280c263ce6f3e005280436d5f63fca70d9413a7a77f199d56150653b3",
+      "visible_colors": 13,
+      "outside_D09": 0,
+      "frame_size": [
+        24,
+        32
+      ]
+    },
+    "young_paper_lantern": {
+      "file": "assets/art/g3/bridge/young_paper_lantern.png",
+      "label": "年轻人新六角灯",
+      "source": "assets/art/g3/bridge/young_paper_lantern.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        84,
+        36
+      ],
+      "cell": [
+        28,
+        36
+      ],
+      "frames": 3,
+      "anchor": [
+        14,
+        3
+      ],
+      "source_ms": [
+        270,
+        300,
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "aa083a913b5d3e9e6ccc7ccfc428a1eed5ad8bbc261c3acd9626a55bfae7521d",
+      "visible_colors": 11,
+      "outside_D09": 0,
+      "frame_size": [
+        28,
+        36
+      ]
+    },
+    "elder_bamboo_bell": {
+      "file": "assets/art/g3/bridge/elder_bamboo_bell.png",
+      "label": "老人的竹铃",
+      "source": "assets/art/g3/bridge/elder_bamboo_bell.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        32,
+        22
+      ],
+      "cell": [
+        16,
+        22
+      ],
+      "frames": 2,
+      "anchor": [
+        8,
+        2
+      ],
+      "source_ms": [
+        360,
+        260
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "66065061637d77841131e800452da1ba534bde54972cfa40d7d581b94ab24ffb",
+      "visible_colors": 7,
+      "outside_D09": 0,
+      "frame_size": [
+        16,
+        22
+      ]
+    },
+    "road_soul_hood": {
+      "file": "assets/art/g3/bridge/road_soul_hood.png",
+      "label": "披衣长魂",
+      "source": "assets/art/g3/bridge/road_soul_hood.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "7646d7c76a61060e5877defac1ecc1eecc00e6e6d9cd3152452cdb13936ba91f",
+      "visible_colors": 6,
+      "outside_D09": 0,
+      "frame_size": [
+        64,
+        88
+      ]
+    },
+    "road_soul_topknot": {
+      "file": "assets/art/g3/bridge/road_soul_topknot.png",
+      "label": "束发魂",
+      "source": "assets/art/g3/bridge/road_soul_topknot.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8fefff00e388efee110ec5a1a990c94acfd063c04eb74b77da8e4fadc71be030",
+      "visible_colors": 6,
+      "outside_D09": 0,
+      "frame_size": [
+        64,
+        88
+      ]
+    },
+    "road_soul_bent": {
+      "file": "assets/art/g3/bridge/road_soul_bent.png",
+      "label": "佝偻魂",
+      "source": "assets/art/g3/bridge/road_soul_bent.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "3857ea57ae060d7f3831efa4ba3e5eb427a592db6db05c03801752a187a6e358",
+      "visible_colors": 6,
+      "outside_D09": 0,
+      "frame_size": [
+        64,
+        88
+      ]
+    },
+    "road_soul_shawl": {
+      "file": "assets/art/g3/bridge/road_soul_shawl.png",
+      "label": "披巾魂",
+      "source": "assets/art/g3/bridge/road_soul_shawl.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "cca119764caa4e8fee7850a26908e1b06759d419954d02749ed7373d47b6394a",
+      "visible_colors": 8,
+      "outside_D09": 0,
+      "frame_size": [
+        64,
+        88
+      ]
+    },
+    "road_soul_headwrap": {
+      "file": "assets/art/g3/bridge/road_soul_headwrap.png",
+      "label": "包头布魂",
+      "source": "assets/art/g3/bridge/road_soul_headwrap.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8eb25568cafcb8774944f6864d8fa67367a75c2f35e832b580230f55432bbf01",
+      "visible_colors": 8,
+      "outside_D09": 0,
+      "frame_size": [
+        64,
+        88
+      ]
+    },
+    "road_soul_child": {
+      "file": "assets/art/g3/bridge/road_soul_child.png",
+      "label": "双髻幼魂",
+      "source": "assets/art/g3/bridge/road_soul_child.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        128,
+        88
+      ],
+      "cell": [
+        64,
+        88
+      ],
+      "frames": 2,
+      "anchor": [
+        32,
+        81
+      ],
+      "source_ms": [
+        320,
+        370
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "afaacda94be0250a7a494f5558e371f5e67288a81afa7356aa0287f43751bb56",
+      "visible_colors": 8,
+      "outside_D09": 0,
+      "frame_size": [
+        64,
+        88
+      ]
+    },
+    "elder_guide_light_pool": {
+      "file": "assets/art/g3/bridge/elder_guide_light_pool.png",
+      "label": "旧灯地面光池",
+      "source": "assets/art/g3/bridge/elder_guide_light_pool.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        150,
+        22
+      ],
+      "cell": [
+        150,
+        22
+      ],
+      "frames": 1,
+      "anchor": [
+        75,
+        11
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        152
+      ],
+      "sha256": "a252fcf29b3be7177b3e686c29c36e89262596eeac89a21e8f8c516906c64db2",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "frame_size": [
+        150,
+        22
+      ]
+    },
+    "elder_guide_light_halo": {
+      "file": "assets/art/g3/bridge/elder_guide_light_halo.png",
+      "label": "旧灯纸罩近光",
+      "source": "assets/art/g3/bridge/elder_guide_light_halo.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        54,
+        58
+      ],
+      "cell": [
+        54,
+        58
+      ],
+      "frames": 1,
+      "anchor": [
+        27,
+        29
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        126
+      ],
+      "sha256": "83d2fc0791d259de71a4d63b6570ff72870a23c679e7155a9d0bbdbe4078e5e3",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "frame_size": [
+        54,
+        58
+      ]
+    },
+    "young_guide_light_pool": {
+      "file": "assets/art/g3/bridge/young_guide_light_pool.png",
+      "label": "新灯地面光池",
+      "source": "assets/art/g3/bridge/young_guide_light_pool.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        180,
+        28
+      ],
+      "cell": [
+        180,
+        28
+      ],
+      "frames": 1,
+      "anchor": [
+        90,
+        14
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        185
+      ],
+      "sha256": "2474e20c5678c5d5da3b332cec2a9705d3f578ca0b7114c382cdad04cd00402b",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "frame_size": [
+        180,
+        28
+      ]
+    },
+    "young_guide_light_halo": {
+      "file": "assets/art/g3/bridge/young_guide_light_halo.png",
+      "label": "新灯纸罩近光",
+      "source": "assets/art/g3/bridge/young_guide_light_halo.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        68,
+        74
+      ],
+      "cell": [
+        68,
+        74
+      ],
+      "frames": 1,
+      "anchor": [
+        34,
+        37
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        144
+      ],
+      "sha256": "1b54409a11746c71adcab66ce68665d98d18bbfe31e978cf2695fc092de43975",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "frame_size": [
+        68,
+        74
+      ]
+    },
+    "temple_keeper_idle": {
+      "file": "assets/art/g3/street/temple_keeper_idle.png",
+      "label": "提灯人停步 · D09",
+      "source": "assets/art/g3/street/temple_keeper_idle.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        96,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "97bf224d3b6b6ca86b8cabded6e4f4e7f6d99c5be6ba841d8e16f12202e3f4ca",
+      "visible_colors": 9,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          53,
+          52
+        ]
+      ],
+      "frame_size": [
+        96,
+        96
+      ]
+    },
+    "temple_keeper_walk": {
+      "file": "assets/art/g3/street/temple_keeper_walk.png",
+      "label": "提灯人走路 · D09",
+      "source": "assets/art/g3/street/temple_keeper_walk.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        768,
+        96
+      ],
+      "cell": [
+        96,
+        96
+      ],
+      "frames": 8,
+      "anchor": [
+        48,
+        79
+      ],
+      "source_ms": [
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100,
+        100
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "77127b9c662ee1846ba94b111c0ad6fff0fad69f8bda5709d88dce4966255e08",
+      "visible_colors": 10,
+      "outside_D09": 0,
+      "lantern_grip": [
+        [
+          55,
+          50
+        ],
+        [
+          54,
+          54
+        ],
+        [
+          55,
+          53
+        ],
+        [
+          53,
+          53
+        ],
+        [
+          55,
+          50
+        ],
+        [
+          56,
+          46
+        ],
+        [
+          56,
+          44
+        ],
+        [
+          55,
+          48
+        ]
+      ],
+      "frame_size": [
+        96,
+        96
+      ]
+    },
+    "keeper_lamp_lit": {
+      "file": "assets/art/g1/gate/keeper_lamp_lit.png",
+      "label": "手灯 · 暖芯",
+      "source": "assets/art/g1/gate/keeper_lamp_lit.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        20,
+        12
+      ],
+      "cell": [
+        10,
+        12
+      ],
+      "frames": 2,
+      "anchor": [
+        5,
+        0
+      ],
+      "source_ms": [
+        220,
+        220
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "8e98b24005c24d5677084d3e5a8394d4b0720dbabbc9b4d4b2a286e41edda7e2",
+      "visible_colors": 4,
+      "outside_D09": 0,
+      "frame_size": [
+        10,
+        12
+      ]
+    },
+    "keeper_lamp_halo": {
+      "file": "assets/art/g1/gate/keeper_lamp_halo.png",
+      "label": "灯侧暖光",
+      "source": "assets/art/g1/gate/keeper_lamp_halo.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        84,
+        56
+      ],
+      "cell": [
+        84,
+        56
+      ],
+      "frames": 1,
+      "anchor": [
+        42,
+        17
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        56
+      ],
+      "sha256": "b02c21b65cf07d5994ed207fa389297388c477ba561f68459337f7880a12838e",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "frame_size": [
+        84,
+        56
+      ]
+    },
+    "keeper_lamp_ground": {
+      "file": "assets/art/g2/graves/keeper_lamp_ground.png",
+      "label": "脚前地光",
+      "source": "assets/art/g2/graves/keeper_lamp_ground.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        126,
+        22
+      ],
+      "cell": [
+        126,
+        22
+      ],
+      "frames": 1,
+      "anchor": [
+        63,
+        11
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        79
+      ],
+      "sha256": "18c752b36db6e4e87b5f3af2ae96fe5798017d946ffc5b5e0ccfbf0c254b3cbb",
+      "visible_colors": 1,
+      "outside_D09": 0,
+      "frame_size": [
+        126,
+        22
+      ]
+    },
+    "winter_lane": {
+      "file": "assets/art/g1/passage/alley_tiled_wall_passage.png",
+      "label": "瓦墙与巷门",
+      "source": "assets/art/g1/passage/alley_tiled_wall_passage.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        416,
+        144
+      ],
+      "cell": [
+        416,
+        144
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "59396bcfe2925eb02f5ffb52b7b42876625ffbbd826d54bf9110bebf0a9ccad2",
+      "visible_colors": 18,
+      "outside_D09": 0,
+      "frame_size": [
+        416,
+        144
+      ]
+    },
+    "road_empty": {
+      "file": "assets/art/g3/road/road_empty.png",
+      "label": "官道净景",
+      "source": "docs/assets/art/源文件/D批-官道两队相遇-v0.0.1/环境/ch03_sc01_post_road_empty.png",
+      "member": "",
+      "xy": [
+        0,
+        0
+      ],
+      "size": [
+        960,
+        540
+      ],
+      "cell": [
+        960,
+        540
+      ],
+      "frames": 1,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0
+      ],
+      "alpha": [
+        255,
+        255
+      ],
+      "sha256": "811b39cbad7bc42d95abf0b9964f5cb17fe36347096a9d36138fdd5bf64e57d4",
+      "visible_colors": 27,
+      "outside_D09": 0,
+      "frame_size": [
+        960,
+        540
+      ]
+    },
+    "winter_couplet": {
+      "file": "assets/art/g3/road/winter_couplet.png",
+      "label": "冬至白纸联 · 正面与背边",
+      "cell": [
+        12,
+        60
+      ],
+      "size": [
+        24,
+        60
+      ],
+      "frames": 2,
+      "anchor": [
+        0,
+        0
+      ],
+      "source_ms": [
+        0,
+        0
+      ],
+      "alpha": [
+        0,
+        255
+      ],
+      "sha256": "2d9f511e2fa3366bf0c6d7d69dcbf81108fd4877df0ecc567d5e6518008a8de2",
+      "outside_D09": 0,
+      "source": "paper.gd",
+      "frame_size": [
+        12,
+        60
+      ],
+      "sheet": "docs/assets/art/源文件/G3批-官道两队实机-v0.0.1/分件/winter_couplet_sheet.png",
+      "poses": [
+        "贴柱正面",
+        "背向薄边"
+      ],
+      "timing": "同时装配，不循环"
+    }
+  },
+  "scale": {
+    "A_to_W": 2,
+    "zoom": 1.25,
+    "world_scales": {
+      "keeper": 2.4,
+      "elder": 1.536,
+      "young": 1.504
+    },
+    "distance": "两手挂点按 960×540 样板距离，1 A 等于 1.25 样板像素"
+  },
+  "teams": {
+    "elder": [
+      "bent",
+      "hood",
+      "topknot",
+      "bent",
+      "topknot",
+      "hood"
+    ],
+    "young": [
+      "shawl",
+      "headwrap",
+      "shawl",
+      "headwrap",
+      "child"
+    ]
+  },
+  "timing": {
+    "hz": 60,
+    "intro_end": 240,
+    "under_200": 317,
+    "extinguish": 420,
+    "relight": 600,
+    "tail_lost": [
+      504,
+      684
+    ],
+    "tail_gap_A": [
+      36,
+      110,
+      36
+    ],
+    "note": "右端不含。72 A 为试装间距，不写入正式策划。"
+  },
+  "takes": {
+    "720": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          1,
+          1,
+          true
+        ],
+        [
+          0,
+          4,
+          1,
+          false
+        ],
+        [
+          1,
+          1,
+          2,
+          true
+        ],
+        [
+          1,
+          4,
+          2,
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 140,
+          "id": "ch03_sc01_post_road_crossed",
+          "samples": {
+            "0000": 0,
+            "0120": 120,
+            "0206": 206,
+            "0270": 270,
+            "0300": 300,
+            "0316": 316,
+            "0317": 317,
+            "0330": 330,
+            "0360": 360,
+            "0390": 390,
+            "0418": 418,
+            "0419": 419,
+            "0420": 420,
+            "0444": 444,
+            "0468": 468,
+            "0504": 504,
+            "0510": 510,
+            "0540": 540,
+            "0570": 570,
+            "0598": 598,
+            "0599": 599,
+            "0600": 600,
+            "0630": 630,
+            "0672": 672,
+            "0684": 684,
+            "0720": 720,
+            "0750": 750,
+            "0810": 810
+          },
+          "ticks": 840
+        },
+        {
+          "count": 140,
+          "id": "ch03_sc01_post_road_blackout",
+          "samples": {
+            "0000": 0,
+            "0120": 120,
+            "0206": 206,
+            "0270": 270,
+            "0300": 300,
+            "0316": 316,
+            "0317": 317,
+            "0330": 330,
+            "0360": 360,
+            "0390": 390,
+            "0418": 418,
+            "0419": 419,
+            "0420": 420,
+            "0444": 444,
+            "0468": 468,
+            "0504": 504,
+            "0510": 510,
+            "0540": 540,
+            "0570": 570,
+            "0598": 598,
+            "0599": 599,
+            "0600": 600,
+            "0630": 630,
+            "0672": 672,
+            "0684": 684,
+            "0720": 720,
+            "0750": 750,
+            "0810": 810
+          },
+          "ticks": 840
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1280.0,
+        720.0
+      ]
+    },
+    "1080": {
+      "engine": "4.7.2-stable (steam)",
+      "events": [
+        [
+          0,
+          1,
+          1,
+          true
+        ],
+        [
+          0,
+          4,
+          1,
+          false
+        ],
+        [
+          1,
+          1,
+          2,
+          true
+        ],
+        [
+          1,
+          4,
+          2,
+          false
+        ]
+      ],
+      "failure": false,
+      "frames": [
+        {
+          "count": 140,
+          "id": "ch03_sc01_post_road_crossed",
+          "samples": {
+            "0000": 0,
+            "0120": 120,
+            "0206": 206,
+            "0270": 270,
+            "0300": 300,
+            "0316": 316,
+            "0317": 317,
+            "0330": 330,
+            "0360": 360,
+            "0390": 390,
+            "0418": 418,
+            "0419": 419,
+            "0420": 420,
+            "0444": 444,
+            "0468": 468,
+            "0504": 504,
+            "0510": 510,
+            "0540": 540,
+            "0570": 570,
+            "0598": 598,
+            "0599": 599,
+            "0600": 600,
+            "0630": 630,
+            "0672": 672,
+            "0684": 684,
+            "0720": 720,
+            "0750": 750,
+            "0810": 810
+          },
+          "ticks": 840
+        },
+        {
+          "count": 140,
+          "id": "ch03_sc01_post_road_blackout",
+          "samples": {
+            "0000": 0,
+            "0120": 120,
+            "0206": 206,
+            "0270": 270,
+            "0300": 300,
+            "0316": 316,
+            "0317": 317,
+            "0330": 330,
+            "0360": 360,
+            "0390": 390,
+            "0418": 418,
+            "0419": 419,
+            "0420": 420,
+            "0444": 444,
+            "0468": 468,
+            "0504": 504,
+            "0510": 510,
+            "0540": 540,
+            "0570": 570,
+            "0598": 598,
+            "0599": 599,
+            "0600": 600,
+            "0630": 630,
+            "0672": 672,
+            "0684": 684,
+            "0720": 720,
+            "0750": 750,
+            "0810": 810
+          },
+          "ticks": 840
+        }
+      ],
+      "hz": 60,
+      "renderer": "gl_compatibility",
+      "size": [
+        1920.0,
+        1080.0
+      ]
+    }
+  },
+  "exports": {
+    "fps": 10,
+    "frames": [
+      140,
+      140
+    ],
+    "seconds": [
+      14,
+      14
+    ],
+    "audio": false,
+    "notes": "上双灯，下熄灯三秒。",
+    "detail_1080p_2x": {
+      "3-1_官道_熄灯三秒_T0_x254": [
+        254,
+        563,
+        400,
+        312
+      ],
+      "3-1_官道_熄灯三秒_T419_x910": [
+        910,
+        607,
+        400,
+        312
+      ],
+      "3-1_官道_熄灯三秒_T420_x910": [
+        910,
+        607,
+        400,
+        312
+      ],
+      "3-1_官道_熄灯三秒_T420_x1300": [
+        1300,
+        642,
+        400,
+        312
+      ],
+      "3-1_官道_熄灯三秒_T599_x1455": [
+        1455,
+        653,
+        400,
+        312
+      ],
+      "3-1_官道_熄灯三秒_T810_x652": [
+        652,
+        642,
+        400,
+        312
+      ]
+    }
+  },
+  "media": {
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/G3_官道_白纸联与幼魂实机局部.png": {
+      "sha256": "838f4abd2fb83abb8b165253c51e5e47ccf7a6ab549e7c906d123854bb387136",
+      "bytes": 344707,
+      "size": [
+        2520,
+        1597
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/G3_官道_错灯与掉队实机对照.png": {
+      "sha256": "8ef076d05c67911d0dd67d9e5c7662d77a46f218783a4b6122a62dfbaaee5590",
+      "bytes": 959313,
+      "size": [
+        2040,
+        1069
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/动图/3-1_官道_双灯常亮_实机全幅_首魂跟错灯.gif": {
+      "sha256": "a149ffaac520ba1447d0eb2ade154f339d67a7d331ade8434d178760e9df69c0",
+      "bytes": 6920936,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 140,
+      "seconds": 14.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/动图/3-1_官道_熄灯三秒_实机全幅_幼魂归队.gif": {
+      "sha256": "f444a0ae409e2045205aaef13baa489b268b2a2fedc61299654174bfcbe96b0a",
+      "bytes": 7069449,
+      "size": [
+        960,
+        540
+      ],
+      "frames": 140,
+      "seconds": 14.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/动图/G3_官道_错灯与掉队同步实机.gif": {
+      "sha256": "42f538c86b435319612622c743223df3c6929c8b6af6a01e2bf2678427f72cec",
+      "bytes": 6085014,
+      "size": [
+        768,
+        868
+      ],
+      "frames": 140,
+      "seconds": 14.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0000_1080p.png": {
+      "sha256": "111e793a898b6efa0e47df1f1e114557a2541191fade569e6d6684b0da5a19b7",
+      "bytes": 296599,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0120_1080p.png": {
+      "sha256": "85c345b65b709e5228a628937ec2008855da2774a90aee19db796f3b56e6d1f9",
+      "bytes": 294067,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0206_1080p.png": {
+      "sha256": "57fc98ad8086570c392168995d2d8e201bd95994709c2ca1d51adf01793ef93a",
+      "bytes": 284017,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0270_1080p.png": {
+      "sha256": "f8b8288ef3f7b70c02634b6d16ef136e4faa57149631593348f5f8b52924956e",
+      "bytes": 380437,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0300_1080p.png": {
+      "sha256": "1e0296010cf60f8a6da94646a7462cbb85d980648d92621195171a3e8fa7562a",
+      "bytes": 379537,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0316_1080p.png": {
+      "sha256": "89d0ade8b40de8775da1b7ac311a4d6176b1c5a0b164946a23438baa6df2d30d",
+      "bytes": 379989,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0317_1080p.png": {
+      "sha256": "b3eececc13e0d06e0f300186e2a65dd7cbc9dde85f160e06c937fad32bfb17d3",
+      "bytes": 380129,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0330_1080p.png": {
+      "sha256": "1b3086aa9da6a32d959bee348682d2e698e492aa05597534893368d8fb6548a5",
+      "bytes": 380631,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0360_1080p.png": {
+      "sha256": "799dad2b86fc284525e32d0f58d6ffab09706d6a2905c60e3504fe59804fab4c",
+      "bytes": 382736,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0390_1080p.png": {
+      "sha256": "d0b22b98e562fcd609ce036324b7c4c629d3bb09dc7c4ab479e48d4a15928ab7",
+      "bytes": 380451,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0418_1080p.png": {
+      "sha256": "2e91988a55342934677b5fa71f208652126826ba56057679866a3358e567a1e8",
+      "bytes": 380906,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0419_1080p.png": {
+      "sha256": "a9725937ccf12c94a73ccab890fa4bf29c02e477b9a398d0b3838fb1c86847da",
+      "bytes": 381020,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0420_1080p.png": {
+      "sha256": "89973cb3e0d15f5dcde0d90b398f8b1f3fcb5847a8b08bd6cc2a9ce5139e7d26",
+      "bytes": 381133,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0444_1080p.png": {
+      "sha256": "6632cce3b606527318ec16a3bfc518691a92ef277dda4131661a9dfcccdc9b69",
+      "bytes": 374293,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0468_1080p.png": {
+      "sha256": "16f3bfb85ef314019c57aa653314ce8a0e11eedee8e8f0a889b12ac0a4375b84",
+      "bytes": 373200,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0504_1080p.png": {
+      "sha256": "e89f263102e03ced870196a8eca2e238107126c158ebf36a3da5f6e811b7da4e",
+      "bytes": 375790,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0510_1080p.png": {
+      "sha256": "b5c9c865759edfab4d13d42563e82990ecf041568d0c824dbe817bf1227ff19b",
+      "bytes": 375965,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0540_1080p.png": {
+      "sha256": "d23c4ace4259a9d1eaefa190bfe3526e8cb61ac13367fdb02ccbf52ce89b0167",
+      "bytes": 378150,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0570_1080p.png": {
+      "sha256": "ac4adc3e36b4ab24aa78a031bd5ec94fcec3ca94e43bdceb317bdf70f4044644",
+      "bytes": 379085,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0598_1080p.png": {
+      "sha256": "6e9b48b602a2e007468be0592a5162d8cf8d7a59d3f8d4e3034db8c0652e02fa",
+      "bytes": 381356,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0599_1080p.png": {
+      "sha256": "172b0fab92d89cc6c735372cc94157df7fd98ae0bb2ed1fa1efbed0efe225440",
+      "bytes": 379640,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0600_1080p.png": {
+      "sha256": "2c9fac751073b880eefbcec22975822d9723b1df45199ae5ef0b4e6a36b16695",
+      "bytes": 381012,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0630_1080p.png": {
+      "sha256": "977a9aeddda7214f3b9d082a31d39ffa628b40aaff1a5910f63a2a18478d4794",
+      "bytes": 378821,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0672_1080p.png": {
+      "sha256": "0f834ee8c576a12747c307fb686221109c1c1e65d0f296590062aa2c650e5b07",
+      "bytes": 379594,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0684_1080p.png": {
+      "sha256": "dcde85aa589a3588daadb1d32eb5dcf5826718cfa637c21c92a61714ceafaea8",
+      "bytes": 379746,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0720_1080p.png": {
+      "sha256": "9138c14d756d4f1f053b99d4fc933748ca1e7e57113f3dcbee27a215142e3c7a",
+      "bytes": 378675,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0750_1080p.png": {
+      "sha256": "40d63f6f0e769005225f7e6f5c10e69069217fde5122bcdce9da02bffe875775",
+      "bytes": 379563,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_双灯常亮_T0810_1080p.png": {
+      "sha256": "7a09d9a36210b99e02c20eea4197ea33a1effa07e38d013b46851d5fe19e6ddb",
+      "bytes": 379115,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0000_1080p.png": {
+      "sha256": "111e793a898b6efa0e47df1f1e114557a2541191fade569e6d6684b0da5a19b7",
+      "bytes": 296599,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0120_1080p.png": {
+      "sha256": "85c345b65b709e5228a628937ec2008855da2774a90aee19db796f3b56e6d1f9",
+      "bytes": 294067,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0206_1080p.png": {
+      "sha256": "57fc98ad8086570c392168995d2d8e201bd95994709c2ca1d51adf01793ef93a",
+      "bytes": 284017,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0270_1080p.png": {
+      "sha256": "f8b8288ef3f7b70c02634b6d16ef136e4faa57149631593348f5f8b52924956e",
+      "bytes": 380437,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0300_1080p.png": {
+      "sha256": "1e0296010cf60f8a6da94646a7462cbb85d980648d92621195171a3e8fa7562a",
+      "bytes": 379537,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0316_1080p.png": {
+      "sha256": "89d0ade8b40de8775da1b7ac311a4d6176b1c5a0b164946a23438baa6df2d30d",
+      "bytes": 379989,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0317_1080p.png": {
+      "sha256": "b3eececc13e0d06e0f300186e2a65dd7cbc9dde85f160e06c937fad32bfb17d3",
+      "bytes": 380129,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0330_1080p.png": {
+      "sha256": "1b3086aa9da6a32d959bee348682d2e698e492aa05597534893368d8fb6548a5",
+      "bytes": 380631,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0360_1080p.png": {
+      "sha256": "799dad2b86fc284525e32d0f58d6ffab09706d6a2905c60e3504fe59804fab4c",
+      "bytes": 382736,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0390_1080p.png": {
+      "sha256": "d0b22b98e562fcd609ce036324b7c4c629d3bb09dc7c4ab479e48d4a15928ab7",
+      "bytes": 380451,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0418_1080p.png": {
+      "sha256": "2e91988a55342934677b5fa71f208652126826ba56057679866a3358e567a1e8",
+      "bytes": 380906,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0419_1080p.png": {
+      "sha256": "a9725937ccf12c94a73ccab890fa4bf29c02e477b9a398d0b3838fb1c86847da",
+      "bytes": 381020,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0420_1080p.png": {
+      "sha256": "7b40e4563cbbb88031ea86436a24de98b1c5f25c7547dc1550dea255f3785b11",
+      "bytes": 356143,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0444_1080p.png": {
+      "sha256": "2244dbf09effc9c0bc6b8cc30cd7cc325d17b2a47cb382d584ecaea93791ba43",
+      "bytes": 355925,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0468_1080p.png": {
+      "sha256": "9e3714ac74f30b91e5c817e9b748549445234f97897e12cdfc9139726e5c425c",
+      "bytes": 356073,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0504_1080p.png": {
+      "sha256": "bba3617f5f3f5e7682aef52bbdaa9f7b81c9989dabcc589bfd0773b008ba26a6",
+      "bytes": 353523,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0510_1080p.png": {
+      "sha256": "cf9c480919268f45456bc187ff3800b7c518d183fcdd4539509343fc02c746db",
+      "bytes": 353671,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0540_1080p.png": {
+      "sha256": "1cd3ce84d8bf8c7a0a6c7e2b3048cac1925e60b6286ef8ba0767c0cfcdbbab77",
+      "bytes": 353283,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0570_1080p.png": {
+      "sha256": "f4ad0a75b71752c84240ef91cdca0a6bfb696ea8958d2370ba633fae54b36dba",
+      "bytes": 351735,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0598_1080p.png": {
+      "sha256": "03619c89a3336e3cc33c37706158dd45200d8530f6a1f0f052e7785ccd7c7439",
+      "bytes": 353664,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0599_1080p.png": {
+      "sha256": "622c1800200360be0f61f5003b1a9f8e9d7599f7b2ed6b522cfa559d4b7b6a40",
+      "bytes": 353879,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0600_1080p.png": {
+      "sha256": "1de72340e737159edcbb5aa13222c5fef4f070c18f0c23d4549c3020cfe70c5c",
+      "bytes": 376429,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0630_1080p.png": {
+      "sha256": "8a15b371fdc2595926612706a40a55643719e38d11ccf6562015febc3477879f",
+      "bytes": 377758,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0672_1080p.png": {
+      "sha256": "a89e9c3ea7cf0eb7e7cd6f9d79aaf6656e04c1327eb160ee48dbdf25565ad68c",
+      "bytes": 380721,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0684_1080p.png": {
+      "sha256": "05681e37632fc7e9e0af2f28fff4a58678c4e4a4ccae3113841e4a0b310d8e1f",
+      "bytes": 380588,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0720_1080p.png": {
+      "sha256": "7fbc8c0e733465b515e4927c19e829971f93ea57765d2c7086b872d856df5644",
+      "bytes": 379688,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0750_1080p.png": {
+      "sha256": "df1b256ec501c09a500abd6a5382f2c56d7cf4abe98af820d270a20827181973",
+      "bytes": 380539,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-1080p/3-1_官道_熄灯三秒_T0810_1080p.png": {
+      "sha256": "059fd828e5b25ca2b85cfe4fe3df2fff09c98298c2fee99fbc4090b29778633f",
+      "bytes": 378794,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0000_720p.png": {
+      "sha256": "86a66d680f29ad370d038b79af3c0ff95e6813113649c2652a728f295b9701fc",
+      "bytes": 289097,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0120_720p.png": {
+      "sha256": "9f9e3ab217dad45b4b932aaee8313f3e3ac7e5ee6150b0a761fab7f084aa923d",
+      "bytes": 287557,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0206_720p.png": {
+      "sha256": "99486a6ab76c59903a32b110cd5a246eeee3b2dca47a75993cdc9a995c3794cc",
+      "bytes": 277867,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0270_720p.png": {
+      "sha256": "9cb6b83795b7eb5f8a5055abdd5083aa95276e8dacfc0b75bd460120c07916b5",
+      "bytes": 365984,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0300_720p.png": {
+      "sha256": "be148558b4d785d48caa31c26969f9cd13fdf97faa98fc8764df7ce0fa9c31e8",
+      "bytes": 365169,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0316_720p.png": {
+      "sha256": "47b118c91d1b11776745f11f24da9c8aa81c389fbf6d07aa1cda07f8f8a8d93f",
+      "bytes": 366018,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0317_720p.png": {
+      "sha256": "ad4ca2faa0379d90ab11ec8abc6202d261a176389b9871f7cc5f33cd15d54eb3",
+      "bytes": 365821,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0330_720p.png": {
+      "sha256": "8a2f59269e27f28c1522890e3b3a6c7b367cf108b74becdd2e62b02e863c9e54",
+      "bytes": 366757,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0360_720p.png": {
+      "sha256": "f1b72544f66612d829b8c5a6771bdfab3b8c297814f4328195b18cbb1c5547ec",
+      "bytes": 367604,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0390_720p.png": {
+      "sha256": "adb566c625acbedded3a3abeee7cc55975b95f21d7e57d534dd49a706c1796f6",
+      "bytes": 365342,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0418_720p.png": {
+      "sha256": "b1a3458f591e7093ee799fce634c2b2f84298f1155f4ca4e98f71b246cbbb0f2",
+      "bytes": 366134,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0419_720p.png": {
+      "sha256": "6d78f500969ddf6d124d16edb41e8e69b2a7b9b384cdd78795618fe7051c8a9a",
+      "bytes": 366154,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0420_720p.png": {
+      "sha256": "4d2c0bad34115056997ddacb9f1b6e78d07d06fc2b9ed3c0b0b22134ff2e16ae",
+      "bytes": 366027,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0444_720p.png": {
+      "sha256": "42796f91e2a64096bcf166f76cf4edde1901c2bf7ecc18fa210851e9cc49c451",
+      "bytes": 359381,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0468_720p.png": {
+      "sha256": "d8f4a317e3009e481a5b0078323bb0db27bb961c36c933955c23f1dc8acf9576",
+      "bytes": 359732,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0504_720p.png": {
+      "sha256": "bbc707b5780d47c0d7158eb949f1d62dc58b14972c78bddb9b1bfec951364aee",
+      "bytes": 361905,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0510_720p.png": {
+      "sha256": "697ed4ec255a14e043479ab8969576dfa3c30a2e930c6122c7dc11615e4f1f2a",
+      "bytes": 361863,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0540_720p.png": {
+      "sha256": "e903310f59649b4de258a48ac6b32436bed17331c2283922ed888d9f19723dfd",
+      "bytes": 364333,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0570_720p.png": {
+      "sha256": "808a2a1bf16a309ae9ad2b49bf9218286fd8162e71c455c9c23288584ef65a4c",
+      "bytes": 364337,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0598_720p.png": {
+      "sha256": "556664a79c0d3faaa598df9ddd2b53367d63f3c4cd98fc8b32cf68f10c65948b",
+      "bytes": 364859,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0599_720p.png": {
+      "sha256": "71e3e9fbf329c0c7ba9cc95858aff4840e48da1b03d84902c3b3a69425f0580b",
+      "bytes": 365383,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0600_720p.png": {
+      "sha256": "fba93c204e160da4f3b9cd56b51896742e9680534a6c90d41660fdfcfd040ed9",
+      "bytes": 364835,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0630_720p.png": {
+      "sha256": "2aaa592bb45b18dd95605b46ae629238557d29542e8518fffb86fb939cfee19d",
+      "bytes": 364373,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0672_720p.png": {
+      "sha256": "56a78af4f0360415d9530620b16dd5d85921134b0c7fa389e1f1cc4ced5947ea",
+      "bytes": 365339,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0684_720p.png": {
+      "sha256": "b9e76ace4fe55e852536d2a9b7409f26d29543a7c13764404e83d907e67eb49a",
+      "bytes": 365382,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0720_720p.png": {
+      "sha256": "74e83b5e67c7f739cb67ece498d85b770e0a5b89569b691fb2a41de9fd4a8a87",
+      "bytes": 364895,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0750_720p.png": {
+      "sha256": "1fe4675c60adddbcd9446f9b3e1500d3a64406049201d20dbc503978811f1558",
+      "bytes": 364909,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_双灯常亮_T0810_720p.png": {
+      "sha256": "efd22b99f700253153a20b847827afa43527d8c44633fb292d3f9ba0b734eca8",
+      "bytes": 364573,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0000_720p.png": {
+      "sha256": "86a66d680f29ad370d038b79af3c0ff95e6813113649c2652a728f295b9701fc",
+      "bytes": 289097,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0120_720p.png": {
+      "sha256": "9f9e3ab217dad45b4b932aaee8313f3e3ac7e5ee6150b0a761fab7f084aa923d",
+      "bytes": 287557,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0206_720p.png": {
+      "sha256": "99486a6ab76c59903a32b110cd5a246eeee3b2dca47a75993cdc9a995c3794cc",
+      "bytes": 277867,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0270_720p.png": {
+      "sha256": "9cb6b83795b7eb5f8a5055abdd5083aa95276e8dacfc0b75bd460120c07916b5",
+      "bytes": 365984,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0300_720p.png": {
+      "sha256": "be148558b4d785d48caa31c26969f9cd13fdf97faa98fc8764df7ce0fa9c31e8",
+      "bytes": 365169,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0316_720p.png": {
+      "sha256": "47b118c91d1b11776745f11f24da9c8aa81c389fbf6d07aa1cda07f8f8a8d93f",
+      "bytes": 366018,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0317_720p.png": {
+      "sha256": "ad4ca2faa0379d90ab11ec8abc6202d261a176389b9871f7cc5f33cd15d54eb3",
+      "bytes": 365821,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0330_720p.png": {
+      "sha256": "8a2f59269e27f28c1522890e3b3a6c7b367cf108b74becdd2e62b02e863c9e54",
+      "bytes": 366757,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0360_720p.png": {
+      "sha256": "f1b72544f66612d829b8c5a6771bdfab3b8c297814f4328195b18cbb1c5547ec",
+      "bytes": 367604,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0390_720p.png": {
+      "sha256": "adb566c625acbedded3a3abeee7cc55975b95f21d7e57d534dd49a706c1796f6",
+      "bytes": 365342,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0418_720p.png": {
+      "sha256": "b1a3458f591e7093ee799fce634c2b2f84298f1155f4ca4e98f71b246cbbb0f2",
+      "bytes": 366134,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0419_720p.png": {
+      "sha256": "6d78f500969ddf6d124d16edb41e8e69b2a7b9b384cdd78795618fe7051c8a9a",
+      "bytes": 366154,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0420_720p.png": {
+      "sha256": "ea6344bb2d736411170e18240aac9bd4a351b9d603bb7d00ac603d1fea28cc05",
+      "bytes": 348258,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0444_720p.png": {
+      "sha256": "c1528fe3c0d9d3722865183f9b4a2a55585c9bd44402f82fdc0c09f561896ed9",
+      "bytes": 349252,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0468_720p.png": {
+      "sha256": "49dfe14be3b60f4ae19ef8f765a867de33beb6cc8d9465c7f54d99322954df17",
+      "bytes": 347596,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0504_720p.png": {
+      "sha256": "2449e5deaf37b0a3488edb4d4a26a7e8442f240723f8c70cf85a4119f46081e8",
+      "bytes": 346328,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0510_720p.png": {
+      "sha256": "51ff17f9055cbaba8a393c8b9a9e51569276710b7987588a553068a30f771264",
+      "bytes": 346136,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0540_720p.png": {
+      "sha256": "088d242663d736ff32e3902bc68338a8481f2ff02310a915c3be7b1d53a52be0",
+      "bytes": 345897,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0570_720p.png": {
+      "sha256": "a08ab82a003cbd302530ddfbabdbb9949abe291c25ef022b147907c15e64ec0f",
+      "bytes": 344852,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0598_720p.png": {
+      "sha256": "675a99b80a8758a2478ea4bbde417a2e07458fe3c385c0f15e74a5ccff184b41",
+      "bytes": 346053,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0599_720p.png": {
+      "sha256": "b5ee51b459807709df7ee54d57084c1b337d54d4522c8171083b43534d014481",
+      "bytes": 346623,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0600_720p.png": {
+      "sha256": "7d804fa4dc5b2752ecfb947968e39f3214a50fba62e67589334216350af35106",
+      "bytes": 361948,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0630_720p.png": {
+      "sha256": "b119eabbe409d9164715350af208d5f5e5c04a33854db6d41f75c0bef9c96b7f",
+      "bytes": 363276,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0672_720p.png": {
+      "sha256": "45516308cd54fb43c2cc5329b2c574e1feca604dc130f417d6aff8702f184aa7",
+      "bytes": 365839,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0684_720p.png": {
+      "sha256": "481cd25b538c7c1b60d1a56c6b7052440211ad9e5ea0d9bb1d7966e8aa5813ae",
+      "bytes": 366137,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0720_720p.png": {
+      "sha256": "6b5dc40c5847fb87793b65af5cb9763c19c199f73134c995efbbb0c11bfa2535",
+      "bytes": 365487,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0750_720p.png": {
+      "sha256": "124b6f7ab7eeae0fe5fcd17aee631bb24287e41b6efcd8673fced6819b12c41e",
+      "bytes": 365182,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/实机-720p/3-1_官道_熄灯三秒_T0810_720p.png": {
+      "sha256": "4a55e2c3c56bc3536b49ba8892b3fb6a39c16bdf69193fd1715140c2622ae561",
+      "bytes": 364148,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 1
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/录屏/3-1_官道_双灯常亮_实机全幅_1080p.mp4": {
+      "sha256": "bff8ed5924ffca2d19745743e42745322d5ea8d94a197cc925ab4eacbb21f16d",
+      "bytes": 5872175,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 140,
+      "seconds": 14.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/录屏/3-1_官道_双灯常亮_实机全幅_720p.mp4": {
+      "sha256": "ee37af2a4a0fddaa1bdc1010a7c79ca50496f2dabed72265a89fb11c1bb8ed5b",
+      "bytes": 3180864,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 140,
+      "seconds": 14.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/录屏/3-1_官道_熄灯三秒_实机全幅_1080p.mp4": {
+      "sha256": "124fc06f7185e3f1f48d93205403ac8cfd2655d90e7cf904e67c8ae31efe8210",
+      "bytes": 5942672,
+      "size": [
+        1920,
+        1080
+      ],
+      "frames": 140,
+      "seconds": 14.0,
+      "fps": 10,
+      "audio": false
+    },
+    "docs/assets/art/设计稿/G3批-官道两队实机-v0.0.1/录屏/3-1_官道_熄灯三秒_实机全幅_720p.mp4": {
+      "sha256": "782b9627ccbb3a278028810f9ee4a8354b614e93a30ddab93bfa16b34c38b707",
+      "bytes": 3243934,
+      "size": [
+        1280,
+        720
+      ],
+      "frames": 140,
+      "seconds": 14.0,
+      "fps": 10,
+      "audio": false
+    }
+  },
+  "runtime": {
+    "assets/art/g3/road/road_empty.png": "811b39cbad7bc42d95abf0b9964f5cb17fe36347096a9d36138fdd5bf64e57d4",
+    "assets/art/g3/road/road_empty.png.import": "83f946f36bc329107cbf59bddd92f16676cabca5f159b670c039de020f3f6420",
+    "assets/art/g3/road/winter_couplet.png": "2d9f511e2fa3366bf0c6d7d69dcbf81108fd4877df0ecc567d5e6518008a8de2",
+    "assets/art/g3/road/winter_couplet.png.import": "1bcedd45a397e0d0d7ce724bbebf4ede119da29aee92f083e4b956a1d00821f4",
+    "scenes/level/g3/road/ch03_sc01_post_road.tscn": "4e15df3c3a03bb9b53ff52cc97ecb7b26159b224e5df8fa3a1bda5b0f47d9451",
+    "scripts/level/g3/road/road.gd": "99cc000c5979b1f94aa9f6125eda2a5c733ebd93d5a2f272aa18d6faf1f5550e",
+    "scripts/level/g3/road/road.gd.uid": "4ba83e2e5e0ec1878b9632347c9d2c64ab03806a13a0086742b8367e09835b6b",
+    "scripts/level/g3/road/team.gd": "8222d33a79b8e9c0251d069cec767f17519d1968e602f78f1329dc5b6f271982",
+    "scripts/level/g3/road/team.gd.uid": "722c265192026cc7427e41bdf6721f7bc4d9f64f0b1111659d7d913ea3aa1b58"
+  }
+}
