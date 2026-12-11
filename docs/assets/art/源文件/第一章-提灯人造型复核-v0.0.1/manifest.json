@@ -1,0 +1,1640 @@
+{
+  "date": "2026-12-08",
+  "base": "art/asset-integration@5a96565",
+  "status": "第一章待机造型候选，仅在 1-2、1-3 的运行实例中换帧，未替换正式资源",
+  "master": {
+    "path": "docs/assets/art/源文件/第一章-提灯人造型复核-v0.0.1/生成母稿/keeper_profile_study.png",
+    "size": [
+      982,
+      1602
+    ],
+    "use": "造型探索，非限色帧，不接入"
+  },
+  "parts": {
+    "keeper_ch1_idle": {
+      "id": "keeper_ch1_idle",
+      "label": "提灯人待机候选",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 4,
+      "fps": 3,
+      "sheet_size": [
+        384,
+        96
+      ],
+      "sheet": "docs/assets/art/源文件/第一章-提灯人造型复核-v0.0.1/分件/keeper_ch1_idle/keeper_ch1_idle_sheet.png",
+      "anchor": [
+        48,
+        79
+      ],
+      "grip_xy": [
+        [
+          53,
+          52
+        ],
+        [
+          53,
+          52
+        ],
+        [
+          53,
+          51
+        ],
+        [
+          53,
+          52
+        ]
+      ],
+      "scale": 2.4,
+      "palette": "夜路32色-v0.0.7",
+      "opaque_rgb_count": 14,
+      "bounds_xyxy_exclusive": [
+        [
+          34,
+          19,
+          59,
+          79
+        ],
+        [
+          34,
+          19,
+          59,
+          79
+        ],
+        [
+          34,
+          18,
+          59,
+          79
+        ],
+        [
+          34,
+          19,
+          59,
+          79
+        ]
+      ]
+    }
+  },
+  "audit": {
+    "scope": "六个 G1 入口及 1-6 回村。递归资源路径、extends 与 preload。其他完整字符串单列，未展开动态拼接或全局自动加载。",
+    "total": 106,
+    "unique_png": 77,
+    "levels": {
+      "1-1": {
+        "entry": "scenes/level/g1/gate/ch01_sc01_village_depart.tscn",
+        "resources": [
+          "assets/art/cemetery/soul_drag_contact.png",
+          "assets/art/chr/player/player_bell_hold_sheet.png",
+          "assets/art/chr/player/player_bell_short_sheet.png",
+          "assets/art/chr/player/player_idle_00.png",
+          "assets/art/chr/player/player_idle_01.png",
+          "assets/art/chr/player/player_idle_02.png",
+          "assets/art/chr/player/player_idle_03.png",
+          "assets/art/chr/player/player_walk_00.png",
+          "assets/art/chr/player/player_walk_01.png",
+          "assets/art/chr/player/player_walk_02.png",
+          "assets/art/chr/player/player_walk_03.png",
+          "assets/art/chr/player/player_walk_04.png",
+          "assets/art/chr/player/player_walk_05.png",
+          "assets/art/chr/player/player_walk_06.png",
+          "assets/art/chr/player/player_walk_07.png",
+          "assets/art/common/bell.png",
+          "assets/art/common/flame_cold_00.png",
+          "assets/art/common/flame_cold_01.png",
+          "assets/art/common/flame_warm_00.png",
+          "assets/art/common/flame_warm_01.png",
+          "assets/art/common/fx_soul_dissolve.tres",
+          "assets/art/common/fx_soul_dissolve_sheet.png",
+          "assets/art/common/lantern_beam.gdshader",
+          "assets/art/common/lantern_body.png",
+          "assets/art/common/lantern_flames.tres",
+          "assets/art/common/soul_float.png",
+          "assets/art/common/soul_recall_sheet.png",
+          "assets/art/common/soul_straggle_sheet.png",
+          "assets/art/g1/gate/evening.gdshader",
+          "assets/art/g1/gate/home_bell_cord.png",
+          "assets/art/g1/gate/home_bell_mount.png",
+          "assets/art/g1/gate/home_copper_bell.png",
+          "assets/art/g1/gate/home_cracked_lantern.png",
+          "assets/art/g1/gate/home_dawn_fields.png",
+          "assets/art/g1/gate/home_lantern_crack.png",
+          "assets/art/g1/gate/home_lantern_hook.png",
+          "assets/art/g1/gate/home_night_fields.png",
+          "assets/art/g1/gate/home_old_seal_case.png",
+          "assets/art/g1/gate/home_return_gate.png",
+          "assets/art/g1/gate/home_seal_flagstones.png",
+          "assets/art/g1/gate/keeper_cliff_walk_left.png",
+          "assets/art/g1/gate/keeper_hall_idle_left.png",
+          "assets/art/g1/gate/keeper_hang_lantern.png",
+          "assets/art/g1/gate/keeper_lamp_halo.png",
+          "assets/art/g1/gate/keeper_lamp_lit.png",
+          "assets/art/g1/gate/keeper_offering_gaze.png",
+          "assets/art/g1/gate/keeper_release_hand.png",
+          "assets/art/g1/gate/offering_return_contact.png",
+          "assets/art/g1/gate/terrace_valley_mist.png",
+          "assets/art/g1/gate/yanluo_contact_shadow.png",
+          "assets/art/g1/gate/yanluo_inscription.png",
+          "assets/art/g1/gate/yanluo_open_case.png",
+          "assets/art/g1/gate/yanluo_seal_detail.png",
+          "assets/art/g1/gate/yanluo_seal_small.png",
+          "scenes/lamp/lamp.tscn",
+          "scenes/level/g1/gate/ch01_sc01_village_depart.tscn",
+          "scenes/level/g1/gate/village_gate.tscn",
+          "scenes/player/player.tscn",
+          "scenes/soul/soul.tscn",
+          "scripts/lamp/lamp.gd",
+          "scripts/level/g1/gate/village_gate.gd",
+          "scripts/player/player.gd",
+          "scripts/soul/soul.gd"
+        ],
+        "other_literal_paths": [
+          "scenes/level/g1/gate/ch01_sc01_village_depart.tscn",
+          "scenes/level/g1/gate/ch05_sc06_village_return.tscn"
+        ],
+        "ora": [
+          "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc01_village_depart.ora"
+        ],
+        "png_count": 50
+      },
+      "1-2": {
+        "entry": "scenes/level/g1/passage/ch01_sc02_alley.tscn",
+        "resources": [
+          "assets/art/cemetery/soul_drag_contact.png",
+          "assets/art/chr/player/player_bell_hold_sheet.png",
+          "assets/art/chr/player/player_bell_short_sheet.png",
+          "assets/art/chr/player/player_idle_00.png",
+          "assets/art/chr/player/player_idle_01.png",
+          "assets/art/chr/player/player_idle_02.png",
+          "assets/art/chr/player/player_idle_03.png",
+          "assets/art/chr/player/player_walk_00.png",
+          "assets/art/chr/player/player_walk_01.png",
+          "assets/art/chr/player/player_walk_02.png",
+          "assets/art/chr/player/player_walk_03.png",
+          "assets/art/chr/player/player_walk_04.png",
+          "assets/art/chr/player/player_walk_05.png",
+          "assets/art/chr/player/player_walk_06.png",
+          "assets/art/chr/player/player_walk_07.png",
+          "assets/art/common/bell.png",
+          "assets/art/common/flame_cold_00.png",
+          "assets/art/common/flame_cold_01.png",
+          "assets/art/common/flame_warm_00.png",
+          "assets/art/common/flame_warm_01.png",
+          "assets/art/common/fx_soul_dissolve.tres",
+          "assets/art/common/fx_soul_dissolve_sheet.png",
+          "assets/art/common/lantern_beam.gdshader",
+          "assets/art/common/lantern_body.png",
+          "assets/art/common/lantern_flames.tres",
+          "assets/art/common/soul_float.png",
+          "assets/art/common/soul_recall_sheet.png",
+          "assets/art/common/soul_straggle_sheet.png",
+          "assets/art/g1/passage/alley_fields.png",
+          "assets/art/g1/passage/alley_tiled_wall_passage.png",
+          "assets/art/g1/passage/wall_shadow.png",
+          "scenes/lamp/lamp.tscn",
+          "scenes/level/g1/passage/ch01_sc02_alley.tscn",
+          "scenes/player/player.tscn",
+          "scenes/soul/soul.tscn",
+          "scripts/lamp/lamp.gd",
+          "scripts/level/g1/passage/alley.gd",
+          "scripts/level/g1/passage/road.gd",
+          "scripts/player/player.gd",
+          "scripts/soul/soul.gd"
+        ],
+        "other_literal_paths": [
+          "scenes/level/g1/passage/ch01_sc02_alley.tscn",
+          "scenes/level/g1/passage/ch01_sc05_ferry_night.tscn",
+          "scenes/level/g1/passage/ch01_sc06_yin_yang_fork.tscn"
+        ],
+        "ora": [
+          "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc02_alley.ora"
+        ],
+        "png_count": 28
+      },
+      "1-3": {
+        "entry": "scenes/level/g1/ch01_sc03_mountain_road.tscn",
+        "resources": [
+          "assets/art/cemetery/soul_drag_contact.png",
+          "assets/art/chr/player/player_bell_hold_sheet.png",
+          "assets/art/chr/player/player_bell_short_sheet.png",
+          "assets/art/chr/player/player_idle_00.png",
+          "assets/art/chr/player/player_idle_01.png",
+          "assets/art/chr/player/player_idle_02.png",
+          "assets/art/chr/player/player_idle_03.png",
+          "assets/art/chr/player/player_walk_00.png",
+          "assets/art/chr/player/player_walk_01.png",
+          "assets/art/chr/player/player_walk_02.png",
+          "assets/art/chr/player/player_walk_03.png",
+          "assets/art/chr/player/player_walk_04.png",
+          "assets/art/chr/player/player_walk_05.png",
+          "assets/art/chr/player/player_walk_06.png",
+          "assets/art/chr/player/player_walk_07.png",
+          "assets/art/common/bell.png",
+          "assets/art/common/flame_cold_00.png",
+          "assets/art/common/flame_cold_01.png",
+          "assets/art/common/flame_warm_00.png",
+          "assets/art/common/flame_warm_01.png",
+          "assets/art/common/fx_soul_dissolve.tres",
+          "assets/art/common/fx_soul_dissolve_sheet.png",
+          "assets/art/common/lantern_beam.gdshader",
+          "assets/art/common/lantern_body.png",
+          "assets/art/common/lantern_flames.tres",
+          "assets/art/common/soul_float.png",
+          "assets/art/common/soul_recall_sheet.png",
+          "assets/art/common/soul_straggle_sheet.png",
+          "assets/art/env/roadside/road_grasses.png",
+          "assets/art/g1/bell_short_cord.png",
+          "assets/art/g1/mountain_pass.png",
+          "assets/art/g1/valley_air.gdshader",
+          "scenes/lamp/lamp.tscn",
+          "scenes/level/g1/bell_pass.tscn",
+          "scenes/level/g1/ch01_sc03_mountain_road.tscn",
+          "scenes/player/player.tscn",
+          "scenes/soul/soul.tscn",
+          "scripts/lamp/lamp.gd",
+          "scripts/level/g1/bell_pass.gd",
+          "scripts/level/night_air.gd",
+          "scripts/player/player.gd",
+          "scripts/soul/soul.gd"
+        ],
+        "other_literal_paths": [
+          "scenes/level/g1/ch01_sc03_mountain_road.tscn",
+          "scenes/level/g1/ch01_sc04_cliff_night.tscn"
+        ],
+        "ora": [
+          "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc03_mountain_road.ora"
+        ],
+        "png_count": 28
+      },
+      "1-4": {
+        "entry": "scenes/level/g1/ch01_sc04_cliff_night.tscn",
+        "resources": [
+          "assets/art/cemetery/soul_drag_contact.png",
+          "assets/art/chr/player/player_bell_hold_sheet.png",
+          "assets/art/chr/player/player_bell_short_sheet.png",
+          "assets/art/chr/player/player_idle_00.png",
+          "assets/art/chr/player/player_idle_01.png",
+          "assets/art/chr/player/player_idle_02.png",
+          "assets/art/chr/player/player_idle_03.png",
+          "assets/art/chr/player/player_walk_00.png",
+          "assets/art/chr/player/player_walk_01.png",
+          "assets/art/chr/player/player_walk_02.png",
+          "assets/art/chr/player/player_walk_03.png",
+          "assets/art/chr/player/player_walk_04.png",
+          "assets/art/chr/player/player_walk_05.png",
+          "assets/art/chr/player/player_walk_06.png",
+          "assets/art/chr/player/player_walk_07.png",
+          "assets/art/common/bell.png",
+          "assets/art/common/flame_cold_00.png",
+          "assets/art/common/flame_cold_01.png",
+          "assets/art/common/flame_warm_00.png",
+          "assets/art/common/flame_warm_01.png",
+          "assets/art/common/fx_soul_dissolve.tres",
+          "assets/art/common/fx_soul_dissolve_sheet.png",
+          "assets/art/common/lantern_beam.gdshader",
+          "assets/art/common/lantern_body.png",
+          "assets/art/common/lantern_flames.tres",
+          "assets/art/common/soul_float.png",
+          "assets/art/common/soul_recall_sheet.png",
+          "assets/art/common/soul_straggle_sheet.png",
+          "assets/art/env/roadside/road_grasses.png",
+          "assets/art/g1/bell_short_cord.png",
+          "assets/art/g1/cliff_ledge.png",
+          "assets/art/g1/cliff_pass.png",
+          "assets/art/g1/mountain_pass.png",
+          "assets/art/g1/valley_air.gdshader",
+          "scenes/lamp/lamp.tscn",
+          "scenes/level/g1/bell_pass.tscn",
+          "scenes/level/g1/ch01_sc04_cliff_night.tscn",
+          "scenes/player/player.tscn",
+          "scenes/soul/soul.tscn",
+          "scripts/lamp/lamp.gd",
+          "scripts/level/g1/bell_pass.gd",
+          "scripts/level/night_air.gd",
+          "scripts/player/player.gd",
+          "scripts/soul/soul.gd"
+        ],
+        "other_literal_paths": [
+          "scenes/level/g1/ch01_sc03_mountain_road.tscn",
+          "scenes/level/g1/ch01_sc04_cliff_night.tscn"
+        ],
+        "ora": [
+          "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc04_cliff_night.ora"
+        ],
+        "png_count": 30
+      },
+      "1-5": {
+        "entry": "scenes/level/g1/passage/ch01_sc05_ferry_night.tscn",
+        "resources": [
+          "assets/art/cemetery/offering_plate.png",
+          "assets/art/cemetery/soul_drag_contact.png",
+          "assets/art/chr/player/player_bell_hold_sheet.png",
+          "assets/art/chr/player/player_bell_short_sheet.png",
+          "assets/art/chr/player/player_idle_00.png",
+          "assets/art/chr/player/player_idle_01.png",
+          "assets/art/chr/player/player_idle_02.png",
+          "assets/art/chr/player/player_idle_03.png",
+          "assets/art/chr/player/player_walk_00.png",
+          "assets/art/chr/player/player_walk_01.png",
+          "assets/art/chr/player/player_walk_02.png",
+          "assets/art/chr/player/player_walk_03.png",
+          "assets/art/chr/player/player_walk_04.png",
+          "assets/art/chr/player/player_walk_05.png",
+          "assets/art/chr/player/player_walk_06.png",
+          "assets/art/chr/player/player_walk_07.png",
+          "assets/art/common/bell.png",
+          "assets/art/common/flame_cold_00.png",
+          "assets/art/common/flame_cold_01.png",
+          "assets/art/common/flame_warm_00.png",
+          "assets/art/common/flame_warm_01.png",
+          "assets/art/common/fx_soul_dissolve.tres",
+          "assets/art/common/fx_soul_dissolve_sheet.png",
+          "assets/art/common/lantern_beam.gdshader",
+          "assets/art/common/lantern_body.png",
+          "assets/art/common/lantern_flames.tres",
+          "assets/art/common/soul_float.png",
+          "assets/art/common/soul_recall_sheet.png",
+          "assets/art/common/soul_straggle_sheet.png",
+          "assets/art/g1/gate/keeper_lamp_halo.png",
+          "assets/art/g1/gate/keeper_lamp_lit.png",
+          "assets/art/g1/passage/ferry_barrier_lift.png",
+          "assets/art/g1/passage/ferry_barrier_post.png",
+          "assets/art/g1/passage/ferryman.png",
+          "assets/art/g1/passage/keeper_present_offering.png",
+          "assets/art/g1/passage/near_gunwale.png",
+          "assets/art/g1/passage/riverbank.png",
+          "assets/art/g1/passage/shore_steps.png",
+          "assets/art/g1/passage/skiff.png",
+          "assets/art/g1/passage/table.png",
+          "assets/art/g1/passage/waterline.png",
+          "scenes/lamp/lamp.tscn",
+          "scenes/level/g1/passage/ch01_sc05_ferry_night.tscn",
+          "scenes/player/player.tscn",
+          "scenes/soul/soul.tscn",
+          "scripts/lamp/lamp.gd",
+          "scripts/level/g1/passage/ferry.gd",
+          "scripts/level/g1/passage/road.gd",
+          "scripts/player/player.gd",
+          "scripts/soul/soul.gd"
+        ],
+        "other_literal_paths": [
+          "scenes/level/g1/passage/ch01_sc02_alley.tscn",
+          "scenes/level/g1/passage/ch01_sc05_ferry_night.tscn",
+          "scenes/level/g1/passage/ch01_sc06_yin_yang_fork.tscn"
+        ],
+        "ora": [
+          "docs/assets/art/源文件/C批-第一章提灯至渡口-v0.0.1/分层/ch01_sc05_ferry_night.ora"
+        ],
+        "png_count": 38
+      },
+      "1-6": {
+        "entry": "scenes/level/g1/passage/ch01_sc06_yin_yang_fork.tscn",
+        "resources": [
+          "assets/art/cemetery/soul_drag_contact.png",
+          "assets/art/chr/player/player_bell_hold_sheet.png",
+          "assets/art/chr/player/player_bell_short_sheet.png",
+          "assets/art/chr/player/player_idle_00.png",
+          "assets/art/chr/player/player_idle_01.png",
+          "assets/art/chr/player/player_idle_02.png",
+          "assets/art/chr/player/player_idle_03.png",
+          "assets/art/chr/player/player_walk_00.png",
+          "assets/art/chr/player/player_walk_01.png",
+          "assets/art/chr/player/player_walk_02.png",
+          "assets/art/chr/player/player_walk_03.png",
+          "assets/art/chr/player/player_walk_04.png",
+          "assets/art/chr/player/player_walk_05.png",
+          "assets/art/chr/player/player_walk_06.png",
+          "assets/art/chr/player/player_walk_07.png",
+          "assets/art/common/bell.png",
+          "assets/art/common/flame_cold_00.png",
+          "assets/art/common/flame_cold_01.png",
+          "assets/art/common/flame_warm_00.png",
+          "assets/art/common/flame_warm_01.png",
+          "assets/art/common/fx_soul_dissolve.tres",
+          "assets/art/common/fx_soul_dissolve_sheet.png",
+          "assets/art/common/lantern_beam.gdshader",
+          "assets/art/common/lantern_body.png",
+          "assets/art/common/lantern_flames.tres",
+          "assets/art/common/soul_float.png",
+          "assets/art/common/soul_recall_sheet.png",
+          "assets/art/common/soul_straggle_sheet.png",
+          "assets/art/g1/gate/evening.gdshader",
+          "assets/art/g1/gate/home_bell_cord.png",
+          "assets/art/g1/gate/home_bell_mount.png",
+          "assets/art/g1/gate/home_copper_bell.png",
+          "assets/art/g1/gate/home_cracked_lantern.png",
+          "assets/art/g1/gate/home_dawn_fields.png",
+          "assets/art/g1/gate/home_lantern_crack.png",
+          "assets/art/g1/gate/home_lantern_hook.png",
+          "assets/art/g1/gate/home_night_fields.png",
+          "assets/art/g1/gate/home_old_seal_case.png",
+          "assets/art/g1/gate/home_return_gate.png",
+          "assets/art/g1/gate/home_seal_flagstones.png",
+          "assets/art/g1/gate/keeper_cliff_walk_left.png",
+          "assets/art/g1/gate/keeper_hall_idle_left.png",
+          "assets/art/g1/gate/keeper_hang_lantern.png",
+          "assets/art/g1/gate/keeper_lamp_halo.png",
+          "assets/art/g1/gate/keeper_lamp_lit.png",
+          "assets/art/g1/gate/keeper_offering_gaze.png",
+          "assets/art/g1/gate/keeper_release_hand.png",
+          "assets/art/g1/gate/offering_return_contact.png",
+          "assets/art/g1/gate/terrace_valley_mist.png",
+          "assets/art/g1/gate/yanluo_contact_shadow.png",
+          "assets/art/g1/gate/yanluo_inscription.png",
+          "assets/art/g1/gate/yanluo_open_case.png",
+          "assets/art/g1/gate/yanluo_seal_detail.png",
+          "assets/art/g1/gate/yanluo_seal_small.png",
+          "assets/art/g1/passage/far_road.png",
+          "assets/art/g1/passage/lamp_pool.png",
+          "assets/art/g1/passage/sill_light.png",
+          "assets/art/g1/passage/sister_turn.png",
+          "assets/art/g1/passage/stele.png",
+          "assets/art/g1/passage/stop_shadow.png",
+          "assets/art/g1/passage/threshold.png",
+          "assets/art/g1/passage/trees.gdshader",
+          "assets/art/g1/passage/white_gate.png",
+          "scenes/lamp/lamp.tscn",
+          "scenes/level/g1/gate/village_gate.tscn",
+          "scenes/level/g1/passage/ch01_sc06_yin_yang_fork.tscn",
+          "scenes/level/g1/passage/home_bell.tscn",
+          "scenes/player/player.tscn",
+          "scenes/soul/soul.tscn",
+          "scripts/lamp/lamp.gd",
+          "scripts/level/g1/gate/village_gate.gd",
+          "scripts/level/g1/passage/fork.gd",
+          "scripts/level/g1/passage/home_bell.gd",
+          "scripts/level/g1/passage/road.gd",
+          "scripts/player/player.gd",
+          "scripts/soul/soul.gd"
+        ],
+        "other_literal_paths": [
+          "scenes/level/g1/gate/ch01_sc01_village_depart.tscn",
+          "scenes/level/g1/gate/ch05_sc06_village_return.tscn",
+          "scenes/level/g1/passage/ch01_sc02_alley.tscn",
+          "scenes/level/g1/passage/ch01_sc05_ferry_night.tscn",
+          "scenes/level/g1/passage/ch01_sc06_yin_yang_fork.tscn",
+          "scenes/level/g1/passage/home_bell.tscn"
+        ],
+        "ora": [
+          "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分层/ch01_sc06_yin_yang_fork_far.ora",
+          "docs/assets/art/源文件/A批-收铃掉队召回与关六门光-v0.0.1/分层/ch01_sc06_yin_yang_fork_threshold.ora"
+        ],
+        "png_count": 58
+      }
+    },
+    "pngs": {
+      "assets/art/cemetery/offering_plate.png": {
+        "size": [
+          26,
+          10
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "dad85bb3bd3f62e2997da9ddeb5a57a607bff18d31650670a2436b7aef712162"
+      },
+      "assets/art/cemetery/soul_drag_contact.png": {
+        "size": [
+          64,
+          64
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "84955fc6d47570356fa1679701c8f9e022bb90c22df95a54edd6cc2f7607f3ce"
+      },
+      "assets/art/chr/player/player_bell_hold_sheet.png": {
+        "size": [
+          192,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "089dafe589c722a37b9e03e5446e5fac51458e51fccbe76f26d4caacc9a31b9c"
+      },
+      "assets/art/chr/player/player_bell_short_sheet.png": {
+        "size": [
+          192,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "1134ae964548b77ac90602447c042cf034e2e81c22ae7fe37e53600959ed5831"
+      },
+      "assets/art/chr/player/player_idle_00.png": {
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "3cc934cb4dfe704f4ee6c0ca57c08e74a16f7bea2fd399b8aaebfa4243e518d7"
+      },
+      "assets/art/chr/player/player_idle_01.png": {
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "16c81376654d00688d3afe2d6438fafc44257b1be9cf17fc8ae150ff13cf3a5a"
+      },
+      "assets/art/chr/player/player_idle_02.png": {
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "76a207e1dac8e90a725a16545965173f465b9155e161c98e3277fbb20ddb6501"
+      },
+      "assets/art/chr/player/player_idle_03.png": {
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "d1e2c049d025cb8abf043a7097bd05cfd6d59e64587f11971d06f77787a7cf21"
+      },
+      "assets/art/chr/player/player_walk_00.png": {
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "203d3c7c0b187fff75086dae909d95650165efb0b90e9bccc0b1410537c48eb6"
+      },
+      "assets/art/chr/player/player_walk_01.png": {
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "f8283b1faeea2a761237a935a8724cf321f8deca3d5e31cf2cde0c3e9470aa58"
+      },
+      "assets/art/chr/player/player_walk_02.png": {
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "fa8d038bd8020413d6c757997c6b4c279b3266203701294876f8058fcc67d3b8"
+      },
+      "assets/art/chr/player/player_walk_03.png": {
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "32aaa8e0cf617c5f849ed1fee437c81280d9137d3ecfb71d4fc48ca5cbc3e03f"
+      },
+      "assets/art/chr/player/player_walk_04.png": {
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "48be67af2503911ac24c10eb83d17d946cda9e452fb383c94b8ce68eb8cd1f7c"
+      },
+      "assets/art/chr/player/player_walk_05.png": {
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "5232f0e845d625d3140cfd9f6dde11500a9609d9eab98f4865f7a22783f90f38"
+      },
+      "assets/art/chr/player/player_walk_06.png": {
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "bd49ce3ea3493cee9ae8c2785b75f91f2f9718713ea9d6fbd394e8cf769e4c64"
+      },
+      "assets/art/chr/player/player_walk_07.png": {
+        "size": [
+          96,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "f4215277a1a20943b4aa5a69ebeee4307c5a5b0a10996617fc0b31b6e6c87978"
+      },
+      "assets/art/common/bell.png": {
+        "size": [
+          4,
+          4
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "3e177c78ea70186914c345ba995f7eae8f200e3cbd1884bdea714a4bb94458c9"
+      },
+      "assets/art/common/flame_cold_00.png": {
+        "size": [
+          9,
+          15
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "fcb1e7ca75f3000ab5507ecdc26e00f33d907b529b18a9c99049fbc462fd852a"
+      },
+      "assets/art/common/flame_cold_01.png": {
+        "size": [
+          9,
+          15
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "f94285bcc2976df48e09b0ef4735e8a5c9e986e0c2b84ff3225c91412e9681d0"
+      },
+      "assets/art/common/flame_warm_00.png": {
+        "size": [
+          9,
+          15
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "6889d2942a777839e77cf6360c7b127c375a651879b8dd2c75af4b860cc34f0e"
+      },
+      "assets/art/common/flame_warm_01.png": {
+        "size": [
+          9,
+          15
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "7b46c1a6d8e5d4ddfcb1ec179712d051da3af0e46b70293fee2d18b8ac2a2a87"
+      },
+      "assets/art/common/fx_soul_dissolve_sheet.png": {
+        "size": [
+          72,
+          24
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "7dd723deb67a43b0fb3536da96bcda0477c546bc3e62962ec99bfb2707aa08a0"
+      },
+      "assets/art/common/lantern_body.png": {
+        "size": [
+          10,
+          12
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "ad79bc090d39c06ef0a6389c0e16b4db30f23f982c05a7715d07113f43f6ce68"
+      },
+      "assets/art/common/soul_float.png": {
+        "size": [
+          32,
+          32
+        ],
+        "mode": "P",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "f14edd0a48a53bad1843b41fea6c45da9f9e13bb437a651ea862b640796a957b"
+      },
+      "assets/art/common/soul_recall_sheet.png": {
+        "size": [
+          64,
+          32
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "df9bb43dfbb69e3ed909b004faae47408581102bee28f0030cfca37af82b3da5"
+      },
+      "assets/art/common/soul_straggle_sheet.png": {
+        "size": [
+          64,
+          32
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "35d0b45b6a6998cff4b05e3807d0ea7a98b255de437a2850fe54138090b2be58"
+      },
+      "assets/art/env/roadside/road_grasses.png": {
+        "size": [
+          207,
+          41
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "b2fdc66a15eb6892dd5918ce2a63b2be846a9359fd65e8969bf5ff76b9307d43"
+      },
+      "assets/art/g1/bell_short_cord.png": {
+        "size": [
+          192,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "e0627b0b3b4a7a75857d4fd72924d6abd89f881a67cea81e540a56ae6bee408e"
+      },
+      "assets/art/g1/cliff_ledge.png": {
+        "size": [
+          632,
+          408
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "692dba7c899415b0b43c1346409b6a598a1acc8a127f1a4882899db58f656a2f"
+      },
+      "assets/art/g1/cliff_pass.png": {
+        "size": [
+          960,
+          540
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "sha256": "8bea8daed272c9bd126b24241e4c9c3fcaed1eeeaa31acde498539b85f6905b0"
+      },
+      "assets/art/g1/gate/home_bell_cord.png": {
+        "size": [
+          3,
+          20
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "ed7186234174d0fdf1a9f3ab48b110c15212bec081b460c722d02f877f3f94d5"
+      },
+      "assets/art/g1/gate/home_bell_mount.png": {
+        "size": [
+          14,
+          16
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "f4020b608c744c44d38bd369f0ff70800b334aa821ddcb7c9731b64af37a9f8a"
+      },
+      "assets/art/g1/gate/home_copper_bell.png": {
+        "size": [
+          12,
+          12
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "c0470061d6b22eb086bf2e4470c6e9dccbce005cbf5bde53c7b91b2066105690"
+      },
+      "assets/art/g1/gate/home_cracked_lantern.png": {
+        "size": [
+          28,
+          52
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "c0cb399133cb165ec15582e15784d1abc5bffa302e865f0448cb974782f04259"
+      },
+      "assets/art/g1/gate/home_dawn_fields.png": {
+        "size": [
+          960,
+          540
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "sha256": "34debe9f93312338ede4d72da079269baf10ab9d8bc2c54417d60f0c3bb7d539"
+      },
+      "assets/art/g1/gate/home_lantern_crack.png": {
+        "size": [
+          84,
+          52
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "d8f48d2e41d561d80bece1585fb90ed411735ffdcdb1db6c64c92519329e5851"
+      },
+      "assets/art/g1/gate/home_lantern_hook.png": {
+        "size": [
+          14,
+          24
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "30ac2df89de7a584f887dacbd780a7f8e34343fbec435ba30b60f5cc8d19b784"
+      },
+      "assets/art/g1/gate/home_night_fields.png": {
+        "size": [
+          960,
+          540
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "sha256": "85bd611fb807d3ec1676161ebfa99df14aa73babb80e40a6660053cbced744c6"
+      },
+      "assets/art/g1/gate/home_old_seal_case.png": {
+        "size": [
+          16,
+          11
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "b7fa3545f69ce840898719ba15957723b717855907cf37862c1bdb78eb55fb72"
+      },
+      "assets/art/g1/gate/home_return_gate.png": {
+        "size": [
+          424,
+          352
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "f7c5fd10a3af67ccaeb189b17aa19de9c0e047ae4426da9eef4a207bcaa6e07f"
+      },
+      "assets/art/g1/gate/home_seal_flagstones.png": {
+        "size": [
+          960,
+          540
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "sha256": "25de1d785ce16a36f42ce85accd7f2da45873ecdc690dacf5c4aeefdbf7ed89d"
+      },
+      "assets/art/g1/gate/keeper_cliff_walk_left.png": {
+        "size": [
+          768,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "038fd755802a48f784015ed8e2dcac1ef6a71a6da96ad921ba3b823617d87060"
+      },
+      "assets/art/g1/gate/keeper_hall_idle_left.png": {
+        "size": [
+          384,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "1db5071249b39ee19419d3b411a9391522cc27575ee505e2c3e5fff34a63f103"
+      },
+      "assets/art/g1/gate/keeper_hang_lantern.png": {
+        "size": [
+          1824,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "b717b2f044ca186810cb15d2fab755018f5de014c3d7df05c4d6ca540ae07308"
+      },
+      "assets/art/g1/gate/keeper_lamp_halo.png": {
+        "size": [
+          84,
+          56
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          56
+        ],
+        "sha256": "b02c21b65cf07d5994ed207fa389297388c477ba561f68459337f7880a12838e"
+      },
+      "assets/art/g1/gate/keeper_lamp_lit.png": {
+        "size": [
+          20,
+          12
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "8e98b24005c24d5677084d3e5a8394d4b0720dbabbc9b4d4b2a286e41edda7e2"
+      },
+      "assets/art/g1/gate/keeper_offering_gaze.png": {
+        "size": [
+          768,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "c6f81d6fab77417e6aeb28fed498f4e67488fcfdb2c309e2c850f0e71a3ff007"
+      },
+      "assets/art/g1/gate/keeper_release_hand.png": {
+        "size": [
+          1824,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "1b664f9c619861726210e2995e1a90bbcdc08df0e22feb36095a30a10c5ebb40"
+      },
+      "assets/art/g1/gate/offering_return_contact.png": {
+        "size": [
+          60,
+          11
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          153
+        ],
+        "sha256": "1b70b1071cf2b77abaea63a9453112aba2f7dbf2133bb30da3fb6fbbf9f32117"
+      },
+      "assets/art/g1/gate/terrace_valley_mist.png": {
+        "size": [
+          720,
+          88
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          246
+        ],
+        "sha256": "c61d342b5807741b36e28a83a28897f35baa7dc8fe79fb8f353933539a3185ec"
+      },
+      "assets/art/g1/gate/yanluo_contact_shadow.png": {
+        "size": [
+          304,
+          36
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          153
+        ],
+        "sha256": "45ea2284f411c169f8f3aff920697f14efa4513dd8a31e6cafbc82a6cc7fc039"
+      },
+      "assets/art/g1/gate/yanluo_inscription.png": {
+        "size": [
+          116,
+          50
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "9e6c723d0159c3955c97c5eb9929c4ed3610fc4b01a444f02a79f15da62ff65f"
+      },
+      "assets/art/g1/gate/yanluo_open_case.png": {
+        "size": [
+          304,
+          192
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "19705de4da2f7b6537bdf99b0ea0f3a5fc5fb7c9c9d0592f128f114168e8662d"
+      },
+      "assets/art/g1/gate/yanluo_seal_detail.png": {
+        "size": [
+          124,
+          136
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "a81380aedfc642e1f67e9c97afaa7e1b84124998a4141435389724ec1fd8d093"
+      },
+      "assets/art/g1/gate/yanluo_seal_small.png": {
+        "size": [
+          8,
+          8
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "c08eeca921ec45e94faf4c36a58f950c0c3d1dc17fe7f88e54c2598698087f01"
+      },
+      "assets/art/g1/mountain_pass.png": {
+        "size": [
+          960,
+          540
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "sha256": "be1640cf650f9b11c49cb16f58a59c8fd8cfb1c1e154e7c5a4463388433329da"
+      },
+      "assets/art/g1/passage/alley_fields.png": {
+        "size": [
+          960,
+          540
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "sha256": "c2f11fadb491c24fb19b5fe9eac2ac9c39386b35d0bd56d9d63baf8b30e6f250"
+      },
+      "assets/art/g1/passage/alley_tiled_wall_passage.png": {
+        "size": [
+          416,
+          144
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "59396bcfe2925eb02f5ffb52b7b42876625ffbbd826d54bf9110bebf0a9ccad2"
+      },
+      "assets/art/g1/passage/far_road.png": {
+        "size": [
+          960,
+          540
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "sha256": "9679d8b156f2bd7eacc50cf159b1976d114320769d5444d00106e41a8fffd620"
+      },
+      "assets/art/g1/passage/ferry_barrier_lift.png": {
+        "size": [
+          368,
+          92
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "68707f0a24cc6be05b8daed99e72260cece65bb569fca3f2d91d4670922ee958"
+      },
+      "assets/art/g1/passage/ferry_barrier_post.png": {
+        "size": [
+          24,
+          48
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "356efa9f4f195172fd7df4af993e7bc3e1100dd5977ab292b03f4c974160e025"
+      },
+      "assets/art/g1/passage/ferryman.png": {
+        "size": [
+          48,
+          88
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "e473fb8797a3c9cb894e9d8802aa6876c638185f34c0049e002c9d07eaa2c2a9"
+      },
+      "assets/art/g1/passage/keeper_present_offering.png": {
+        "size": [
+          192,
+          96
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "26a0077d209100fa8d684a1b4d4999df82f99380605701ea14b6d37e50d1b218"
+      },
+      "assets/art/g1/passage/lamp_pool.png": {
+        "size": [
+          299,
+          165
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "4a24eb25d586beac0d6fbf5965573d27dc9a2c548d9d81c911f43b394bba09df"
+      },
+      "assets/art/g1/passage/near_gunwale.png": {
+        "size": [
+          288,
+          23
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "539066dd6dcfc8de10b9c3ae8b66fba39e4c85f9c2a61ff430706b6bab350c64"
+      },
+      "assets/art/g1/passage/riverbank.png": {
+        "size": [
+          960,
+          540
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "sha256": "45032a2f43a4ca95438fb4c1bd68349137e0da480b471f7997e0d72aa4a047c8"
+      },
+      "assets/art/g1/passage/shore_steps.png": {
+        "size": [
+          170,
+          50
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "b03eacc002877365c1fafeece1e0cfcca6c058cf35f81fd7f8c0e7c6148b1212"
+      },
+      "assets/art/g1/passage/sill_light.png": {
+        "size": [
+          530,
+          122
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "71da2d12545d44d2051092643727b66610353e920f7050ec4b756292db64deab"
+      },
+      "assets/art/g1/passage/sister_turn.png": {
+        "size": [
+          24,
+          35
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "401c064fa7806233f23a4cfbdfb061c0c09062fa270c0fbcfa1fa6a5e7561b3c"
+      },
+      "assets/art/g1/passage/skiff.png": {
+        "size": [
+          322,
+          54
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "fa5343e2bf9efd5faa042c880369e500832da22aad156165f319c7cd0b7fdfb0"
+      },
+      "assets/art/g1/passage/stele.png": {
+        "size": [
+          28,
+          52
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "f1ed7fdb1a093d949f73df42d374d2ac18af142ad011f0ca3216ccf3d32bfff7"
+      },
+      "assets/art/g1/passage/stop_shadow.png": {
+        "size": [
+          185,
+          111
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "1bf2c2a71f57933a6f67750b236d1fa73feb2113724f385e60bbe2e28ba9b8b1"
+      },
+      "assets/art/g1/passage/table.png": {
+        "size": [
+          87,
+          36
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "624641cff852c87f92f31b35675f2653cf7f820668a4c7aa28f38415f0e5f877"
+      },
+      "assets/art/g1/passage/threshold.png": {
+        "size": [
+          960,
+          540
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          255,
+          255
+        ],
+        "sha256": "9849c330b9cf32ef25b5982c7cd882697e7d6011732763f3a40d5cddd17c6a39"
+      },
+      "assets/art/g1/passage/wall_shadow.png": {
+        "size": [
+          405,
+          13
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "5af7aef7c97a37e3d904ca153e345e3e2ab7565ee55d2d8d3d7e160457764244"
+      },
+      "assets/art/g1/passage/waterline.png": {
+        "size": [
+          310,
+          30
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "514c72b4d39ad57a3d1c22c33eb5ba306378734d88c6f7ded4932ea9910cdfa2"
+      },
+      "assets/art/g1/passage/white_gate.png": {
+        "size": [
+          237,
+          302
+        ],
+        "mode": "RGBA",
+        "alpha_range": [
+          0,
+          255
+        ],
+        "sha256": "29f6006d39245e5131a01cfed7706b37fb305b72c917a9c0e6eb983fab46271d"
+      }
+    }
+  },
+  "engine": "4.7.2-stable (steam)",
+  "results": {
+    "720": {
+      "samples": 168,
+      "max_error": 6.103515625e-05,
+      "checks": [
+        [
+          2,
+          "sprint",
+          "wait",
+          true,
+          1361.33459472656,
+          966.663879394531
+        ],
+        [
+          2,
+          "wait",
+          "wait",
+          true,
+          0.346666666666666
+        ],
+        [
+          5,
+          "stock",
+          1,
+          0,
+          false
+        ],
+        [
+          6,
+          "stop",
+          "cross",
+          [
+            2567.9892578125,
+            954.0
+          ]
+        ],
+        [
+          6,
+          "home",
+          "res://scenes/level/g1/passage/home_bell.tscn",
+          0.0,
+          false
+        ]
+      ],
+      "bell": [
+        [
+          3,
+          0,
+          118.233333333333,
+          108.683333333334,
+          [
+            784.0,
+            780.0
+          ],
+          [
+            1188.49963378906,
+            780.0
+          ],
+          true
+        ],
+        [
+          3,
+          1,
+          108.683333333334,
+          99.1333333333336,
+          [
+            1188.49963378906,
+            780.0
+          ],
+          [
+            1188.49963378906,
+            780.0
+          ],
+          true
+        ],
+        [
+          4,
+          0,
+          119.683333333333,
+          110.133333333333,
+          [
+            630.0,
+            794.0
+          ],
+          [
+            630.0,
+            794.0
+          ],
+          false
+        ],
+        [
+          4,
+          1,
+          110.133333333333,
+          100.583333333334,
+          [
+            630.0,
+            794.0
+          ],
+          [
+            630.0,
+            794.0
+          ],
+          false
+        ]
+      ]
+    },
+    "1080": {
+      "samples": 168,
+      "max_error": 6.103515625e-05,
+      "checks": [
+        [
+          2,
+          "sprint",
+          "wait",
+          true,
+          1361.33459472656,
+          966.663879394531
+        ],
+        [
+          2,
+          "wait",
+          "wait",
+          true,
+          0.346666666666666
+        ],
+        [
+          5,
+          "stock",
+          1,
+          0,
+          false
+        ],
+        [
+          6,
+          "stop",
+          "cross",
+          [
+            2567.9892578125,
+            954.0
+          ]
+        ],
+        [
+          6,
+          "home",
+          "res://scenes/level/g1/passage/home_bell.tscn",
+          0.0,
+          false
+        ]
+      ],
+      "bell": [
+        [
+          3,
+          0,
+          118.233333333333,
+          108.683333333334,
+          [
+            784.0,
+            780.0
+          ],
+          [
+            1188.49963378906,
+            780.0
+          ],
+          true
+        ],
+        [
+          3,
+          1,
+          108.683333333334,
+          99.1333333333336,
+          [
+            1188.49963378906,
+            780.0
+          ],
+          [
+            1188.49963378906,
+            780.0
+          ],
+          true
+        ],
+        [
+          4,
+          0,
+          119.683333333333,
+          110.133333333333,
+          [
+            630.0,
+            794.0
+          ],
+          [
+            630.0,
+            794.0
+          ],
+          false
+        ],
+        [
+          4,
+          1,
+          110.133333333333,
+          100.583333333334,
+          [
+            630.0,
+            794.0
+          ],
+          [
+            630.0,
+            794.0
+          ],
+          false
+        ]
+      ]
+    }
+  },
+  "captures": [
+    "docs/assets/art/设计稿/第一章-提灯人造型复核-v0.0.1/实机-720p/1-2_小巷_待机_现稿_720p.png",
+    "docs/assets/art/设计稿/第一章-提灯人造型复核-v0.0.1/实机-720p/1-2_小巷_待机_候选_720p.png",
+    "docs/assets/art/设计稿/第一章-提灯人造型复核-v0.0.1/实机-720p/1-3_山路_待机_现稿_720p.png",
+    "docs/assets/art/设计稿/第一章-提灯人造型复核-v0.0.1/实机-720p/1-3_山路_待机_候选_720p.png",
+    "docs/assets/art/设计稿/第一章-提灯人造型复核-v0.0.1/实机-1080p/1-2_小巷_待机_现稿_1080p.png",
+    "docs/assets/art/设计稿/第一章-提灯人造型复核-v0.0.1/实机-1080p/1-2_小巷_待机_候选_1080p.png",
+    "docs/assets/art/设计稿/第一章-提灯人造型复核-v0.0.1/实机-1080p/1-3_山路_待机_现稿_1080p.png",
+    "docs/assets/art/设计稿/第一章-提灯人造型复核-v0.0.1/实机-1080p/1-3_山路_待机_候选_1080p.png"
+  ],
+  "board": "docs/assets/art/设计稿/第一章-提灯人造型复核-v0.0.1/第一章_提灯人_待机与握灯实机对照.png"
+}

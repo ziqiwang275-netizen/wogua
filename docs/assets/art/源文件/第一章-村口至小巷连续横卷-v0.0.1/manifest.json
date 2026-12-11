@@ -1,0 +1,163 @@
+{
+  "date": "2026-12-10",
+  "status": "离线横卷排稿",
+  "world_size": [
+    1435,
+    540
+  ],
+  "camera_size": [
+    768,
+    432
+  ],
+  "art_pixel": "第一章素材坐标，向右为正；脚线 y=452",
+  "fps": 25,
+  "frames": 598,
+  "duration_sec": 23.92,
+  "preview_gif": {
+    "fps": 12.5,
+    "size": [
+      640,
+      360
+    ]
+  },
+  "source": "提灯人 v0.0.2、母亲目送、村口夜田、小巷墙道、G1 前柱与原魂掉队两帧",
+  "jambs": [
+    {
+      "x": 776,
+      "w": 18
+    },
+    {
+      "x": 856,
+      "w": 19
+    }
+  ],
+  "actors": {
+    "hero": {
+      "cell": [
+        96,
+        96
+      ],
+      "anchor": [
+        48,
+        79
+      ],
+      "art_scale": 1.2
+    },
+    "sister": {
+      "cell": [
+        32,
+        32
+      ],
+      "anchor": [
+        16,
+        28
+      ],
+      "art_scale": 1.6,
+      "stop_x": 993
+    }
+  },
+  "observed": {
+    "stopped_duration": 4.44,
+    "end_lamp_gap": 206,
+    "visible_after_stop": 1,
+    "plant_world_error_before_pixel_rounding": 0.0,
+    "both_in_camera_all_frames": true
+  },
+  "shots": [
+    {
+      "name": "檐下起步",
+      "frame": 8,
+      "time": 0.32,
+      "hero": 351,
+      "soul": 283,
+      "lamp": 357,
+      "camera": 0,
+      "visible": 1,
+      "waiting": false,
+      "beat": "村口",
+      "stance": "hold",
+      "stance_key": 0,
+      "foot": null
+    },
+    {
+      "name": "出村收步",
+      "frame": 178,
+      "time": 7.12,
+      "hero": 596.07,
+      "soul": 528.07,
+      "lamp": 603,
+      "camera": 202,
+      "visible": 1,
+      "waiting": false,
+      "beat": "收步",
+      "stance": "near",
+      "stance_key": 63,
+      "foot": 603
+    },
+    {
+      "name": "魂过右柱",
+      "frame": 396,
+      "time": 15.84,
+      "hero": 958.29,
+      "soul": 859.77,
+      "lamp": 964,
+      "camera": 562,
+      "visible": 0.1718,
+      "waiting": false,
+      "beat": "穿门向前",
+      "stance": "far",
+      "stance_key": 157,
+      "foot": 961.8
+    },
+    {
+      "name": "重新露出",
+      "frame": 411,
+      "time": 16.44,
+      "hero": 987.03,
+      "soul": 883.77,
+      "lamp": 993,
+      "camera": 591,
+      "visible": 1,
+      "waiting": false,
+      "beat": "穿门向前",
+      "stance": "far",
+      "stance_key": 164,
+      "foot": 993
+    },
+    {
+      "name": "落在暗石边",
+      "frame": 487,
+      "time": 19.48,
+      "hero": 1131.29,
+      "soul": 993,
+      "lamp": 1138,
+      "camera": 667,
+      "visible": 1,
+      "waiting": true,
+      "beat": "穿门向前",
+      "stance": "near",
+      "stance_key": 201,
+      "foot": 1133.4
+    },
+    {
+      "name": "灯与妹妹同框",
+      "frame": 597,
+      "time": 23.88,
+      "hero": 1193.4,
+      "soul": 993,
+      "lamp": 1199,
+      "camera": 667,
+      "visible": 1,
+      "waiting": true,
+      "beat": "止步",
+      "stance": "hold",
+      "stance_key": 219,
+      "foot": null
+    }
+  ],
+  "layers_back_to_front": [
+    "路线净底",
+    "终拍人物与灯",
+    "门柱前层"
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "version": "v0.0.1",
+  "parts": {
+    "mother_gate_farewell": {
+      "id": "mother_gate_farewell",
+      "label": "母亲门下目送",
+      "frame_size": [
+        96,
+        96
+      ],
+      "frames": 1,
+      "anchor": [
+        48,
+        79
+      ],
+      "fps": 0,
+      "states": [
+        "静立向右"
+      ],
+      "sheet_size": [
+        96,
+        96
+      ],
+      "transparent": true
+    },
+    "father_pass_ch1": {
+      "id": "father_pass_ch1",
+      "label": "父亲旧引 · 四印缺三",
+      "frame_size": [
+        48,
+        32
+      ],
+      "frames": 2,
+      "anchor": [
+        24,
+        27
+      ],
+      "fps": 0,
+      "states": [
+        "折起",
+        "展开，左一有印、三处留空"
+      ],
+      "sheet_size": [
+        96,
+        32
+      ],
+      "transparent": true
+    },
+    "night_push_crate": {
+      "id": "night_push_crate",
+      "label": "推拉木箱侧面",
+      "frame_size": [
+        30,
+        55
+      ],
+      "frames": 1,
+      "anchor": [
+        15,
+        55
+      ],
+      "fps": 0,
+      "states": [
+        "静态"
+      ],
+      "sheet_size": [
+        30,
+        55
+      ],
+      "transparent": true
+    },
+    "night_bonfire_low": {
+      "id": "night_bonfire_low",
+      "label": "低焰篝火",
+      "frame_size": [
+        32,
+        32
+      ],
+      "frames": 3,
+      "anchor": [
+        16,
+        29
+      ],
+      "fps": 5,
+      "states": [
+        "低焰",
+        "偏右",
+        "收回"
+      ],
+      "sheet_size": [
+        96,
+        32
+      ],
+      "transparent": true
+    },
+    "ferry_offering_basket": {
+      "id": "ferry_offering_basket",
+      "label": "渡口素供竹篮",
+      "frame_size": [
+        40,
+        32
+      ],
+      "frames": 2,
+      "anchor": [
+        20,
+        29
+      ],
+      "fps": 0,
+      "states": [
+        "有供",
+        "取走"
+      ],
+      "sheet_size": [
+        80,
+        32
+      ],
+      "transparent": true
+    },
+    "threshold_step_echo": {
+      "id": "threshold_step_echo",
+      "label": "暗区落地声纹",
+      "frame_size": [
+        48,
+        24
+      ],
+      "frames": 3,
+      "anchor": [
+        24,
+        17
+      ],
+      "fps": 8,
+      "states": [
+        "起",
+        "散",
+        "消隐前"
+      ],
+      "sheet_size": [
+        144,
+        24
+      ],
+      "transparent": true
+    }
+  },
+  "palette": "夜路32色-v0.0.7",
+  "units": "每格左上为原点，脚底或道具底边为锚点。fps 0 为静态或按状态切换。",
+  "use": "备料构图草稿"
+}
